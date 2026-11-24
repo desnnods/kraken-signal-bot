@@ -25,10 +25,12 @@ def api(endpoint, params=None):
 def ema(values, period):
     if len(values) < period:
         return []
-    result = [sum(values[:period]) / period]
     alpha = 2 / (period + 1)
+    current = sum(values[:period]) / period
+    result = [None] * (period - 1) + [current]
     for value in values[period:]:
-        result.append(value * alpha + result[-1] * (1 - alpha))
+        current = value * alpha + current * (1 - alpha)
+        result.append(current)
     return result
 
 def rsi(values, period=14):
