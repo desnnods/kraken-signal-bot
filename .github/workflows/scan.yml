@@ -14,6 +14,19 @@ concurrency:
 
 jobs:
   scan:
+  
+      - name: Test Telegram connection
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          curl --fail --silent --show-error \
+            --request POST \
+            --data-urlencode "chat_id=$TG_CHAT_ID" \
+            --data-urlencode "text=Telegram connection works! Kraken scanner is connected." \
+            "https://api.telegram.org/bot${TG_TOKEN}/sendMessage"
+
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
