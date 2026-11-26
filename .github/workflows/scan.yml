@@ -1,6 +1,9 @@
 name: Kraken Dynamic Paper Scanner
 
 on:
+  push:
+    paths:
+      - '.github/workflows/scan.yml'
   schedule:
     # Offset from the quarter-hour to avoid GitHub's busiest scheduling minutes.
     - cron: '7,22,37,52 * * * *'
