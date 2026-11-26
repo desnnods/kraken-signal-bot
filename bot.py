@@ -302,6 +302,73 @@ def send_telegram(message):
     return True
 
 
+def analyze_signal_with_openai(signal):
+    """Return a concise, evidence-limited AI review for a new paper signal."""
+    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    if not api_key:
+        return "AI REVIEW: Not configured yet — add the OPENAI_API_KEY GitHub Actions secret."
+
+    risk_pct = abs(signal["signal_close"] - signal["stop"]) / signal["signal_close"] * 100.0
+    facts = {
+        "market": signal["altname"],
+        "direction": signal["direction"],
+        "signal_time_utc_epoch": signal["signal_time"],
+        "reference_close": signal["signal_close"],
+        "stop_reference": signal["stop"],
+        "target_reference": signal["target_reference"],
+        "risk_distance_percent": round(risk_pct, 3),
+        "rsi_15m": round(signal["rsi"], 1),
+        "24h_change_percent": round(signal["change_pct"], 2),
+        "24h_quote_volume_usd": round(signal["quote_volume"], 0),
+        "scanner_reason": signal["reason"],
+        "entry_rule": "Paper entry only at the next closed 15m candle open; not yet confirmed."
+    }
+    instructions = (
+        "You are a cautious crypto paper-trading signal reviewer, not an execution bot. "
+        "Review only the supplied facts; do not invent current prices, chart patterns, "
+        "news, support/resistance, or indicators that are not provided. "
+        "Classify as STRONG, WATCH, or REJECT. Be conservative: a trend filter and RSI "
+        "alone are not enough to call a setup strong. Mention missing evidence and "
+        "whether the setup is already pending rather than an executable entry. "
+        "Briefly assess direction/trend evidence, RSI, liquidity, stop distance, "
+        "2R target logic, and key risks. End with 'PAPER ONLY — no live order'. "
+        "Do not promise profit or tell the user to place a live trade. "
+        "Keep the Telegram response under 160 words."
+    )
+    payload = {
+        "model": os.getenv("OPENAI_MODEL", "gpt-6-luna"),
+        "reasoning": {"effort": "low"},
+        "instructions": instructions,
+        "input": "Review this paper signal using only these facts:\n" + json.dumps(facts),
+        "max_output_tokens": 350
+    }
+    request = urllib.request.Request(
+        "https://api.openai.com/v1/responses",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        },
+        method="POST"
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=45) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        parts = []
+        for item in result.get("output", []):
+            if item.get("type") == "message":
+                for part in item.get("content", []):
+                    if part.get("type") == "output_text" and part.get("text"):
+                        parts.append(part["text"])
+        answer = "\n".join(parts).strip()
+        if not answer:
+            raise RuntimeError("OpenAI returned no text.")
+        return "AI PAPER REVIEW\n" + answer
+    except Exception as exc:
+        print("OpenAI review failed:", str(exc)[:240])
+        return "AI REVIEW: Temporarily unavailable; original paper signal is shown above."
+
+
 def update_signal_log(state, signal, updates):
     """Update the stored signal record matching its market and source candle."""
     for item in reversed(state.get("recent_signals", [])):
@@ -522,7 +589,8 @@ def main():
             f"Reason: {setup['reason']}\n"
             "Paper entry is recorded at the next closed 15m candle OPEN."
         )
-        send_telegram(message)
+        ai_review = analyze_signal_with_openai(setup)
+        send_telegram(message + "\\n\\n" + ai_review)
         sent += 1
         new_signal_names.append(f"{setup['direction']} {setup['altname']}")
         if sent >= MAX_NEW_SIGNALS_PER_SCAN:
