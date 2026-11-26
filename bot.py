@@ -426,7 +426,7 @@ def main():
     four_hour_by_pair = {}
     for pair in sorted(pairs_to_fetch):
         try:
-            candles_by_pair[pair] = closed_ohlc(pair, 15, 120)
+            candles_by_pair[pair] = closed_ohlc(pair, 15, 300)
         except Exception as exc:
             print("15m data error for", pair, str(exc)[:160])
         time.sleep(REQUEST_PAUSE_SECONDS)
