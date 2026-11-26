@@ -114,12 +114,12 @@ def load_state():
     if not STATE_PATH.exists():
         return {
             "pending": [], "open": [], "closed": [],
-            "last_signal": {}, "last_scan_utc": None
+            "last_signal": {}, "last_scan_utc": None, "recent_signals": []
         }
     state = json.loads(STATE_PATH.read_text())
     for key, default in (
         ("pending", []), ("open", []), ("closed", []),
-        ("last_signal", {}), ("last_scan_utc", None)
+        ("last_signal", {}), ("last_scan_utc", None), ("recent_signals", [])
     ):
         state.setdefault(key, default)
     # Keep older paper_state.json files compatible.
@@ -302,6 +302,17 @@ def send_telegram(message):
     return True
 
 
+def update_signal_log(state, signal, updates):
+    """Update the stored signal record matching its market and source candle."""
+    for item in reversed(state.get("recent_signals", [])):
+        if (
+            item.get("pair") == signal.get("pair")
+            and item.get("signal_time") == signal.get("signal_time")
+        ):
+            item.update(updates)
+            break
+
+
 def activate_pending(state, candles_by_pair):
     """Use the next closed 15m candle OPEN as the paper entry reference."""
     remaining = []
@@ -317,6 +328,7 @@ def activate_pending(state, candles_by_pair):
                 remaining.append(signal)
             else:
                 print("Pending setup expired:", signal["altname"])
+                update_signal_log(state, signal, {"status": "EXPIRED"})
             continue
 
         raw_entry = next_candle["open"]
@@ -330,6 +342,7 @@ def activate_pending(state, candles_by_pair):
             direction == "SHORT" and entry >= stop
         ):
             print("Skipped paper entry; gap crossed stop:", signal["altname"])
+            update_signal_log(state, signal, {"status": "SKIPPED_GAP"})
             continue
 
         unit_risk = abs(entry - stop)
@@ -349,11 +362,15 @@ def activate_pending(state, candles_by_pair):
             continue
         state["open"].append({
             "pair": signal["pair"], "altname": signal["altname"],
+            "signal_time": signal["signal_time"],
             "direction": direction, "entry_time": next_candle["time"],
             "entry": entry, "stop": stop, "target": target,
             "quantity": quantity,
             "entry_fee": entry * quantity * FEE_PER_SIDE,
             "last_checked_time": next_candle["time"]
+        })
+        update_signal_log(state, signal, {
+            "status": "OPEN", "entry": entry, "entry_time": next_candle["time"]
         })
         print(f"PAPER ENTRY {direction} {signal['altname']} at {entry:.8g}")
     state["pending"] = remaining
@@ -404,6 +421,10 @@ def manage_open(state, candles_by_pair):
             **trade, "exit_time": exit_time, "exit": exit_price,
             "exit_reason": reason, "gross_pnl_est": gross,
             "fees_est": fees, "net_pnl_est": net
+        })
+        update_signal_log(state, trade, {
+            "status": "CLOSED", "exit": exit_price,
+            "exit_time": exit_time, "exit_reason": reason, "net_pnl_est": net
         })
         print(
             f"PAPER EXIT {direction} {trade['altname']} {reason}; "
@@ -477,7 +498,12 @@ def main():
         if len(state["open"]) + len(state["pending"]) >= MAX_OPEN_AND_PENDING:
             break
 
-        state["pending"].append({**setup, "created_at": now})
+        pending_signal = {**setup, "created_at": now}
+        state["pending"].append(pending_signal)
+        state.setdefault("recent_signals", []).append({
+            **setup, "created_at": now, "status": "PENDING"
+        })
+        state["recent_signals"] = state["recent_signals"][-200:]
         state["last_signal"][pair] = now
         risk_pct = abs(
             setup["signal_close"] - setup["stop"]
