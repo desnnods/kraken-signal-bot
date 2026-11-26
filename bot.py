@@ -20,16 +20,16 @@ API = "https://api.kraken.com/0/public/"
 STATE_PATH = Path("paper_state.json")
 
 # Research settings. These are starting parameters, not proven profitable.
-MAX_CANDIDATES = 25
-MAX_NEW_SIGNALS_PER_SCAN = 3
-MIN_24H_QUOTE_VOLUME_USD = 1_000_000
+MAX_CANDIDATES = 50
+MAX_NEW_SIGNALS_PER_SCAN = 5
+MIN_24H_QUOTE_VOLUME_USD = 750_000
 RISK_USD = 25.0
 MAX_POSITION_NOTIONAL_USD = 1_000.0
 STOP_ATR_MULTIPLIER = 1.4
 REWARD_RISK = 2.0
 MAX_OPEN_AND_PENDING = 5
-PAIR_COOLDOWN_HOURS = 6
-PENDING_EXPIRY_HOURS = 3
+PAIR_COOLDOWN_HOURS = 3
+PENDING_EXPIRY_HOURS = 1
 FEE_PER_SIDE = 0.0026       # illustrative; replace with your actual fee tier
 SLIPPAGE_PER_SIDE = 0.0005  # illustrative paper assumption
 REQUEST_PAUSE_SECONDS = 0.25
@@ -213,7 +213,7 @@ def closed_ohlc(pair, interval, count=120):
 
 
 def find_setup(candidate, h1, h4):
-    """Moderate-confirmation trend continuation setup, either direction."""
+    """15m entry setup aligned with the 4h trend, either direction."""
     if len(h1) < 60 or len(h4) < 50:
         return None
 
@@ -232,7 +232,7 @@ def find_setup(candidate, h1, h4):
     uptrend = e20_4[-1] > e50_4[-1] and close4[-1] > e50_4[-1]
     downtrend = e20_4[-1] < e50_4[-1] and close4[-1] < e50_4[-1]
 
-    # Avoid chasing a move that is already far from its hourly average.
+    # Avoid chasing a move that is already far from its 15m average.
     distance_pct = (latest["close"] - e20_1[-1]) / e20_1[-1] * 100.0
     rising_hour = latest["close"] > previous["close"]
     falling_hour = latest["close"] < previous["close"]
@@ -243,22 +243,22 @@ def find_setup(candidate, h1, h4):
         uptrend
         and latest["close"] > e20_1[-1]
         and e20_1[-1] >= e20_1[-3]
-        and 40 <= current_rsi <= 74
+        and 36 <= current_rsi <= 78
         and rising_hour
-        and distance_pct <= 3.5
+        and distance_pct <= 4.5
     ):
         direction = "LONG"
-        reason = "4h uptrend + 1h price above rising EMA20 + positive hourly candle"
+        reason = "4h uptrend + 15m price above rising EMA20 + positive 15m candle"
     elif (
         downtrend
         and latest["close"] < e20_1[-1]
         and e20_1[-1] <= e20_1[-3]
-        and 26 <= current_rsi <= 60
+        and 22 <= current_rsi <= 64
         and falling_hour
-        and distance_pct >= -3.5
+        and distance_pct >= -4.5
     ):
         direction = "SHORT"
-        reason = "4h downtrend + 1h price below falling EMA20 + negative hourly candle"
+        reason = "4h downtrend + 15m price below falling EMA20 + negative 15m candle"
 
     if direction is None:
         return None
@@ -303,7 +303,7 @@ def send_telegram(message):
 
 
 def activate_pending(state, candles_by_pair):
-    """Use the next closed 1h candle OPEN as the paper entry reference."""
+    """Use the next closed 15m candle OPEN as the paper entry reference."""
     remaining = []
     now = int(time.time())
     for signal in state["pending"]:
@@ -426,9 +426,9 @@ def main():
     four_hour_by_pair = {}
     for pair in sorted(pairs_to_fetch):
         try:
-            candles_by_pair[pair] = closed_ohlc(pair, 60, 120)
+            candles_by_pair[pair] = closed_ohlc(pair, 15, 120)
         except Exception as exc:
-            print("Hourly data error for", pair, str(exc)[:160])
+            print("15m data error for", pair, str(exc)[:160])
         time.sleep(REQUEST_PAUSE_SECONDS)
 
     for candidate in universe:
@@ -494,7 +494,7 @@ def main():
             f"24h quote volume: ${setup['quote_volume']:,.0f}\n"
             f"RSI: {setup['rsi']:.1f}\n"
             f"Reason: {setup['reason']}\n"
-            "Paper entry is recorded at the next closed 1h candle OPEN."
+            "Paper entry is recorded at the next closed 15m candle OPEN."
         )
         send_telegram(message)
         sent += 1
