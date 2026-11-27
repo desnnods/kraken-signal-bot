@@ -6,7 +6,7 @@ on:
       - '.github/workflows/scan.yml'
   schedule:
     # Offset from the quarter-hour to avoid GitHub's busiest scheduling minutes.
-    - cron: '7,22,37,52 * * * *'
+    - cron: '8,23,38,53 * * * *'
   workflow_dispatch:
 
 permissions:
