@@ -32,18 +32,6 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Test Telegram connection
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: |
-          curl --fail --silent --show-error \
-            --request POST \
-            --data-urlencode "chat_id=$TG_CHAT_ID" \
-            --data-urlencode "text=Telegram connection works! Kraken scanner is connected." \
-            "https://api.telegram.org/bot${TG_TOKEN}/sendMessage"
-
       - name: Run paper scanner
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
@@ -73,7 +61,7 @@ jobs:
           curl --fail --silent --show-error \
             --request POST \
             --data-urlencode "chat_id=$TG_CHAT_ID" \
-            --data-urlencode "text=KRAKEN PAPER SCAN COMPLETE — scanner and history save succeeded. No new signal? No setup qualified this scan." \
+            --data-urlencode "text=KRAKEN PAPER SCAN COMPLETE — scanner and history save succeeded." \
             "https://api.telegram.org/bot${TG_TOKEN}/sendMessage"
 
       - name: Notify Telegram if scanner fails
