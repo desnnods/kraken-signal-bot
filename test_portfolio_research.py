@@ -36,6 +36,19 @@ class PortfolioResearchTests(unittest.TestCase):
         self.assertLessEqual(trade.entry * trade.quantity,
                              pr.START_EQUITY * pr.POSITION_NOTIONAL_FRACTION + 1e-8)
 
+    def test_reprice_trade_applies_new_spread_without_changing_raw_fill(self):
+        base = 0.0004
+        raw_entry, raw_exit, qty = 100.0, 110.0, 2.0
+        t = rb.Trade("breakout", "BTCUSD", "LONG", 100, 200,
+                     raw_entry * (1 + base), raw_exit * (1 - base),
+                     99.0, 112.0, qty, 0.0, 0.0, 0.0, "TARGET", "IS")
+        repriced = pr.reprice_trade(t, base, 0.0010)
+        self.assertAlmostEqual(repriced.entry, raw_entry * 1.001)
+        self.assertAlmostEqual(repriced.exit, raw_exit * 0.999)
+        self.assertAlmostEqual(repriced.net_pnl,
+                               (raw_exit * 0.999 - raw_entry * 1.001) * qty)
+        self.assertEqual(repriced.fees, 0.0)
+
     def test_evaluates_all_fifteen_strategy_subsets(self):
         by_strategy = {name: [] for name in pr.STRATEGIES}
         results, _ = pr.evaluate(by_strategy)
