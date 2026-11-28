@@ -557,6 +557,7 @@ def main():
             f"24h quote volume: ${setup['quote_volume']:,.0f}\n"
             f"RSI: {setup['rsi']:.1f}\n"
             f"Reason: {setup['reason']}\n"
+            f"{daily_context_note(setup.get('base', ''))}\n"
             "Paper entry is recorded at the next closed 15m candle OPEN."
         )
         send_telegram(message)
