@@ -12,6 +12,8 @@ on:
       - 'test_daily_donchian_research.py'
       - 'research_backtest.py'
       - 'test_research_backtest.py'
+      - 'market_intelligence.py'
+      - 'test_market_intelligence.py'
   workflow_dispatch:
 
 concurrency:
@@ -29,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run existing and portfolio research tests
         run: |
-          python -m unittest -v test_research_backtest.py test_portfolio_research.py test_daily_donchian_research.py
+          python -m unittest -v test_research_backtest.py test_portfolio_research.py test_daily_donchian_research.py test_market_intelligence.py
       - name: Download official Kraken OHLCVT archive
         shell: bash
         run: |
