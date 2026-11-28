@@ -10,6 +10,8 @@ on:
       - 'test_portfolio_research.py'
       - 'daily_donchian_research.py'
       - 'test_daily_donchian_research.py'
+      - 'walk_forward_validation.py'
+      - 'test_walk_forward_validation.py'
       - 'research_backtest.py'
       - 'test_research_backtest.py'
       - 'market_intelligence.py'
@@ -32,8 +34,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run existing and portfolio research tests
         run: |
-          python -m py_compile bot.py market_intelligence.py daily_donchian_research.py portfolio_research.py research_backtest.py
-          python -m unittest -v test_research_backtest.py test_portfolio_research.py test_daily_donchian_research.py test_market_intelligence.py
+          python -m py_compile bot.py market_intelligence.py daily_donchian_research.py walk_forward_validation.py portfolio_research.py research_backtest.py
+          python -m unittest -v test_research_backtest.py test_portfolio_research.py test_daily_donchian_research.py test_walk_forward_validation.py test_market_intelligence.py
       - name: Download official Kraken OHLCVT archive
         shell: bash
         run: |
@@ -101,6 +103,7 @@ jobs:
           python research_backtest.py --data-dir ./data --out ./baseline_results
           python portfolio_research.py --data-dir ./data --out ./portfolio_results
           python daily_donchian_research.py --data-dir ./data --out ./daily_donchian_results
+          python walk_forward_validation.py --data-dir ./data --out ./walk_forward_results
       - name: Upload full research results
         uses: actions/upload-artifact@v4
         with:
@@ -109,5 +112,6 @@ jobs:
             baseline_results/
             portfolio_results/
             daily_donchian_results/
+            walk_forward_results/
           if-no-files-found: error
           retention-days: 30
