@@ -18,7 +18,7 @@ FAILURE_FLOOR = 9_700.0
 MAX_ASSET_WEIGHT = 0.10
 MAX_PORTFOLIO_EXPOSURE = 0.30
 MAX_POSITIONS = 3
-SPREADS = (0.0004, 0.0006, 0.0010)
+SPREADS = (0.0004, 0.0006, 0.0010, 0.0020)
 VOL_TARGETS = (0.03, 0.05, 0.08, 0.12, 0.25)
 VOLUME_THRESHOLDS = (1_000_000.0, 2_000_000.0)
 SELECTION_MODES = ("volume", "relative_strength")
@@ -339,7 +339,7 @@ def main():
             "failure_floor_usd": FAILURE_FLOOR, "max_asset_weight_pct": MAX_ASSET_WEIGHT*100,
             "max_portfolio_exposure_pct": MAX_PORTFOLIO_EXPOSURE*100,
             "max_positions": MAX_POSITIONS, "leverage": 1,
-            "commission_per_side": 0, "spread_scenarios_bps_per_side": [4,6,10],
+            "commission_per_side": 0, "spread_scenarios_bps_per_side": [4,6,10,20],
             "note": "The published paper targets 25% annual volatility and allows 200% exposure; this challenge adaptation caps each asset at 10%, total exposure at 30%, and never uses leverage. All entries/exits are daily close decisions applied to next-day returns; this is a signal-level simulation, not a live execution guarantee."
         },
         "scenario_count": len(results), "scenarios": results,
