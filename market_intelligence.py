@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Daily market-intelligence briefing. Context only; never creates trade signals.
+
+Uses public RSS feeds, Kraken public market data, and Alternative.me Fear & Greed.
+No private exchange credentials, paid API, LLM bridge, or order execution.
+"""
+from __future__ import annotations
+import json
+import os
+import re
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+
+OUT = Path("market_context.json")
+USER_AGENT = "KrakenFundedMarketBrief/1.0 (research; contact: repo maintainer)"
+FEEDS = [
+    ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
+    ("Cointelegraph", "https://cointelegraph.com/rss"),
+    ("Decrypt", "https://decrypt.co/feed"),
+    ("Kraken Blog", "https://blog.kraken.com/feed"),
+]
+ASSETS = {
+    "BTC": ("bitcoin", "btc", "xbt"),
+    "ETH": ("ethereum", "ether", "eth"),
+    "SOL": ("solana", "sol"),
+    "XRP": ("ripple", "xrp"),
+    "ADA": ("cardano", "ada"),
+    "DOGE": ("dogecoin", "doge"),
+    "LINK": ("chainlink", "link"),
+    "LTC": ("litecoin", "ltc"),
+    "XMR": ("monero", "xmr"),
+    "AVAX": ("avalanche", "avax"),
+    "DOT": ("polkadot", "dot"),
+    "BCH": ("bitcoin cash", "bch"),
+    "ETC": ("ethereum classic", "etc"),
+    "ATOM": ("cosmos", "atom"),
+    "TRX": ("tron", "trx"),
+    "XLM": ("stellar", "xlm"),
+    "AAVE": ("aave",),
+    "UNI": ("uniswap", "uni"),
+    "NEAR": ("near protocol", "near"),
+    "ALGO": ("algorand", "algo"),
+    "MATIC": ("polygon", "matic", "pol"),
+    "FIL": ("filecoin", "fil"),
+    "INJ": ("injective", "inj"),
+    "SUI": ("sui",),
+    "APT": ("aptos", "apt"),
+    "ARB": ("arbitrum", "arb"),
+    "OP": ("optimism",),
+    "HBAR": ("hedera", "hbar"),
+}
+TOPIC_KEYWORDS = {
+    "REGULATION": ("sec", "regulation", "regulatory", "lawsuit", "court", "mica", "ban", "compliance"),
+    "SECURITY": ("hack", "exploit", "breach", "stolen", "vulnerability", "attack", "drain", "incident"),
+    "LISTING_OR_DELISTING": ("listing", "lists", "listed", "delist", "delisting", "trading support"),
+    "TOKENOMICS": ("unlock", "token unlock", "vesting", "emission", "supply", "burn", "mint", "halving"),
+    "UPGRADE_OR_DEVELOPMENT": ("upgrade", "mainnet", "testnet", "hard fork", "fork", "launch", "release", "roadmap"),
+    "ETF_OR_INSTITUTIONAL": ("etf", "inflow", "outflow", "institutional", "fund", "treasury", "custody"),
+    "MACRO": ("federal reserve", "fed ", "fomc", "inflation", "cpi", "ppi", "jobs report", "treasury yield", "tariff", "recession", "dollar index"),
+    "EXCHANGE_OR_LIQUIDITY": ("exchange", "kraken", "coinbase", "binance", "liquidity", "withdrawals suspended", "deposits suspended"),
+    "ADOPTION_OR_PARTNERSHIP": ("partnership", "partnered", "adoption", "integration", "payment", "merchant"),
+}
+RISK_TERMS = ("hack", "exploit", "breach", "lawsuit", "ban", "delist", "delisting",
+              "withdrawals suspended", "insolvency", "bankruptcy", "liquidation",
+              "token unlock", "unlock", "investigation", "fraud", "outage")
+POSITIVE_TERMS = ("approval", "approved", "partnership", "integration", "launch",
+                  "upgrade", "inflow", "adoption", "listing", "record high")
+NEGATIVE_TERMS = ("hack", "exploit", "breach", "lawsuit", "ban", "delist",
+                  "outflow", "withdrawal suspended", "insolvency", "fraud",
+                  "investigation", "outage", "liquidation")
+
+
+def fetch(url, timeout=18):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/json, */*"})
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        return response.read()
+
+
+def clean_text(value):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", value or "")).strip()
+
+
+def parse_feed(source, url):
+    try:
+        root = ET.fromstring(fetch(url))
+    except Exception as exc:
+        return [], f"{source}: {type(exc).__name__}: {exc}"
+    items = []
+    for node in root.findall(".//item") + root.findall(".//{http://www.w3.org/2005/Atom}entry"):
+        def child(*names):
+            for name in names:
+                el = node.find(name)
+                if el is not None and (el.text or el.attrib.get("href")):
+                    return el.text or el.attrib.get("href", "")
+            return ""
+        title = clean_text(child("title", "{http://www.w3.org/2005/Atom}title"))
+        link = child("link", "{http://www.w3.org/2005/Atom}link")
+        if not link:
+            el = node.find("{http://www.w3.org/2005/Atom}link")
+            if el is not None:
+                link = el.attrib.get("href", "")
+        published = child("pubDate", "published", "updated",
+                          "{http://www.w3.org/2005/Atom}published",
+                          "{http://www.w3.org/2005/Atom}updated")
+        summary = clean_text(child("description", "summary",
+                                   "{http://www.w3.org/2005/Atom}summary"))
+        if title and link:
+            items.append({"source": source, "title": title, "url": link,
+                          "published": published, "summary": summary[:450]})
+    return items, None
+
+
+def classify(article):
+    text = (article["title"] + " " + article["summary"]).lower()
+    topics = [name for name, words in TOPIC_KEYWORDS.items() if any(w in text for w in words)]
+    assets = []
+    for symbol, aliases in ASSETS.items():
+        for alias in aliases:
+            if re.search(r"(?<![a-z0-9])" + re.escape(alias.lower()) + r"(?![a-z0-9])", text):
+                assets.append(symbol)
+                break
+    risk = any(w in text for w in RISK_TERMS)
+    positive = any(w in text for w in POSITIVE_TERMS)
+    negative = any(w in text for w in NEGATIVE_TERMS)
+    # This is keyword triage, not a model's estimate of price impact.
+    tone = "MIXED/UNCLEAR"
+    if negative and not positive:
+        tone = "POTENTIALLY NEGATIVE — verify source and details"
+    elif positive and not negative:
+        tone = "POTENTIALLY POSITIVE — verify source and details"
+    elif positive and negative:
+        tone = "MIXED — conflicting keywords"
+    article.update({"topics": topics, "assets": assets, "risk_flag": risk, "keyword_context": tone})
+    return article
+
+
+def kraken_market():
+    url = "https://api.kraken.com/0/public/Ticker?pair=XXBTZUSD,XETHZUSD,SOLUSD"
+    payload = json.loads(fetch(url))
+    if payload.get("error"):
+        raise RuntimeError("; ".join(payload["error"]))
+    result = payload["result"]
+    market = {}
+    for key, value in result.items():
+        # Kraken ticker response includes last, 24h open and quote volume.
+        last = float(value["c"][0])
+        opening = float(value["o"])
+        volume_base = float(value["v"][1])
+        market[key] = {
+            "last": last,
+            "change_24h_pct": round((last / opening - 1) * 100, 2) if opening else None,
+            "volume_24h_base": volume_base,
+            "vwap_24h": float(value["p"][1]),
+        }
+    return market
+
+
+def fear_greed():
+    try:
+        data = json.loads(fetch("https://api.alternative.me/fng/?limit=1&format=json"))
+        row = data["data"][0]
+        return {"value": int(row["value"]), "classification": row["value_classification"],
+                "timestamp": row["timestamp"]}
+    except Exception as exc:
+        return {"unavailable": f"{type(exc).__name__}: {exc}"}
+
+
+def telegram(message):
+    token, chat = os.getenv("TG_TOKEN", "").strip(), os.getenv("TG_CHAT_ID", "").strip()
+    if not token or not chat:
+        print("Telegram secrets absent; briefing written to JSON only.")
+        return False
+    data = urllib.parse.urlencode({"chat_id": chat, "text": message, "disable_web_page_preview": "true"}).encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=data)
+    with urllib.request.urlopen(req, timeout=20) as response:
+        result = json.loads(response.read())
+    if not result.get("ok"):
+        raise RuntimeError("Telegram did not confirm delivery")
+    return True
+
+
+def make_brief(context):
+    lines = ["DAILY MARKET INTELLIGENCE — CONTEXT ONLY",
+             context["generated_utc"], "",
+             "MARKET SNAPSHOT (Kraken public spot; not a forecast)"]
+    for pair, row in context["market"].items():
+        lines.append(f"{pair}: {row['last']:,.6g} | 24h {row['change_24h_pct']:+.2f}% | 24h base volume {row['volume_24h_base']:,.0f}")
+    fg = context["fear_greed"]
+    if "value" in fg:
+        lines.append(f"Fear & Greed: {fg['value']}/100 ({fg['classification']})")
+    else:
+        lines.append("Fear & Greed: unavailable")
+    lines += ["", "WHAT'S MOVING THE NEWS"]
+    for item in context["articles"][:10]:
+        tags = ",".join(item["assets"]) if item["assets"] else "MARKET"
+        topics = ",".join(item["topics"][:2]) if item["topics"] else "GENERAL"
+        flag = " | RISK REVIEW" if item["risk_flag"] else ""
+        lines.append(f"- [{tags}] [{topics}]{flag} {item['title']} — {item['source']}\n  {item['url']}")
+    if not context["articles"]:
+        lines.append("No headlines were retrieved. Do not interpret this as a quiet market.")
+    lines += ["", "DAILY READ-THROUGH",
+              "Headlines are keyword-tagged, not independently verified or scored for price impact.",
+              "Check primary sources and timestamps before acting. A missing headline is not proof that no event exists.",
+              "This briefing does NOT create, approve, or cancel a trade. Technical setup and risk rules remain separate."]
+    return "\n".join(lines)
+
+
+def main():
+    all_articles, errors = [], []
+    for source, url in FEEDS:
+        rows, error = parse_feed(source, url)
+        all_articles.extend(rows)
+        if error:
+            errors.append(error)
+    seen, unique = set(), []
+    for item in all_articles:
+        key = re.sub(r"[^a-z0-9]", "", item["title"].lower())
+        if key and key not in seen:
+            seen.add(key)
+            unique.append(classify(item))
+    unique.sort(key=lambda x: (not x["risk_flag"], x["source"], x["title"]))
+    # Keep a rolling one-day digest; feed timestamps are publisher-supplied.
+    context = {
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "market": {},
+        "fear_greed": fear_greed(),
+        "articles": unique[:80],
+        "feed_errors": errors,
+        "method": "RSS headlines/short summaries + rule-based entity/topic tagging + public market snapshot. No LLM sentiment, no trade decisions.",
+    }
+    try:
+        context["market"] = kraken_market()
+    except Exception as exc:
+        errors.append(f"Kraken market snapshot: {type(exc).__name__}: {exc}")
+        context["feed_errors"] = errors
+    OUT.write_text(json.dumps(context, indent=2, ensure_ascii=False))
+    message = make_brief(context)
+    print(message)
+    telegram(message[:3900])
+
+
+if __name__ == "__main__":
+    main()
