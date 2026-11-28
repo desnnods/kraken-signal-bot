@@ -930,7 +930,7 @@
       "target": 4.59022852293497
     }
   ],
-  "last_scan_utc": "2026-11-28T23:01:11Z",
+  "last_scan_utc": "2026-11-28T23:15:48Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -961,7 +961,7 @@
     "XLTCZUSD": 1795881673,
     "XXLMZUSD": 1795888870,
     "XXMRZUSD": 1795770645,
-    "XZECZUSD": 1795731915,
+    "XZECZUSD": 1795907747,
     "ZROUSD": 1795894260
   },
   "open": [
@@ -971,7 +971,7 @@
       "entry": 1.053473,
       "entry_fee": 2.6,
       "entry_time": 1795894200,
-      "last_checked_time": 1795905900,
+      "last_checked_time": 1795906800,
       "pair": "ZROUSD",
       "quantity": 949.2412240275735,
       "signal_time": 1795893300,
@@ -984,7 +984,7 @@
       "entry": 180.95357794999998,
       "entry_fee": 2.6,
       "entry_time": 1795896900,
-      "last_checked_time": 1795905900,
+      "last_checked_time": 1795906800,
       "pair": "TAOUSD",
       "quantity": 5.526279233209271,
       "signal_time": 1795896000,
@@ -997,7 +997,7 @@
       "entry": 0.017191400000000003,
       "entry_fee": 1.1179614523796633,
       "entry_time": 1795897800,
-      "last_checked_time": 1795905900,
+      "last_checked_time": 1795906800,
       "pair": "WLFIUSD",
       "quantity": 25011.643844723418,
       "signal_time": 1795896900,
@@ -1010,7 +1010,7 @@
       "entry": 0.052346159999999996,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795905900,
-      "last_checked_time": 1795905900,
+      "last_checked_time": 1795906800,
       "pair": "NIGHTUSD",
       "quantity": 19103.598048070766,
       "signal_time": 1795905000,
@@ -1023,7 +1023,7 @@
       "entry": 140.959485,
       "entry_fee": 2.6,
       "entry_time": 1795905900,
-      "last_checked_time": 1795905900,
+      "last_checked_time": 1795906800,
       "pair": "QNTUSD",
       "quantity": 7.094237042650943,
       "signal_time": 1795905000,
@@ -2264,6 +2264,35 @@
       "strength": "STRONG",
       "target_reference": 0.29851066439630647,
       "volume_ratio": 0.5918992383253227
+    },
+    {
+      "altname": "ZECUSD",
+      "base": "ZEC",
+      "change_pct": -2.3578420028043667,
+      "created_at": 1795907747,
+      "direction": "SHORT",
+      "distance_pct": -0.010876419711317238,
+      "pair": "XZECZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 12937057.079498036,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.32830121788854,
+      "signal_close": 717.04,
+      "signal_time": 1795906800,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 722.9450012405206,
+      "strength": "STRONG",
+      "target_reference": 705.2299975189586,
+      "volume_ratio": 0.31557621288872706
     }
   ]
 }
