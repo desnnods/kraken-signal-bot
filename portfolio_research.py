@@ -20,7 +20,8 @@ STRATEGIES = ("breakout", "pullback", "mean_reversion", "momentum_volume")
 PRIORITY = {"momentum_volume": 0, "breakout": 1, "pullback": 2, "mean_reversion": 3}
 
 
-def load_trades(data_dir: Path):
+def load_trades(data_dir: Path, spread_per_side: float):
+    rb.SPREAD_PER_SIDE = spread_per_side
     files = rb.discover_files(data_dir)
     loaded = []
     for path in files:
@@ -34,7 +35,11 @@ def load_trades(data_dir: Path):
     by_strategy = defaultdict(list)
     for pair, candles, split in loaded:
         for strategy in STRATEGIES:
-            by_strategy[strategy].extend(rb.run_pair(pair, candles, strategy, split))
+            # Kraken Funded is long-only spot-style buy/sell; discard short signals.
+            by_strategy[strategy].extend(
+                trade for trade in rb.run_pair(pair, candles, strategy, split)
+                if trade.direction == "LONG"
+            )
     return loaded, by_strategy
 
 
@@ -145,36 +150,65 @@ def main():
     parser.add_argument("--data-dir", required=True, type=Path)
     parser.add_argument("--out", default=Path("portfolio_results"), type=Path)
     args = parser.parse_args()
-    loaded, by_strategy = load_trades(args.data_dir)
-    results, outputs = evaluate(by_strategy)
     args.out.mkdir(parents=True, exist_ok=True)
+
+    # Published 4bp/side base case plus wider-spread stress cases.
+    spread_scenarios = (0.0004, 0.0006, 0.0010)
+    scenario_reports, scenario_outputs = {}, {}
+    market_counts = {}
+    for spread in spread_scenarios:
+        loaded, by_strategy = load_trades(args.data_dir, spread)
+        market_counts = {pair: len(candles) for pair, candles, _ in loaded}
+        results, outputs = evaluate(by_strategy)
+        scenario = f"{int(round(spread * 10000))}bps_per_side"
+        scenario_reports[scenario] = results
+        scenario_outputs[scenario] = outputs
+
     report = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "markets_loaded": len(loaded),
-        "markets": {pair: len(candles) for pair, candles, _ in loaded},
+        "markets_loaded": len(market_counts),
+        "markets": market_counts,
         "assumptions": {
-            "starting_equity_usd": START_EQUITY, "spread_per_side": rb.SPREAD_PER_SIDE,
-            "commission_per_side": 0, "risk_fraction_per_trade": RISK_FRACTION,
+            "starting_equity_usd": START_EQUITY,
+            "commission_per_side": 0,
+            "spread_scenarios": [int(round(x * 10000)) for x in spread_scenarios],
+            "risk_fraction_per_trade": RISK_FRACTION,
             "position_notional_fraction": POSITION_NOTIONAL_FRACTION,
             "portfolio_notional_fraction": PORTFOLIO_NOTIONAL_FRACTION,
-            "max_positions": MAX_POSITIONS, "static_max_loss_usd": STATIC_MAX_LOSS,
+            "max_positions": MAX_POSITIONS,
+            "static_max_loss_usd": STATIC_MAX_LOSS,
+            "profit_target_usd": 1200,
             "internal_daily_stop_fraction": INTERNAL_DAILY_STOP_FRACTION,
-            "note": "The internal daily stop is a conservative safety rule, not asserted to be a provider rule. OHLCV cannot resolve intrabar order; trade exits inherit stop-first assumptions. Short-side feasibility must be checked against the actual funded instrument before deployment."
+            "direction": "LONG only; Kraken Funded is buy/sell only with no leverage",
+            "note": "The internal daily stop is a conservative house rule, not a provider rule. Kraken's published 4bp/side spread may widen with volatility/liquidity; 6bp and 10bp scenarios stress this. OHLCV cannot resolve intrabar order; trade exits inherit stop-first assumptions. The Funded app is separate from Kraken exchange APIs, so signals require manual execution in the app."
         },
-        "strategy_combinations": results,
+        "spread_scenarios": scenario_reports,
     }
     (args.out / "portfolio_report.json").write_text(json.dumps(report, indent=2))
     with (args.out / "portfolio_trades.csv").open("w", newline="") as handle:
-        fields = list(rb.Trade.__dataclass_fields__.keys()) + ["portfolio"]
+        fields = list(rb.Trade.__dataclass_fields__.keys()) + ["portfolio", "spread_scenario"]
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
-        for combo, trades in outputs.items():
-            for trade in trades:
-                row = asdict(trade)
-                row["portfolio"] = combo
-                writer.writerow(row)
-    print(json.dumps({key: {"all": value["all"], "out_of_sample": value["out_of_sample"]}
-                      for key, value in results.items()}, indent=2))
+        for scenario, outputs in scenario_outputs.items():
+            for combo, trades in outputs.items():
+                for trade in trades:
+                    row = asdict(trade)
+                    row["portfolio"] = combo
+                    row["spread_scenario"] = scenario
+                    writer.writerow(row)
+    summary = {
+        scenario: {
+            combo: {
+                "oos_trades": value["out_of_sample"]["trades"],
+                "oos_net_pnl_usd": value["out_of_sample"]["net_pnl_usd"],
+                "oos_profit_factor": value["out_of_sample"]["profit_factor"],
+                "oos_max_drawdown_pct": value["out_of_sample"]["max_realized_drawdown_pct"],
+            }
+            for combo, value in results.items()
+        }
+        for scenario, results in scenario_reports.items()
+    }
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
