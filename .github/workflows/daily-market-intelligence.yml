@@ -1,0 +1,46 @@
+name: Daily Market Intelligence
+
+on:
+  schedule:
+    # Daily briefing before the main European/US trading day.
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-market-intelligence
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate daily market intelligence
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python market_intelligence.py
+
+      - name: Save daily context
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market_context.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update daily market intelligence context"
+            git pull --rebase origin HEAD
+            git push
+          fi
