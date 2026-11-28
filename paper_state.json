@@ -662,9 +662,28 @@
       "signal_time": 1795866300,
       "stop": 26.838978864033884,
       "target": 27.920821271932233
+    },
+    {
+      "altname": "XLMUSD",
+      "direction": "SHORT",
+      "entry": 0.124279829,
+      "entry_fee": 2.6,
+      "entry_time": 1795848300,
+      "exit": 0.12310898771712482,
+      "exit_reason": "TARGET",
+      "exit_time": 1795872600,
+      "fees_est": 5.175505378789381,
+      "gross_pnl_est": 9.421008157930228,
+      "last_checked_time": 1795871700,
+      "net_pnl_est": 4.245502779140846,
+      "pair": "XXLMZUSD",
+      "quantity": 8046.358029668677,
+      "signal_time": 1795847400,
+      "stop": 0.12489601150743386,
+      "target": 0.12304746398513226
     }
   ],
-  "last_scan_utc": "2026-11-28T13:31:06Z",
+  "last_scan_utc": "2026-11-28T13:45:58Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -672,6 +691,7 @@
     "BNBUSD": 1795850156,
     "CRVUSD": 1795870885,
     "DRVUSD": 1795770645,
+    "ENAUSD": 1795873558,
     "EURCUSD": 1795806290,
     "INJUSD": 1795731915,
     "LINKUSD": 1795806290,
@@ -694,25 +714,12 @@
   },
   "open": [
     {
-      "altname": "XLMUSD",
-      "direction": "SHORT",
-      "entry": 0.124279829,
-      "entry_fee": 2.6,
-      "entry_time": 1795848300,
-      "last_checked_time": 1795871700,
-      "pair": "XXLMZUSD",
-      "quantity": 8046.358029668677,
-      "signal_time": 1795847400,
-      "stop": 0.12489601150743386,
-      "target": 0.12304746398513226
-    },
-    {
       "altname": "BNBUSD",
       "direction": "SHORT",
       "entry": 550.1847700000001,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795850100,
-      "last_checked_time": 1795871700,
+      "last_checked_time": 1795872600,
       "pair": "BNBUSD",
       "quantity": 1.8175712133943653,
       "signal_time": 1795849200,
@@ -725,7 +732,7 @@
       "entry": 0.7676160000000001,
       "entry_fee": 2.6,
       "entry_time": 1795858200,
-      "last_checked_time": 1795871700,
+      "last_checked_time": 1795872600,
       "pair": "TRUMPUSD",
       "quantity": 1302.734700683675,
       "signal_time": 1795857300,
@@ -738,7 +745,7 @@
       "entry": 141.599165,
       "entry_fee": 2.6,
       "entry_time": 1795867200,
-      "last_checked_time": 1795871700,
+      "last_checked_time": 1795872600,
       "pair": "QNTUSD",
       "quantity": 7.0621885376230855,
       "signal_time": 1795866300,
@@ -751,7 +758,7 @@
       "entry": 0.169915,
       "entry_fee": 2.6,
       "entry_time": 1795870800,
-      "last_checked_time": 1795871700,
+      "last_checked_time": 1795872600,
       "pair": "CRVUSD",
       "quantity": 5885.295588970956,
       "signal_time": 1795869900,
@@ -759,7 +766,23 @@
       "target": 0.16805634721350246
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "ENAUSD",
+      "base": "ENA",
+      "change_pct": -4.3227665706051965,
+      "created_at": 1795873558,
+      "direction": "SHORT",
+      "pair": "ENAUSD",
+      "quote_volume": 1058865.408373428,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 26.10007589159241,
+      "signal_close": 0.0996,
+      "signal_time": 1795872600,
+      "stop": 0.10018201093443242,
+      "target_reference": 0.09843597813113514
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1419,13 +1442,17 @@
       "direction": "SHORT",
       "entry": 0.124279829,
       "entry_time": 1795848300,
+      "exit": 0.12310898771712482,
+      "exit_reason": "TARGET",
+      "exit_time": 1795872600,
+      "net_pnl_est": 4.245502779140846,
       "pair": "XXLMZUSD",
       "quote_volume": 2405816.07947341,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 31.236718918996402,
       "signal_close": 0.12434,
       "signal_time": 1795847400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.12489601150743386,
       "target_reference": 0.1232279769851323
     },
@@ -1541,6 +1568,22 @@
       "status": "OPEN",
       "stop": 0.17084432639324879,
       "target_reference": 0.1687613472135024
+    },
+    {
+      "altname": "ENAUSD",
+      "base": "ENA",
+      "change_pct": -4.3227665706051965,
+      "created_at": 1795873558,
+      "direction": "SHORT",
+      "pair": "ENAUSD",
+      "quote_volume": 1058865.408373428,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 26.10007589159241,
+      "signal_close": 0.0996,
+      "signal_time": 1795872600,
+      "status": "PENDING",
+      "stop": 0.10018201093443242,
+      "target_reference": 0.09843597813113514
     }
   ]
 }
