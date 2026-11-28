@@ -16,6 +16,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from signal_quality import score_signal
+
 API = "https://api.kraken.com/0/public/"
 STATE_PATH = Path("paper_state.json")
 
@@ -277,13 +279,25 @@ def find_setup(candidate, h1, h4):
         if target <= 0:
             return None
 
+    prior_volumes = [c["volume"] for c in h1[-21:-1]]
+    average_volume = sum(prior_volumes) / len(prior_volumes) if prior_volumes else 0.0
+    volume_ratio = latest["volume"] / average_volume if average_volume > 0 else 0.0
+    quality = score_signal(
+        direction=direction, rsi_value=current_rsi, distance_pct=distance_pct,
+        volume_ratio=volume_ratio, quote_volume=candidate["quote_volume"],
+        trend_aligned=True, price_aligned=True,
+        ema_slope_aligned=True, candle_confirmed=True,
+    )
     return {
         "pair": candidate["pair"], "altname": candidate["altname"],
         "base": candidate.get("base", ""),
         "direction": direction, "signal_time": latest["time"],
         "signal_close": reference, "stop": stop, "target_reference": target,
         "rsi": current_rsi, "change_pct": candidate["change_pct"],
-        "quote_volume": candidate["quote_volume"], "reason": reason
+        "quote_volume": candidate["quote_volume"], "reason": reason,
+        "strength": quality["strength"], "quality_score": quality["score"],
+        "quality_reasons": quality["reasons"], "volume_ratio": volume_ratio,
+        "distance_pct": distance_pct
     }
 
 
@@ -533,39 +547,45 @@ def main():
             continue
         if now - last_time < PAIR_COOLDOWN_HOURS * 3600:
             continue
-        if len(state["open"]) + len(state["pending"]) >= MAX_OPEN_AND_PENDING:
-            break
-
+        has_paper_capacity = len(state["open"]) + len(state["pending"]) < MAX_OPEN_AND_PENDING
         pending_signal = {**setup, "created_at": now}
-        state["pending"].append(pending_signal)
+        if has_paper_capacity:
+            state["pending"].append(pending_signal)
         state.setdefault("recent_signals", []).append({
-            **setup, "created_at": now, "status": "PENDING"
+            **setup, "created_at": now,
+            "status": "PENDING" if has_paper_capacity else "ALERT_ONLY_CAPACITY"
         })
         state["recent_signals"] = state["recent_signals"][-200:]
         state["last_signal"][pair] = now
         risk_pct = abs(
             setup["signal_close"] - setup["stop"]
         ) / setup["signal_close"] * 100.0
+        priority = "STRONG SIGNAL" if setup.get("strength") == "STRONG" else "VALID SIGNAL"
+        paper_note = (
+            "Paper entry queued for the next closed 15m candle OPEN."
+            if has_paper_capacity
+            else "Alert only: paper capacity is full; no paper entry was queued."
+        )
         message = (
-            "PAPER SIGNAL — NOT A LIVE ORDER\n"
+            f"{priority} — PAPER ONLY, NOT A LIVE ORDER\n"
             f"Market: {setup['altname']}\n"
             f"Direction: {setup['direction']}\n"
-            f"Signal close reference: {setup['signal_close']:.8g}\n"
+            f"Strength: {setup.get('strength', 'VALID')} ({setup.get('quality_score', 0):.1f}/9; quality score, not win probability)\n"
+            f"Entry reference: {setup['signal_close']:.8g}\n"
             f"Stop reference: {setup['stop']:.8g}\n"
             f"Target reference: {setup['target_reference']:.8g}\n"
             f"Risk distance: {risk_pct:.2f}%\n"
             f"24h change: {setup['change_pct']:.2f}%\n"
             f"24h quote volume: ${setup['quote_volume']:,.0f}\n"
-            f"RSI: {setup['rsi']:.1f}\n"
-            f"Reason: {setup['reason']}\n"
+            f"RSI: {setup['rsi']:.1f} | Relative volume: {setup.get('volume_ratio', 0):.2f}x\n"
+            f"Why: {setup['reason']}\n"
+            f"Quality checks: {', '.join(setup.get('quality_reasons', []))}\n"
             f"{daily_context_note(setup.get('base', ''))}\n"
-            "Paper entry is recorded at the next closed 15m candle OPEN."
+            f"{paper_note}"
         )
         send_telegram(message)
         sent += 1
-        new_signal_names.append(f"{setup['direction']} {setup['altname']}")
-        if sent >= MAX_NEW_SIGNALS_PER_SCAN:
-            break
+        new_signal_names.append(f"{setup.get('strength', 'VALID')} {setup['direction']} {setup['altname']}")
 
     state["last_scan_utc"] = time.strftime(
         "%Y-%m-%dT%H:%M:%SZ", time.gmtime()
