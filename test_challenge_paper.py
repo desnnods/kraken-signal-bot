@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import challenge_paper as cp
 
 
@@ -44,6 +45,36 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertTrue(changed)
         self.assertEqual(account["positions"], {})
         self.assertGreater(account["cash"], 9990.0)
+
+    def test_held_market_remains_in_universe_below_liquidity_floor(self):
+        pairs = {
+            "AAAUSD": {"status": "online", "wsname": "AAA/USD", "altname": "AAAUSD"},
+            "BBBUSD": {"status": "online", "wsname": "BBB/USD", "altname": "BBBUSD"},
+        }
+        tickers = {
+            "AAAUSD": {"c": ["10"], "v": ["1", "500"]},
+            "BBBUSD": {"c": ["10"], "v": ["1", "200000"]},
+        }
+        with patch.object(cp, "api", side_effect=[pairs, tickers]):
+            universe = cp.get_universe({"AAAUSD"})
+        names = {x["altname"] for x in universe}
+        self.assertIn("AAAUSD", names)
+        self.assertIn("BBBUSD", names)
+
+    def test_daily_rebalance_records_execution_and_cost(self):
+        bars = make_bars(400)
+        account = {"cash": 10000.0, "positions": {}, "status": "RUNNING",
+                   "last_signal_day": None, "equity": 10000.0, "peak": 10000.0}
+        universe = [
+            {"pair": "XXBTZUSD", "base": "XBT", "price": bars[-1]["close"], "quote_volume": 5e8},
+            {"pair": "XETHZUSD", "base": "ETH", "price": bars[-1]["close"], "quote_volume": 2e8},
+        ]
+        changed = cp.update_daily_rs(account, universe,
+            {"XXBTZUSD": bars, "XETHZUSD": bars})
+        self.assertTrue(changed)
+        self.assertTrue(account["transactions"])
+        self.assertTrue(all(x["side"] == "BUY" for x in account["transactions"]))
+        self.assertTrue(all(x["estimated_cost"] > 0 for x in account["transactions"]))
 
     def test_challenge_thresholds_are_explicit(self):
         self.assertEqual(cp.START, 10000.0)
