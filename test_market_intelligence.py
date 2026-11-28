@@ -21,6 +21,16 @@ class MarketIntelligenceTests(unittest.TestCase):
         tagged = mi.classify(article)
         self.assertEqual(tagged["keyword_context"], "MIXED/UNCLEAR")
 
+    def test_old_headline_age_is_detected(self):
+        epoch = mi.published_epoch("Wed, 26 Nov 2026 10:00:00 GMT")
+        self.assertIsNotNone(epoch)
+        self.assertGreater(epoch, 0)
+
+    def test_sponsored_content_is_flagged(self):
+        article = {"title": "Commissioned: project announces partnership", "summary": "", "source": "test", "url": "https://example.com", "published": ""}
+        tagged = mi.classify(article)
+        self.assertTrue(tagged["sponsored_or_press_release_flag"])
+
     def test_positive_and_negative_keywords_become_mixed(self):
         article = {"title": "ETF approval amid exchange hack", "summary": "", "source": "test", "url": "https://example.com", "published": ""}
         tagged = mi.classify(article)
