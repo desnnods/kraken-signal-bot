@@ -324,8 +324,9 @@ def daily_context_note(base):
             parts.append(f"BTC 24h {btc['change_24h_pct']:+.2f}%")
         if fear.get("value") is not None:
             parts.append(f"Fear & Greed {fear['value']}/100 ({fear.get('classification', 'unknown')})")
+        normalized_base = "BTC" if base.upper() in ("XBT", "XXBT") else base.upper()
         matching = [a for a in context.get("articles", [])
-                    if base and base.upper() in [x.upper() for x in a.get("assets", [])]]
+                    if normalized_base and normalized_base in [x.upper() for x in a.get("assets", [])]]
         matching.sort(key=lambda a: (not a.get("risk_flag", False),
                                      a.get("age_hours") if a.get("age_hours") is not None else 9999))
         if matching:
