@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 OUT = Path("market_context.json")
-USER_AGENT = "KrakenFundedMarketBrief/1.0 (research; contact: repo maintainer)"
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 MarketBrief/1.0"
 FEEDS = [
     ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
     ("Cointelegraph", "https://cointelegraph.com/rss"),
