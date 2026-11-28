@@ -138,7 +138,7 @@ def save_state(state):
 def get_universe():
     pairs, tickers = api("AssetPairs"), api("Ticker")
     rows = []
-    excluded = {"USDT","USDC","DAI","EUR","GBP","USD","XBT","BTC","EURC","PYUSD"}
+    excluded = {"USDT","USDC","DAI","EUR","GBP","USD","EURC","PYUSD"}
     for key, info in pairs.items():
         if info.get("status") != "online":
             continue
@@ -279,8 +279,12 @@ def update_momentum(account, universe, hourly, fourhour):
     equity=momentum_equity(account,{x["pair"]:x["price"] for x in universe})
     if equity <= FLOOR:
         account["status"]="FAILED"
+        account["open"]=[]
+        account["pending"]=[]
     elif equity >= TARGET:
         account["status"]="PASSED"
+        account["open"]=[]
+        account["pending"]=[]
     return new
 
 
@@ -336,11 +340,11 @@ def update_daily_rs(account, universe, daily):
         if btc_bull:
             features.append((x,f))
     # No risk-on exposure unless BTC is in the positive long-term regime.
-    day=max((f["day"] for _,f in features),default=None)
+    day=max((bars[-1]["time"] for bars in daily.values() if bars),default=None)
     if day is None or day==account["last_signal_day"]:
         return False
     features.sort(key=lambda z:(z[1]["momentum"],z[0]["quote_volume"]),reverse=True)
-    chosen=features[:MAX_POSITIONS]
+    chosen=features[:MAX_POSITIONS] if btc_bull else []
     weights={}
     for x,f in chosen:
         weights[x["pair"]]=min(DONCHIAN_VOL_TARGET/f["sigma"],0.10)*f["signal"]
@@ -368,8 +372,12 @@ def update_daily_rs(account, universe, daily):
     account["equity"]=account["cash"]+sum(p["qty"]*prices.get(k,p["last_price"])
                                              for k,p in account["positions"].items())
     account["peak"]=max(account["peak"],account["equity"])
-    if account["equity"]<=FLOOR: account["status"]="FAILED"
-    elif account["equity"]>=TARGET: account["status"]="PASSED"
+    if account["equity"]<=FLOOR:
+        account["status"]="FAILED"
+        account["positions"]={}
+    elif account["equity"]>=TARGET:
+        account["status"]="PASSED"
+        account["positions"]={}
     return True
 
 
@@ -394,6 +402,13 @@ def run_shadow():
     deq=d["cash"]+sum(p["qty"]*next((x["price"] for x in universe if x["pair"]==k),p["last_price"])
                        for k,p in d["positions"].items())
     d["equity"]=deq
+    d["peak"]=max(d.get("peak",START),deq)
+    if d["status"]=="RUNNING":
+        if deq<=FLOOR:
+            d["status"]="FAILED"; d["positions"]={}
+        elif deq>=TARGET:
+            d["status"]="PASSED"; d["positions"]={}
+    save_state(state)
     return {
         "markets":len(universe),"new_momentum":new_momentum,"daily_rebalanced":changed_daily,
         "momentum_equity":round(meq,2),"momentum_status":m["status"],
