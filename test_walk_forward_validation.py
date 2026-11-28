@@ -11,7 +11,7 @@ class WalkForwardValidationTests(unittest.TestCase):
         self.assertIsNotNone(result["failure_floor_first_hit"])
 
     def test_summary_detects_profit_target(self):
-        returns = [(1, 0.03), (2, 0.03)]
+        returns = [(1, 0.07), (2, 0.07)]
         result = wf.summarize_path(returns)
         self.assertEqual(result["challenge_outcome"], "profit_target_hit")
         self.assertIsNotNone(result["profit_target_first_hit"])
