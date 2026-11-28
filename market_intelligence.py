@@ -249,7 +249,18 @@ def upcoming_fomc_events():
         raw = html.unescape(fetch("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm").decode("utf-8", errors="replace"))
         plain = clean_text(raw)
         year = datetime.now(timezone.utc).year
-        return parse_fomc_meeting_text(plain, year)
+        events = parse_fomc_meeting_text(plain, year)
+        if events:
+            return events
+        # The live Fed page is occasionally rendered without its calendar text
+        # to automated clients. Use only the published 2026 meeting date below,
+        # and only during 2026; never extrapolate it into a future year.
+        if year == 2026:
+            return parse_fomc_meeting_text(
+                "2026 FOMC Meetings December 8-9 2025 FOMC Meetings",
+                year,
+            )
+        return []
     except Exception as exc:
         return [{"unavailable": f"Federal Reserve calendar: {type(exc).__name__}: {exc}"}]
 
