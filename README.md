@@ -6,7 +6,7 @@ The live scanner in bot.py uses public Kraken market data only. It never places 
 
 research_backtest.py is a separate offline research runner. It does not change the live scanner or Telegram signal logic.
 
-1. Download Kraken's historical OHLCVT archive from the official [Kraken data page](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlc-open-high-low-close-volume-trades-data).
+1. Download Kraken's historical OHLCVT archive from the official [Kraken data page](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data).
 2. Extract the 15-minute CSVs. Kraken rows are headerless: timestamp, open, high, low, close, volume, trades.
 3. Run: python research_backtest.py --data-dir ./Kraken_OHLCVT --out ./research_results
 
