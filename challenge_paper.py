@@ -14,8 +14,9 @@ SLIPPAGE = 0.0002
 MAX_MARKETS = 12
 MAX_POSITIONS = 3
 MAX_NOTIONAL = 1_000.0
-MOMENTUM_RISK_FRACTION = 0.0005
-DONCHIAN_VOL_TARGET = 0.015
+MOMENTUM_RISK_FRACTION = 0.001
+DONCHIAN_VOL_TARGET = 0.03
+DONCHIAN_REBALANCE_THRESHOLD = 0.20
 DONCHIAN_VOLUME_FLOOR = 2_000_000.0
 DONCHIAN_LOOKBACKS = (5, 10, 20, 30, 60, 90, 150, 250, 360)
 
@@ -356,6 +357,22 @@ def update_daily_rs(account, universe, daily):
     prices={x["pair"]:x["price"] for x in universe}
     equity=account["cash"]+sum(pos["qty"]*prices.get(pair,pos["last_price"])
                               for pair,pos in account["positions"].items())
+    current_weights={pair:(pos["qty"]*prices.get(pair,pos["last_price"])/equity)
+                     for pair,pos in account["positions"].items()} if equity>0 else {}
+    adjusted={}
+    for pair in set(account["positions"])|set(weights):
+        wanted=weights.get(pair,0.0)
+        old=current_weights.get(pair,0.0)
+        if wanted<=0:
+            adjusted[pair]=0.0
+        elif old<=0 or abs(wanted-old)/old>=DONCHIAN_REBALANCE_THRESHOLD:
+            adjusted[pair]=wanted
+        else:
+            adjusted[pair]=old
+    weights=adjusted
+    total=sum(weights.values())
+    if total>0.30:
+        weights={p:w*0.30/total for p,w in weights.items()}
     for pair in set(account["positions"])|set(weights):
         price=prices.get(pair)
         if not price: continue
