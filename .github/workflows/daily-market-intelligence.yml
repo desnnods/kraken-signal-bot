@@ -51,12 +51,25 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add market_context.json
-          if ! git diff --cached --quiet; then
+          cp market_context.json "$RUNNER_TEMP/market_context.json"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/market_context.json" market_context.json
+            git add market_context.json
+            if git diff --cached --quiet; then
+              echo "Daily context is already current."
+              exit 0
+            fi
             git commit -m "Update daily market intelligence context"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main-branch update; retrying ($attempt/3)."
+            sleep 2
+          done
+          echo "Could not publish daily market context after three attempts."
+          exit 1
 
       - name: Notify Telegram if briefing fails
         if: failure()
