@@ -852,9 +852,28 @@
       "signal_time": 1795890600,
       "stop": 3.911440737244211,
       "target": 4.132393175511577
+    },
+    {
+      "altname": "PEPEUSD",
+      "direction": "SHORT",
+      "entry": 3.4032975000000003e-06,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1795887000,
+      "exit": 3.363156137155187e-06,
+      "exit_reason": "TARGET",
+      "exit_time": 1795896000,
+      "fees_est": 5.169333405793494,
+      "gross_pnl_est": 11.794843925579075,
+      "last_checked_time": 1795895100,
+      "net_pnl_est": 6.625510519785581,
+      "pair": "PEPEUSD",
+      "quantity": 293832672.5771108,
+      "signal_time": 1795886100,
+      "stop": 3.4242085502722708e-06,
+      "target": 3.3614753994554595e-06
     }
   ],
-  "last_scan_utc": "2026-11-28T20:01:12Z",
+  "last_scan_utc": "2026-11-28T20:15:50Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -875,6 +894,7 @@
     "SEIUSD": 1795806290,
     "SKYUSD": 1795829475,
     "SUIUSD": 1795731915,
+    "TAOUSD": 1795896949,
     "TRUMPUSD": 1795858264,
     "UNIUSD": 1795888870,
     "USELESSUSD": 1795731915,
@@ -893,7 +913,7 @@
       "entry": 2.93922965,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795886100,
-      "last_checked_time": 1795895100,
+      "last_checked_time": 1795896000,
       "pair": "NEARUSD",
       "quantity": 340.2252015251683,
       "signal_time": 1795885200,
@@ -901,25 +921,12 @@
       "target": 2.893231891400115
     },
     {
-      "altname": "PEPEUSD",
-      "direction": "SHORT",
-      "entry": 3.4032975000000003e-06,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1795887000,
-      "last_checked_time": 1795895100,
-      "pair": "PEPEUSD",
-      "quantity": 293832672.5771108,
-      "signal_time": 1795886100,
-      "stop": 3.4242085502722708e-06,
-      "target": 3.3614753994554595e-06
-    },
-    {
       "altname": "UNIUSD",
       "direction": "SHORT",
       "entry": 4.6514731000000005,
       "entry_fee": 2.6,
       "entry_time": 1795888800,
-      "last_checked_time": 1795895100,
+      "last_checked_time": 1795896000,
       "pair": "UNIUSD",
       "quantity": 214.98565690942078,
       "signal_time": 1795887900,
@@ -932,7 +939,7 @@
       "entry": 0.122562688,
       "entry_fee": 2.6,
       "entry_time": 1795888800,
-      "last_checked_time": 1795895100,
+      "last_checked_time": 1795896000,
       "pair": "XXLMZUSD",
       "quantity": 8159.089983405063,
       "signal_time": 1795887900,
@@ -945,7 +952,7 @@
       "entry": 1.053473,
       "entry_fee": 2.6,
       "entry_time": 1795894200,
-      "last_checked_time": 1795895100,
+      "last_checked_time": 1795896000,
       "pair": "ZROUSD",
       "quantity": 949.2412240275735,
       "signal_time": 1795893300,
@@ -953,7 +960,23 @@
       "target": 1.0353953990764315
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "TAOUSD",
+      "base": "TAO",
+      "change_pct": -3.261835862489515,
+      "created_at": 1795896949,
+      "direction": "SHORT",
+      "pair": "TAOUSD",
+      "quote_volume": 5364765.286916692,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 39.46261916389843,
+      "signal_close": 180.8549,
+      "signal_time": 1795896000,
+      "stop": 181.78338787466177,
+      "target_reference": 178.9979242506764
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1848,13 +1871,17 @@
       "direction": "SHORT",
       "entry": 3.4032975000000003e-06,
       "entry_time": 1795887000,
+      "exit": 3.363156137155187e-06,
+      "exit_reason": "TARGET",
+      "exit_time": 1795896000,
+      "net_pnl_est": 6.625510519785581,
       "pair": "PEPEUSD",
       "quote_volume": 1347604.3467066542,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 43.88279453225692,
       "signal_close": 3.402e-06,
       "signal_time": 1795886100,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 3.4242085502722708e-06,
       "target_reference": 3.3575828994554595e-06
     },
@@ -1955,6 +1982,22 @@
       "status": "OPEN",
       "stop": 1.0625118004617844,
       "target_reference": 1.039976399076431
+    },
+    {
+      "altname": "TAOUSD",
+      "base": "TAO",
+      "change_pct": -3.261835862489515,
+      "created_at": 1795896949,
+      "direction": "SHORT",
+      "pair": "TAOUSD",
+      "quote_volume": 5364765.286916692,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 39.46261916389843,
+      "signal_close": 180.8549,
+      "signal_time": 1795896000,
+      "status": "PENDING",
+      "stop": 181.78338787466177,
+      "target_reference": 178.9979242506764
     }
   ]
 }
