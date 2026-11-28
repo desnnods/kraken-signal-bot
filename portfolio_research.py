@@ -1,3 +1,4 @@
+# Ensemble research revision 1: portfolio-wide risk sizing and 15-combination matrix.
 #!/usr/bin/env python3
 """Portfolio-level strategy-combination research; no exchange orders are sent."""
 from __future__ import annotations
