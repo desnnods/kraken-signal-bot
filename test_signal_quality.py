@@ -26,8 +26,8 @@ class SignalQualityTests(unittest.TestCase):
         self.assertNotIn("probability", self.score())
 
     def test_rsi_zone_is_direction_aware(self):
-        self.assertGreater(self.score(direction="LONG", rsi_value=55)["score"],
-                           self.score(direction="SHORT", rsi_value=55)["score"])
+        self.assertGreater(self.score(direction="LONG", rsi_value=65)["score"],
+                           self.score(direction="SHORT", rsi_value=65)["score"])
 
 
 if __name__ == "__main__":
