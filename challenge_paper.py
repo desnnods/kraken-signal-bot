@@ -261,7 +261,7 @@ def update_momentum(account, universe, hourly, fourhour):
             account["open"].append({"pair":s["pair"],"altname":s["altname"],
                 "direction":s["direction"],"signal_time":s["signal_time"],
                 "entry_time":nxt["time"],"entry":entry,"stop":stop,"target":target,
-                "qty":qty,"last_checked_time":nxt["time"]})
+                "qty":qty,"last_checked_time":nxt["time"]-1})
         open_pairs.add(s["pair"])
     account["pending"] = remaining
     new = 0
