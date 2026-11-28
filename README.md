@@ -1,2 +1,28 @@
-# kraken-signal-bot
-My private crypto signals
+# Kraken paper-signal bot
+
+The live scanner in bot.py uses public Kraken market data only. It never places orders and does not require Kraken API keys.
+
+## Research and backtesting
+
+research_backtest.py is a separate offline research runner. It does not change the live scanner or Telegram signal logic.
+
+1. Download Kraken's historical OHLCVT archive from the official [Kraken data page](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlc-open-high-low-close-volume-trades-data).
+2. Extract the 15-minute CSVs. Kraken rows are headerless: timestamp, open, high, low, close, volume, trades.
+3. Run: python research_backtest.py --data-dir ./Kraken_OHLCVT --out ./research_results
+
+Optional pair filter: python research_backtest.py --data-dir ./Kraken_OHLCVT --pairs XBTUSD,ETHUSD,SOLUSD
+
+The runner tests three fixed, interpretable candidates:
+- Trend breakout: 4h EMA200 regime, 1h Donchian-20 breakout and ADX filter.
+- Trend pullback: 4h EMA50/EMA200 alignment, 1h EMA20/EMA50 structure and RSI recovery.
+- Range mean reversion: 1h Bollinger extremes, RSI exhaustion and ADX range filter.
+
+Execution assumptions are intentionally cautious: signal after a completed 1h bar, entry at the next 1h open, fees and slippage on both sides, stop-first if stop and target occur in the same candle, and a 72-bar time stop. The latest 30% of each market's history is held out as out-of-sample; thresholds are fixed, not optimized on that holdout.
+
+Outputs:
+- research_results/report.json: overall, in-sample, out-of-sample, long and short metrics.
+- research_results/trades.csv: individual simulated trades.
+
+Metrics include win rate, net P&L, profit factor, expectancy and trade-sequence drawdown. Markets are simulated independently, so aggregate results do not impose a shared portfolio concurrency cap. OHLC candles cannot reveal the true intrabar order of fills. Fee/slippage assumptions must be checked against the actual account tier and execution venue before interpreting results.
+
+No strategy is presumed profitable. A candidate only earns consideration for paper deployment if it has enough trades, positive net expectancy after costs, a profit factor comfortably above 1, and positive out-of-sample results across more than one market and both market regimes. Backtests are not a promise of future returns.
