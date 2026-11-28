@@ -76,6 +76,35 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertTrue(all(x["side"] == "BUY" for x in account["transactions"]))
         self.assertTrue(all(x["estimated_cost"] > 0 for x in account["transactions"]))
 
+    def test_daily_liquidation_equity_includes_exit_costs(self):
+        account = {"cash": 0.0, "positions": {
+            "P": {"qty": 100.0, "last_price": 112.04}}}
+        net_equity = cp.daily_liquidation_equity(account, {"P": 112.04})
+        self.assertLess(net_equity, 11204.0)
+        self.assertGreater(net_equity, 11200.0 - 10.0)
+
+    def test_daily_terminal_liquidation_records_sell_fill_and_cost(self):
+        account = {"cash": 9000.0, "positions": {
+            "P": {"qty": 10.0, "last_price": 100.0}}, "transactions": []}
+        cp.liquidate_daily_positions(account, {"P": 100.0},
+                                     "CHALLENGE_TARGET", timestamp=123)
+        self.assertEqual(account["positions"], {})
+        self.assertAlmostEqual(account["cash"], 9999.4)
+        self.assertEqual(account["transactions"][-1]["reason"], "CHALLENGE_TARGET")
+        self.assertAlmostEqual(account["transactions"][-1]["estimated_cost"], 0.6)
+
+    def test_momentum_terminal_liquidation_records_closed_trade(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "LONG", "entry": 100.0, "qty": 1.0,
+            "stop": 90.0, "target": 150.0}], "pending": [], "closed": []}
+        cp.close_momentum_positions(account, {"P": 120.0},
+                                    "CHALLENGE_TARGET", exit_time=456)
+        self.assertEqual(account["open"], [])
+        self.assertEqual(account["pending"], [])
+        self.assertEqual(len(account["closed"]), 1)
+        self.assertEqual(account["closed"][0]["exit_reason"], "CHALLENGE_TARGET")
+        self.assertAlmostEqual(account["balance"], 120.0*(1-cp.SPREAD-cp.SLIPPAGE)-100.0+10000.0)
+
     def test_challenge_thresholds_are_explicit(self):
         self.assertEqual(cp.START, 10000.0)
         self.assertEqual(cp.TARGET, 11200.0)
