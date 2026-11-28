@@ -55,6 +55,28 @@ class DailyDonchianTests(unittest.TestCase):
         self.assertGreater(metrics["total_cost_usd"], 0.0)
         self.assertTrue(daily_returns)
 
+    def test_research_path_continues_after_challenge_target_for_complete_oos_data(self):
+        n = 500
+        features = {}
+        for pair in ("BTC", "ETH", "SOL", "ADA"):
+            bars = [SimpleNamespace(time=i * 86400, close=100.0 * (1.01 ** i), volume=50000.0)
+                    for i in range(n)]
+            signal = [0.0] * n
+            for i in range(360, n):
+                signal[i] = 1.0
+            sigma = [None if i < 90 else 0.5 for i in range(n)]
+            quote_vol = [None if i < 30 else 5_000_000.0 for i in range(n)]
+            momentum = [None if i < 30 else 0.2 for i in range(n)]
+            features[pair] = dr.AssetFeatures(pair, bars, signal, sigma, quote_vol, momentum, [True] * n)
+        timeline = [i * 86400 for i in range(n)]
+        _metrics, daily_returns = dr.simulate(
+            features, timeline, spread=0.0004, target_vol=0.25,
+            volume_threshold=1_000_000.0, selection="volume",
+            btc_filter=False, rebalance_threshold=0.0, daily_stop=0.0,
+            stop_on_challenge=False,
+        )
+        self.assertEqual(len(daily_returns), n - 1)
+
 
 if __name__ == "__main__":
     unittest.main()
