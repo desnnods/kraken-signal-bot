@@ -415,9 +415,28 @@
       "signal_time": 1795824900,
       "stop": 3.0288710771456104,
       "target": 2.9629452457087795
+    },
+    {
+      "altname": "SKYUSD",
+      "direction": "LONG",
+      "entry": 0.05258628,
+      "entry_fee": 2.4860160246594956,
+      "entry_time": 1795829400,
+      "exit": 0.05118574022924148,
+      "exit_reason": "STOP",
+      "exit_time": 1795833000,
+      "fees_est": 4.905821541306661,
+      "gross_pnl_est": -25.4655800047422,
+      "last_checked_time": 1795832100,
+      "net_pnl_est": -30.37140154604886,
+      "pair": "SKYUSD",
+      "quantity": 18182.689657538456,
+      "signal_time": 1795828500,
+      "stop": 0.051211345902192576,
+      "target": 0.055336148195614845
     }
   ],
-  "last_scan_utc": "2026-11-28T02:31:14Z",
+  "last_scan_utc": "2026-11-28T02:46:04Z",
   "last_signal": {
     "AAVEUSD": 1795826410,
     "AKEUSD": 1795806290,
@@ -434,7 +453,7 @@
     "SKYUSD": 1795829475,
     "SUIUSD": 1795731915,
     "USELESSUSD": 1795731915,
-    "VVVUSD": 1795752157,
+    "VVVUSD": 1795833963,
     "XLTCZUSD": 1795829475,
     "XXMRZUSD": 1795770645,
     "XZECZUSD": 1795731915,
@@ -447,7 +466,7 @@
       "entry": 0.0010906244150000002,
       "entry_fee": 1.7221023195787435,
       "entry_time": 1795806000,
-      "last_checked_time": 1795832100,
+      "last_checked_time": 1795833000,
       "pair": "AKEUSD",
       "quantity": 607309.9381255135,
       "signal_time": 1795805100,
@@ -460,7 +479,7 @@
       "entry": 0.049754865,
       "entry_fee": 2.6,
       "entry_time": 1795806000,
-      "last_checked_time": 1795832100,
+      "last_checked_time": 1795833000,
       "pair": "NIGHTUSD",
       "quantity": 20098.53709782953,
       "signal_time": 1795805100,
@@ -468,25 +487,12 @@
       "target": 0.051184152720968594
     },
     {
-      "altname": "SKYUSD",
-      "direction": "LONG",
-      "entry": 0.05258628,
-      "entry_fee": 2.4860160246594956,
-      "entry_time": 1795829400,
-      "last_checked_time": 1795832100,
-      "pair": "SKYUSD",
-      "quantity": 18182.689657538456,
-      "signal_time": 1795828500,
-      "stop": 0.051211345902192576,
-      "target": 0.055336148195614845
-    },
-    {
       "altname": "BCHUSD",
       "direction": "LONG",
       "entry": 209.57473499999998,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795829400,
-      "last_checked_time": 1795832100,
+      "last_checked_time": 1795833000,
       "pair": "BCHUSD",
       "quantity": 4.771567526973135,
       "signal_time": 1795828500,
@@ -499,7 +505,7 @@
       "entry": 44.92245,
       "entry_fee": 2.6,
       "entry_time": 1795829400,
-      "last_checked_time": 1795832100,
+      "last_checked_time": 1795833000,
       "pair": "XLTCZUSD",
       "quantity": 22.260584629734133,
       "signal_time": 1795828500,
@@ -507,7 +513,22 @@
       "target": 45.668906341686494
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "VVVUSD",
+      "change_pct": 1.3010213988892794,
+      "created_at": 1795833963,
+      "direction": "LONG",
+      "pair": "VVVUSD",
+      "quote_volume": 2547862.18981644,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 53.468784990734605,
+      "signal_close": 26.084,
+      "signal_time": 1795833000,
+      "stop": 25.741831769839564,
+      "target_reference": 26.768336460320874
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -970,13 +991,17 @@
       "direction": "LONG",
       "entry": 0.05258628,
       "entry_time": 1795829400,
+      "exit": 0.05118574022924148,
+      "exit_reason": "STOP",
+      "exit_time": 1795833000,
+      "net_pnl_est": -30.37140154604886,
       "pair": "SKYUSD",
       "quote_volume": 1489166.635169094,
       "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "rsi": 59.10846924650063,
       "signal_close": 0.05252,
       "signal_time": 1795828500,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.051211345902192576,
       "target_reference": 0.05513730819561484
     },
@@ -1013,6 +1038,21 @@
       "status": "OPEN",
       "stop": 44.54922182915675,
       "target_reference": 45.601556341686496
+    },
+    {
+      "altname": "VVVUSD",
+      "change_pct": 1.3010213988892794,
+      "created_at": 1795833963,
+      "direction": "LONG",
+      "pair": "VVVUSD",
+      "quote_volume": 2547862.18981644,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 53.468784990734605,
+      "signal_close": 26.084,
+      "signal_time": 1795833000,
+      "status": "PENDING",
+      "stop": 25.741831769839564,
+      "target_reference": 26.768336460320874
     }
   ]
 }
