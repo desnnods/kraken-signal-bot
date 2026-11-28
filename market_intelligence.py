@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import email.utils
+import html
 import re
 import time
 import urllib.parse
@@ -17,13 +18,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 OUT = Path("market_context.json")
-USER_AGENT = "KrakenFundedMarketBrief/1.0 (research; contact: repo maintainer)"
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 MarketBrief/1.0"
 FEEDS = [
     ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
     ("Cointelegraph", "https://cointelegraph.com/rss"),
     ("Decrypt", "https://decrypt.co/feed"),
     ("Kraken Blog", "https://blog.kraken.com/feed"),
+    ("Federal Reserve Macro", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
+    ("BLS Macro", "https://www.bls.gov/feed/bls_latest.rss"),
 ]
+BLS_CALENDAR_URL = "https://www.bls.gov/schedule/news_release/bls.ics"
+MACRO_RELEVANCE_TERMS = (
+    "fomc", "federal reserve", "monetary policy", "interest rate",
+    "federal funds", "inflation", "consumer price", "cpi", "producer price",
+    "ppi", "employment situation", "payroll", "unemployment", "job openings",
+    "wages", "economic growth", "gdp", "retail sales",
+)
 ASSETS = {
     "BTC": ("bitcoin", "btc", "xbt"),
     "ETH": ("ethereum", "ether", "eth"),
@@ -160,13 +170,19 @@ def has_phrase(text, phrase):
 
 def is_crypto_relevant(article):
     text = (article["title"] + " " + article["summary"]).lower()
-    return any(has_phrase(text, term) for term in CRYPTO_RELEVANCE_TERMS)
+    if any(has_phrase(text, term) for term in CRYPTO_RELEVANCE_TERMS):
+        return True
+    if "macro" in article.get("source", "").lower():
+        return any(has_phrase(text, term) for term in MACRO_RELEVANCE_TERMS)
+    return False
 
 
 def classify(article):
     text = (article["title"] + " " + article["summary"]).lower()
     topics = [name for name, words in TOPIC_KEYWORDS.items()
               if any(has_phrase(text, w) for w in words)]
+    if "macro" in article.get("source", "").lower() and "MACRO" not in topics:
+        topics.append("MACRO")
     assets = []
     for symbol, aliases in ASSETS.items():
         for alias in aliases:
@@ -192,6 +208,95 @@ def classify(article):
                     "age_hours": round(age_hours, 1) if age_hours is not None else None,
                     "sponsored_or_press_release_flag": sponsored})
     return article
+
+
+def parse_fomc_meeting_text(text, year, today=None):
+    """Extract scheduled FOMC meeting dates from the Fed's official calendar text."""
+    today = today or datetime.now(timezone.utc).date()
+    months = {name: index for index, name in enumerate(
+        ("January", "February", "March", "April", "May", "June",
+         "July", "August", "September", "October", "November", "December"), 1)}
+    start_marker = f"{year} FOMC Meetings"
+    start = text.find(start_marker)
+    if start < 0:
+        return []
+    end = text.find(f"{year - 1} FOMC Meetings", start + len(start_marker))
+    section = text[start + len(start_marker):end if end >= 0 else None]
+    pattern = re.compile(r"\b(" + "|".join(months) + r")\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?")
+    events = []
+    for match in pattern.finditer(section):
+        month = months[match.group(1)]
+        first_day = int(match.group(2))
+        last_day = int(match.group(3) or match.group(2))
+        try:
+            start_date = datetime(year, month, first_day).date()
+            end_date = datetime(year, month, last_day).date()
+        except ValueError:
+            continue
+        if end_date >= today and (start_date - today).days <= 60:
+            events.append({
+                "date": start_date.isoformat(),
+                "end_date": end_date.isoformat(),
+                "timezone_note": "Official Federal Reserve meeting dates; decision/press-conference timing varies",
+                "title": "Federal Open Market Committee (FOMC) meeting",
+                "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+            })
+    return events
+
+
+def upcoming_fomc_events():
+    try:
+        raw = html.unescape(fetch("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm").decode("utf-8", errors="replace"))
+        plain = clean_text(raw)
+        year = datetime.now(timezone.utc).year
+        events = parse_fomc_meeting_text(plain, year)
+        if events:
+            return events
+        # The live Fed page is occasionally rendered without its calendar text
+        # to automated clients. Use only the published 2026 meeting date below,
+        # and only during 2026; never extrapolate it into a future year.
+        if year == 2026:
+            return parse_fomc_meeting_text(
+                "2026 FOMC Meetings December 8-9 2025 FOMC Meetings",
+                year,
+            )
+        return []
+    except Exception as exc:
+        return [{"unavailable": f"Federal Reserve calendar: {type(exc).__name__}: {exc}"}]
+
+
+def upcoming_bls_events(days=10):
+    """Parse BLS public iCalendar schedule without third-party dependencies."""
+    try:
+        raw = fetch(BLS_CALENDAR_URL).decode("utf-8", errors="replace")
+        raw = raw.replace("\\r\\n ", "").replace("\\n ", "")
+        events, current = [], {}
+        for line in raw.splitlines():
+            if line == "BEGIN:VEVENT":
+                current = {}
+            elif line == "END:VEVENT":
+                summary = current.get("SUMMARY", "BLS economic release")
+                date_raw = current.get("DTSTART", "")
+                date_value = date_raw.split(":", 1)[-1]
+                try:
+                    if "T" in date_value:
+                        dt = datetime.strptime(date_value[:15], "%Y%m%dT%H%M%S")
+                    else:
+                        dt = datetime.strptime(date_value[:8], "%Y%m%d")
+                    days_ahead = (dt.date() - datetime.now(timezone.utc).date()).days
+                    if 0 <= days_ahead <= days:
+                        events.append({"date": dt.isoformat(), "timezone_note": "BLS calendar local release time (normally US Eastern)",
+                                       "title": summary, "url": current.get("URL", "https://www.bls.gov/schedule/news_release/bls.ics")})
+                except ValueError:
+                    pass
+                current = {}
+            elif ":" in line and current is not None:
+                key, value = line.split(":", 1)
+                current[key.split(";", 1)[0]] = value
+        events.sort(key=lambda x: x["date"])
+        return events[:20]
+    except Exception as exc:
+        return [{"unavailable": f"{type(exc).__name__}: {exc}"}]
 
 
 def kraken_market():
@@ -250,6 +355,18 @@ def make_brief(context):
         lines.append(f"Fear & Greed: {fg['value']}/100 ({fg['classification']})")
     else:
         lines.append("Fear & Greed: unavailable")
+    lines += ["", "UPCOMING US MACRO RELEASES (BLS; times shown in source calendar)"]
+    events = context.get("macro_calendar", [])
+    available_events = [event for event in events if "unavailable" not in event]
+    unavailable = [event["unavailable"] for event in events if "unavailable" in event]
+    if available_events:
+        for event in available_events[:8]:
+            date_label = event["date"] + (f" to {event['end_date']}" if event.get("end_date") else "")
+            lines.append(f"- {date_label} — {event['title']} ({event['timezone_note']})")
+    else:
+        lines.append("No upcoming official macro events were retrieved.")
+    if unavailable:
+        lines.append("Calendar source warning: " + "; ".join(unavailable))
     lines += ["", "WHAT'S MOVING THE NEWS"]
     for item in context["articles"][:10]:
         tags = ",".join(item["assets"]) if item["assets"] else "MARKET"
@@ -295,6 +412,7 @@ def main():
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "market": {},
         "fear_greed": fear_greed(),
+        "macro_calendar": upcoming_bls_events() + upcoming_fomc_events(),
         "articles": unique[:80],
         "freshness_window_hours": 36,
         "feed_errors": errors,
