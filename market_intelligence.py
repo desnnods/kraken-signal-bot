@@ -233,7 +233,9 @@ def parse_fomc_meeting_text(text, year, today=None):
             end_date = datetime(year, month, last_day).date()
         except ValueError:
             continue
-        if end_date >= today and (start_date - today).days <= 60:
+        # Keep every still-upcoming meeting in the requested calendar year.
+        # The caller can decide how far ahead to display events.
+        if end_date >= today:
             events.append({
                 "date": start_date.isoformat(),
                 "end_date": end_date.isoformat(),
