@@ -23,7 +23,16 @@ FEEDS = [
     ("Cointelegraph", "https://cointelegraph.com/rss"),
     ("Decrypt", "https://decrypt.co/feed"),
     ("Kraken Blog", "https://blog.kraken.com/feed"),
+    ("Federal Reserve Macro", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
+    ("BLS Macro", "https://www.bls.gov/feed/bls_latest.rss"),
 ]
+BLS_CALENDAR_URL = "https://www.bls.gov/schedule/news_release/bls.ics"
+MACRO_RELEVANCE_TERMS = (
+    "fomc", "federal reserve", "monetary policy", "interest rate",
+    "federal funds", "inflation", "consumer price", "cpi", "producer price",
+    "ppi", "employment situation", "payroll", "unemployment", "job openings",
+    "wages", "economic growth", "gdp", "retail sales",
+)
 ASSETS = {
     "BTC": ("bitcoin", "btc", "xbt"),
     "ETH": ("ethereum", "ether", "eth"),
@@ -160,13 +169,19 @@ def has_phrase(text, phrase):
 
 def is_crypto_relevant(article):
     text = (article["title"] + " " + article["summary"]).lower()
-    return any(has_phrase(text, term) for term in CRYPTO_RELEVANCE_TERMS)
+    if any(has_phrase(text, term) for term in CRYPTO_RELEVANCE_TERMS):
+        return True
+    if "macro" in article.get("source", "").lower():
+        return any(has_phrase(text, term) for term in MACRO_RELEVANCE_TERMS)
+    return False
 
 
 def classify(article):
     text = (article["title"] + " " + article["summary"]).lower()
     topics = [name for name, words in TOPIC_KEYWORDS.items()
               if any(has_phrase(text, w) for w in words)]
+    if "macro" in article.get("source", "").lower() and "MACRO" not in topics:
+        topics.append("MACRO")
     assets = []
     for symbol, aliases in ASSETS.items():
         for alias in aliases:
@@ -192,6 +207,40 @@ def classify(article):
                     "age_hours": round(age_hours, 1) if age_hours is not None else None,
                     "sponsored_or_press_release_flag": sponsored})
     return article
+
+
+def upcoming_bls_events(days=10):
+    """Parse BLS public iCalendar schedule without third-party dependencies."""
+    try:
+        raw = fetch(BLS_CALENDAR_URL).decode("utf-8", errors="replace")
+        raw = raw.replace("\\r\\n ", "").replace("\\n ", "")
+        events, current = [], {}
+        for line in raw.splitlines():
+            if line == "BEGIN:VEVENT":
+                current = {}
+            elif line == "END:VEVENT":
+                summary = current.get("SUMMARY", "BLS economic release")
+                date_raw = current.get("DTSTART", "")
+                date_value = date_raw.split(":", 1)[-1]
+                try:
+                    if "T" in date_value:
+                        dt = datetime.strptime(date_value[:15], "%Y%m%dT%H%M%S")
+                    else:
+                        dt = datetime.strptime(date_value[:8], "%Y%m%d")
+                    days_ahead = (dt.date() - datetime.now(timezone.utc).date()).days
+                    if 0 <= days_ahead <= days:
+                        events.append({"date": dt.isoformat(), "timezone_note": "BLS calendar local release time (normally US Eastern)",
+                                       "title": summary, "url": current.get("URL", "https://www.bls.gov/schedule/news_release/bls.ics")})
+                except ValueError:
+                    pass
+                current = {}
+            elif ":" in line and current is not None:
+                key, value = line.split(":", 1)
+                current[key.split(";", 1)[0]] = value
+        events.sort(key=lambda x: x["date"])
+        return events[:20]
+    except Exception as exc:
+        return [{"unavailable": f"{type(exc).__name__}: {exc}"}]
 
 
 def kraken_market():
@@ -250,6 +299,15 @@ def make_brief(context):
         lines.append(f"Fear & Greed: {fg['value']}/100 ({fg['classification']})")
     else:
         lines.append("Fear & Greed: unavailable")
+    lines += ["", "UPCOMING US MACRO RELEASES (BLS; times shown in source calendar)"]
+    events = context.get("macro_calendar", [])
+    if events and "unavailable" not in events[0]:
+        for event in events[:8]:
+            lines.append(f"- {event['date']} — {event['title']} ({event['timezone_note']})")
+    elif events:
+        lines.append("BLS calendar unavailable; check the official release calendar.")
+    else:
+        lines.append("No BLS releases found in the next 10 days.")
     lines += ["", "WHAT'S MOVING THE NEWS"]
     for item in context["articles"][:10]:
         tags = ",".join(item["assets"]) if item["assets"] else "MARKET"
@@ -295,6 +353,7 @@ def main():
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "market": {},
         "fear_greed": fear_greed(),
+        "macro_calendar": upcoming_bls_events(),
         "articles": unique[:80],
         "freshness_window_hours": 36,
         "feed_errors": errors,
