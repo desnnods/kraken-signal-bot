@@ -643,15 +643,34 @@
       "signal_time": 1795842000,
       "stop": 4.712867467267089,
       "target": 4.609344015465822
+    },
+    {
+      "altname": "VVVUSD",
+      "direction": "LONG",
+      "entry": 27.199593,
+      "entry_fee": 2.6,
+      "entry_time": 1795867200,
+      "exit": 26.82555937460187,
+      "exit_reason": "STOP",
+      "exit_time": 1795869900,
+      "fees_est": 5.16424625081577,
+      "gross_pnl_est": -13.751441993934632,
+      "last_checked_time": 1795869000,
+      "net_pnl_est": -18.915688244750402,
+      "pair": "VVVUSD",
+      "quantity": 36.76525600952926,
+      "signal_time": 1795866300,
+      "stop": 26.838978864033884,
+      "target": 27.920821271932233
     }
   ],
-  "last_scan_utc": "2026-11-28T12:45:58Z",
+  "last_scan_utc": "2026-11-28T13:01:26Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
     "BCHUSD": 1795829475,
     "BNBUSD": 1795850156,
-    "CRVUSD": 1795842075,
+    "CRVUSD": 1795870885,
     "DRVUSD": 1795770645,
     "EURCUSD": 1795806290,
     "INJUSD": 1795731915,
@@ -680,7 +699,7 @@
       "entry": 0.124279829,
       "entry_fee": 2.6,
       "entry_time": 1795848300,
-      "last_checked_time": 1795869000,
+      "last_checked_time": 1795869900,
       "pair": "XXLMZUSD",
       "quantity": 8046.358029668677,
       "signal_time": 1795847400,
@@ -693,7 +712,7 @@
       "entry": 550.1847700000001,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795850100,
-      "last_checked_time": 1795869000,
+      "last_checked_time": 1795869900,
       "pair": "BNBUSD",
       "quantity": 1.8175712133943653,
       "signal_time": 1795849200,
@@ -706,7 +725,7 @@
       "entry": 0.7676160000000001,
       "entry_fee": 2.6,
       "entry_time": 1795858200,
-      "last_checked_time": 1795869000,
+      "last_checked_time": 1795869900,
       "pair": "TRUMPUSD",
       "quantity": 1302.734700683675,
       "signal_time": 1795857300,
@@ -714,25 +733,12 @@
       "target": 0.7298651781425312
     },
     {
-      "altname": "VVVUSD",
-      "direction": "LONG",
-      "entry": 27.199593,
-      "entry_fee": 2.6,
-      "entry_time": 1795867200,
-      "last_checked_time": 1795869000,
-      "pair": "VVVUSD",
-      "quantity": 36.76525600952926,
-      "signal_time": 1795866300,
-      "stop": 26.838978864033884,
-      "target": 27.920821271932233
-    },
-    {
       "altname": "QNTUSD",
       "direction": "SHORT",
       "entry": 141.599165,
       "entry_fee": 2.6,
       "entry_time": 1795867200,
-      "last_checked_time": 1795869000,
+      "last_checked_time": 1795869900,
       "pair": "QNTUSD",
       "quantity": 7.0621885376230855,
       "signal_time": 1795866300,
@@ -740,7 +746,23 @@
       "target": 140.3797708971271
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "CRVUSD",
+      "base": "CRV",
+      "change_pct": -4.809091926995867,
+      "created_at": 1795870885,
+      "direction": "SHORT",
+      "pair": "CRVUSD",
+      "quote_volume": 767115.1950386406,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 33.729265757869996,
+      "signal_close": 0.17015,
+      "signal_time": 1795869900,
+      "stop": 0.17084432639324879,
+      "target_reference": 0.1687613472135024
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1473,13 +1495,17 @@
       "direction": "LONG",
       "entry": 27.199593,
       "entry_time": 1795867200,
+      "exit": 26.82555937460187,
+      "exit_reason": "STOP",
+      "exit_time": 1795869900,
+      "net_pnl_est": -18.915688244750402,
       "pair": "VVVUSD",
       "quote_volume": 2052557.4520776,
       "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "rsi": 67.83682764340068,
       "signal_close": 27.134,
       "signal_time": 1795866300,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 26.838978864033884,
       "target_reference": 27.724042271932234
     },
@@ -1500,6 +1526,22 @@
       "status": "OPEN",
       "stop": 142.20886205143645,
       "target_reference": 139.78227589712708
+    },
+    {
+      "altname": "CRVUSD",
+      "base": "CRV",
+      "change_pct": -4.809091926995867,
+      "created_at": 1795870885,
+      "direction": "SHORT",
+      "pair": "CRVUSD",
+      "quote_volume": 767115.1950386406,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 33.729265757869996,
+      "signal_close": 0.17015,
+      "signal_time": 1795869900,
+      "status": "PENDING",
+      "stop": 0.17084432639324879,
+      "target_reference": 0.1687613472135024
     }
   ]
 }
