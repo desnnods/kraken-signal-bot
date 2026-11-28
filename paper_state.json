@@ -700,9 +700,28 @@
       "signal_time": 1795872600,
       "stop": 0.10018201093443242,
       "target": 0.09828657813113517
+    },
+    {
+      "altname": "BNBUSD",
+      "direction": "SHORT",
+      "entry": 550.1847700000001,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1795850100,
+      "exit": 552.9956681010314,
+      "exit_reason": "STOP",
+      "exit_time": 1795880700,
+      "fees_est": 5.2132834194277695,
+      "gross_pnl_est": -5.109007472219349,
+      "last_checked_time": 1795879800,
+      "net_pnl_est": -10.322290891647118,
+      "pair": "BNBUSD",
+      "quantity": 1.8175712133943653,
+      "signal_time": 1795849200,
+      "stop": 552.719308446808,
+      "target": 545.1156931063842
     }
   ],
-  "last_scan_utc": "2026-11-28T15:45:53Z",
+  "last_scan_utc": "2026-11-28T16:01:14Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -726,7 +745,7 @@
     "USELESSUSD": 1795731915,
     "VVVUSD": 1795867284,
     "WLFIUSD": 1795876270,
-    "XLTCZUSD": 1795829475,
+    "XLTCZUSD": 1795881673,
     "XXLMZUSD": 1795848359,
     "XXMRZUSD": 1795770645,
     "XZECZUSD": 1795731915,
@@ -734,25 +753,12 @@
   },
   "open": [
     {
-      "altname": "BNBUSD",
-      "direction": "SHORT",
-      "entry": 550.1847700000001,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1795850100,
-      "last_checked_time": 1795879800,
-      "pair": "BNBUSD",
-      "quantity": 1.8175712133943653,
-      "signal_time": 1795849200,
-      "stop": 552.719308446808,
-      "target": 545.1156931063842
-    },
-    {
       "altname": "TRUMPUSD",
       "direction": "SHORT",
       "entry": 0.7676160000000001,
       "entry_fee": 2.6,
       "entry_time": 1795858200,
-      "last_checked_time": 1795879800,
+      "last_checked_time": 1795880700,
       "pair": "TRUMPUSD",
       "quantity": 1302.734700683675,
       "signal_time": 1795857300,
@@ -765,7 +771,7 @@
       "entry": 141.599165,
       "entry_fee": 2.6,
       "entry_time": 1795867200,
-      "last_checked_time": 1795879800,
+      "last_checked_time": 1795880700,
       "pair": "QNTUSD",
       "quantity": 7.0621885376230855,
       "signal_time": 1795866300,
@@ -778,7 +784,7 @@
       "entry": 0.169915,
       "entry_fee": 2.6,
       "entry_time": 1795870800,
-      "last_checked_time": 1795879800,
+      "last_checked_time": 1795880700,
       "pair": "CRVUSD",
       "quantity": 5885.295588970956,
       "signal_time": 1795869900,
@@ -791,7 +797,7 @@
       "entry": 0.0189905,
       "entry_fee": 0.9280025320765547,
       "entry_time": 1795876200,
-      "last_checked_time": 1795879800,
+      "last_checked_time": 1795880700,
       "pair": "WLFIUSD",
       "quantity": 18794.873794722356,
       "signal_time": 1795875300,
@@ -799,7 +805,23 @@
       "target": 0.016330200146641043
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "LTCUSD",
+      "base": "LTC",
+      "change_pct": -2.5027685492801655,
+      "created_at": 1795881673,
+      "direction": "LONG",
+      "pair": "XLTCZUSD",
+      "quote_volume": 3663027.2612431943,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 52.96267289384438,
+      "signal_close": 44.03,
+      "signal_time": 1795880700,
+      "stop": 43.81608156904209,
+      "target_reference": 44.45783686191583
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1480,13 +1502,17 @@
       "direction": "SHORT",
       "entry": 550.1847700000001,
       "entry_time": 1795850100,
+      "exit": 552.9956681010314,
+      "exit_reason": "STOP",
+      "exit_time": 1795880700,
+      "net_pnl_est": -10.322290891647118,
       "pair": "BNBUSD",
       "quote_volume": 1058425.7520744,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 35.30750689993822,
       "signal_close": 550.82,
       "signal_time": 1795849200,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 552.719308446808,
       "target_reference": 547.0213831063842
     },
@@ -1625,6 +1651,22 @@
       "status": "OPEN",
       "stop": 0.02032064992667948,
       "target_reference": 0.016658700146641038
+    },
+    {
+      "altname": "LTCUSD",
+      "base": "LTC",
+      "change_pct": -2.5027685492801655,
+      "created_at": 1795881673,
+      "direction": "LONG",
+      "pair": "XLTCZUSD",
+      "quote_volume": 3663027.2612431943,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 52.96267289384438,
+      "signal_close": 44.03,
+      "signal_time": 1795880700,
+      "status": "PENDING",
+      "stop": 43.81608156904209,
+      "target_reference": 44.45783686191583
     }
   ]
 }
