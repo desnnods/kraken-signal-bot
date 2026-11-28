@@ -111,7 +111,8 @@ def fresh_state():
         "momentum": {"balance": START, "status": "RUNNING", "pending": [],
                      "open": [], "closed": [], "last_signal": {}},
         "daily_rs": {"cash": START, "positions": {}, "status": "RUNNING",
-                     "last_signal_day": None, "equity": START, "peak": START},
+                     "last_signal_day": None, "equity": START, "peak": START,
+                     "transactions": [], "equity_history": [], "max_drawdown_pct": 0.0},
         "updated_utc": None
     }
 
@@ -136,7 +137,10 @@ def save_state(state):
     tmp.replace(STATE_PATH)
 
 
-def get_universe():
+def get_universe(held_pairs=None):
+    # Held positions must remain in the data universe even if they fall below
+    # the rotating liquidity cutoff or outside the top-ranked market list.
+    held_pairs = set(held_pairs or ())
     pairs, tickers = api("AssetPairs"), api("Ticker")
     rows = []
     excluded = {"USDT","USDC","DAI","EUR","GBP","USD","EURC","PYUSD"}
@@ -158,12 +162,19 @@ def get_universe():
         try:
             last, vol = float(t["c"][0]), float(t["v"][1])
             qv = last*vol
-            if last > 0 and qv >= 1_000_000:
-                rows.append({"pair":key,"altname":info.get("altname",key),"base":base,
+            altname = info.get("altname", key)
+            if last > 0 and (qv >= 1_000_000 or key in held_pairs or altname in held_pairs):
+                rows.append({"pair":key,"altname":altname,"base":base,
                              "price":last,"quote_volume":qv})
         except (ValueError, TypeError, KeyError, IndexError):
             continue
-    return sorted(rows, key=lambda x:x["quote_volume"], reverse=True)[:MAX_MARKETS]
+    ranked = sorted(rows, key=lambda x:x["quote_volume"], reverse=True)
+    selected = ranked[:MAX_MARKETS]
+    selected_pairs = {x["pair"] for x in selected}
+    # Keep every held pair in addition to the rotating top-liquidity universe.
+    selected.extend(x for x in ranked if (x["pair"] in held_pairs or x["altname"] in held_pairs)
+                    and x["pair"] not in selected_pairs)
+    return selected
 
 
 def momentum_signal(h1, h4):
@@ -381,6 +392,15 @@ def update_daily_rs(account, universe, daily):
         target_value=equity*weights.get(pair,0.0)
         delta=target_value-current_value
         cost=abs(delta)*(SPREAD+SLIPPAGE)
+        if abs(delta) > 1e-8:
+            account.setdefault("transactions", []).append({
+                "time": day, "pair": pair,
+                "side": "BUY" if delta > 0 else "SELL",
+                "quantity": abs(delta/price), "price": price,
+                "notional": abs(delta), "estimated_cost": cost,
+                "reason": "daily_rebalance"
+            })
+            account["transactions"] = account["transactions"][-5000:]
         account["cash"]-=delta+cost
         new_qty=pos["qty"]+delta/price
         if new_qty>1e-12:
@@ -404,7 +424,10 @@ def update_daily_rs(account, universe, daily):
 
 def run_shadow():
     state=load_state()
-    universe=get_universe()
+    held_pairs=set(state["daily_rs"].get("positions", {}))
+    held_pairs.update(t["pair"] for t in state["momentum"].get("open", []))
+    held_pairs.update(t["pair"] for t in state["momentum"].get("pending", []))
+    universe=get_universe(held_pairs)
     hourly, fourhour, daily={}, {}, {}
     for x in universe:
         p=x["pair"]
@@ -424,6 +447,14 @@ def run_shadow():
                        for k,p in d["positions"].items())
     d["equity"]=deq
     d["peak"]=max(d.get("peak",START),deq)
+    drawdown=(d["peak"]-deq)/d["peak"]*100 if d["peak"]>0 else 0.0
+    d["max_drawdown_pct"]=max(d.get("max_drawdown_pct",0.0),drawdown)
+    snapshot={"time":int(time.time()),"equity":round(deq,8),
+              "peak":round(d["peak"],8),"drawdown_pct":round(drawdown,6)}
+    history=d.setdefault("equity_history", [])
+    if not history or history[-1].get("time") != snapshot["time"]:
+        history.append(snapshot)
+        d["equity_history"]=history[-5000:]
     if d["status"]=="RUNNING":
         if deq<=FLOOR:
             d["status"]="FAILED"; d["cash"]=deq; d["positions"]={}
