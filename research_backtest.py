@@ -112,6 +112,25 @@ def align_last(bars,vals,timestamp):
 def rolling_high(cs,end,n):return max(c.high for c in cs[end-n:end])
 def rolling_low(cs,end,n):return min(c.low for c in cs[end-n:end])
 
+def bar_exit_fill(direction, bar, stop, target):
+    """Conservative OHLC exit: stop wins ambiguous bars; stop gaps fill at the open."""
+    if direction == "LONG":
+        if bar.open <= stop:
+            return bar.open, "STOP_GAP"
+        if bar.low <= stop:
+            return stop, "STOP"
+        if bar.high >= target:
+            return target, "TARGET"
+    else:
+        if bar.open >= stop:
+            return bar.open, "STOP_GAP"
+        if bar.high >= stop:
+            return stop, "STOP"
+        if bar.low <= target:
+            return target, "TARGET"
+    return None
+
+
 def signal_for(strategy,i,h1,h4,e20,e50,e200_4,e50_4,rs,ats,adxv):
     c=h1[i]
     if ats[i] is None or ats[i]<=0 or rs[i] is None:return None
@@ -168,9 +187,9 @@ def run_pair(pair,m15,strategy,split_time):
         result=None;last=min(len(h1),i+1+96)
         for j in range(i+1,last):
             b=h1[j]
-            sh,th=(b.low<=stop,b.high>=target) if direction=="LONG" else (b.high>=stop,b.low<=target)
-            if sh:result=(stop,b.time,"STOP");break
-            if th:result=(target,b.time,"TARGET");break
+            fill = bar_exit_fill(direction, b, stop, target)
+            if fill is not None:
+                result=(fill[0],b.time,fill[1]);break
         if result is None:
             j=last-1;result=(h1[j].close,h1[j].time,"TIME")
         raw,xt,reason=result
