@@ -28,6 +28,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Validate market-intelligence and scanner code
+        run: |
+          python -m py_compile bot.py market_intelligence.py
+          python -m unittest -v test_market_intelligence.py
+
       - name: Generate daily market intelligence
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
