@@ -20,7 +20,7 @@ STRATEGIES = ("breakout", "pullback", "mean_reversion", "momentum_volume")
 PRIORITY = {"momentum_volume": 0, "breakout": 1, "pullback": 2, "mean_reversion": 3}
 
 
-def load_trades(data_dir: Path, spread_per_side: float):
+def load_trades(data_dir: Path, spread_per_side: float = 0.0004):
     rb.SPREAD_PER_SIDE = spread_per_side
     files = rb.discover_files(data_dir)
     loaded = []
@@ -41,6 +41,25 @@ def load_trades(data_dir: Path, spread_per_side: float):
                 if trade.direction == "LONG"
             )
     return loaded, by_strategy
+
+
+def reprice_trade(trade, base_spread, new_spread):
+    """Reapply spread to raw entry/exit prices without rerunning indicators."""
+    if trade.direction == "LONG":
+        raw_entry = trade.entry / (1.0 + base_spread)
+        raw_exit = trade.exit / (1.0 - base_spread)
+        entry = raw_entry * (1.0 + new_spread)
+        exit_price = raw_exit * (1.0 - new_spread)
+        sign = 1.0
+    else:
+        raw_entry = trade.entry / (1.0 - base_spread)
+        raw_exit = trade.exit / (1.0 + base_spread)
+        entry = raw_entry * (1.0 - new_spread)
+        exit_price = raw_exit * (1.0 + new_spread)
+        sign = -1.0
+    pnl = (exit_price - entry) * trade.quantity * sign
+    return replace(trade, entry=entry, exit=exit_price,
+                   gross_pnl=pnl, fees=0.0, net_pnl=pnl)
 
 
 def candidate_sort_key(trade):
@@ -187,12 +206,16 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
 
     # Published 4bp/side base case plus wider-spread stress cases.
-    spread_scenarios = (0.0004, 0.0006, 0.0010)
+    spread_scenarios = (0.0004, 0.0006, 0.0010, 0.0020)
     scenario_reports, scenario_outputs = {}, {}
-    market_counts = {}
+    loaded, base_by_strategy = load_trades(args.data_dir, 0.0004)
+    market_counts = {pair: len(candles) for pair, candles, _ in loaded}
     for spread in spread_scenarios:
-        loaded, by_strategy = load_trades(args.data_dir, spread)
-        market_counts = {pair: len(candles) for pair, candles, _ in loaded}
+        rb.SPREAD_PER_SIDE = spread
+        by_strategy = {
+            name: [reprice_trade(t, 0.0004, spread) for t in trades]
+            for name, trades in base_by_strategy.items()
+        }
         results, outputs = evaluate(by_strategy)
         scenario = f"{int(round(spread * 10000))}bps_per_side"
         scenario_reports[scenario] = results
