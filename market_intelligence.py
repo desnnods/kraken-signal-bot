@@ -66,7 +66,7 @@ TOPIC_KEYWORDS = {
     "REGULATION": ("sec", "regulation", "regulatory", "lawsuit", "court", "mica", "ban", "compliance"),
     "SECURITY": ("hack", "exploit", "breach", "stolen", "vulnerability", "attack", "drain", "incident"),
     "LISTING_OR_DELISTING": ("listing", "lists", "listed", "delist", "delisting", "trading support"),
-    "TOKENOMICS": ("unlock", "token unlock", "vesting", "emission", "supply", "burn", "mint", "halving"),
+    "TOKENOMICS": ("token unlock", "unlock event", "vesting", "emission", "supply", "burn", "mint", "halving"),
     "UPGRADE_OR_DEVELOPMENT": ("upgrade", "mainnet", "testnet", "hard fork", "fork", "launch", "release", "roadmap"),
     "ETF_OR_INSTITUTIONAL": ("etf", "inflow", "outflow", "institutional", "fund", "treasury", "custody"),
     "MACRO": ("federal reserve", "fed ", "fomc", "inflation", "cpi", "ppi", "jobs report", "treasury yield", "tariff", "recession", "dollar index"),
