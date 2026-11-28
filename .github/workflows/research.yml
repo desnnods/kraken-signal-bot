@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/research.yml'
       - 'research_backtest.py'
+      - 'test_research_backtest.py'
   workflow_dispatch:
 
 permissions:
@@ -17,6 +18,9 @@ jobs:
     steps:
       - name: Checkout research code
         uses: actions/checkout@v4
+
+      - name: Run research-engine unit tests
+        run: python -m unittest -v test_research_backtest.py
 
       - name: Show available disk
         run: df -h
