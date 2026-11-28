@@ -608,7 +608,7 @@ def main():
             "Signals this scan: " + ", ".join(new_signal_names)
             if new_signal_names else "No new qualifying signal this scan."
         )
-        + "\\n" + shadow_note
+        + "\n" + shadow_note
     )
     send_telegram(heartbeat)
 
