@@ -53,6 +53,14 @@ ASSETS = {
     "ARB": ("arbitrum", "arb"),
     "OP": ("optimism",),
     "HBAR": ("hedera", "hbar"),
+    "HYPE": ("hyperliquid", "hype"),
+    "WLFI": ("world liberty financial", "wlfi"),
+    "PEPE": ("pepe",),
+    "SHIB": ("shiba inu", "shib"),
+    "TON": ("toncoin", "the open network"),
+    "MNT": ("mantle", "mnt"),
+    "ENA": ("ethena", "ena"),
+    "ONDO": ("ondo", "ondo finance"),
 }
 TOPIC_KEYWORDS = {
     "REGULATION": ("sec", "regulation", "regulatory", "lawsuit", "court", "mica", "ban", "compliance"),
