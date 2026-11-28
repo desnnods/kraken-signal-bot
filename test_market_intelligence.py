@@ -26,6 +26,19 @@ class MarketIntelligenceTests(unittest.TestCase):
         self.assertIsNotNone(epoch)
         self.assertGreater(epoch, 0)
 
+    def test_unrelated_gaming_unlock_story_is_excluded(self):
+        article = {"title": "GTA modders unlock higher frame rates", "summary": "Unofficial PC port adds multiplayer", "source": "test", "url": "https://example.com", "published": ""}
+        self.assertFalse(mi.is_crypto_relevant(article))
+
+    def test_crypto_security_story_is_relevant_and_risk_flagged(self):
+        article = {"title": "Binance restores withdrawals after crypto exchange hack", "summary": "Customer withdrawals are fully restored", "source": "test", "url": "https://example.com", "published": ""}
+        self.assertTrue(mi.is_crypto_relevant(article))
+        self.assertTrue(mi.classify(article)["risk_flag"])
+
+    def test_sec_substring_does_not_create_regulation_topic(self):
+        article = {"title": "Crypto market recovers in second session", "summary": "", "source": "test", "url": "https://example.com", "published": ""}
+        self.assertNotIn("REGULATION", mi.classify(article)["topics"])
+
     def test_sponsored_content_is_flagged(self):
         article = {"title": "Commissioned: project announces partnership", "summary": "", "source": "test", "url": "https://example.com", "published": ""}
         tagged = mi.classify(article)
