@@ -1,0 +1,60 @@
+name: Daily Market Intelligence
+
+on:
+  schedule:
+    # 08:00 Central European time in winter; 09:00 in summer.
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-market-intelligence
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate daily market intelligence
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python market_intelligence.py
+
+      - name: Save daily context for signal annotations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market_context.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update daily market intelligence context"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Notify Telegram if briefing fails
+        if: failure()
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          if [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT_ID" ]; then
+            curl --fail --silent --show-error \
+              --request POST \
+              --data-urlencode "chat_id=$TG_CHAT_ID" \
+              --data-urlencode "text=WARNING: Daily market intelligence failed. Signal scanner will not treat missing news as neutral." \
+              "https://api.telegram.org/bot${TG_TOKEN}/sendMessage"
+          fi
