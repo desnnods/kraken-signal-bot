@@ -244,13 +244,13 @@ def simulate(features, timeline, spread, target_vol, volume_threshold,
 
         equity_before_cost = equity
         equity_after_cost = equity - cost_usd
-        pnl_fraction = (equity_after_cost / equity_before_cost - 1.0) + portfolio_return
         equity = equity_after_cost * (1.0 + portfolio_return)
-        daily_returns.append((next_timestamp, equity / equity_before_cost - 1.0))
+        daily_return = equity / equity_before_cost - 1.0
+        daily_returns.append((next_timestamp, daily_return))
         peak = max(peak, equity)
         current_weights = new_weights
 
-        if daily_stop > 0 and pnl_fraction <= -daily_stop:
+        if daily_stop > 0 and daily_return <= -daily_stop:
             daily_stop_events += 1
             paused = True
         if equity <= FAILURE_FLOOR:
