@@ -892,16 +892,16 @@
       "target": 0.12141420676940318
     }
   ],
-  "last_scan_utc": "2026-11-28T22:31:01Z",
+  "last_scan_utc": "2026-11-28T22:38:46Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
-    "BCHUSD": 1795829475,
+    "BCHUSD": 1795905526,
     "BNBUSD": 1795850156,
     "CRVUSD": 1795870885,
     "DRVUSD": 1795770645,
     "ENAUSD": 1795873558,
-    "EURCUSD": 1795806290,
+    "EURCUSD": 1795905526,
     "INJUSD": 1795731915,
     "LINKUSD": 1795806290,
     "NEARUSD": 1795886151,
@@ -2038,6 +2038,64 @@
       "status": "OPEN",
       "stop": 0.01819093446303667,
       "target_reference": 0.01521813107392666
+    },
+    {
+      "altname": "BCHUSD",
+      "base": "BCH",
+      "change_pct": 2.3623188405797135,
+      "created_at": 1795905526,
+      "direction": "LONG",
+      "distance_pct": 1.3963141716313334,
+      "pair": "BCHUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI acceptable, not ideal",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 7.0,
+      "quote_volume": 894051.9434043372,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 73.52580007042927,
+      "signal_close": 212.05,
+      "signal_time": 1795904100,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 210.53414149583682,
+      "strength": "STRONG",
+      "target_reference": 215.0817170083264,
+      "volume_ratio": 0.02226511250696696
+    },
+    {
+      "altname": "EURCUSD",
+      "base": "EURC",
+      "change_pct": -0.14631113061926992,
+      "created_at": 1795905526,
+      "direction": "SHORT",
+      "distance_pct": -0.047152382172719526,
+      "pair": "EURCUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 987014.7244490477,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 45.53960771476749,
+      "signal_close": 1.09272,
+      "signal_time": 1795904100,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 1.0955375654633785,
+      "strength": "STRONG",
+      "target_reference": 1.0870848690732424,
+      "volume_ratio": 0.12996023095641132
     }
   ]
 }
