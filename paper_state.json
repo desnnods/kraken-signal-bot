@@ -814,9 +814,28 @@
       "signal_time": 1795875300,
       "stop": 0.02032064992667948,
       "target": 0.016330200146641043
+    },
+    {
+      "altname": "QNTUSD",
+      "direction": "SHORT",
+      "entry": 140.019955,
+      "entry_fee": 2.6,
+      "entry_time": 1795887900,
+      "exit": 140.94471727957733,
+      "exit_reason": "STOP",
+      "exit_time": 1795890600,
+      "fees_est": 5.217171709038908,
+      "gross_pnl_est": -6.604503476503205,
+      "last_checked_time": 1795889700,
+      "net_pnl_est": -11.821675185542112,
+      "pair": "QNTUSD",
+      "quantity": 7.141839175708919,
+      "signal_time": 1795887000,
+      "stop": 140.8742801395076,
+      "target": 138.31130472098485
     }
   ],
-  "last_scan_utc": "2026-11-28T18:31:07Z",
+  "last_scan_utc": "2026-11-28T18:45:49Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -832,6 +851,7 @@
     "NIGHTUSD": 1795856484,
     "PEARLUSD": 1795841157,
     "PEPEUSD": 1795887064,
+    "PIEVERSEUSD": 1795891548,
     "QNTUSD": 1795887949,
     "SEIUSD": 1795806290,
     "SKYUSD": 1795829475,
@@ -854,7 +874,7 @@
       "entry": 2.93922965,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795886100,
-      "last_checked_time": 1795889700,
+      "last_checked_time": 1795890600,
       "pair": "NEARUSD",
       "quantity": 340.2252015251683,
       "signal_time": 1795885200,
@@ -867,7 +887,7 @@
       "entry": 3.4032975000000003e-06,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795887000,
-      "last_checked_time": 1795889700,
+      "last_checked_time": 1795890600,
       "pair": "PEPEUSD",
       "quantity": 293832672.5771108,
       "signal_time": 1795886100,
@@ -875,25 +895,12 @@
       "target": 3.3614753994554595e-06
     },
     {
-      "altname": "QNTUSD",
-      "direction": "SHORT",
-      "entry": 140.019955,
-      "entry_fee": 2.6,
-      "entry_time": 1795887900,
-      "last_checked_time": 1795889700,
-      "pair": "QNTUSD",
-      "quantity": 7.141839175708919,
-      "signal_time": 1795887000,
-      "stop": 140.8742801395076,
-      "target": 138.31130472098485
-    },
-    {
       "altname": "UNIUSD",
       "direction": "SHORT",
       "entry": 4.6514731000000005,
       "entry_fee": 2.6,
       "entry_time": 1795888800,
-      "last_checked_time": 1795889700,
+      "last_checked_time": 1795890600,
       "pair": "UNIUSD",
       "quantity": 214.98565690942078,
       "signal_time": 1795887900,
@@ -906,7 +913,7 @@
       "entry": 0.122562688,
       "entry_fee": 2.6,
       "entry_time": 1795888800,
-      "last_checked_time": 1795889700,
+      "last_checked_time": 1795890600,
       "pair": "XXLMZUSD",
       "quantity": 8159.089983405063,
       "signal_time": 1795887900,
@@ -914,7 +921,23 @@
       "target": 0.12141420676940318
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "PIEVERSEUSD",
+      "base": "PIEVERSE",
+      "change_pct": 3.1838553405352243,
+      "created_at": 1795891548,
+      "direction": "LONG",
+      "pair": "PIEVERSEUSD",
+      "quote_volume": 778040.2161483,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 64.02772869025856,
+      "signal_close": 3.983,
+      "signal_time": 1795890600,
+      "stop": 3.911440737244211,
+      "target_reference": 4.126118525511579
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1827,13 +1850,17 @@
       "direction": "SHORT",
       "entry": 140.019955,
       "entry_time": 1795887900,
+      "exit": 140.94471727957733,
+      "exit_reason": "STOP",
+      "exit_time": 1795890600,
+      "net_pnl_est": -11.821675185542112,
       "pair": "QNTUSD",
       "quote_volume": 1080894.4585217524,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 31.738478892389978,
       "signal_close": 140.08,
       "signal_time": 1795887000,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 140.8742801395076,
       "target_reference": 138.49143972098489
     },
@@ -1872,6 +1899,22 @@
       "status": "OPEN",
       "stop": 0.12313692861529842,
       "target_reference": 0.12161614276940318
+    },
+    {
+      "altname": "PIEVERSEUSD",
+      "base": "PIEVERSE",
+      "change_pct": 3.1838553405352243,
+      "created_at": 1795891548,
+      "direction": "LONG",
+      "pair": "PIEVERSEUSD",
+      "quote_volume": 778040.2161483,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 64.02772869025856,
+      "signal_close": 3.983,
+      "signal_time": 1795890600,
+      "status": "PENDING",
+      "stop": 3.911440737244211,
+      "target_reference": 4.126118525511579
     }
   ]
 }
