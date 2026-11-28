@@ -22,9 +22,6 @@ jobs:
       - name: Run research-engine unit tests
         run: python -m unittest -v test_research_backtest.py
 
-      - name: Run research-engine unit tests
-        run: python -m unittest -v test_research_backtest.py
-
       - name: Show available disk
         run: df -h
 
@@ -89,7 +86,7 @@ jobs:
           rm -f "$RUNNER_TEMP/Kraken_OHLCVT_Full.zip"
           df -h
 
-      - name: Run three strategy backtests with held-out data
+      - name: Run four strategy backtests with held-out data
         run: |
           python research_backtest.py --data-dir ./data --out ./research_results
 
