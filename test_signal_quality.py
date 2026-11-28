@@ -22,6 +22,16 @@ class SignalQualityTests(unittest.TestCase):
         self.assertEqual(result["strength"], "VALID")
         self.assertGreaterEqual(result["score"], 5.0)
 
+    def test_high_score_without_volume_confirmation_is_only_valid(self):
+        result = self.score(volume_ratio=0.25, quote_volume=5_000_000)
+        self.assertGreaterEqual(result["score"], 7.0)
+        self.assertEqual(result["strength"], "VALID")
+        self.assertTrue(any("confirmation missing" in x for x in result["reasons"]))
+
+    def test_strong_requires_liquidity_confirmation(self):
+        result = self.score(volume_ratio=1.8, quote_volume=1_000_000)
+        self.assertEqual(result["strength"], "VALID")
+
     def test_score_is_not_reported_as_win_probability(self):
         self.assertNotIn("probability", self.score())
 
