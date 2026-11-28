@@ -43,9 +43,14 @@ def load_trades(data_dir: Path, spread_per_side: float):
     return loaded, by_strategy
 
 
+def candidate_sort_key(trade):
+    # Fixed ex-ante family priority; then market symbol for deterministic ties.
+    return (trade.entry_time, PRIORITY[trade.strategy], trade.pair)
+
+
 def portfolio_sim(candidates, label="portfolio"):
     """Simulate one shared account with sizing, concurrency, pair and loss gates."""
-    candidates = sorted(candidates, key=lambda t: (t.entry_time, t.pair, PRIORITY[t.strategy]))
+    candidates = sorted(candidates, key=candidate_sort_key)
     equity, peak, max_dd = START_EQUITY, START_EQUITY, 0.0
     accepted, active = [], []
     realized_by_day = defaultdict(float)
@@ -156,7 +161,7 @@ def evaluate(by_strategy):
             # One candidate per pair and entry timestamp; fixed priority is declared above,
             # never learned from or tuned on the held-out segment.
             chosen = {}
-            for trade in sorted(candidates, key=lambda t: (t.entry_time, t.pair, PRIORITY[t.strategy])):
+            for trade in sorted(candidates, key=candidate_sort_key):
                 chosen.setdefault((trade.pair, trade.entry_time), trade)
             accepted, all_stats = portfolio_sim(list(chosen.values()), key)
             is_trades = [t for t in accepted if t.split == "IS"]
