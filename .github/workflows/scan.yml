@@ -32,6 +32,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Test shadow challenge strategies
+        run: |
+          python -m py_compile bot.py challenge_paper.py
+          python -m unittest -v test_challenge_paper.py
+
       - name: Run paper scanner
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
@@ -45,6 +50,9 @@ jobs:
 
           if [ -f paper_state.json ]; then
             git add paper_state.json
+          fi
+          if [ -f challenge_paper_state.json ]; then
+            git add challenge_paper_state.json
           fi
 
           if ! git diff --cached --quiet; then
