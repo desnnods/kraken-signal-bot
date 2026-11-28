@@ -7,6 +7,8 @@ on:
       - 'bot.py'
       - 'challenge_paper.py'
       - 'test_challenge_paper.py'
+      - 'signal_quality.py'
+      - 'test_signal_quality.py'
   schedule:
     # Offset from the quarter-hour to avoid GitHub's busiest scheduling minutes.
     - cron: '8,23,38,53 * * * *'
