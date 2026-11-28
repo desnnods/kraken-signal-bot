@@ -156,7 +156,8 @@ def calc_metrics(daily_returns, start_equity=START_EQUITY):
 
 
 def simulate(features, timeline, spread, target_vol, volume_threshold,
-             selection, btc_filter, rebalance_threshold, daily_stop):
+             selection, btc_filter, rebalance_threshold, daily_stop,
+             stop_on_challenge=True):
     current_weights = {pair: 0.0 for pair in features}
     index_by_time = {pair: {bar.time: i for i, bar in enumerate(feat.bars)}
                      for pair, feat in features.items()}
@@ -253,10 +254,10 @@ def simulate(features, timeline, spread, target_vol, volume_threshold,
         if daily_stop > 0 and daily_return <= -daily_stop:
             daily_stop_events += 1
             paused = True
-        if equity <= FAILURE_FLOOR:
+        if stop_on_challenge and equity <= FAILURE_FLOOR:
             outcome, finish_time = "failure_floor_hit", next_timestamp
             break
-        if equity >= PROFIT_TARGET:
+        if stop_on_challenge and equity >= PROFIT_TARGET:
             outcome, finish_time = "profit_target_hit", next_timestamp
             break
 
@@ -281,9 +282,27 @@ def run_grid(features, timeline):
                               SELECTION_MODES, BTC_FILTERS,
                               REBALANCE_THRESHOLDS, DAILY_STOPS)
     for spread, target_vol, vol_floor, selection, btc_filter, rebalance, daily_stop in grid:
+        # Run the entire fixed-parameter path. Do not truncate at a challenge
+        # target/floor before the held-out segment has been evaluated.
         metrics, daily_returns = simulate(features, timeline, spread, target_vol,
                                           vol_floor, selection, btc_filter,
-                                          rebalance, daily_stop)
+                                          rebalance, daily_stop,
+                                          stop_on_challenge=False)
+        full_equity = START_EQUITY
+        full_outcome, full_finish = "not_reached", None
+        for day, ret in daily_returns:
+            full_equity *= 1.0 + ret
+            if full_equity <= FAILURE_FLOOR:
+                full_outcome, full_finish = "failure_floor_hit", day
+                break
+            if full_equity >= PROFIT_TARGET:
+                full_outcome, full_finish = "profit_target_hit", day
+                break
+        metrics["challenge_outcome"] = full_outcome
+        metrics["challenge_finish_date_utc"] = (
+            datetime.fromtimestamp(full_finish, timezone.utc).date().isoformat()
+            if full_finish else None
+        )
         oos = [(day, ret) for day, ret in daily_returns if day >= split_time]
         oos_metrics = calc_metrics(oos)
         oos_equity = START_EQUITY
