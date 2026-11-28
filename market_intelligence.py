@@ -133,18 +133,41 @@ def published_epoch(value):
             return None
 
 
+CRYPTO_RELEVANCE_TERMS = (
+    "bitcoin", "ethereum", "cryptocurrency", "crypto", "blockchain",
+    "digital asset", "digital currency", "stablecoin", "defi", "web3",
+    "coinbase", "binance", "kraken", "monero", "solana", "ripple",
+    "cardano", "tokenized", "tokenisation", "tokenization", "altcoin",
+    "cryptoquant", "onchain", "on-chain", "xrp", "btc", "xbt", "eth",
+    "sol", "xmr", "ada", "doge", "link", "avax", "dot", "bch",
+    "etc", "atom", "trx", "xlm", "aave", "uniswap", "near protocol",
+    "algorand", "filecoin", "injective", "sui", "aptos", "arbitrum",
+    "optimism", "hedera", "hyperliquid", "hype", "world liberty financial",
+)
+
+
+def has_phrase(text, phrase):
+    return re.search(r"(?<![a-z0-9])" + re.escape(phrase.lower()) + r"(?![a-z0-9])", text) is not None
+
+
+def is_crypto_relevant(article):
+    text = (article["title"] + " " + article["summary"]).lower()
+    return any(has_phrase(text, term) for term in CRYPTO_RELEVANCE_TERMS)
+
+
 def classify(article):
     text = (article["title"] + " " + article["summary"]).lower()
-    topics = [name for name, words in TOPIC_KEYWORDS.items() if any(w in text for w in words)]
+    topics = [name for name, words in TOPIC_KEYWORDS.items()
+              if any(has_phrase(text, w) for w in words)]
     assets = []
     for symbol, aliases in ASSETS.items():
         for alias in aliases:
             if re.search(r"(?<![a-z0-9])" + re.escape(alias.lower()) + r"(?![a-z0-9])", text):
                 assets.append(symbol)
                 break
-    risk = any(w in text for w in RISK_TERMS)
-    positive = any(w in text for w in POSITIVE_TERMS)
-    negative = any(w in text for w in NEGATIVE_TERMS)
+    risk = any(has_phrase(text, w) for w in RISK_TERMS)
+    positive = any(has_phrase(text, w) for w in POSITIVE_TERMS)
+    negative = any(has_phrase(text, w) for w in NEGATIVE_TERMS)
     # This is keyword triage, not a model's estimate of price impact.
     tone = "MIXED/UNCLEAR"
     if negative and not positive:
@@ -246,6 +269,10 @@ def main():
         key = re.sub(r"[^a-z0-9]", "", item["title"].lower())
         if key and key not in seen:
             seen.add(key)
+            # Keep general technology/business stories out unless they have a clear
+            # crypto, blockchain, exchange, macro-to-crypto, or tracked-asset link.
+            if not is_crypto_relevant(item):
+                continue
             article = classify(item)
             # Do not silently present old stories as today's news.
             if article["age_hours"] is None or article["age_hours"] <= 36:
