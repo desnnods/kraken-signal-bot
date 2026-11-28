@@ -7,6 +7,7 @@ No private exchange credentials, paid API, LLM bridge, or order execution.
 from __future__ import annotations
 import json
 import os
+import email.utils
 import re
 import time
 import urllib.parse
@@ -114,6 +115,24 @@ def parse_feed(source, url):
     return items, None
 
 
+def published_epoch(value):
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return int(dt.timestamp())
+    except ValueError:
+        try:
+            dt = email.utils.parsedate_to_datetime(value)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return int(dt.timestamp())
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+
 def classify(article):
     text = (article["title"] + " " + article["summary"]).lower()
     topics = [name for name, words in TOPIC_KEYWORDS.items() if any(w in text for w in words)]
@@ -134,7 +153,13 @@ def classify(article):
         tone = "POTENTIALLY POSITIVE — verify source and details"
     elif positive and negative:
         tone = "MIXED — conflicting keywords"
-    article.update({"topics": topics, "assets": assets, "risk_flag": risk, "keyword_context": tone})
+    epoch = published_epoch(article.get("published", ""))
+    age_hours = (time.time() - epoch) / 3600.0 if epoch is not None else None
+    sponsored = any(word in text for word in ("sponsored", "commissioned", "paid partnership", "press release"))
+    article.update({"topics": topics, "assets": assets, "risk_flag": risk,
+                    "keyword_context": tone, "published_epoch": epoch,
+                    "age_hours": round(age_hours, 1) if age_hours is not None else None,
+                    "sponsored_or_press_release_flag": sponsored})
     return article
 
 
@@ -221,14 +246,22 @@ def main():
         key = re.sub(r"[^a-z0-9]", "", item["title"].lower())
         if key and key not in seen:
             seen.add(key)
-            unique.append(classify(item))
-    unique.sort(key=lambda x: (not x["risk_flag"], x["source"], x["title"]))
+            article = classify(item)
+            # Do not silently present old stories as today's news.
+            if article["age_hours"] is None or article["age_hours"] <= 36:
+                unique.append(article)
+    unique.sort(key=lambda x: (
+        not x["risk_flag"],
+        x["age_hours"] is None,
+        x["age_hours"] if x["age_hours"] is not None else 9999,
+    ))
     # Keep a rolling one-day digest; feed timestamps are publisher-supplied.
     context = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "market": {},
         "fear_greed": fear_greed(),
         "articles": unique[:80],
+        "freshness_window_hours": 36,
         "feed_errors": errors,
         "method": "RSS headlines/short summaries + rule-based entity/topic tagging + public market snapshot. No LLM sentiment, no trade decisions.",
     }
