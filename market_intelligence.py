@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import email.utils
+import html
 import re
 import time
 import urllib.parse
@@ -209,6 +210,50 @@ def classify(article):
     return article
 
 
+def parse_fomc_meeting_text(text, year, today=None):
+    """Extract scheduled FOMC meeting dates from the Fed's official calendar text."""
+    today = today or datetime.now(timezone.utc).date()
+    months = {name: index for index, name in enumerate(
+        ("January", "February", "March", "April", "May", "June",
+         "July", "August", "September", "October", "November", "December"), 1)}
+    start_marker = f"{year} FOMC Meetings"
+    start = text.find(start_marker)
+    if start < 0:
+        return []
+    end = text.find(f"{year - 1} FOMC Meetings", start + len(start_marker))
+    section = text[start + len(start_marker):end if end >= 0 else None]
+    pattern = re.compile(r"\\b(" + "|".join(months) + r")\\s+(\\d{1,2})(?:\\s*[-–]\\s*(\\d{1,2}))?")
+    events = []
+    for match in pattern.finditer(section):
+        month = months[match.group(1)]
+        first_day = int(match.group(2))
+        last_day = int(match.group(3) or match.group(2))
+        try:
+            start_date = datetime(year, month, first_day).date()
+            end_date = datetime(year, month, last_day).date()
+        except ValueError:
+            continue
+        if end_date >= today and (start_date - today).days <= 60:
+            events.append({
+                "date": start_date.isoformat(),
+                "end_date": end_date.isoformat(),
+                "timezone_note": "Official Federal Reserve meeting dates; decision/press-conference timing varies",
+                "title": "Federal Open Market Committee (FOMC) meeting",
+                "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+            })
+    return events
+
+
+def upcoming_fomc_events():
+    try:
+        raw = html.unescape(fetch("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm").decode("utf-8", errors="replace"))
+        plain = clean_text(raw)
+        year = datetime.now(timezone.utc).year
+        return parse_fomc_meeting_text(plain, year)
+    except Exception as exc:
+        return [{"unavailable": f"Federal Reserve calendar: {type(exc).__name__}: {exc}"}]
+
+
 def upcoming_bls_events(days=10):
     """Parse BLS public iCalendar schedule without third-party dependencies."""
     try:
@@ -301,13 +346,16 @@ def make_brief(context):
         lines.append("Fear & Greed: unavailable")
     lines += ["", "UPCOMING US MACRO RELEASES (BLS; times shown in source calendar)"]
     events = context.get("macro_calendar", [])
-    if events and "unavailable" not in events[0]:
-        for event in events[:8]:
-            lines.append(f"- {event['date']} — {event['title']} ({event['timezone_note']})")
-    elif events:
-        lines.append("BLS calendar unavailable; check the official release calendar.")
+    available_events = [event for event in events if "unavailable" not in event]
+    unavailable = [event["unavailable"] for event in events if "unavailable" in event]
+    if available_events:
+        for event in available_events[:8]:
+            date_label = event["date"] + (f" to {event['end_date']}" if event.get("end_date") else "")
+            lines.append(f"- {date_label} — {event['title']} ({event['timezone_note']})")
     else:
-        lines.append("No BLS releases found in the next 10 days.")
+        lines.append("No upcoming official macro events were retrieved.")
+    if unavailable:
+        lines.append("Calendar source warning: " + "; ".join(unavailable))
     lines += ["", "WHAT'S MOVING THE NEWS"]
     for item in context["articles"][:10]:
         tags = ",".join(item["assets"]) if item["assets"] else "MARKET"
@@ -353,7 +401,7 @@ def main():
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "market": {},
         "fear_greed": fear_greed(),
-        "macro_calendar": upcoming_bls_events(),
+        "macro_calendar": upcoming_bls_events() + upcoming_fomc_events(),
         "articles": unique[:80],
         "freshness_window_hours": 36,
         "feed_errors": errors,
