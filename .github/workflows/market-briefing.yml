@@ -1,0 +1,44 @@
+name: Daily Market Intelligence Briefing
+
+on:
+  schedule:
+    - cron: '5 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-market-intelligence
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test market briefing
+        run: python -m unittest -v test_market_briefing.py
+      - name: Send daily market and news context
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python market_briefing.py
+      - name: Save news deduplication state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f market_briefing_state.json ]; then
+            git add market_briefing_state.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update daily market briefing state"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
