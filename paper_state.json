@@ -833,9 +833,28 @@
       "signal_time": 1795887000,
       "stop": 140.8742801395076,
       "target": 138.31130472098485
+    },
+    {
+      "altname": "PIEVERSEUSD",
+      "direction": "LONG",
+      "entry": 3.9850915499999995,
+      "entry_fee": 2.6,
+      "entry_time": 1795891500,
+      "exit": 3.909485016875589,
+      "exit_reason": "STOP",
+      "exit_time": 1795893300,
+      "fees_est": 5.1506719020988445,
+      "gross_pnl_est": -18.97234534659824,
+      "last_checked_time": 1795892400,
+      "net_pnl_est": -24.12301724869708,
+      "pair": "PIEVERSEUSD",
+      "quantity": 250.93526395899238,
+      "signal_time": 1795890600,
+      "stop": 3.911440737244211,
+      "target": 4.132393175511577
     }
   ],
-  "last_scan_utc": "2026-11-28T19:15:51Z",
+  "last_scan_utc": "2026-11-28T19:31:00Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -865,7 +884,7 @@
     "XXLMZUSD": 1795888870,
     "XXMRZUSD": 1795770645,
     "XZECZUSD": 1795731915,
-    "ZROUSD": 1795770645
+    "ZROUSD": 1795894260
   },
   "open": [
     {
@@ -874,7 +893,7 @@
       "entry": 2.93922965,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795886100,
-      "last_checked_time": 1795892400,
+      "last_checked_time": 1795893300,
       "pair": "NEARUSD",
       "quantity": 340.2252015251683,
       "signal_time": 1795885200,
@@ -887,7 +906,7 @@
       "entry": 3.4032975000000003e-06,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795887000,
-      "last_checked_time": 1795892400,
+      "last_checked_time": 1795893300,
       "pair": "PEPEUSD",
       "quantity": 293832672.5771108,
       "signal_time": 1795886100,
@@ -900,7 +919,7 @@
       "entry": 4.6514731000000005,
       "entry_fee": 2.6,
       "entry_time": 1795888800,
-      "last_checked_time": 1795892400,
+      "last_checked_time": 1795893300,
       "pair": "UNIUSD",
       "quantity": 214.98565690942078,
       "signal_time": 1795887900,
@@ -913,28 +932,31 @@
       "entry": 0.122562688,
       "entry_fee": 2.6,
       "entry_time": 1795888800,
-      "last_checked_time": 1795892400,
+      "last_checked_time": 1795893300,
       "pair": "XXLMZUSD",
       "quantity": 8159.089983405063,
       "signal_time": 1795887900,
       "stop": 0.12313692861529842,
       "target": 0.12141420676940318
-    },
-    {
-      "altname": "PIEVERSEUSD",
-      "direction": "LONG",
-      "entry": 3.9850915499999995,
-      "entry_fee": 2.6,
-      "entry_time": 1795891500,
-      "last_checked_time": 1795892400,
-      "pair": "PIEVERSEUSD",
-      "quantity": 250.93526395899238,
-      "signal_time": 1795890600,
-      "stop": 3.911440737244211,
-      "target": 4.132393175511577
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "ZROUSD",
+      "base": "ZRO",
+      "change_pct": -3.125,
+      "created_at": 1795894260,
+      "direction": "SHORT",
+      "pair": "ZROUSD",
+      "quote_volume": 977259.46471146,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 35.63064287130527,
+      "signal_close": 1.055,
+      "signal_time": 1795893300,
+      "stop": 1.0625118004617844,
+      "target_reference": 1.039976399076431
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1905,15 +1927,35 @@
       "direction": "LONG",
       "entry": 3.9850915499999995,
       "entry_time": 1795891500,
+      "exit": 3.909485016875589,
+      "exit_reason": "STOP",
+      "exit_time": 1795893300,
+      "net_pnl_est": -24.12301724869708,
       "pair": "PIEVERSEUSD",
       "quote_volume": 778040.2161483,
       "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "rsi": 64.02772869025856,
       "signal_close": 3.983,
       "signal_time": 1795890600,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 3.911440737244211,
       "target_reference": 4.126118525511579
+    },
+    {
+      "altname": "ZROUSD",
+      "base": "ZRO",
+      "change_pct": -3.125,
+      "created_at": 1795894260,
+      "direction": "SHORT",
+      "pair": "ZROUSD",
+      "quote_volume": 977259.46471146,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 35.63064287130527,
+      "signal_close": 1.055,
+      "signal_time": 1795893300,
+      "status": "PENDING",
+      "stop": 1.0625118004617844,
+      "target_reference": 1.039976399076431
     }
   ]
 }
