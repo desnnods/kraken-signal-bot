@@ -47,5 +47,10 @@ def score_signal(*, direction, rsi_value, distance_pct, volume_ratio,
         reasons.append("entry extension acceptable")
 
     score = round(score, 1)
-    return {"score": score, "strength": "STRONG" if score >= 7.0 else "VALID",
+    # A high indicator score alone is not enough: strong alerts also need
+    # participation and liquidity confirmation. This is a label, not a win rate.
+    strong = score >= 7.0 and volume_ratio >= 1.0 and quote_volume >= 2_000_000
+    if score >= 7.0 and not strong:
+        reasons.append("strong label withheld: volume/liquidity confirmation missing")
+    return {"score": score, "strength": "STRONG" if strong else "VALID",
             "reasons": reasons}
