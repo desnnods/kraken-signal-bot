@@ -567,9 +567,28 @@
       "signal_time": 1795847400,
       "stop": 0.0010722928671398155,
       "target": 0.0009194314907203687
+    },
+    {
+      "altname": "NIGHTUSD",
+      "direction": "LONG",
+      "entry": 0.049754865,
+      "entry_fee": 2.6,
+      "entry_time": 1795806000,
+      "exit": 0.051158560644608116,
+      "exit_reason": "TARGET",
+      "exit_time": 1795855500,
+      "fees_est": 5.273351795366766,
+      "gross_pnl_est": 28.2122289872179,
+      "last_checked_time": 1795854600,
+      "net_pnl_est": 22.938877191851134,
+      "pair": "NIGHTUSD",
+      "quantity": 20098.53709782953,
+      "signal_time": 1795805100,
+      "stop": 0.049040221139515706,
+      "target": 0.051184152720968594
     }
   ],
-  "last_scan_utc": "2026-11-28T08:46:04Z",
+  "last_scan_utc": "2026-11-28T09:01:24Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -581,7 +600,7 @@
     "INJUSD": 1795731915,
     "LINKUSD": 1795806290,
     "NEARUSD": 1795826410,
-    "NIGHTUSD": 1795806290,
+    "NIGHTUSD": 1795856484,
     "PEARLUSD": 1795841157,
     "QNTUSD": 1795826410,
     "SEIUSD": 1795806290,
@@ -598,25 +617,12 @@
   },
   "open": [
     {
-      "altname": "NIGHTUSD",
-      "direction": "LONG",
-      "entry": 0.049754865,
-      "entry_fee": 2.6,
-      "entry_time": 1795806000,
-      "last_checked_time": 1795854600,
-      "pair": "NIGHTUSD",
-      "quantity": 20098.53709782953,
-      "signal_time": 1795805100,
-      "stop": 0.049040221139515706,
-      "target": 0.051184152720968594
-    },
-    {
       "altname": "VVVUSD",
       "direction": "LONG",
       "entry": 26.1740805,
       "entry_fee": 2.6,
       "entry_time": 1795833900,
-      "last_checked_time": 1795854600,
+      "last_checked_time": 1795855500,
       "pair": "VVVUSD",
       "quantity": 38.20573563224122,
       "signal_time": 1795833000,
@@ -629,7 +635,7 @@
       "entry": 4.67835965,
       "entry_fee": 2.6,
       "entry_time": 1795842900,
-      "last_checked_time": 1795854600,
+      "last_checked_time": 1795855500,
       "pair": "UNIUSD",
       "quantity": 213.75013355375532,
       "signal_time": 1795842000,
@@ -642,7 +648,7 @@
       "entry": 0.124279829,
       "entry_fee": 2.6,
       "entry_time": 1795848300,
-      "last_checked_time": 1795854600,
+      "last_checked_time": 1795855500,
       "pair": "XXLMZUSD",
       "quantity": 8046.358029668677,
       "signal_time": 1795847400,
@@ -655,7 +661,7 @@
       "entry": 550.1847700000001,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795850100,
-      "last_checked_time": 1795854600,
+      "last_checked_time": 1795855500,
       "pair": "BNBUSD",
       "quantity": 1.8175712133943653,
       "signal_time": 1795849200,
@@ -663,7 +669,22 @@
       "target": 545.1156931063842
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "NIGHTUSD",
+      "change_pct": 2.4084394904458684,
+      "created_at": 1795856484,
+      "direction": "LONG",
+      "pair": "NIGHTUSD",
+      "quote_volume": 4248223.829056599,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 77.757555514128,
+      "signal_close": 0.05148,
+      "signal_time": 1795855500,
+      "stop": 0.051000487433646484,
+      "target_reference": 0.05243902513270703
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -987,13 +1008,17 @@
       "direction": "LONG",
       "entry": 0.049754865,
       "entry_time": 1795806000,
+      "exit": 0.051158560644608116,
+      "exit_reason": "TARGET",
+      "exit_time": 1795855500,
+      "net_pnl_est": 22.938877191851134,
       "pair": "NIGHTUSD",
       "quote_volume": 3923053.8804749725,
       "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "rsi": 56.00628617738951,
       "signal_close": 0.04974,
       "signal_time": 1795805100,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.049040221139515706,
       "target_reference": 0.051139557720968586
     },
@@ -1337,6 +1362,21 @@
       "status": "OPEN",
       "stop": 552.719308446808,
       "target_reference": 547.0213831063842
+    },
+    {
+      "altname": "NIGHTUSD",
+      "change_pct": 2.4084394904458684,
+      "created_at": 1795856484,
+      "direction": "LONG",
+      "pair": "NIGHTUSD",
+      "quote_volume": 4248223.829056599,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 77.757555514128,
+      "signal_close": 0.05148,
+      "signal_time": 1795855500,
+      "status": "PENDING",
+      "stop": 0.051000487433646484,
+      "target_reference": 0.05243902513270703
     }
   ]
 }
