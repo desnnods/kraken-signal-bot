@@ -222,7 +222,7 @@ def parse_fomc_meeting_text(text, year, today=None):
         return []
     end = text.find(f"{year - 1} FOMC Meetings", start + len(start_marker))
     section = text[start + len(start_marker):end if end >= 0 else None]
-    pattern = re.compile(r"\\b(" + "|".join(months) + r")\\s+(\\d{1,2})(?:\\s*[-–]\\s*(\\d{1,2}))?")
+    pattern = re.compile(r"\b(" + "|".join(months) + r")\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?")
     events = []
     for match in pattern.finditer(section):
         month = months[match.group(1)]
