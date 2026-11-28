@@ -32,13 +32,13 @@ jobs:
           archive="$RUNNER_TEMP/Kraken_OHLCVT_Full.zip"
           : > "$archive"
           for part in 00 01 02 03 04; do
-            file="$RUNNER_TEMP/part\${part}"
+            file="$RUNNER_TEMP/part${part}"
             curl --fail --location --retry 3 --silent --show-error \
-              "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part\${part}" \
+              "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part${part}" \
               --output "$file"
             cat "$file" >> "$archive"
             rm "$file"
-            echo "Assembled archive part \${part}"
+            echo "Assembled archive part ${part}"
             df -h
           done
           test -s "$archive"
