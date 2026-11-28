@@ -1,6 +1,6 @@
 import unittest
 
-from research_backtest import Candle, ema, metrics, resample, Trade
+from research_backtest import Candle, ema, metrics, resample, Trade, bar_exit_fill
 
 
 class ResearchBacktestTests(unittest.TestCase):
@@ -30,6 +30,18 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertIsNone(values[1])
         self.assertAlmostEqual(values[2], 2.0)
         self.assertGreater(values[4], values[3])
+
+    def test_long_stop_gap_fills_at_open_not_stop(self):
+        bar = Candle(100, 95, 98, 94, 97, 10)
+        self.assertEqual(bar_exit_fill("LONG", bar, 96, 105), (95, "STOP_GAP"))
+
+    def test_ambiguous_long_bar_uses_stop_first(self):
+        bar = Candle(100, 100, 106, 94, 101, 10)
+        self.assertEqual(bar_exit_fill("LONG", bar, 96, 104), (96, "STOP"))
+
+    def test_short_stop_gap_fills_at_open_not_stop(self):
+        bar = Candle(100, 105, 107, 102, 103, 10)
+        self.assertEqual(bar_exit_fill("SHORT", bar, 104, 96), (105, "STOP_GAP"))
 
     def test_metrics_calculate_net_and_profit_factor(self):
         def trade(pnl, stamp):
