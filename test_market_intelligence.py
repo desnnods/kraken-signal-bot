@@ -39,6 +39,11 @@ class MarketIntelligenceTests(unittest.TestCase):
         article = {"title": "Crypto market recovers in second session", "summary": "", "source": "test", "url": "https://example.com", "published": ""}
         self.assertNotIn("REGULATION", mi.classify(article)["topics"])
 
+    def test_official_macro_headlines_are_kept_as_macro_context(self):
+        article = {"title": "Federal Reserve monetary policy decision", "summary": "Interest rate decision and inflation outlook", "source": "Federal Reserve Macro", "url": "https://example.com", "published": ""}
+        self.assertTrue(mi.is_crypto_relevant(article))
+        self.assertIn("MACRO", mi.classify(article)["topics"])
+
     def test_sponsored_content_is_flagged(self):
         article = {"title": "Commissioned: project announces partnership", "summary": "", "source": "test", "url": "https://example.com", "published": ""}
         tagged = mi.classify(article)
