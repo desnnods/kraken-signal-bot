@@ -1,0 +1,88 @@
+name: Portfolio ensemble research
+
+on:
+  push:
+    branches:
+      - research/portfolio-ensemble
+    paths:
+      - '.github/workflows/portfolio-research.yml'
+      - 'portfolio_research.py'
+      - 'test_portfolio_research.py'
+      - 'research_backtest.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portfolio-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run existing and portfolio research tests
+        run: |
+          python -m unittest -v test_research_backtest.py test_portfolio_research.py
+      - name: Download official Kraken OHLCVT archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/Kraken_OHLCVT_Full.zip"
+          : > "$archive"
+          for part in 00 01 02 03 04; do
+            file="$RUNNER_TEMP/part${part}"
+            curl --fail --location --retry 3 --silent --show-error \
+              "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part${part}" \
+              --output "$file"
+            cat "$file" >> "$archive"
+            rm "$file"
+          done
+          unzip -tq "$archive"
+      - name: Extract selected liquid USD markets at 15-minute interval
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          wanted = {
+              "BTC": ("XXBTZUSD_15.csv", "XBTUSD_15.csv"),
+              "ETH": ("XETHZUSD_15.csv", "ETHUSD_15.csv"),
+              "SOL": ("SOLUSD_15.csv",),
+              "XMR": ("XXMRZUSD_15.csv", "XMRUSD_15.csv"),
+              "ADA": ("ADAUSD_15.csv", "XADAZUSD_15.csv"),
+              "LINK": ("LINKUSD_15.csv",),
+              "LTC": ("XLTCZUSD_15.csv", "LTCUSD_15.csv"),
+              "XRP": ("XXRPZUSD_15.csv", "XRPUSD_15.csv"),
+          }
+          archive = Path(__import__("os").environ["RUNNER_TEMP"]) / "Kraken_OHLCVT_Full.zip"
+          with zipfile.ZipFile(archive) as zf:
+              names = zf.namelist()
+              for label, candidates in wanted.items():
+                  match = next((n for n in names if Path(n).name in candidates), None)
+                  if not match:
+                      print(f"SKIP {label}: not present")
+                      continue
+                  with zf.open(match) as src, (Path("data") / f"{label}_15.csv").open("wb") as dst:
+                      while True:
+                          block = src.read(1024 * 1024)
+                          if not block: break
+                          dst.write(block)
+                  print(f"Extracted {label}: {match}")
+          if not list(Path("data").glob("*.csv")):
+              raise SystemExit("No selected Kraken 15m markets found")
+          PY
+      - name: Run strategy-family and portfolio-combination matrix
+        run: |
+          python research_backtest.py --data-dir ./data --out ./baseline_results
+          python portfolio_research.py --data-dir ./data --out ./portfolio_results
+      - name: Upload full research results
+        uses: actions/upload-artifact@v4
+        with:
+          name: kraken-portfolio-ensemble-results
+          path: |
+            baseline_results/
+            portfolio_results/
+          if-no-files-found: error
+          retention-days: 30
