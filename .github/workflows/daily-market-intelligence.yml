@@ -1,6 +1,14 @@
 name: Daily Market Intelligence
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'bot.py'
+      - 'market_intelligence.py'
+      - 'test_market_intelligence.py'
+      - '.github/workflows/daily-market-intelligence.yml'
   schedule:
     # 08:00 Central European time in winter; 09:00 in summer.
     - cron: '0 7 * * *'
