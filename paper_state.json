@@ -529,12 +529,31 @@
       "signal_time": 1795843800,
       "stop": 93.32529344565876,
       "target": 91.2503931086825
+    },
+    {
+      "altname": "PEARLUSD",
+      "direction": "SHORT",
+      "entry": 1.63068425,
+      "entry_fee": 2.6,
+      "entry_time": 1795841100,
+      "exit": 1.648270092632582,
+      "exit_reason": "STOP",
+      "exit_time": 1795847400,
+      "fees_est": 5.228039266856666,
+      "gross_pnl_est": -10.784333406410157,
+      "last_checked_time": 1795846500,
+      "net_pnl_est": -16.012372673266825,
+      "pair": "PEARLUSD",
+      "quantity": 613.239503601019,
+      "signal_time": 1795840200,
+      "stop": 1.647446369447858,
+      "target": 1.597160011104284
     }
   ],
-  "last_scan_utc": "2026-11-28T06:31:16Z",
+  "last_scan_utc": "2026-11-28T06:46:00Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
-    "AKEUSD": 1795806290,
+    "AKEUSD": 1795848359,
     "BCHUSD": 1795829475,
     "CRVUSD": 1795842075,
     "DRVUSD": 1795770645,
@@ -552,6 +571,7 @@
     "USELESSUSD": 1795731915,
     "VVVUSD": 1795833963,
     "XLTCZUSD": 1795829475,
+    "XXLMZUSD": 1795848359,
     "XXMRZUSD": 1795770645,
     "XZECZUSD": 1795731915,
     "ZROUSD": 1795770645
@@ -563,7 +583,7 @@
       "entry": 0.049754865,
       "entry_fee": 2.6,
       "entry_time": 1795806000,
-      "last_checked_time": 1795846500,
+      "last_checked_time": 1795847400,
       "pair": "NIGHTUSD",
       "quantity": 20098.53709782953,
       "signal_time": 1795805100,
@@ -576,7 +596,7 @@
       "entry": 26.1740805,
       "entry_fee": 2.6,
       "entry_time": 1795833900,
-      "last_checked_time": 1795846500,
+      "last_checked_time": 1795847400,
       "pair": "VVVUSD",
       "quantity": 38.20573563224122,
       "signal_time": 1795833000,
@@ -584,25 +604,12 @@
       "target": 27.03857796032087
     },
     {
-      "altname": "PEARLUSD",
-      "direction": "SHORT",
-      "entry": 1.63068425,
-      "entry_fee": 2.6,
-      "entry_time": 1795841100,
-      "last_checked_time": 1795846500,
-      "pair": "PEARLUSD",
-      "quantity": 613.239503601019,
-      "signal_time": 1795840200,
-      "stop": 1.647446369447858,
-      "target": 1.597160011104284
-    },
-    {
       "altname": "UNIUSD",
       "direction": "SHORT",
       "entry": 4.67835965,
       "entry_fee": 2.6,
       "entry_time": 1795842900,
-      "last_checked_time": 1795846500,
+      "last_checked_time": 1795847400,
       "pair": "UNIUSD",
       "quantity": 213.75013355375532,
       "signal_time": 1795842000,
@@ -610,7 +617,36 @@
       "target": 4.609344015465822
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "AKEUSD",
+      "change_pct": -6.962788428793642,
+      "created_at": 1795848359,
+      "direction": "SHORT",
+      "pair": "AKEUSD",
+      "quote_volume": 836386.0528638454,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 43.626695126461364,
+      "signal_close": 0.00101084,
+      "signal_time": 1795847400,
+      "stop": 0.0010722928671398155,
+      "target_reference": 0.0008879342657203692
+    },
+    {
+      "altname": "XLMUSD",
+      "change_pct": -1.834080434370855,
+      "created_at": 1795848359,
+      "direction": "SHORT",
+      "pair": "XXLMZUSD",
+      "quote_volume": 2405816.07947341,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 31.236718918996402,
+      "signal_close": 0.12434,
+      "signal_time": 1795847400,
+      "stop": 0.12489601150743386,
+      "target_reference": 0.1232279769851323
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1157,13 +1193,17 @@
       "direction": "SHORT",
       "entry": 1.63068425,
       "entry_time": 1795841100,
+      "exit": 1.648270092632582,
+      "exit_reason": "STOP",
+      "exit_time": 1795847400,
+      "net_pnl_est": -16.012372673266825,
       "pair": "PEARLUSD",
       "quote_volume": 755519.558411055,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 27.345147320471114,
       "signal_close": 1.6311,
       "signal_time": 1795840200,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 1.647446369447858,
       "target_reference": 1.5984072611042839
     },
@@ -1225,6 +1265,36 @@
       "status": "CLOSED",
       "stop": 93.32529344565876,
       "target_reference": 91.80941310868246
+    },
+    {
+      "altname": "AKEUSD",
+      "change_pct": -6.962788428793642,
+      "created_at": 1795848359,
+      "direction": "SHORT",
+      "pair": "AKEUSD",
+      "quote_volume": 836386.0528638454,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 43.626695126461364,
+      "signal_close": 0.00101084,
+      "signal_time": 1795847400,
+      "status": "PENDING",
+      "stop": 0.0010722928671398155,
+      "target_reference": 0.0008879342657203692
+    },
+    {
+      "altname": "XLMUSD",
+      "change_pct": -1.834080434370855,
+      "created_at": 1795848359,
+      "direction": "SHORT",
+      "pair": "XXLMZUSD",
+      "quote_volume": 2405816.07947341,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 31.236718918996402,
+      "signal_close": 0.12434,
+      "signal_time": 1795847400,
+      "status": "PENDING",
+      "stop": 0.12489601150743386,
+      "target_reference": 0.1232279769851323
     }
   ]
 }
