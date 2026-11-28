@@ -11,6 +11,10 @@ on:
       - 'research_backtest.py'
   workflow_dispatch:
 
+concurrency:
+  group: portfolio-ensemble-research-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
