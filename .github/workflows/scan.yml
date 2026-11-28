@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - '.github/workflows/scan.yml'
+      - 'bot.py'
+      - 'challenge_paper.py'
+      - 'test_challenge_paper.py'
   schedule:
     # Offset from the quarter-hour to avoid GitHub's busiest scheduling minutes.
     - cron: '8,23,38,53 * * * *'
