@@ -491,11 +491,30 @@
       "signal_time": 1795805100,
       "stop": 0.0011317895572618961,
       "target": 0.0010082941304762083
+    },
+    {
+      "altname": "CRVUSD",
+      "direction": "SHORT",
+      "entry": 0.17295348000000002,
+      "entry_fee": 2.6,
+      "entry_time": 1795842000,
+      "exit": 0.1710368351382068,
+      "exit_reason": "TARGET",
+      "exit_time": 1795843800,
+      "fees_est": 5.171187184896989,
+      "gross_pnl_est": 11.081851962696646,
+      "last_checked_time": 1795842900,
+      "net_pnl_est": 5.910664777799657,
+      "pair": "CRVUSD",
+      "quantity": 5781.901584171651,
+      "signal_time": 1795841100,
+      "stop": 0.17395454027076124,
+      "target": 0.1709513594584776
     }
   ],
-  "last_scan_utc": "2026-11-28T05:31:05Z",
+  "last_scan_utc": "2026-11-28T05:45:58Z",
   "last_signal": {
-    "AAVEUSD": 1795826410,
+    "AAVEUSD": 1795844758,
     "AKEUSD": 1795806290,
     "BCHUSD": 1795829475,
     "CRVUSD": 1795842075,
@@ -525,7 +544,7 @@
       "entry": 0.049754865,
       "entry_fee": 2.6,
       "entry_time": 1795806000,
-      "last_checked_time": 1795842900,
+      "last_checked_time": 1795843800,
       "pair": "NIGHTUSD",
       "quantity": 20098.53709782953,
       "signal_time": 1795805100,
@@ -538,7 +557,7 @@
       "entry": 26.1740805,
       "entry_fee": 2.6,
       "entry_time": 1795833900,
-      "last_checked_time": 1795842900,
+      "last_checked_time": 1795843800,
       "pair": "VVVUSD",
       "quantity": 38.20573563224122,
       "signal_time": 1795833000,
@@ -551,7 +570,7 @@
       "entry": 1.63068425,
       "entry_fee": 2.6,
       "entry_time": 1795841100,
-      "last_checked_time": 1795842900,
+      "last_checked_time": 1795843800,
       "pair": "PEARLUSD",
       "quantity": 613.239503601019,
       "signal_time": 1795840200,
@@ -559,25 +578,12 @@
       "target": 1.597160011104284
     },
     {
-      "altname": "CRVUSD",
-      "direction": "SHORT",
-      "entry": 0.17295348000000002,
-      "entry_fee": 2.6,
-      "entry_time": 1795842000,
-      "last_checked_time": 1795842900,
-      "pair": "CRVUSD",
-      "quantity": 5781.901584171651,
-      "signal_time": 1795841100,
-      "stop": 0.17395454027076124,
-      "target": 0.1709513594584776
-    },
-    {
       "altname": "UNIUSD",
       "direction": "SHORT",
       "entry": 4.67835965,
       "entry_fee": 2.6,
       "entry_time": 1795842900,
-      "last_checked_time": 1795842900,
+      "last_checked_time": 1795843800,
       "pair": "UNIUSD",
       "quantity": 213.75013355375532,
       "signal_time": 1795842000,
@@ -585,7 +591,22 @@
       "target": 4.609344015465822
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "AAVEUSD",
+      "change_pct": -2.836805192086267,
+      "created_at": 1795844758,
+      "direction": "SHORT",
+      "pair": "AAVEUSD",
+      "quote_volume": 1063464.9215322677,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 25.94051221880879,
+      "signal_close": 92.82,
+      "signal_time": 1795843800,
+      "stop": 93.32529344565876,
+      "target_reference": 91.80941310868246
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1149,13 +1170,17 @@
       "direction": "SHORT",
       "entry": 0.17295348000000002,
       "entry_time": 1795842000,
+      "exit": 0.1710368351382068,
+      "exit_reason": "TARGET",
+      "exit_time": 1795843800,
+      "net_pnl_est": 5.910664777799657,
       "pair": "CRVUSD",
       "quote_volume": 1016036.0145667684,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 26.084970338086293,
       "signal_close": 0.17314,
       "signal_time": 1795841100,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.17395454027076124,
       "target_reference": 0.17151091945847752
     },
@@ -1175,6 +1200,21 @@
       "status": "OPEN",
       "stop": 4.712867467267089,
       "target_reference": 4.616065065465822
+    },
+    {
+      "altname": "AAVEUSD",
+      "change_pct": -2.836805192086267,
+      "created_at": 1795844758,
+      "direction": "SHORT",
+      "pair": "AAVEUSD",
+      "quote_volume": 1063464.9215322677,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 25.94051221880879,
+      "signal_close": 92.82,
+      "signal_time": 1795843800,
+      "status": "PENDING",
+      "stop": 93.32529344565876,
+      "target_reference": 91.80941310868246
     }
   ]
 }
