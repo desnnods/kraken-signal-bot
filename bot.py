@@ -630,7 +630,12 @@ def main():
         )
         + "\n" + shadow_note
     )
-    send_telegram(heartbeat)
+    try:
+        send_telegram(heartbeat)
+    except Exception as exc:
+        # A heartbeat delivery problem must not mark a completed market scan as failed.
+        # Paper state has already been persisted above; the workflow log retains the error.
+        print(f"WARNING: scan completed and state saved, but Telegram heartbeat failed: {type(exc).__name__}: {str(exc)[:160]}")
 
 
 if __name__ == "__main__":
