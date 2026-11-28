@@ -719,9 +719,28 @@
       "signal_time": 1795849200,
       "stop": 552.719308446808,
       "target": 545.1156931063842
+    },
+    {
+      "altname": "CRVUSD",
+      "direction": "SHORT",
+      "entry": 0.169915,
+      "entry_fee": 2.6,
+      "entry_time": 1795870800,
+      "exit": 0.1709297485564454,
+      "exit_reason": "STOP",
+      "exit_time": 1795885200,
+      "fees_est": 5.215527447528223,
+      "gross_pnl_est": -5.9720952031627546,
+      "last_checked_time": 1795884300,
+      "net_pnl_est": -11.187622650690978,
+      "pair": "CRVUSD",
+      "quantity": 5885.295588970956,
+      "signal_time": 1795869900,
+      "stop": 0.17084432639324879,
+      "target": 0.16805634721350246
     }
   ],
-  "last_scan_utc": "2026-11-28T17:01:10Z",
+  "last_scan_utc": "2026-11-28T17:15:52Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -733,7 +752,7 @@
     "EURCUSD": 1795806290,
     "INJUSD": 1795731915,
     "LINKUSD": 1795806290,
-    "NEARUSD": 1795826410,
+    "NEARUSD": 1795886151,
     "NIGHTUSD": 1795856484,
     "PEARLUSD": 1795841157,
     "QNTUSD": 1795867284,
@@ -758,7 +777,7 @@
       "entry": 0.7676160000000001,
       "entry_fee": 2.6,
       "entry_time": 1795858200,
-      "last_checked_time": 1795884300,
+      "last_checked_time": 1795885200,
       "pair": "TRUMPUSD",
       "quantity": 1302.734700683675,
       "signal_time": 1795857300,
@@ -771,7 +790,7 @@
       "entry": 141.599165,
       "entry_fee": 2.6,
       "entry_time": 1795867200,
-      "last_checked_time": 1795884300,
+      "last_checked_time": 1795885200,
       "pair": "QNTUSD",
       "quantity": 7.0621885376230855,
       "signal_time": 1795866300,
@@ -779,25 +798,12 @@
       "target": 140.3797708971271
     },
     {
-      "altname": "CRVUSD",
-      "direction": "SHORT",
-      "entry": 0.169915,
-      "entry_fee": 2.6,
-      "entry_time": 1795870800,
-      "last_checked_time": 1795884300,
-      "pair": "CRVUSD",
-      "quantity": 5885.295588970956,
-      "signal_time": 1795869900,
-      "stop": 0.17084432639324879,
-      "target": 0.16805634721350246
-    },
-    {
       "altname": "WLFIUSD",
       "direction": "SHORT",
       "entry": 0.0189905,
       "entry_fee": 0.9280025320765547,
       "entry_time": 1795876200,
-      "last_checked_time": 1795884300,
+      "last_checked_time": 1795885200,
       "pair": "WLFIUSD",
       "quantity": 18794.873794722356,
       "signal_time": 1795875300,
@@ -810,7 +816,7 @@
       "entry": 44.052015,
       "entry_fee": 2.6,
       "entry_time": 1795881600,
-      "last_checked_time": 1795884300,
+      "last_checked_time": 1795885200,
       "pair": "XLTCZUSD",
       "quantity": 22.700437199070237,
       "signal_time": 1795880700,
@@ -818,7 +824,23 @@
       "target": 44.52388186191581
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "NEARUSD",
+      "base": "NEAR",
+      "change_pct": -2.567755615930023,
+      "created_at": 1795886151,
+      "direction": "SHORT",
+      "pair": "NEARUSD",
+      "quote_volume": 3718027.4545913693,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 35.19236625401223,
+      "signal_close": 2.9445,
+      "signal_time": 1795885200,
+      "stop": 2.9622285292999426,
+      "target_reference": 2.909042941400115
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1599,13 +1621,17 @@
       "direction": "SHORT",
       "entry": 0.169915,
       "entry_time": 1795870800,
+      "exit": 0.1709297485564454,
+      "exit_reason": "STOP",
+      "exit_time": 1795885200,
+      "net_pnl_est": -11.187622650690978,
       "pair": "CRVUSD",
       "quote_volume": 767115.1950386406,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 33.729265757869996,
       "signal_close": 0.17015,
       "signal_time": 1795869900,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.17084432639324879,
       "target_reference": 0.1687613472135024
     },
@@ -1666,6 +1692,22 @@
       "status": "OPEN",
       "stop": 43.81608156904209,
       "target_reference": 44.45783686191583
+    },
+    {
+      "altname": "NEARUSD",
+      "base": "NEAR",
+      "change_pct": -2.567755615930023,
+      "created_at": 1795886151,
+      "direction": "SHORT",
+      "pair": "NEARUSD",
+      "quote_volume": 3718027.4545913693,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 35.19236625401223,
+      "signal_close": 2.9445,
+      "signal_time": 1795885200,
+      "status": "PENDING",
+      "stop": 2.9622285292999426,
+      "target_reference": 2.909042941400115
     }
   ]
 }
