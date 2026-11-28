@@ -37,8 +37,8 @@ jobs:
 
       - name: Test shadow challenge strategies
         run: |
-          python -m py_compile bot.py challenge_paper.py
-          python -m unittest -v test_challenge_paper.py
+          python -m py_compile bot.py challenge_paper.py signal_quality.py
+          python -m unittest -v test_challenge_paper.py test_signal_quality.py
 
       - name: Run paper scanner
         if: github.ref == 'refs/heads/main'
