@@ -548,13 +548,33 @@
       "signal_time": 1795840200,
       "stop": 1.647446369447858,
       "target": 1.597160011104284
+    },
+    {
+      "altname": "AKEUSD",
+      "direction": "SHORT",
+      "entry": 0.001021339075,
+      "entry_fee": 1.302887127474949,
+      "entry_time": 1795848300,
+      "exit": 0.0010728290135733854,
+      "exit_reason": "STOP",
+      "exit_time": 1795849200,
+      "fees_est": 2.671458198513635,
+      "gross_pnl_est": -25.2630552168221,
+      "last_checked_time": 1795848300,
+      "net_pnl_est": -27.934513415335736,
+      "pair": "AKEUSD",
+      "quantity": 490640.61672585196,
+      "signal_time": 1795847400,
+      "stop": 0.0010722928671398155,
+      "target": 0.0009194314907203687
     }
   ],
-  "last_scan_utc": "2026-11-28T07:01:21Z",
+  "last_scan_utc": "2026-11-28T07:15:57Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
     "BCHUSD": 1795829475,
+    "BNBUSD": 1795850156,
     "CRVUSD": 1795842075,
     "DRVUSD": 1795770645,
     "EURCUSD": 1795806290,
@@ -583,7 +603,7 @@
       "entry": 0.049754865,
       "entry_fee": 2.6,
       "entry_time": 1795806000,
-      "last_checked_time": 1795848300,
+      "last_checked_time": 1795849200,
       "pair": "NIGHTUSD",
       "quantity": 20098.53709782953,
       "signal_time": 1795805100,
@@ -596,7 +616,7 @@
       "entry": 26.1740805,
       "entry_fee": 2.6,
       "entry_time": 1795833900,
-      "last_checked_time": 1795848300,
+      "last_checked_time": 1795849200,
       "pair": "VVVUSD",
       "quantity": 38.20573563224122,
       "signal_time": 1795833000,
@@ -609,7 +629,7 @@
       "entry": 4.67835965,
       "entry_fee": 2.6,
       "entry_time": 1795842900,
-      "last_checked_time": 1795848300,
+      "last_checked_time": 1795849200,
       "pair": "UNIUSD",
       "quantity": 213.75013355375532,
       "signal_time": 1795842000,
@@ -617,25 +637,12 @@
       "target": 4.609344015465822
     },
     {
-      "altname": "AKEUSD",
-      "direction": "SHORT",
-      "entry": 0.001021339075,
-      "entry_fee": 1.302887127474949,
-      "entry_time": 1795848300,
-      "last_checked_time": 1795848300,
-      "pair": "AKEUSD",
-      "quantity": 490640.61672585196,
-      "signal_time": 1795847400,
-      "stop": 0.0010722928671398155,
-      "target": 0.0009194314907203687
-    },
-    {
       "altname": "XLMUSD",
       "direction": "SHORT",
       "entry": 0.124279829,
       "entry_fee": 2.6,
       "entry_time": 1795848300,
-      "last_checked_time": 1795848300,
+      "last_checked_time": 1795849200,
       "pair": "XXLMZUSD",
       "quantity": 8046.358029668677,
       "signal_time": 1795847400,
@@ -643,7 +650,22 @@
       "target": 0.12304746398513226
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "BNBUSD",
+      "change_pct": -0.6151570364223646,
+      "created_at": 1795850156,
+      "direction": "SHORT",
+      "pair": "BNBUSD",
+      "quote_volume": 1058425.7520744,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 35.30750689993822,
+      "signal_close": 550.82,
+      "signal_time": 1795849200,
+      "stop": 552.719308446808,
+      "target_reference": 547.0213831063842
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -1270,13 +1292,17 @@
       "direction": "SHORT",
       "entry": 0.001021339075,
       "entry_time": 1795848300,
+      "exit": 0.0010728290135733854,
+      "exit_reason": "STOP",
+      "exit_time": 1795849200,
+      "net_pnl_est": -27.934513415335736,
       "pair": "AKEUSD",
       "quote_volume": 836386.0528638454,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 43.626695126461364,
       "signal_close": 0.00101084,
       "signal_time": 1795847400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.0010722928671398155,
       "target_reference": 0.0008879342657203692
     },
@@ -1296,6 +1322,21 @@
       "status": "OPEN",
       "stop": 0.12489601150743386,
       "target_reference": 0.1232279769851323
+    },
+    {
+      "altname": "BNBUSD",
+      "change_pct": -0.6151570364223646,
+      "created_at": 1795850156,
+      "direction": "SHORT",
+      "pair": "BNBUSD",
+      "quote_volume": 1058425.7520744,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 35.30750689993822,
+      "signal_close": 550.82,
+      "signal_time": 1795849200,
+      "status": "PENDING",
+      "stop": 552.719308446808,
+      "target_reference": 547.0213831063842
     }
   ]
 }
