@@ -46,10 +46,10 @@ class MarketIntelligenceTests(unittest.TestCase):
 
     def test_fomc_calendar_parser_extracts_upcoming_meeting(self):
         sample = "2026 FOMC Meetings January 27-28 Statement February 17-18 March 17-18 April 28-29 June 16-17 July 28-29 September 15-16 October 27-28 December 8-9 2025 FOMC Meetings"
-        rows = mi.parse_fomc_meeting_text(sample, 2026, today=__import__("datetime").date(2026, 11, 28))
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["date"], "2026-12-08")
-        self.assertEqual(rows[0]["end_date"], "2026-12-09")
+        rows = mi.parse_fomc_meeting_text(sample, 2026, today=__import__("datetime").date(2026, 1, 1))
+        self.assertEqual(len(rows), 9)
+        self.assertEqual(rows[-1]["date"], "2026-12-08")
+        self.assertEqual(rows[-1]["end_date"], "2026-12-09")
 
     def test_sponsored_content_is_flagged(self):
         article = {"title": "Commissioned: project announces partnership", "summary": "", "source": "test", "url": "https://example.com", "published": ""}
