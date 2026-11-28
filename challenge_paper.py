@@ -247,6 +247,24 @@ def momentum_equity(account, prices):
     return account["balance"] + unreal
 
 
+def close_momentum_positions(account, prices, reason, exit_time=None):
+    """Close every open paper trade at a cost-adjusted current market mark."""
+    exit_time = int(time.time()) if exit_time is None else int(exit_time)
+    for trade in list(account.get("open", [])):
+        price = prices.get(trade["pair"], trade["entry"])
+        sign = 1 if trade["direction"] == "LONG" else -1
+        exit_price = price * (1-SPREAD-SLIPPAGE) if sign == 1 else price * (1+SPREAD+SLIPPAGE)
+        pnl = (exit_price-trade["entry"])*trade["qty"]*sign
+        account["balance"] += pnl
+        account.setdefault("closed", []).append({
+            **trade, "exit": exit_price, "exit_time": exit_time,
+            "exit_reason": reason, "net_pnl": pnl
+        })
+    account["open"] = []
+    account["pending"] = []
+    account["closed"] = account.get("closed", [])[-1000:]
+
+
 def update_momentum(account, universe, hourly, fourhour):
     if account["status"] != "RUNNING":
         return 0
@@ -289,16 +307,13 @@ def update_momentum(account, universe, hourly, fourhour):
             new+=1
             if len(account["open"])+len(account["pending"])>=MAX_POSITIONS: break
     equity=momentum_equity(account,{x["pair"]:x["price"] for x in universe})
+    prices={x["pair"]:x["price"] for x in universe}
     if equity <= FLOOR:
         account["status"]="FAILED"
-        account["balance"]=equity
-        account["open"]=[]
-        account["pending"]=[]
+        close_momentum_positions(account, prices, "CHALLENGE_FAILURE")
     elif equity >= TARGET:
         account["status"]="PASSED"
-        account["balance"]=equity
-        account["open"]=[]
-        account["pending"]=[]
+        close_momentum_positions(account, prices, "CHALLENGE_TARGET")
     return new
 
 
@@ -334,6 +349,32 @@ def daily_features(bars):
     mom=closes[-1]/closes[-31]-1
     return {"signal":donchian_signal(closes),"sigma":sigma,"median_volume":medvol,
             "momentum":mom,"day":bars[-1]["time"]}
+
+
+def daily_liquidation_equity(account, prices):
+    """Equity after estimated costs to liquidate every held daily position."""
+    return account["cash"] + sum(
+        pos["qty"] * prices.get(pair, pos["last_price"]) * (1-SPREAD-SLIPPAGE)
+        for pair, pos in account.get("positions", {}).items()
+    )
+
+
+def liquidate_daily_positions(account, prices, reason, timestamp=None):
+    """Sell all daily holdings and persist the cost-adjusted terminal fills."""
+    timestamp = int(time.time()) if timestamp is None else int(timestamp)
+    for pair, pos in list(account.get("positions", {}).items()):
+        price = prices.get(pair, pos["last_price"])
+        notional = pos["qty"] * price
+        cost = notional * (SPREAD+SLIPPAGE)
+        account["cash"] += notional - cost
+        account.setdefault("transactions", []).append({
+            "time": timestamp, "pair": pair, "side": "SELL",
+            "quantity": pos["qty"], "price": price, "notional": notional,
+            "estimated_cost": cost, "reason": reason
+        })
+    account["transactions"] = account.get("transactions", [])[-5000:]
+    account["positions"] = {}
+    account["equity"] = account["cash"]
 
 
 def update_daily_rs(account, universe, daily):
@@ -411,14 +452,6 @@ def update_daily_rs(account, universe, daily):
     account["equity"]=account["cash"]+sum(p["qty"]*prices.get(k,p["last_price"])
                                              for k,p in account["positions"].items())
     account["peak"]=max(account["peak"],account["equity"])
-    if account["equity"]<=FLOOR:
-        account["status"]="FAILED"
-        account["cash"]=account["equity"]
-        account["positions"]={}
-    elif account["equity"]>=TARGET:
-        account["status"]="PASSED"
-        account["cash"]=account["equity"]
-        account["positions"]={}
     return True
 
 
@@ -445,6 +478,17 @@ def run_shadow():
     meq=momentum_equity(m,{x["pair"]:x["price"] for x in universe})
     deq=d["cash"]+sum(p["qty"]*next((x["price"] for x in universe if x["pair"]==k),p["last_price"])
                        for k,p in d["positions"].items())
+    prices={x["pair"]:x["price"] for x in universe}
+    if d["status"]=="RUNNING":
+        net_liquidation_equity=daily_liquidation_equity(d,prices)
+        if net_liquidation_equity<=FLOOR:
+            d["status"]="FAILED"
+            liquidate_daily_positions(d,prices,"CHALLENGE_FAILURE")
+            deq=d["cash"]
+        elif net_liquidation_equity>=TARGET:
+            d["status"]="PASSED"
+            liquidate_daily_positions(d,prices,"CHALLENGE_TARGET")
+            deq=d["cash"]
     d["equity"]=deq
     d["peak"]=max(d.get("peak",START),deq)
     drawdown=(d["peak"]-deq)/d["peak"]*100 if d["peak"]>0 else 0.0
@@ -455,11 +499,6 @@ def run_shadow():
     if not history or history[-1].get("time") != snapshot["time"]:
         history.append(snapshot)
         d["equity_history"]=history[-5000:]
-    if d["status"]=="RUNNING":
-        if deq<=FLOOR:
-            d["status"]="FAILED"; d["cash"]=deq; d["positions"]={}
-        elif deq>=TARGET:
-            d["status"]="PASSED"; d["cash"]=deq; d["positions"]={}
     save_state(state)
     return {
         "markets":len(universe),"new_momentum":new_momentum,"daily_rebalanced":changed_daily,
