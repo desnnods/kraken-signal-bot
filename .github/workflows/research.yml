@@ -1,0 +1,95 @@
+name: Historical Kraken strategy research
+
+on:
+  push:
+    paths:
+      - '.github/workflows/research.yml'
+      - 'research_backtest.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  historical-backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout research code
+        uses: actions/checkout@v4
+
+      - name: Show available disk
+        run: df -h
+
+      - name: Download and assemble official Kraken OHLCVT archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/Kraken_OHLCVT_Full.zip"
+          : > "$archive"
+          for part in 00 01 02 03 04; do
+            file="$RUNNER_TEMP/part\${part}"
+            curl --fail --location --retry 3 --silent --show-error \
+              "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part\${part}" \
+              --output "$file"
+            cat "$file" >> "$archive"
+            rm "$file"
+            echo "Assembled archive part \${part}"
+            df -h
+          done
+          test -s "$archive"
+          unzip -tq "$archive"
+
+      - name: Extract selected liquid USD markets at 15-minute interval
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+
+          archive = Path(os.environ["RUNNER_TEMP"]) / "Kraken_OHLCVT_Full.zip"
+          wanted = {
+              "BTC": ("XXBTZUSD_15.csv", "XBTUSD_15.csv"),
+              "ETH": ("XETHZUSD_15.csv", "ETHUSD_15.csv"),
+              "SOL": ("SOLUSD_15.csv",),
+              "XMR": ("XXMRZUSD_15.csv", "XMRUSD_15.csv"),
+              "ADA": ("ADAUSD_15.csv", "XADA ZUSD_15.csv".replace(" ", "")),
+              "LINK": ("LINKUSD_15.csv",),
+              "LTC": ("XLTCZUSD_15.csv", "LTCUSD_15.csv"),
+              "XRP": ("XXRPZUSD_15.csv", "XRPUSD_15.csv"),
+          }
+          with zipfile.ZipFile(archive) as zf:
+              names = zf.namelist()
+              for label, candidates in wanted.items():
+                  match = next((n for n in names
+                                if Path(n).name in candidates), None)
+                  if not match:
+                      print(f"SKIP {label}: no matching 15m CSV in archive")
+                      continue
+                  target = Path("data") / f"{label}_15.csv"
+                  with zf.open(match) as src, target.open("wb") as dst:
+                      while True:
+                          block = src.read(1024 * 1024)
+                          if not block:
+                              break
+                          dst.write(block)
+                  print(f"Extracted {label}: {match} ({target.stat().st_size} bytes)")
+          if not list(Path("data").glob("*.csv")):
+              raise SystemExit("No selected Kraken 15m CSVs found; archive naming may have changed.")
+          PY
+          rm -f "$RUNNER_TEMP/Kraken_OHLCVT_Full.zip"
+          df -h
+
+      - name: Run three strategy backtests with held-out data
+        run: |
+          python research_backtest.py --data-dir ./data --out ./research_results
+
+      - name: Upload report and trades
+        uses: actions/upload-artifact@v4
+        with:
+          name: kraken-historical-strategy-results
+          path: research_results/
+          if-no-files-found: error
+          retention-days: 30
