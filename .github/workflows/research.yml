@@ -22,6 +22,9 @@ jobs:
       - name: Run research-engine unit tests
         run: python -m unittest -v test_research_backtest.py
 
+      - name: Run research-engine unit tests
+        run: python -m unittest -v test_research_backtest.py
+
       - name: Show available disk
         run: df -h
 
