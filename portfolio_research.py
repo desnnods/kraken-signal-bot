@@ -123,6 +123,30 @@ def portfolio_sim(candidates, label="portfolio"):
     return accepted, stats
 
 
+def subset_metrics(trades, starting_equity):
+    ordered = sorted(trades, key=lambda t: (t.exit_time, t.pair, t.strategy))
+    pnls = [t.net_pnl for t in ordered]
+    wins = [p for p in pnls if p > 0]
+    losses = [p for p in pnls if p < 0]
+    equity = peak = starting_equity
+    drawdown = 0.0
+    for pnl in pnls:
+        equity += pnl
+        peak = max(peak, equity)
+        if peak > 0:
+            drawdown = max(drawdown, (peak - equity) / peak * 100)
+    return {
+        "trades": len(ordered), "wins": len(wins),
+        "losses": len(ordered) - len(wins),
+        "win_rate_pct": round(100 * len(wins) / len(ordered), 2) if ordered else 0.0,
+        "net_pnl_usd": round(sum(pnls), 2),
+        "profit_factor": round(sum(wins) / -sum(losses), 3) if losses else None,
+        "expectancy_usd": round(statistics.mean(pnls), 3) if pnls else 0.0,
+        "max_realized_drawdown_pct": round(drawdown, 3),
+        "ending_equity": round(equity, 2),
+    }
+
+
 def evaluate(by_strategy):
     results, outputs = {}, {}
     for size in range(1, len(STRATEGIES) + 1):
@@ -137,8 +161,13 @@ def evaluate(by_strategy):
             accepted, all_stats = portfolio_sim(list(chosen.values()), key)
             is_trades = [t for t in accepted if t.split == "IS"]
             oos_trades = [t for t in accepted if t.split == "OOS"]
-            _, is_stats = portfolio_sim(is_trades, key + "-IS")
-            _, oos_stats = portfolio_sim(oos_trades, key + "-OOS")
+            is_stats = subset_metrics(is_trades, START_EQUITY)
+            oos_start_time = min((t.entry_time for t in oos_trades), default=None)
+            oos_start_equity = START_EQUITY + sum(
+                t.net_pnl for t in is_trades
+                if oos_start_time is not None and t.exit_time <= oos_start_time
+            )
+            oos_stats = subset_metrics(oos_trades, oos_start_equity)
             results[key] = {"families": list(combo), "all": all_stats,
                             "in_sample": is_stats, "out_of_sample": oos_stats}
             outputs[key] = accepted
