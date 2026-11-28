@@ -205,11 +205,19 @@ def stddev(values: list[float]) -> float:
 
 
 def align_last(bars: list[Candle], values: list[float | None], timestamp: int):
-    """Return latest fully completed higher-timeframe indicator at timestamp."""
-    for i in range(len(bars) - 1, -1, -1):
-        if bars[i].time + 4 * 3600 <= timestamp and values[i] is not None:
-            return values[i], i
-    return None, None
+    """Binary-search the latest fully completed 4h indicator; no look-ahead."""
+    target = timestamp - 4 * 3600
+    lo, hi = 0, len(bars)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if bars[mid].time <= target:
+            lo = mid + 1
+        else:
+            hi = mid
+    idx = lo - 1
+    while idx >= 0 and values[idx] is None:
+        idx -= 1
+    return (values[idx], idx) if idx >= 0 else (None, None)
 
 
 def signal_for(strategy: str, i: int, h1: list[Candle], h4: list[Candle],
