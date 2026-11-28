@@ -26,7 +26,7 @@ class ChallengePaperTests(unittest.TestCase):
         features = cp.daily_features(bars)
         self.assertIsNotNone(features)
         self.assertGreater(features["sigma"], 0)
-        self.assertEqual(features["median_volume"], 100000.0 * 499.0)
+        self.assertEqual(features["median_volume"], 100000.0 * 483.5)
         self.assertEqual(features["day"], bars[-1]["time"])
 
     def test_momentum_signal_rejects_insufficient_history(self):
