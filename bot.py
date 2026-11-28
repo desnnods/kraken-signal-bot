@@ -279,6 +279,7 @@ def find_setup(candidate, h1, h4):
 
     return {
         "pair": candidate["pair"], "altname": candidate["altname"],
+        "base": candidate.get("base", ""),
         "direction": direction, "signal_time": latest["time"],
         "signal_close": reference, "stop": stop, "target_reference": target,
         "rsi": current_rsi, "change_pct": candidate["change_pct"],
@@ -300,6 +301,43 @@ def send_telegram(message):
     if not result.get("ok"):
         raise RuntimeError("Telegram did not confirm message delivery.")
     return True
+
+
+def daily_context_note(base):
+    """Attach fresh, source-linked news context without altering signal decisions."""
+    path = Path("market_context.json")
+    if not path.exists():
+        return "Daily context: not yet available; news is not used to approve or reject this setup."
+    try:
+        context = json.loads(path.read_text())
+        generated = context.get("generated_utc", "")
+        from datetime import datetime, timezone
+        stamp = datetime.fromisoformat(generated.replace("Z", "+00:00"))
+        age_hours = (datetime.now(timezone.utc) - stamp).total_seconds() / 3600.0
+        if age_hours > 36 or age_hours < -1:
+            return f"Daily context: stale ({age_hours:.1f}h); no news adjustment applied."
+        market = context.get("market", {})
+        fear = context.get("fear_greed", {})
+        btc = next((v for k, v in market.items() if "XBT" in k.upper() or "BTC" in k.upper()), None)
+        parts = []
+        if btc and btc.get("change_24h_pct") is not None:
+            parts.append(f"BTC 24h {btc['change_24h_pct']:+.2f}%")
+        if fear.get("value") is not None:
+            parts.append(f"Fear & Greed {fear['value']}/100 ({fear.get('classification', 'unknown')})")
+        normalized_base = "BTC" if base.upper() in ("XBT", "XXBT") else base.upper()
+        matching = [a for a in context.get("articles", [])
+                    if normalized_base and normalized_base in [x.upper() for x in a.get("assets", [])]]
+        matching.sort(key=lambda a: (not a.get("risk_flag", False),
+                                     a.get("age_hours") if a.get("age_hours") is not None else 9999))
+        if matching:
+            for article in matching[:2]:
+                risk = " [RISK REVIEW]" if article.get("risk_flag") else ""
+                parts.append(f"{article.get('source', 'News')}: {article.get('title', '')}{risk} ({article.get('url', '')})")
+        else:
+            parts.append("No fresh coin-specific headline matched in the news feeds")
+        return "DAILY CONTEXT (not a trading signal): " + "; ".join(parts)
+    except Exception as exc:
+        return f"Daily context unavailable ({type(exc).__name__}); no news adjustment applied."
 
 
 def update_signal_log(state, signal, updates):
@@ -520,6 +558,7 @@ def main():
             f"24h quote volume: ${setup['quote_volume']:,.0f}\n"
             f"RSI: {setup['rsi']:.1f}\n"
             f"Reason: {setup['reason']}\n"
+            f"{daily_context_note(setup.get('base', ''))}\n"
             "Paper entry is recorded at the next closed 15m candle OPEN."
         )
         send_telegram(message)
