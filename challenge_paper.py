@@ -279,10 +279,12 @@ def update_momentum(account, universe, hourly, fourhour):
     equity=momentum_equity(account,{x["pair"]:x["price"] for x in universe})
     if equity <= FLOOR:
         account["status"]="FAILED"
+        account["balance"]=equity
         account["open"]=[]
         account["pending"]=[]
     elif equity >= TARGET:
         account["status"]="PASSED"
+        account["balance"]=equity
         account["open"]=[]
         account["pending"]=[]
     return new
@@ -374,9 +376,11 @@ def update_daily_rs(account, universe, daily):
     account["peak"]=max(account["peak"],account["equity"])
     if account["equity"]<=FLOOR:
         account["status"]="FAILED"
+        account["cash"]=account["equity"]
         account["positions"]={}
     elif account["equity"]>=TARGET:
         account["status"]="PASSED"
+        account["cash"]=account["equity"]
         account["positions"]={}
     return True
 
@@ -405,9 +409,9 @@ def run_shadow():
     d["peak"]=max(d.get("peak",START),deq)
     if d["status"]=="RUNNING":
         if deq<=FLOOR:
-            d["status"]="FAILED"; d["positions"]={}
+            d["status"]="FAILED"; d["cash"]=deq; d["positions"]={}
         elif deq>=TARGET:
-            d["status"]="PASSED"; d["positions"]={}
+            d["status"]="PASSED"; d["cash"]=deq; d["positions"]={}
     save_state(state)
     return {
         "markets":len(universe),"new_momentum":new_momentum,"daily_rebalanced":changed_daily,
