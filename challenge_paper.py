@@ -1,0 +1,411 @@
+#!/usr/bin/env python3
+"""Two isolated Kraken Funded-style shadow accounts. Public data only; never places orders."""
+from __future__ import annotations
+import json, math, statistics, time, urllib.parse, urllib.request
+from pathlib import Path
+
+API = "https://api.kraken.com/0/public/"
+STATE_PATH = Path("challenge_paper_state.json")
+START = 10_000.0
+TARGET = 11_200.0
+FLOOR = 9_700.0
+SPREAD = 0.0004
+SLIPPAGE = 0.0002
+MAX_MARKETS = 12
+MAX_POSITIONS = 3
+MAX_NOTIONAL = 1_000.0
+MOMENTUM_RISK_FRACTION = 0.0005
+DONCHIAN_VOL_TARGET = 0.015
+DONCHIAN_VOLUME_FLOOR = 2_000_000.0
+DONCHIAN_LOOKBACKS = (5, 10, 20, 30, 60, 90, 150, 250, 360)
+
+
+def api(endpoint, params=None):
+    url = API + endpoint
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "KrakenChallengeShadow/1.0"})
+    with urllib.request.urlopen(req, timeout=25) as response:
+        payload = json.loads(response.read().decode())
+    if payload.get("error"):
+        raise RuntimeError("; ".join(payload["error"]))
+    return payload["result"]
+
+
+def candles(pair, interval, count=720):
+    result = api("OHLC", {"pair": pair, "interval": interval})
+    key = next((k for k in result if k != "last"), None)
+    if not key:
+        return []
+    out = []
+    for r in result[key][:-1][-count:]:
+        out.append({"time": int(r[0]), "open": float(r[1]), "high": float(r[2]),
+                    "low": float(r[3]), "close": float(r[4]), "volume": float(r[6])})
+    return out
+
+
+def ema(values, period):
+    if len(values) < period:
+        return [None] * len(values)
+    out = [None] * (period - 1)
+    v = sum(values[:period]) / period
+    out.append(v)
+    alpha = 2.0 / (period + 1)
+    for x in values[period:]:
+        v = alpha * x + (1 - alpha) * v
+        out.append(v)
+    return out
+
+
+def atr(bars, period=14):
+    if len(bars) <= period:
+        return None
+    tr = []
+    for i in range(1, len(bars)):
+        b, p = bars[i], bars[i-1]
+        tr.append(max(b["high"]-b["low"], abs(b["high"]-p["close"]), abs(b["low"]-p["close"])))
+    v = sum(tr[:period]) / period
+    for x in tr[period:]:
+        v = (v * (period-1) + x) / period
+    return v
+
+
+def adx(bars, period=14):
+    if len(bars) < period * 2 + 1:
+        return None
+    trs, plus, minus = [], [], []
+    for i in range(1, len(bars)):
+        b, p = bars[i], bars[i-1]
+        up, down = b["high"]-p["high"], p["low"]-b["low"]
+        plus.append(up if up > down and up > 0 else 0.0)
+        minus.append(down if down > up and down > 0 else 0.0)
+        trs.append(max(b["high"]-b["low"], abs(b["high"]-p["close"]), abs(b["low"]-p["close"])))
+    def smooth(xs):
+        val = sum(xs[:period])
+        out = [None] * (period-1) + [val]
+        for x in xs[period:]:
+            val = val - val/period + x
+            out.append(val)
+        return out
+    tr_s, p_s, m_s = smooth(trs), smooth(plus), smooth(minus)
+    dx = []
+    for t, p, m in zip(tr_s, p_s, m_s):
+        if t is None or t == 0:
+            dx.append(None)
+        else:
+            pdi, mdi = 100*p/t, 100*m/t
+            dx.append(100*abs(pdi-mdi)/(pdi+mdi) if pdi+mdi else 0.0)
+    valid = [x for x in dx if x is not None]
+    if len(valid) < period:
+        return None
+    value = sum(valid[:period])/period
+    for x in valid[period:]:
+        value = (value*(period-1)+x)/period
+    return value
+
+
+def fresh_state():
+    return {
+        "version": 1,
+        "momentum": {"balance": START, "status": "RUNNING", "pending": [],
+                     "open": [], "closed": [], "last_signal": {}},
+        "daily_rs": {"cash": START, "positions": {}, "status": "RUNNING",
+                     "last_signal_day": None, "equity": START, "peak": START},
+        "updated_utc": None
+    }
+
+
+def load_state():
+    if not STATE_PATH.exists():
+        return fresh_state()
+    state = json.loads(STATE_PATH.read_text())
+    default = fresh_state()
+    for k, v in default.items():
+        state.setdefault(k, v)
+    for strategy in ("momentum", "daily_rs"):
+        for k, v in default[strategy].items():
+            state[strategy].setdefault(k, v)
+    return state
+
+
+def save_state(state):
+    state["updated_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    tmp = STATE_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=2, sort_keys=True))
+    tmp.replace(STATE_PATH)
+
+
+def get_universe():
+    pairs, tickers = api("AssetPairs"), api("Ticker")
+    rows = []
+    excluded = {"USDT","USDC","DAI","EUR","GBP","USD","XBT","BTC","EURC","PYUSD"}
+    for key, info in pairs.items():
+        if info.get("status") != "online":
+            continue
+        ws = info.get("wsname", "")
+        if "/" in ws:
+            base, quote = ws.split("/", 1)
+        else:
+            base, quote = info.get("base",""), info.get("quote","")
+            base = base[1:] if len(base)>3 and base[0] in "XZ" else base
+            quote = quote[1:] if len(quote)>3 and quote[0] in "XZ" else quote
+        if quote not in ("USD","ZUSD") or base.upper() in excluded:
+            continue
+        t = tickers.get(key) or tickers.get(info.get("altname",""))
+        if not t:
+            continue
+        try:
+            last, vol = float(t["c"][0]), float(t["v"][1])
+            qv = last*vol
+            if last > 0 and qv >= 1_000_000:
+                rows.append({"pair":key,"altname":info.get("altname",key),"base":base,
+                             "price":last,"quote_volume":qv})
+        except (ValueError, TypeError, KeyError, IndexError):
+            continue
+    return sorted(rows, key=lambda x:x["quote_volume"], reverse=True)[:MAX_MARKETS]
+
+
+def momentum_signal(h1, h4):
+    if len(h1) < 70 or len(h4) < 205:
+        return None
+    c1 = [x["close"] for x in h1]
+    c4 = [x["close"] for x in h4]
+    e50, e200 = ema(c4,50), ema(c4,200)
+    if e50[-1] is None or e200[-1] is None:
+        return None
+    a, d = atr(h1), adx(h1)
+    if not a or d is None or d < 25:
+        return None
+    latest = h1[-1]
+    previous = h1[-56:-1]
+    hi = max(x["high"] for x in previous)
+    lo = min(x["low"] for x in previous)
+    avgvol = statistics.mean(x["volume"] for x in h1[-21:-1])
+    if avgvol <= 0 or latest["volume"] < 1.2*avgvol:
+        return None
+    up = h4[-1]["close"] > e200[-1] and e50[-1] > e200[-1]
+    down = h4[-1]["close"] < e200[-1] and e50[-1] < e200[-1]
+    direction = "LONG" if up and latest["close"] > hi else (
+        "SHORT" if down and latest["close"] < lo else None)
+    if not direction:
+        return None
+    stop_dist = 2*a
+    if stop_dist >= latest["close"]*0.12:
+        return None
+    return {"direction":direction, "signal_time":latest["time"],
+            "stop_distance":stop_dist, "target_distance":5*a,
+            "signal_close":latest["close"], "adx":d}
+
+
+def manage_momentum(account, data, prices):
+    still = []
+    for trade in account["open"]:
+        bars = [b for b in data.get(trade["pair"],[]) if b["time"] > trade["last_checked_time"]]
+        closed = None
+        for b in bars:
+            if trade["direction"] == "LONG":
+                stop_hit, target_hit = b["low"] <= trade["stop"], b["high"] >= trade["target"]
+            else:
+                stop_hit, target_hit = b["high"] >= trade["stop"], b["low"] <= trade["target"]
+            if stop_hit:
+                closed = ("STOP", trade["stop"], b["time"]); break
+            if target_hit:
+                closed = ("TARGET", trade["target"], b["time"]); break
+            trade["last_checked_time"] = b["time"]
+        if not closed:
+            still.append(trade); continue
+        reason, raw, xt = closed
+        exitp = raw*(1-SPREAD-SLIPPAGE) if trade["direction"]=="LONG" else raw*(1+SPREAD+SLIPPAGE)
+        sign = 1 if trade["direction"]=="LONG" else -1
+        pnl = (exitp-trade["entry"])*trade["qty"]*sign
+        account["balance"] += pnl
+        account["closed"].append({**trade,"exit":exitp,"exit_time":xt,"exit_reason":reason,"net_pnl":pnl})
+    account["open"] = still
+    account["closed"] = account["closed"][-1000:]
+
+
+def momentum_equity(account, prices):
+    unreal = 0.0
+    for t in account["open"]:
+        p = prices.get(t["pair"])
+        if p:
+            sign = 1 if t["direction"]=="LONG" else -1
+            mark = p*(1-SPREAD-SLIPPAGE) if sign==1 else p*(1+SPREAD+SLIPPAGE)
+            unreal += (mark-t["entry"])*t["qty"]*sign
+    return account["balance"] + unreal
+
+
+def update_momentum(account, universe, hourly, fourhour):
+    if account["status"] != "RUNNING":
+        return 0
+    manage_momentum(account, hourly, {x["pair"]:x["price"] for x in universe})
+    open_pairs = {t["pair"] for t in account["open"]}
+    pending_pairs = {t["pair"] for t in account["pending"]}
+    # Activate only after the next completed hourly candle exists; fill at its OPEN.
+    remaining = []
+    for s in account["pending"]:
+        bars = hourly.get(s["pair"],[])
+        nxt = next((b for b in bars if b["time"] > s["signal_time"]),None)
+        if not nxt:
+            remaining.append(s); continue
+        sign = 1 if s["direction"]=="LONG" else -1
+        entry = nxt["open"]*(1+SPREAD+SLIPPAGE if sign==1 else 1-SPREAD-SLIPPAGE)
+        dist = s["stop_distance"]
+        stop = entry-sign*dist
+        target = entry+sign*s["target_distance"]
+        equity = momentum_equity(account,{x["pair"]:x["price"] for x in universe})
+        risk = equity*MOMENTUM_RISK_FRACTION
+        qty = min(risk/dist, MAX_NOTIONAL/entry)
+        if qty > 0 and ((sign==1 and entry>stop) or (sign==-1 and entry<stop)):
+            account["open"].append({"pair":s["pair"],"altname":s["altname"],
+                "direction":s["direction"],"signal_time":s["signal_time"],
+                "entry_time":nxt["time"],"entry":entry,"stop":stop,"target":target,
+                "qty":qty,"last_checked_time":nxt["time"]})
+        open_pairs.add(s["pair"])
+    account["pending"] = remaining
+    new = 0
+    if len(account["open"])+len(account["pending"]) < MAX_POSITIONS:
+        for x in universe:
+            pair=x["pair"]
+            if pair in open_pairs or pair in pending_pairs or pair not in hourly or pair not in fourhour:
+                continue
+            sig=momentum_signal(hourly[pair],fourhour[pair])
+            if not sig or account["last_signal"].get(pair)==sig["signal_time"]:
+                continue
+            account["pending"].append({**sig,"pair":pair,"altname":x["altname"]})
+            account["last_signal"][pair]=sig["signal_time"]
+            new+=1
+            if len(account["open"])+len(account["pending"])>=MAX_POSITIONS: break
+    equity=momentum_equity(account,{x["pair"]:x["price"] for x in universe})
+    if equity <= FLOOR:
+        account["status"]="FAILED"
+    elif equity >= TARGET:
+        account["status"]="PASSED"
+    return new
+
+
+def donchian_signal(closes):
+    n=len(closes)
+    if n < max(DONCHIAN_LOOKBACKS)+1:
+        return 0.0
+    active_count=0
+    for lookback in DONCHIAN_LOOKBACKS:
+        active=False
+        stop=None
+        for i in range(lookback,n):
+            prev=closes[i-lookback:i]
+            upper,lower=max(prev),min(prev)
+            midpoint=(upper+lower)/2
+            if active:
+                stop=max(stop,midpoint)
+                if closes[i] <= stop:
+                    active=False; stop=None
+            if not active and closes[i] >= upper:
+                active=True; stop=midpoint
+        active_count += int(active)
+    return active_count/len(DONCHIAN_LOOKBACKS)
+
+
+def daily_features(bars):
+    closes=[b["close"] for b in bars]
+    if len(closes)<361:
+        return None
+    sigma_returns=[closes[i]/closes[i-1]-1 for i in range(len(closes)-90,len(closes))]
+    sigma=statistics.pstdev(sigma_returns)*math.sqrt(365)
+    medvol=statistics.median(b["volume"]*b["close"] for b in bars[-31:-1])
+    mom=closes[-1]/closes[-31]-1
+    return {"signal":donchian_signal(closes),"sigma":sigma,"median_volume":medvol,
+            "momentum":mom,"day":bars[-1]["time"]}
+
+
+def update_daily_rs(account, universe, daily):
+    if account["status"]!="RUNNING":
+        return False
+    btc=next((x for x in universe if x["base"].upper() in ("BTC","XBT")),None)
+    btc_bars=daily.get(btc["pair"],[]) if btc else []
+    btc_closes=[b["close"] for b in btc_bars]
+    b50,b200=ema(btc_closes,50),ema(btc_closes,200)
+    btc_bull=bool(btc_bars and b50[-1] is not None and b200[-1] is not None
+                  and btc_bars[-1]["close"]>b200[-1] and b50[-1]>b200[-1])
+    features=[]
+    for x in universe:
+        bars=daily.get(x["pair"],[])
+        f=daily_features(bars) if bars else None
+        if not f or f["signal"]<=0 or f["sigma"]<=0 or f["median_volume"]<DONCHIAN_VOLUME_FLOOR:
+            continue
+        if btc_bull:
+            features.append((x,f))
+    # No risk-on exposure unless BTC is in the positive long-term regime.
+    day=max((f["day"] for _,f in features),default=None)
+    if day is None or day==account["last_signal_day"]:
+        return False
+    features.sort(key=lambda z:(z[1]["momentum"],z[0]["quote_volume"]),reverse=True)
+    chosen=features[:MAX_POSITIONS]
+    weights={}
+    for x,f in chosen:
+        weights[x["pair"]]=min(DONCHIAN_VOL_TARGET/f["sigma"],0.10)*f["signal"]
+    total=sum(weights.values())
+    if total>0.30:
+        weights={p:w*0.30/total for p,w in weights.items()}
+    prices={x["pair"]:x["price"] for x in universe}
+    equity=account["cash"]+sum(pos["qty"]*prices.get(pair,pos["last_price"])
+                              for pair,pos in account["positions"].items())
+    for pair in set(account["positions"])|set(weights):
+        price=prices.get(pair)
+        if not price: continue
+        pos=account["positions"].get(pair,{"qty":0.0,"last_price":price})
+        current_value=pos["qty"]*price
+        target_value=equity*weights.get(pair,0.0)
+        delta=target_value-current_value
+        cost=abs(delta)*(SPREAD+SLIPPAGE)
+        account["cash"]-=delta+cost
+        new_qty=pos["qty"]+delta/price
+        if new_qty>1e-12:
+            account["positions"][pair]={"qty":new_qty,"last_price":price}
+        else:
+            account["positions"].pop(pair,None)
+    account["last_signal_day"]=day
+    account["equity"]=account["cash"]+sum(p["qty"]*prices.get(k,p["last_price"])
+                                             for k,p in account["positions"].items())
+    account["peak"]=max(account["peak"],account["equity"])
+    if account["equity"]<=FLOOR: account["status"]="FAILED"
+    elif account["equity"]>=TARGET: account["status"]="PASSED"
+    return True
+
+
+def run_shadow():
+    state=load_state()
+    universe=get_universe()
+    hourly, fourhour, daily={}, {}, {}
+    for x in universe:
+        p=x["pair"]
+        try: hourly[p]=candles(p,60,120)
+        except Exception as e: print("shadow 1h",p,str(e)[:100])
+        try: fourhour[p]=candles(p,240,220)
+        except Exception as e: print("shadow 4h",p,str(e)[:100])
+        try: daily[p]=candles(p,1440,500)
+        except Exception as e: print("shadow 1d",p,str(e)[:100])
+        time.sleep(0.15)
+    new_momentum=update_momentum(state["momentum"],universe,hourly,fourhour)
+    changed_daily=update_daily_rs(state["daily_rs"],universe,daily)
+    save_state(state)
+    m=state["momentum"]; d=state["daily_rs"]
+    meq=momentum_equity(m,{x["pair"]:x["price"] for x in universe})
+    deq=d["cash"]+sum(p["qty"]*next((x["price"] for x in universe if x["pair"]==k),p["last_price"])
+                       for k,p in d["positions"].items())
+    d["equity"]=deq
+    return {
+        "markets":len(universe),"new_momentum":new_momentum,"daily_rebalanced":changed_daily,
+        "momentum_equity":round(meq,2),"momentum_status":m["status"],
+        "momentum_open":len(m["open"]),"momentum_closed":len(m["closed"]),
+        "daily_equity":round(deq,2),"daily_status":d["status"],
+        "daily_positions":len(d["positions"]),
+        "summary":(f"SHADOW CHALLENGE — Momentum/volume: ${meq:,.2f} ({m['status']}, "
+                   f"{len(m['open'])} open); Daily relative strength: ${deq:,.2f} "
+                   f"({d['status']}, {len(d['positions'])} positions). "
+                   f"Both are simulated only; no orders sent.")
+    }
+
+
+if __name__=="__main__":
+    print(json.dumps(run_shadow(),indent=2))
