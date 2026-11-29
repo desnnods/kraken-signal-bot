@@ -401,8 +401,7 @@ def daily_rs_signal_series(
             if not state["active"] and close >= upper:
                 state["active"], state["stop"] = True, midpoint
             active_count += int(state["active"])
-        if i >= max_lookback:
-            scores[i] = active_count / len(lookbacks)
+        scores[i] = active_count / len(lookbacks)
     return scores
 
 
