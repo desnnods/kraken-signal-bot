@@ -36,9 +36,15 @@ FEE_PER_SIDE = 0.0026       # illustrative; replace with your actual fee tier
 SLIPPAGE_PER_SIDE = 0.0005  # illustrative paper assumption
 REQUEST_PAUSE_SECONDS = 0.25
 
-EXCLUDED_BASES = {
-    "USDT", "USDC", "DAI", "TUSD", "USDP", "EUR", "GBP",
-    "CAD", "AUD", "CHF", "JPY", "XBT", "BTC"
+STABLECOIN_BASES = {
+    # Kraken-supported stablecoins; these are not directional momentum markets.
+    "DAI", "EURC", "EURQ", "USDE", "USDG", "PYUSD", "QCAD",
+    "BRL1", "RLUSD", "EUROP", "EURR", "USDR", "USDT", "EURT",
+    "TGBP", "TUSD", "USDC", "USDD", "USDQ", "USDS", "UST", "USDP"
+}
+
+EXCLUDED_BASES = STABLECOIN_BASES | {
+    "EUR", "GBP", "CAD", "AUD", "CHF", "JPY", "XBT", "BTC"
 }
 
 
