@@ -126,7 +126,7 @@ class ResearchBacktestTests(unittest.TestCase):
         short = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 10000)
                  for i in range(60)]
         self.assertIsNone(daily_rs_features(short))
-        long = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 1000)
+        long = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 10000)
                 for i in range(120)]
         features = daily_rs_features(long)
         self.assertIsNotNone(features)
