@@ -1,4 +1,6 @@
 import unittest
+from unittest.mock import patch
+
 import market_intelligence as mi
 
 
@@ -70,7 +72,7 @@ class MarketIntelligenceTests(unittest.TestCase):
             + "SUMMARY:Consumer Price Index rele\r\n ase and employment data\r\n"
             + "URL:https://www.bls.gov/example\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
         )
-        with unittest.mock.patch.object(mi, "fetch", return_value=ics.encode("utf-8")):
+        with patch.object(mi, "fetch", return_value=ics.encode("utf-8")):
             events = mi.upcoming_bls_events(days=2)
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["title"], "Consumer Price Index release and employment data")
