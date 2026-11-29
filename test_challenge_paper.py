@@ -76,6 +76,33 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertTrue(all(x["side"] == "BUY" for x in account["transactions"]))
         self.assertTrue(all(x["estimated_cost"] > 0 for x in account["transactions"]))
 
+    def test_daily_rs_persists_rejection_diagnostics_when_btc_regime_is_bearish(self):
+        btc_bars = make_bars(400, rising=False)
+        account = {"cash": 10000.0, "positions": {}, "status": "RUNNING",
+                   "last_signal_day": None, "equity": 10000.0, "peak": 10000.0}
+        universe = [{"pair":"XXBTZUSD","base":"XBT","price":btc_bars[-1]["close"],
+                     "quote_volume":500_000_000.0}]
+        changed = cp.update_daily_rs(account, universe, {"XXBTZUSD":btc_bars})
+        self.assertTrue(changed)
+        diag = account["diagnostics"]
+        self.assertFalse(diag["btc_bull"])
+        self.assertEqual(diag["selected_markets"], 0)
+        self.assertEqual(diag["target_exposure_pct"], 0.0)
+        self.assertEqual(diag["markets_with_daily_data"], 1)
+
+    def test_daily_rs_refreshes_diagnostics_without_rebalancing_same_day(self):
+        bars = make_bars(400)
+        day = bars[-1]["time"]
+        account = {"cash": 10000.0, "positions": {}, "status": "RUNNING",
+                   "last_signal_day": day, "equity": 10000.0, "peak": 10000.0}
+        universe = [{"pair":"XXBTZUSD","base":"XBT","price":bars[-1]["close"],
+                     "quote_volume":500_000_000.0}]
+        changed = cp.update_daily_rs(account, universe, {"XXBTZUSD":bars})
+        self.assertFalse(changed)
+        self.assertIn("diagnostics", account)
+        self.assertEqual(account["diagnostics"]["latest_daily_bar_time"], day)
+        self.assertGreaterEqual(account["diagnostics"]["eligible_markets"], 0)
+
     def test_daily_liquidation_equity_includes_exit_costs(self):
         account = {"cash": 0.0, "positions": {
             "P": {"qty": 100.0, "last_price": 112.04}}}
@@ -134,6 +161,37 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(len(account["closed"]), 1)
         self.assertEqual(account["closed"][0]["exit_reason"], "CHALLENGE_TARGET")
         self.assertAlmostEqual(account["balance"], 120.0*(1-cp.SPREAD-cp.SLIPPAGE)-100.0+10000.0)
+
+    def test_momentum_time_exit_closes_stale_long_at_completed_close(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "LONG", "entry": 100.0, "qty": 2.0,
+            "stop": 80.0, "target": 150.0, "entry_time": 1000,
+            "last_checked_time": 1000,
+        }], "closed": []}
+        exit_time = 1000 + cp.MAX_HOLDING_HOURS * 3600
+        bars = {"P": [{
+            "time": exit_time, "open": 110.0, "high": 112.0,
+            "low": 108.0, "close": 111.0,
+        }]}
+        cp.manage_momentum(account, bars, {})
+        self.assertEqual(account["open"], [])
+        self.assertEqual(account["closed"][0]["exit_reason"], "TIME")
+        self.assertAlmostEqual(account["closed"][0]["exit"],
+                               111.0 * (1-cp.SPREAD-cp.SLIPPAGE))
+
+    def test_momentum_time_exit_does_not_close_before_limit(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "SHORT", "entry": 100.0, "qty": 1.0,
+            "stop": 120.0, "target": 70.0, "entry_time": 1000,
+            "last_checked_time": 1000,
+        }], "closed": []}
+        bars = {"P": [{
+            "time": 1000 + (cp.MAX_HOLDING_HOURS-1)*3600,
+            "open": 99.0, "high": 101.0, "low": 98.0, "close": 99.5,
+        }]}
+        cp.manage_momentum(account, bars, {})
+        self.assertEqual(len(account["open"]), 1)
+        self.assertEqual(account["closed"], [])
 
     def test_momentum_stop_gap_uses_adverse_open(self):
         account = {"balance": 10000.0, "open": [{
