@@ -121,6 +121,20 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertEqual(result["profit_factor"], 3.0)
 
 
+    def test_daily_rs_signal_series_matches_every_prefix_reference(self):
+        from research_backtest import daily_rs_donchian, daily_rs_signal_series
+        closes = [
+            100.0 + i * 0.035 + ((i % 13) - 6) * 0.42
+            + ((i % 7) - 3) * 0.19
+            for i in range(260)
+        ]
+        actual = daily_rs_signal_series(closes)
+        self.assertEqual(len(actual), len(closes))
+        for end in range(len(closes)):
+            self.assertAlmostEqual(
+                actual[end], daily_rs_donchian(closes[:end+1]), places=12
+            )
+
     def test_daily_rs_features_require_history_and_score_uptrend(self):
         from research_backtest import daily_rs_features, daily_rs_donchian
         short = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 10000)
