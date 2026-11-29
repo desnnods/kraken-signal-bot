@@ -17,7 +17,7 @@ The runner tests three fixed, interpretable candidates:
 - Trend pullback: 4h EMA50/EMA200 alignment, 1h EMA20/EMA50 structure and RSI recovery.
 - Range mean reversion: 1h Bollinger extremes, RSI exhaustion and ADX range filter.
 
-Execution assumptions are intentionally cautious: signal after a completed 1h bar, entry at the next 1h open, fees and slippage on both sides, stop-first if stop and target occur in the same candle, and a 72-bar time stop. The latest 30% of each market's history is held out as out-of-sample; thresholds are fixed, not optimized on that holdout.
+Execution assumptions are intentionally cautious: signal after a completed 1h bar, entry at the next 1h open, 0.04% spread plus 0.02% slippage on each side (6 bps per side), no separate commission, stop-first if stop and target occur in the same candle, adverse candle-open fills when a stop is gapped through, and a 96-bar time stop. The latest 30% of each market's history is held out as out-of-sample; thresholds are fixed, not optimized on that holdout.
 
 Outputs:
 - research_results/report.json: overall, in-sample, out-of-sample, long and short metrics.
