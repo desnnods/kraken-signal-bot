@@ -287,6 +287,14 @@
       "delivered_at": "2026-11-29T04:15:52Z",
       "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ZECUSD\nDirection: SHORT\nStrength: STRONG (8.5/9; quality score, not win probability)\nEntry reference: 721.4\nStop reference: 727.40888\nTarget reference: 709.38225\nRisk distance: 0.83%\n24h change: 0.30%\n24h quote volume: $12,300,115\nRSI: 49.6 | Relative volume: 1.37x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XZECZUSD:1795924800:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "TRUMPUSD:1795925700:SHORT",
+      "attempts": 1,
+      "created_at": 1795926662,
+      "delivered_at": "2026-11-29T04:31:02Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TRUMPUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.754\nStop reference: 0.76388866\nTarget reference: 0.73422267\nRisk distance: 1.31%\n24h change: -0.13%\n24h quote volume: $1,651,716\nRSI: 48.2 | Relative volume: 0.29x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TRUMPUSD:1795925700:SHORT",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -1372,7 +1380,7 @@
       "target": 44.20642641536991
     }
   ],
-  "last_scan_utc": "2026-11-29T04:15:51Z",
+  "last_scan_utc": "2026-11-29T04:31:01Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795923946,
@@ -1399,7 +1407,7 @@
     "SOLUSD": 1795923946,
     "SUIUSD": 1795918559,
     "TAOUSD": 1795925751,
-    "TRUMPUSD": 1795912264,
+    "TRUMPUSD": 1795926662,
     "TRXUSD": 1795916753,
     "UNIUSD": 1795888870,
     "USELESSUSD": 1795731915,
@@ -1421,7 +1429,7 @@
       "entry": 140.959485,
       "entry_fee": 2.6,
       "entry_time": 1795905900,
-      "last_checked_time": 1795924800,
+      "last_checked_time": 1795925700,
       "pair": "QNTUSD",
       "quantity": 7.094237042650943,
       "signal_time": 1795905000,
@@ -1434,7 +1442,7 @@
       "entry": 62.52872000000001,
       "entry_fee": 2.6,
       "entry_time": 1795913100,
-      "last_checked_time": 1795924800,
+      "last_checked_time": 1795925700,
       "pair": "HYPEUSD",
       "quantity": 15.992651056986292,
       "signal_time": 1795912200,
@@ -1447,7 +1455,7 @@
       "entry": 0.6520738,
       "entry_fee": 2.6,
       "entry_time": 1795918500,
-      "last_checked_time": 1795924800,
+      "last_checked_time": 1795925700,
       "pair": "SUIUSD",
       "quantity": 1533.5687463596912,
       "signal_time": 1795917600,
@@ -1460,7 +1468,7 @@
       "entry": 1.057471,
       "entry_fee": 2.6,
       "entry_time": 1795923000,
-      "last_checked_time": 1795924800,
+      "last_checked_time": 1795925700,
       "pair": "ZROUSD",
       "quantity": 945.652410326146,
       "signal_time": 1795922100,
@@ -1473,7 +1481,7 @@
       "entry": 0.1440809235,
       "entry_fee": 2.6,
       "entry_time": 1795923900,
-      "last_checked_time": 1795924800,
+      "last_checked_time": 1795925700,
       "pair": "ADAUSD",
       "quantity": 6940.544075565978,
       "signal_time": 1795923000,
@@ -3901,6 +3909,36 @@
       "strength": "STRONG",
       "target_reference": 709.3822457950429,
       "volume_ratio": 1.3743819187245534
+    },
+    {
+      "altname": "TRUMPUSD",
+      "base": "TRUMP",
+      "change_pct": -0.13245033112583293,
+      "created_at": 1795926662,
+      "direction": "SHORT",
+      "distance_pct": -0.3508471542821104,
+      "pair": "TRUMPUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 1651715.77221976,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.21277225980136,
+      "signal_close": 0.754,
+      "signal_time": 1795925700,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.7638886647522426,
+      "strength": "VALID",
+      "target_reference": 0.7342226704955149,
+      "volume_ratio": 0.29448376989808744
     }
   ]
 }
