@@ -1856,7 +1856,7 @@
       "target": 1633.3981620301338
     }
   ],
-  "last_scan_utc": "2026-11-29T09:07:20Z",
+  "last_scan_utc": "2026-11-29T09:15:49Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795935666,
@@ -1905,7 +1905,7 @@
       "entry": 62.14891,
       "entry_fee": 2.6,
       "entry_time": 1795941000,
-      "last_checked_time": 1795941900,
+      "last_checked_time": 1795942800,
       "pair": "HYPEUSD",
       "quantity": 16.09038678232651,
       "signal_time": 1795940100,
@@ -1918,7 +1918,7 @@
       "entry": 69.90503,
       "entry_fee": 2.6,
       "entry_time": 1795941000,
-      "last_checked_time": 1795941900,
+      "last_checked_time": 1795942800,
       "pair": "SOLUSD",
       "quantity": 14.305122249428976,
       "signal_time": 1795940100,
@@ -1931,22 +1931,20 @@
       "entry": 0.05708853,
       "entry_fee": 2.6,
       "entry_time": 1795941900,
-      "last_checked_time": 1795941900,
+      "last_checked_time": 1795942800,
       "pair": "NIGHTUSD",
       "quantity": 17516.6535204182,
       "signal_time": 1795941000,
       "stop": 0.0558498589088122,
       "target": 0.05956587218237559
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "INJUSD",
-      "base": "INJ",
-      "change_pct": -3.687807979653479,
-      "created_at": 1795942874,
       "direction": "SHORT",
-      "distance_pct": -1.3572841139705607,
+      "entry": 6.05697,
+      "entry_fee": 2.6,
+      "entry_time": 1795942800,
+      "last_checked_time": 1795942800,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -1960,23 +1958,22 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 165.0990511757529,
       "quote_volume": 773330.0119593961,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 25.97363953184812,
-      "signal_close": 6.059,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1795941900,
       "stop": 6.097579052694708,
       "strength": "VALID",
-      "target_reference": 5.981841894610585,
+      "target": 5.975751894610584,
       "volume_ratio": 1.5778775020649332
     },
     {
       "altname": "EURCUSD",
-      "base": "EURC",
-      "change_pct": -0.13985374771481318,
-      "created_at": 1795942874,
       "direction": "SHORT",
-      "distance_pct": -0.0271648452751265,
+      "entry": 1.09167389,
+      "entry_fee": 2.6,
+      "entry_time": 1795942800,
+      "last_checked_time": 1795942800,
       "pair": "EURCUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -1990,17 +1987,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.5,
+      "quantity": 916.0244732060047,
       "quote_volume": 1189731.0163834698,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 44.832204569114495,
-      "signal_close": 1.09267,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1795941900,
       "stop": 1.094471093994686,
       "strength": "VALID",
-      "target_reference": 1.089067812010628,
+      "target": 1.086079482010628,
       "volume_ratio": 1.8375934406401748
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -5398,6 +5395,8 @@
       "created_at": 1795942874,
       "direction": "SHORT",
       "distance_pct": -1.3572841139705607,
+      "entry": 6.05697,
+      "entry_time": 1795942800,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5416,7 +5415,7 @@
       "rsi": 25.97363953184812,
       "signal_close": 6.059,
       "signal_time": 1795941900,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 6.097579052694708,
       "strength": "VALID",
       "target_reference": 5.981841894610585,
@@ -5429,6 +5428,8 @@
       "created_at": 1795942874,
       "direction": "SHORT",
       "distance_pct": -0.0271648452751265,
+      "entry": 1.09167389,
+      "entry_time": 1795942800,
       "pair": "EURCUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5447,7 +5448,7 @@
       "rsi": 44.832204569114495,
       "signal_close": 1.09267,
       "signal_time": 1795941900,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 1.094471093994686,
       "strength": "VALID",
       "target_reference": 1.089067812010628,
