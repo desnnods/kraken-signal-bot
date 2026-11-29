@@ -21,6 +21,15 @@ DONCHIAN_VOLUME_FLOOR = 750_000.0
 DONCHIAN_LOOKBACKS = (5, 10, 20, 30, 60, 90)
 
 
+def stop_fill_price(direction, candle_open, stop):
+    """Use the adverse candle open when a stop is gapped through."""
+    if direction == "LONG" and candle_open < stop:
+        return candle_open
+    if direction == "SHORT" and candle_open > stop:
+        return candle_open
+    return stop
+
+
 def api(endpoint, params=None):
     url = API + endpoint
     if params:
@@ -108,8 +117,10 @@ def adx(bars, period=14):
 def fresh_state():
     return {
         "version": 1,
-        "momentum": {"balance": START, "status": "RUNNING", "pending": [],
-                     "open": [], "closed": [], "last_signal": {}},
+        "momentum": {"balance": START, "equity": START, "peak": START,
+                     "max_drawdown_pct": 0.0, "equity_history": [],
+                     "status": "RUNNING", "pending": [], "open": [],
+                     "closed": [], "last_signal": {}},
         "daily_rs": {"cash": START, "positions": {}, "status": "RUNNING",
                      "last_signal_day": None, "equity": START, "peak": START,
                      "transactions": [], "equity_history": [], "max_drawdown_pct": 0.0},
@@ -220,7 +231,8 @@ def manage_momentum(account, data, prices):
             else:
                 stop_hit, target_hit = b["high"] >= trade["stop"], b["low"] <= trade["target"]
             if stop_hit:
-                closed = ("STOP", trade["stop"], b["time"]); break
+                fill = stop_fill_price(trade["direction"], b["open"], trade["stop"])
+                closed = ("STOP", fill, b["time"]); break
             if target_hit:
                 closed = ("TARGET", trade["target"], b["time"]); break
             trade["last_checked_time"] = b["time"]
@@ -245,6 +257,23 @@ def momentum_equity(account, prices):
             mark = p*(1-SPREAD-SLIPPAGE) if sign==1 else p*(1+SPREAD+SLIPPAGE)
             unreal += (mark-t["entry"])*t["qty"]*sign
     return account["balance"] + unreal
+
+
+def record_momentum_equity(account, equity, timestamp=None):
+    """Persist cost-adjusted mark-to-market equity and drawdown for the hourly account."""
+    timestamp = int(time.time()) if timestamp is None else int(timestamp)
+    equity = float(equity)
+    account["equity"] = equity
+    account["peak"] = max(float(account.get("peak", START)), equity)
+    drawdown = (account["peak"] - equity) / account["peak"] * 100 if account["peak"] > 0 else 0.0
+    account["max_drawdown_pct"] = max(float(account.get("max_drawdown_pct", 0.0)), drawdown)
+    snapshot = {"time": timestamp, "equity": round(equity, 8),
+                "peak": round(account["peak"], 8), "drawdown_pct": round(drawdown, 6)}
+    history = account.setdefault("equity_history", [])
+    if not history or history[-1].get("time") != timestamp:
+        history.append(snapshot)
+    account["equity_history"] = history[-5000:]
+    return drawdown
 
 
 def close_momentum_positions(account, prices, reason, exit_time=None):
@@ -475,17 +504,17 @@ def run_shadow():
     changed_daily=update_daily_rs(state["daily_rs"],universe,daily)
     save_state(state)
     m=state["momentum"]; d=state["daily_rs"]
-    meq=momentum_equity(m,{x["pair"]:x["price"] for x in universe})
-    deq=d["cash"]+sum(p["qty"]*next((x["price"] for x in universe if x["pair"]==k),p["last_price"])
-                       for k,p in d["positions"].items())
     prices={x["pair"]:x["price"] for x in universe}
+    meq=momentum_equity(m,prices)
+    record_momentum_equity(m,meq)
+    # Use net liquidation value for daily-account performance and challenge checks.
+    deq=daily_liquidation_equity(d,prices)
     if d["status"]=="RUNNING":
-        net_liquidation_equity=daily_liquidation_equity(d,prices)
-        if net_liquidation_equity<=FLOOR:
+        if deq<=FLOOR:
             d["status"]="FAILED"
             liquidate_daily_positions(d,prices,"CHALLENGE_FAILURE")
             deq=d["cash"]
-        elif net_liquidation_equity>=TARGET:
+        elif deq>=TARGET:
             d["status"]="PASSED"
             liquidate_daily_positions(d,prices,"CHALLENGE_TARGET")
             deq=d["cash"]
