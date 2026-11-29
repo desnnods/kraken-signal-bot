@@ -8,13 +8,41 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
-# Kraken Funded published spread: 0.04% each side; no trading commission.
+# Conservative paper execution model: 4 bps spread + 2 bps slippage per side.
+# No separate commission is assumed in this funded-style research model.
 SPREAD_PER_SIDE = 0.0004
+SLIPPAGE_PER_SIDE = 0.0002
+EXECUTION_COST_PER_SIDE = SPREAD_PER_SIDE + SLIPPAGE_PER_SIDE
 RISK_USD = 10.0
 MAX_NOTIONAL_USD = 1000.0
 INITIAL_EQUITY = 10000.0
 MAX_PORTFOLIO_POSITIONS = 3
 BAR_SECONDS = 900
+
+
+def execution_price(price: float, direction: str, side: str) -> float:
+    """Apply adverse spread and slippage to a long/short entry or exit."""
+    if price <= 0:
+        raise ValueError("execution price must be positive")
+    if direction not in ("LONG", "SHORT"):
+        raise ValueError("direction must be LONG or SHORT")
+    if side == "entry":
+        factor = 1 + EXECUTION_COST_PER_SIDE if direction == "LONG" else 1 - EXECUTION_COST_PER_SIDE
+    elif side == "exit":
+        factor = 1 - EXECUTION_COST_PER_SIDE if direction == "LONG" else 1 + EXECUTION_COST_PER_SIDE
+    else:
+        raise ValueError("side must be entry or exit")
+    return price * factor
+
+
+def stop_fill_price(direction: str, candle_open: float, stop: float) -> float:
+    """Model adverse gaps through stops at the candle open, not the stop level."""
+    if direction == "LONG" and candle_open < stop:
+        return candle_open
+    if direction == "SHORT" and candle_open > stop:
+        return candle_open
+    return stop
+
 
 @dataclass
 class Candle:
@@ -159,7 +187,7 @@ def run_pair(pair,m15,strategy,split_time):
         sig=signal_for(strategy,i,h1,h4,e20,e50,e200_4,e50_4,rs,ats,adxv)
         if not sig:i+=1;continue
         direction,signal_stop,signal_target,_=sig;entrybar=h1[i+1]
-        entry=entrybar.open*(1+SPREAD_PER_SIDE if direction=="LONG" else 1-SPREAD_PER_SIDE)
+        entry=execution_price(entrybar.open,direction,"entry")
         unitrisk=abs(entry-signal_stop)
         if unitrisk<=0 or (direction=="LONG" and entry<=signal_stop) or (direction=="SHORT" and entry>=signal_stop):i+=1;continue
         qty=min(RISK_USD/unitrisk,MAX_NOTIONAL_USD/entry)
@@ -169,14 +197,15 @@ def run_pair(pair,m15,strategy,split_time):
         for j in range(i+1,last):
             b=h1[j]
             sh,th=(b.low<=stop,b.high>=target) if direction=="LONG" else (b.high>=stop,b.low<=target)
-            if sh:result=(stop,b.time,"STOP");break
+            if sh:
+                result=(stop_fill_price(direction,b.open,stop),b.time,"STOP");break
             if th:result=(target,b.time,"TARGET");break
         if result is None:
             j=last-1;result=(h1[j].close,h1[j].time,"TIME")
         raw,xt,reason=result
-        exitp=raw*(1-SPREAD_PER_SIDE if direction=="LONG" else 1+SPREAD_PER_SIDE)
+        exitp=execution_price(raw,direction,"exit")
         sign=1 if direction=="LONG" else -1;gross=(exitp-entry)*qty*sign
-        # Spread is embedded in entry/exit prices; no commission charged.
+        # Spread and slippage are embedded in entry/exit prices; no commission charged.
         label="OOS" if split_time and entrybar.time>=split_time else "IS"
         trades.append(Trade(strategy,pair,direction,entrybar.time,xt,entry,exitp,stop,target,qty,gross,0.0,gross,reason,label))
         while i<len(h1) and h1[i].time<=xt:i+=1
@@ -225,10 +254,12 @@ def main():
         alltrades[name]=ts
     a.out.mkdir(parents=True,exist_ok=True);report={"generated_utc":datetime.now(timezone.utc).isoformat(),
       "assumptions":{"timeframe":"15m source resampled to 1h entries and 4h trend","entry":"next 1h open after completed signal bar",
-      "spread_per_side":SPREAD_PER_SIDE,"commission_per_side":0,"risk_usd_per_trade":RISK_USD,
+      "spread_per_side":SPREAD_PER_SIDE,"slippage_per_side":SLIPPAGE_PER_SIDE,
+      "total_execution_cost_per_side":EXECUTION_COST_PER_SIDE,
+      "commission_per_side":0,"risk_usd_per_trade":RISK_USD,
       "max_notional_usd":MAX_NOTIONAL_USD,"max_portfolio_positions":MAX_PORTFOLIO_POSITIONS,
       "max_holding_bars":96,"same_bar_stop_target":"stop first","split":"first 70% IS, latest 30% OOS per pair",
-      "limitations":"OHLCV cannot reveal intrabar ordering; spread model uses published 0.04% each side; accepted trades capped at 3 simultaneous positions."},
+      "limitations":"OHLCV cannot reveal intrabar ordering; uses 0.04% spread plus 0.02% slippage each side; stop-first on same-bar stop/target and adverse candle-open fills on gaps; accepted trades capped at 3 simultaneous positions."},
       "markets_loaded":len(loaded),"market_candles":{n:len(d) for n,d in loaded},"strategies":{}}
     flat=[]
     for name,ts in alltrades.items():
