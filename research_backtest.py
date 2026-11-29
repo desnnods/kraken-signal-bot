@@ -370,8 +370,50 @@ def daily_rs_donchian(closes: list[float], lookbacks=(5, 10, 20, 30, 60, 90)) ->
     return active_count / len(lookbacks)
 
 
-def daily_rs_features(bars: list[Candle]) -> dict | None:
-    """Historical counterpart of challenge_paper.daily_features."""
+def daily_rs_signal_series(
+    closes: list[float], lookbacks=(5, 10, 20, 30, 60, 90)
+) -> list[float]:
+    """Compute every prefix's Donchian score in one pass.
+
+    This is exactly equivalent to calling daily_rs_donchian(closes[:i+1])
+    for each i, but avoids repeatedly replaying the full history in the
+    daily portfolio backtest.
+    """
+    if not lookbacks or any(lookback < 1 for lookback in lookbacks):
+        raise ValueError("lookbacks must contain positive periods")
+    states = {lookback: {"active": False, "stop": None}
+              for lookback in lookbacks}
+    scores = [0.0] * len(closes)
+    max_lookback = max(lookbacks)
+    for i, close in enumerate(closes):
+        active_count = 0
+        for lookback in lookbacks:
+            if i < lookback:
+                continue
+            previous = closes[i-lookback:i]
+            upper, lower = max(previous), min(previous)
+            midpoint = (upper + lower) / 2.0
+            state = states[lookback]
+            if state["active"]:
+                state["stop"] = max(state["stop"], midpoint)
+                if close <= state["stop"]:
+                    state["active"], state["stop"] = False, None
+            if not state["active"] and close >= upper:
+                state["active"], state["stop"] = True, midpoint
+            active_count += int(state["active"])
+        if i >= max_lookback:
+            scores[i] = active_count / len(lookbacks)
+    return scores
+
+
+def daily_rs_features(
+    bars: list[Candle], signal: float | None = None
+) -> dict | None:
+    """Historical counterpart of challenge_paper.daily_features.
+
+    An optional precomputed Donchian score lets the portfolio research runner
+    reuse a one-pass signal series without changing the live-equivalent rules.
+    """
     if len(bars) < 91:
         return None
     closes = [b.close for b in bars]
@@ -382,7 +424,7 @@ def daily_rs_features(bars: list[Candle]) -> dict | None:
     )
     momentum = closes[-1] / closes[-31] - 1
     return {
-        "signal": daily_rs_donchian(closes),
+        "signal": daily_rs_donchian(closes) if signal is None else signal,
         "sigma": sigma,
         "median_volume": median_dollar_volume,
         "momentum": momentum,
@@ -450,6 +492,13 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
     btc_ema50, btc_ema200 = ema(btc_closes, 50), ema(btc_closes, 200)
     indices = {p: {b.time: i for i, b in enumerate(bars)}
                for p, bars in daily_by_pair.items()}
+    # Precompute the exact live-equivalent Donchian score for every daily
+    # prefix once. Replaying all prior bars for every simulated day made this
+    # historical run needlessly quadratic in the sample length.
+    donchian_series = {
+        pair: daily_rs_signal_series([bar.close for bar in bars])
+        for pair, bars in daily_by_pair.items()
+    }
     btc_times = [b.time for b in btc_bars]
     if len(btc_times) < 220:
         return {"error": "Insufficient BTC daily history for EMA200 regime."}
@@ -478,7 +527,9 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
                 j = indices[pair].get(signal_bar.time)
                 if j is None or j+1 >= len(bars) or bars[j+1].time != next_time:
                     continue
-                f = daily_rs_features(bars[:j+1])
+                f = daily_rs_features(
+                    bars[:j+1], signal=donchian_series[pair][j]
+                )
                 if (f and f["signal"] > 0 and f["sigma"] > 0
                         and f["median_volume"] >= 750_000 and btc_bull):
                     features.append((pair, f, bars[j+1]))
