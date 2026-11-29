@@ -27,12 +27,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -82,5 +82,5 @@ jobs:
               --request POST \
               --data-urlencode "chat_id=$TG_CHAT_ID" \
               --data-urlencode "text=WARNING: Daily market intelligence failed. Signal scanner will not treat missing news as neutral." \
-              "https://api.telegram.org/bot${TG_TOKEN}/sendMessage"
+              "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" || echo "Telegram failure notification could not be delivered."
           fi
