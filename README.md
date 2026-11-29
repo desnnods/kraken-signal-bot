@@ -12,10 +12,13 @@ research_backtest.py is a separate offline research runner. It does not change t
 
 Optional pair filter: python research_backtest.py --data-dir ./Kraken_OHLCVT --pairs XBTUSD,ETHUSD,SOLUSD
 
-The runner tests three fixed, interpretable candidates:
+The runner tests four fixed, interpretable candidates:
 - Trend breakout: 4h EMA200 regime, 1h Donchian-20 breakout and ADX filter.
 - Trend pullback: 4h EMA50/EMA200 alignment, 1h EMA20/EMA50 structure and RSI recovery.
 - Range mean reversion: 1h Bollinger extremes, RSI exhaustion and ADX range filter.
+- Hourly momentum-volume: 4h trend alignment, 1h 55-bar breakout, ADX and relative-volume confirmation.
+
+Important: the historical hourly momentum-volume candidate currently uses stricter ADX/volume thresholds (25 and 1.20x) and a 96-bar time stop. The live shadow strategy uses ADX 18 and 1.05x relative volume and has no time stop. Its exact live configuration is not yet validated by this historical candidate; keep it paper-only until a matching walk-forward test is added.
 
 Execution assumptions are intentionally cautious: signal after a completed 1h bar, entry at the next 1h open, 0.04% spread plus 0.02% slippage on each side (6 bps per side), no separate commission, stop-first if stop and target occur in the same candle, adverse candle-open fills when a stop is gapped through, and a 96-bar time stop. The latest 30% of each market's history is held out as out-of-sample; thresholds are fixed, not optimized on that holdout. A separate fixed-parameter walk-forward report divides the later half of the combined sample into four chronological forward folds; parameters are not re-optimized between folds.
 
