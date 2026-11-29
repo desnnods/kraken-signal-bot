@@ -639,6 +639,14 @@
       "delivered_at": "2026-11-29T13:31:07Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BCHUSD\nDirection: LONG\nStrength: VALID (8.5/9; quality score, not win probability)\nEntry reference: 207.99\nStop reference: 206.48269\nTarget reference: 211.00463\nRisk distance: 0.72%\n24h change: -1.35%\n24h quote volume: $1,714,544\nRSI: 61.2 | Relative volume: 4.35x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -1.10%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: BCHUSD:1795958100:LONG",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "XXMRZUSD:1795963500:SHORT",
+      "attempts": 1,
+      "created_at": 1795964480,
+      "delivered_at": "2026-11-29T15:01:21Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XMRUSD\nDirection: SHORT\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 419\nStop reference: 423.69808\nTarget reference: 409.60383\nRisk distance: 1.12%\n24h change: -3.27%\n24h quote volume: $6,831,944\nRSI: 43.9 | Relative volume: 2.38x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -1.10%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: XXMRZUSD:1795963500:SHORT",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -2213,7 +2221,7 @@
       "volume_ratio": 0.5401532632196089
     }
   ],
-  "last_scan_utc": "2026-11-29T14:45:50Z",
+  "last_scan_utc": "2026-11-29T15:01:20Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795935666,
@@ -2250,7 +2258,7 @@
     "XETHZUSD": 1795940151,
     "XLTCZUSD": 1795928474,
     "XXLMZUSD": 1795936547,
-    "XXMRZUSD": 1795937465,
+    "XXMRZUSD": 1795964480,
     "XXRPZUSD": 1795947344,
     "XZECZUSD": 1795938352,
     "ZROUSD": 1795923059
@@ -2262,7 +2270,7 @@
       "entry": 1.09167389,
       "entry_fee": 2.6,
       "entry_time": 1795942800,
-      "last_checked_time": 1795962600,
+      "last_checked_time": 1795963500,
       "pair": "EURCUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2291,7 +2299,7 @@
       "entry": 0.016991500000000003,
       "entry_fee": 1.906220331193486,
       "entry_time": 1795946400,
-      "last_checked_time": 1795962600,
+      "last_checked_time": 1795963500,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2319,7 +2327,7 @@
       "entry": 3.8735357999999995,
       "entry_fee": 2.4023547054234298,
       "entry_time": 1795952700,
-      "last_checked_time": 1795962600,
+      "last_checked_time": 1795963500,
       "pair": "PIEVERSEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2347,7 +2355,7 @@
       "entry": 208.60424999999998,
       "entry_fee": 2.6,
       "entry_time": 1795959000,
-      "last_checked_time": 1795962600,
+      "last_checked_time": 1795963500,
       "pair": "BCHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2371,7 +2379,37 @@
       "volume_ratio": 4.353514620186679
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "XMRUSD",
+      "base": "XMR",
+      "change_pct": -3.2698493508897752,
+      "created_at": 1795964480,
+      "direction": "SHORT",
+      "distance_pct": -0.8647413685916724,
+      "pair": "XXMRZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quote_volume": 6831944.4683424,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 43.85281689411136,
+      "signal_close": 419.0,
+      "signal_time": 1795963500,
+      "stop": 423.6980829044669,
+      "strength": "STRONG",
+      "target_reference": 409.6038341910662,
+      "volume_ratio": 2.375887325840479
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -6238,6 +6276,36 @@
       "strength": "VALID",
       "target_reference": 211.00462730390484,
       "volume_ratio": 4.353514620186679
+    },
+    {
+      "altname": "XMRUSD",
+      "base": "XMR",
+      "change_pct": -3.2698493508897752,
+      "created_at": 1795964480,
+      "direction": "SHORT",
+      "distance_pct": -0.8647413685916724,
+      "pair": "XXMRZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quote_volume": 6831944.4683424,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 43.85281689411136,
+      "signal_close": 419.0,
+      "signal_time": 1795963500,
+      "status": "PENDING",
+      "stop": 423.6980829044669,
+      "strength": "STRONG",
+      "target_reference": 409.6038341910662,
+      "volume_ratio": 2.375887325840479
     }
   ]
 }
