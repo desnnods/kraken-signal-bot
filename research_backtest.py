@@ -53,6 +53,32 @@ class Trade:
     entry:float; exit:float; stop:float; target:float; quantity:float
     gross_pnl:float; fees:float; net_pnl:float; exit_reason:str; split:str
 
+def walk_forward_windows(start_time: int, end_time: int, folds: int = 4,
+                          warmup_fraction: float = 0.5) -> list[tuple[int, int]]:
+    """Create chronological fixed-parameter forward folds after an initial warm-up."""
+    if folds < 1 or end_time <= start_time or not 0 < warmup_fraction < 1:
+        raise ValueError("invalid walk-forward window configuration")
+    warmup_end = start_time + int((end_time - start_time) * warmup_fraction)
+    test_span = end_time - warmup_end
+    if test_span < folds:
+        raise ValueError("test period is too short for the requested fold count")
+    return [
+        (warmup_end + (test_span * i) // folds,
+         warmup_end + (test_span * (i + 1)) // folds)
+        for i in range(folds)
+    ]
+
+
+def walk_forward_metrics(trades: Iterable[Trade], windows: list[tuple[int, int]]) -> list[dict]:
+    """Score each chronological forward slice without re-optimizing strategy parameters."""
+    trades = list(trades)
+    return [
+        {"fold": i + 1, "start_time": start, "end_time": end,
+         **metrics(t for t in trades if start <= t.entry_time < end)}
+        for i, (start, end) in enumerate(windows)
+    ]
+
+
 def load_ohlcvt(path:Path)->list[Candle]:
     rows={}
     with path.open("r",newline="") as h:
@@ -245,6 +271,13 @@ def main():
         d=load_ohlcvt(p)
         if len(d)>=5000:loaded.append((p.stem,d))
     if not loaded:print("No selected markets contain at least 5,000 valid 15m candles.",file=sys.stderr);return 2
+    time_bounds=[]
+    for _, data in loaded:
+        hourly = resample(data, 3600)
+        if hourly:
+            time_bounds.extend((hourly[0].time, hourly[-1].time + 3600))
+    wf_windows = walk_forward_windows(min(time_bounds), max(time_bounds),
+                                      folds=4, warmup_fraction=0.5)
     names=("breakout","pullback","mean_reversion","momentum_volume");alltrades={}
     for name in names:
         ts=[]
@@ -259,6 +292,9 @@ def main():
       "commission_per_side":0,"risk_usd_per_trade":RISK_USD,
       "max_notional_usd":MAX_NOTIONAL_USD,"max_portfolio_positions":MAX_PORTFOLIO_POSITIONS,
       "max_holding_bars":96,"same_bar_stop_target":"stop first","split":"first 70% IS, latest 30% OOS per pair",
+      "walk_forward":"first 50% warm-up, next 50% split into 4 chronological fixed-parameter forward folds; no parameter re-optimization",
+      "walk_forward_windows":[{"fold":i+1,"start_time":start,"end_time":end}
+                              for i,(start,end) in enumerate(wf_windows)],
       "limitations":"OHLCV cannot reveal intrabar ordering; uses 0.04% spread plus 0.02% slippage each side; stop-first on same-bar stop/target and adverse candle-open fills on gaps; accepted trades capped at 3 simultaneous positions."},
       "markets_loaded":len(loaded),"market_candles":{n:len(d) for n,d in loaded},"strategies":{}}
     flat=[]
@@ -267,6 +303,7 @@ def main():
         report["strategies"][name]={"signals_all_markets":metrics(ts),"portfolio_all":metrics(port),
           "portfolio_in_sample":metrics(t for t in port if t.split=="IS"),
           "portfolio_out_of_sample":metrics(t for t in port if t.split=="OOS"),
+          "walk_forward":walk_forward_metrics(port,wf_windows),
           "long":metrics(t for t in port if t.direction=="LONG"),"short":metrics(t for t in port if t.direction=="SHORT")}
     with (a.out/"trades.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(Trade.__dataclass_fields__.keys()));w.writeheader()
