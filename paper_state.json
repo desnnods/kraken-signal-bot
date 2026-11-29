@@ -943,6 +943,14 @@
       "delivered_at": "2026-11-29T21:16:07Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TRXUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.298714\nStop reference: 0.29922882\nTarget reference: 0.29768436\nRisk distance: 0.17%\n24h change: -0.26%\n24h quote volume: $834,472\nRSI: 48.4 | Relative volume: 0.46x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TRXUSD:1795986000:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "KNTQUSD:1795989600:LONG",
+      "attempts": 1,
+      "created_at": 1795990555,
+      "delivered_at": "2026-11-29T22:15:55Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: KNTQUSD\nDirection: LONG\nStrength: VALID (6.0/9; quality score, not win probability)\nEntry reference: 0.24395\nStop reference: 0.23557508\nTarget reference: 0.26069983\nRisk distance: 3.43%\n24h change: 19.51%\n24h quote volume: $771,401\nRSI: 60.2 | Relative volume: 0.25x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: KNTQUSD:1795989600:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -2995,9 +3003,44 @@
       "strength": "VALID",
       "target": 6.001005898944031,
       "volume_ratio": 0.8589343911030363
+    },
+    {
+      "altname": "EURCUSD",
+      "direction": "SHORT",
+      "entry": 1.09167389,
+      "entry_fee": 2.6,
+      "entry_time": 1795942800,
+      "exit": 1.0950183295416833,
+      "exit_reason": "STOP",
+      "exit_time": 1795989600,
+      "fees_est": 5.207965330020283,
+      "gross_pnl_est": -3.063588469339764,
+      "last_checked_time": 1795988700,
+      "net_pnl_est": -8.271553799360047,
+      "pair": "EURCUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.5,
+      "quantity": 916.0244732060047,
+      "quote_volume": 1189731.0163834698,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1795941900,
+      "stop": 1.094471093994686,
+      "strength": "VALID",
+      "target": 1.086079482010628,
+      "volume_ratio": 1.8375934406401748
     }
   ],
-  "last_scan_utc": "2026-11-29T22:01:20Z",
+  "last_scan_utc": "2026-11-29T22:15:55Z",
   "last_signal": {
     "AAVEUSD": 1795983356,
     "ADAUSD": 1795981561,
@@ -3011,6 +3054,7 @@
     "EURCUSD": 1795942874,
     "HYPEUSD": 1795941057,
     "INJUSD": 1795984272,
+    "KNTQUSD": 1795990555,
     "LINKUSD": 1795977073,
     "NEARUSD": 1795985157,
     "NIGHTUSD": 1795976158,
@@ -3040,38 +3084,36 @@
     "XZECZUSD": 1795985157,
     "ZROUSD": 1795923059
   },
-  "open": [
+  "open": [],
+  "pending": [
     {
-      "altname": "EURCUSD",
-      "direction": "SHORT",
-      "entry": 1.09167389,
-      "entry_fee": 2.6,
-      "entry_time": 1795942800,
-      "last_checked_time": 1795988700,
-      "pair": "EURCUSD",
+      "altname": "KNTQUSD",
+      "base": "KNTQ",
+      "change_pct": 19.507176799098612,
+      "created_at": 1795990555,
+      "direction": "LONG",
+      "distance_pct": 2.2791976530909177,
+      "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
-        "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong relative volume",
         "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
+        "entry extension acceptable"
       ],
-      "quality_score": 8.5,
-      "quantity": 916.0244732060047,
-      "quote_volume": 1189731.0163834698,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1795941900,
-      "stop": 1.094471093994686,
+      "quality_score": 6.0,
+      "quote_volume": 771400.9029687905,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 60.17174864132772,
+      "signal_close": 0.24395,
+      "signal_time": 1795989600,
+      "stop": 0.23557508460795248,
       "strength": "VALID",
-      "target": 1.086079482010628,
-      "volume_ratio": 1.8375934406401748
+      "target_reference": 0.26069983078409503,
+      "volume_ratio": 0.2525314085693632
     }
   ],
-  "pending": [],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -6520,6 +6562,10 @@
       "distance_pct": -0.0271648452751265,
       "entry": 1.09167389,
       "entry_time": 1795942800,
+      "exit": 1.0950183295416833,
+      "exit_reason": "STOP",
+      "exit_time": 1795989600,
+      "net_pnl_est": -8.271553799360047,
       "pair": "EURCUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6538,7 +6584,7 @@
       "rsi": 44.832204569114495,
       "signal_close": 1.09267,
       "signal_time": 1795941900,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 1.094471093994686,
       "strength": "VALID",
       "target_reference": 1.089067812010628,
@@ -8159,6 +8205,34 @@
       "strength": "VALID",
       "target_reference": 0.29768436399370624,
       "volume_ratio": 0.4564873487501769
+    },
+    {
+      "altname": "KNTQUSD",
+      "base": "KNTQ",
+      "change_pct": 19.507176799098612,
+      "created_at": 1795990555,
+      "direction": "LONG",
+      "distance_pct": 2.2791976530909177,
+      "pair": "KNTQUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry extension acceptable"
+      ],
+      "quality_score": 6.0,
+      "quote_volume": 771400.9029687905,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 60.17174864132772,
+      "signal_close": 0.24395,
+      "signal_time": 1795989600,
+      "status": "PENDING",
+      "stop": 0.23557508460795248,
+      "strength": "VALID",
+      "target_reference": 0.26069983078409503,
+      "volume_ratio": 0.2525314085693632
     }
   ]
 }
