@@ -123,7 +123,7 @@ class ResearchBacktestTests(unittest.TestCase):
 
     def test_daily_rs_features_require_history_and_score_uptrend(self):
         from research_backtest import daily_rs_features, daily_rs_donchian
-        short = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 1000)
+        short = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 10000)
                  for i in range(60)]
         self.assertIsNone(daily_rs_features(short))
         long = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 1000)
