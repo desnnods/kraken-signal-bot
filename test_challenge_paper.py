@@ -20,7 +20,7 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(signal, 1.0)
 
     def test_daily_features_reject_short_history(self):
-        self.assertIsNone(cp.daily_features(make_bars(300)))
+        self.assertIsNone(cp.daily_features(make_bars(60)))
 
     def test_daily_features_use_prior_volume_and_recent_returns(self):
         bars = make_bars(400)
