@@ -607,6 +607,14 @@
       "delivered_at": "2026-11-29T11:15:49Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: QNTUSD\nDirection: SHORT\nStrength: VALID (8.5/9; quality score, not win probability)\nEntry reference: 137.72\nStop reference: 138.5432\nTarget reference: 136.0736\nRisk distance: 0.60%\n24h change: -2.34%\n24h quote volume: $1,047,180\nRSI: 34.9 | Relative volume: 2.12x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -1.10%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: QNTUSD:1795950000:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "PIEVERSEUSD:1795951800:LONG",
+      "attempts": 1,
+      "created_at": 1795952747,
+      "delivered_at": "2026-11-29T11:45:47Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PIEVERSEUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 3.8382\nStop reference: 3.7687304\nTarget reference: 3.9771393\nRisk distance: 1.81%\n24h change: -0.02%\n24h quote volume: $862,635\nRSI: 50.7 | Relative volume: 0.05x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -1.10%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: PIEVERSEUSD:1795951800:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -2059,9 +2067,63 @@
       "strength": "STRONG",
       "target": 0.05484305387834304,
       "volume_ratio": 1.6740530780946339
+    },
+    {
+      "altname": "SOLUSD",
+      "direction": "SHORT",
+      "entry": 69.90503,
+      "entry_fee": 2.6,
+      "entry_time": 1795941000,
+      "exit": 70.40885213496355,
+      "exit_reason": "STOP",
+      "exit_time": 1795951800,
+      "fees_est": 5.218738816804818,
+      "gross_pnl_est": -7.207237232621978,
+      "last_checked_time": 1795950900,
+      "net_pnl_est": -12.425976049426795,
+      "pair": "SOLUSD",
+      "quantity": 14.305122249428976,
+      "signal_time": 1795940100,
+      "stop": 70.3736653023124,
+      "target": 68.96775939537518
+    },
+    {
+      "altname": "QNTUSD",
+      "direction": "SHORT",
+      "entry": 137.65114,
+      "entry_fee": 2.6,
+      "entry_time": 1795950900,
+      "exit": 138.6124699775699,
+      "exit_reason": "STOP",
+      "exit_time": 1795951800,
+      "fees_est": 5.218157916757404,
+      "gross_pnl_est": -6.9838141374630345,
+      "last_checked_time": 1795950900,
+      "net_pnl_est": -12.201972054220438,
+      "pair": "QNTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.5,
+      "quantity": 7.264741868465456,
+      "quote_volume": 1047180.4845217596,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1795950000,
+      "stop": 138.5431983783807,
+      "strength": "VALID",
+      "target": 135.86702324323858,
+      "volume_ratio": 2.123804708487677
     }
   ],
-  "last_scan_utc": "2026-11-29T11:30:59Z",
+  "last_scan_utc": "2026-11-29T11:45:47Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795935666,
@@ -2081,7 +2143,7 @@
     "ONDOUSD": 1795950075,
     "PEARLUSD": 1795841157,
     "PEPEUSD": 1795947344,
-    "PIEVERSEUSD": 1795935666,
+    "PIEVERSEUSD": 1795952747,
     "QNTUSD": 1795950949,
     "SEIUSD": 1795806290,
     "SKYUSD": 1795829475,
@@ -2105,25 +2167,12 @@
   },
   "open": [
     {
-      "altname": "SOLUSD",
-      "direction": "SHORT",
-      "entry": 69.90503,
-      "entry_fee": 2.6,
-      "entry_time": 1795941000,
-      "last_checked_time": 1795950900,
-      "pair": "SOLUSD",
-      "quantity": 14.305122249428976,
-      "signal_time": 1795940100,
-      "stop": 70.3736653023124,
-      "target": 68.96775939537518
-    },
-    {
       "altname": "EURCUSD",
       "direction": "SHORT",
       "entry": 1.09167389,
       "entry_fee": 2.6,
       "entry_time": 1795942800,
-      "last_checked_time": 1795950900,
+      "last_checked_time": 1795951800,
       "pair": "EURCUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2152,7 +2201,7 @@
       "entry": 0.016991500000000003,
       "entry_fee": 1.906220331193486,
       "entry_time": 1795946400,
-      "last_checked_time": 1795950900,
+      "last_checked_time": 1795951800,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2173,38 +2222,39 @@
       "strength": "VALID",
       "target": 0.015832717374584918,
       "volume_ratio": 1.547118034890852
-    },
+    }
+  ],
+  "pending": [
     {
-      "altname": "QNTUSD",
-      "direction": "SHORT",
-      "entry": 137.65114,
-      "entry_fee": 2.6,
-      "entry_time": 1795950900,
-      "last_checked_time": 1795950900,
-      "pair": "QNTUSD",
+      "altname": "PIEVERSEUSD",
+      "base": "PIEVERSE",
+      "change_pct": -0.023442994451827737,
+      "created_at": 1795952747,
+      "direction": "LONG",
+      "distance_pct": 0.24333319547670812,
+      "pair": "PIEVERSEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong relative volume",
         "minimum liquidity filter passed",
         "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.5,
-      "quantity": 7.264741868465456,
-      "quote_volume": 1047180.4845217596,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1795950000,
-      "stop": 138.5431983783807,
+      "quality_score": 7.5,
+      "quote_volume": 862635.15042849,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 50.66370937001051,
+      "signal_close": 3.8382,
+      "signal_time": 1795951800,
+      "stop": 3.7687303662180542,
       "strength": "VALID",
-      "target": 135.86702324323858,
-      "volume_ratio": 2.123804708487677
+      "target_reference": 3.9771392675638912,
+      "volume_ratio": 0.04902920908406086
     }
   ],
-  "pending": [],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -5544,6 +5594,10 @@
       "distance_pct": -0.9210235707929216,
       "entry": 69.90503,
       "entry_time": 1795941000,
+      "exit": 70.40885213496355,
+      "exit_reason": "STOP",
+      "exit_time": 1795951800,
+      "net_pnl_est": -12.425976049426795,
       "pair": "SOLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5561,7 +5615,7 @@
       "rsi": 34.613219007927725,
       "signal_close": 69.93,
       "signal_time": 1795940100,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 70.3736653023124,
       "strength": "STRONG",
       "target_reference": 69.04266939537521,
@@ -5905,6 +5959,10 @@
       "distance_pct": -0.690354097309358,
       "entry": 137.65114,
       "entry_time": 1795950900,
+      "exit": 138.6124699775699,
+      "exit_reason": "STOP",
+      "exit_time": 1795951800,
+      "net_pnl_est": -12.201972054220438,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5923,11 +5981,41 @@
       "rsi": 34.88721631783598,
       "signal_close": 137.72,
       "signal_time": 1795950000,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 138.5431983783807,
       "strength": "VALID",
       "target_reference": 136.07360324323858,
       "volume_ratio": 2.123804708487677
+    },
+    {
+      "altname": "PIEVERSEUSD",
+      "base": "PIEVERSE",
+      "change_pct": -0.023442994451827737,
+      "created_at": 1795952747,
+      "direction": "LONG",
+      "distance_pct": 0.24333319547670812,
+      "pair": "PIEVERSEUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 862635.15042849,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 50.66370937001051,
+      "signal_close": 3.8382,
+      "signal_time": 1795951800,
+      "status": "PENDING",
+      "stop": 3.7687303662180542,
+      "strength": "VALID",
+      "target_reference": 3.9771392675638912,
+      "volume_ratio": 0.04902920908406086
     }
   ]
 }
