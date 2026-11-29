@@ -427,13 +427,18 @@ def daily_rs_performance(history: list[dict], start: int | None = None,
 
 
 def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
-                          wf_windows: list[tuple[int, int]]) -> dict:
+                          wf_windows: list[tuple[int, int]],
+                          btc_regime: str = "or") -> dict:
     """Backtest the exact live daily relative-strength/Donchian allocation rules.
 
     Signals use completed daily closes and trades execute at the following daily
     open. Exposure is capped at 30%, per-market weight at 10%, and costs apply
     to every rebalance dollar. This intentionally avoids same-close fills.
+    btc_regime="or" reproduces the live rule; "and" is a stricter research-only
+    variant requiring both BTC price and EMA alignment above/below EMA200.
     """
+    if btc_regime not in ("or", "and"):
+        raise ValueError("btc_regime must be 'or' or 'and'")
     base_cost = EXECUTION_COST_PER_SIDE
     commission_cases = {}
     daily_by_pair = {
@@ -469,10 +474,9 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
             next_time = btc_bars[i+1].time
             if next_time != signal_bar.time + 86400:
                 continue
-            btc_bull = (
-                btc_closes[i] > btc_ema200[i]
-                or btc_ema50[i] > btc_ema200[i]
-            )
+            price_above = btc_closes[i] > btc_ema200[i]
+            trend_above = btc_ema50[i] > btc_ema200[i]
+            btc_bull = (price_above and trend_above) if btc_regime == "and" else (price_above or trend_above)
             features = []
             for pair, bars in daily_by_pair.items():
                 j = indices[pair].get(signal_bar.time)
@@ -574,7 +578,8 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
     if not base_history:
         return {"error": "No aligned daily observations were available."}
     result = {
-        "method": "Live daily RS rules; completed daily close signal, next daily open execution",
+        "method": ("Daily RS; completed daily close signal, next daily open execution; "
+                   f"BTC regime={btc_regime.upper()}"),
         "markets": sorted(daily_by_pair),
         "base_execution": base_execution,
         "portfolio_all": daily_rs_performance(base_history),
@@ -665,6 +670,9 @@ def main():
             "short": metrics(t for t in port if t.direction == "SHORT"),
         }
     report["strategies"]["daily_relative_strength"] = run_daily_rs_research(loaded, wf_windows)
+    report["strategies"]["daily_relative_strength_strict_btc"] = run_daily_rs_research(
+        loaded, wf_windows, btc_regime="and"
+    )
     with (a.out/"trades.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(Trade.__dataclass_fields__.keys()));w.writeheader()
         for t in sorted(flat,key=lambda x:(x.entry_time,x.pair,x.strategy)):w.writerow(asdict(t))
