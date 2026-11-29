@@ -35,6 +35,38 @@ class AlertOutboxTests(unittest.TestCase):
         self.assertIn("delivered_at", state["alert_outbox"][0])
 
 
+
+class UniverseFilteringTests(unittest.TestCase):
+    def test_kraken_stablecoins_are_excluded_from_new_candidates(self):
+        stable_bases = ["EURC", "PYUSD", "USDE", "USDG", "USDS", "RLUSD"]
+        pairs = {
+            f"{base}USD": {
+                "status": "online", "wsname": f"{base}/USD",
+                "altname": f"{base}USD",
+            }
+            for base in stable_bases
+        }
+        pairs["ETHUSD"] = {
+            "status": "online", "wsname": "ETH/USD", "altname": "ETHUSD"
+        }
+        tickers = {
+            key: {
+                "c": ["1.0"], "v": ["1000000", "1000000"],
+                "o": "1.0", "h": ["1.0", "1.01"], "l": ["1.0", "0.99"],
+            }
+            for key in pairs
+        }
+        tickers["ETHUSD"] = {
+            "c": ["2000.0"], "v": ["1000", "1000"],
+            "o": "1900.0", "h": ["2000.0", "2050.0"], "l": ["1900.0", "1850.0"],
+        }
+
+        with patch.object(bot, "kraken", side_effect=[pairs, tickers]):
+            universe = bot.get_universe()
+
+        self.assertEqual({row["base"] for row in universe}, {"ETH"})
+
+
 if __name__ == "__main__":
     unittest.main()
 
