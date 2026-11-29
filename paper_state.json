@@ -2137,9 +2137,41 @@
       "strength": "VALID",
       "target": 135.86702324323858,
       "volume_ratio": 2.123804708487677
+    },
+    {
+      "altname": "BNBUSD",
+      "direction": "SHORT",
+      "entry": 544.78747,
+      "entry_fee": 2.6,
+      "entry_time": 1795956300,
+      "exit": 547.6373397156692,
+      "exit_reason": "STOP",
+      "exit_time": 1795957200,
+      "fees_est": 5.213601012631109,
+      "gross_pnl_est": -5.231158704272748,
+      "last_checked_time": 1795956300,
+      "net_pnl_est": -10.444759716903857,
+      "pair": "BNBUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quantity": 1.835578193455881,
+      "quote_volume": 759116.8884155,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1795955400,
+      "stop": 547.3636578867258,
+      "strength": "VALID",
+      "target": 539.6350942265483,
+      "volume_ratio": 0.3782099391851591
     }
   ],
-  "last_scan_utc": "2026-11-29T13:14:47Z",
+  "last_scan_utc": "2026-11-29T13:15:47Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795935666,
@@ -2188,7 +2220,7 @@
       "entry": 1.09167389,
       "entry_fee": 2.6,
       "entry_time": 1795942800,
-      "last_checked_time": 1795956300,
+      "last_checked_time": 1795957200,
       "pair": "EURCUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2217,7 +2249,7 @@
       "entry": 0.016991500000000003,
       "entry_fee": 1.906220331193486,
       "entry_time": 1795946400,
-      "last_checked_time": 1795956300,
+      "last_checked_time": 1795957200,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2245,7 +2277,7 @@
       "entry": 3.8735357999999995,
       "entry_fee": 2.4023547054234298,
       "entry_time": 1795952700,
-      "last_checked_time": 1795956300,
+      "last_checked_time": 1795957200,
       "pair": "PIEVERSEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2273,7 +2305,7 @@
       "entry": 9.16419981,
       "entry_fee": 2.6,
       "entry_time": 1795954500,
-      "last_checked_time": 1795956300,
+      "last_checked_time": 1795957200,
       "pair": "LINKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2294,32 +2326,6 @@
       "strength": "VALID",
       "target": 9.314611715879273,
       "volume_ratio": 0.5401532632196089
-    },
-    {
-      "altname": "BNBUSD",
-      "direction": "SHORT",
-      "entry": 544.78747,
-      "entry_fee": 2.6,
-      "entry_time": 1795956300,
-      "last_checked_time": 1795956300,
-      "pair": "BNBUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended"
-      ],
-      "quality_score": 6.5,
-      "quantity": 1.835578193455881,
-      "quote_volume": 759116.8884155,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1795955400,
-      "stop": 547.3636578867258,
-      "strength": "VALID",
-      "target": 539.6350942265483,
-      "volume_ratio": 0.3782099391851591
     }
   ],
   "pending": [],
@@ -6128,6 +6134,10 @@
       "distance_pct": -0.1191421468357656,
       "entry": 544.78747,
       "entry_time": 1795956300,
+      "exit": 547.6373397156692,
+      "exit_reason": "STOP",
+      "exit_time": 1795957200,
+      "net_pnl_est": -10.444759716903857,
       "pair": "BNBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6143,7 +6153,7 @@
       "rsi": 44.06660109325424,
       "signal_close": 545.15,
       "signal_time": 1795955400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 547.3636578867258,
       "strength": "VALID",
       "target_reference": 540.7226842265483,
