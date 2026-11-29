@@ -519,6 +519,14 @@
       "delivered_at": "2026-11-29T08:30:58Z",
       "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SOLUSD\nDirection: SHORT\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 69.93\nStop reference: 70.373665\nTarget reference: 69.042669\nRisk distance: 0.63%\n24h change: -0.67%\n24h quote volume: $10,326,571\nRSI: 34.6 | Relative volume: 20.02x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -0.80%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: SOLUSD:1795940100:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "NIGHTUSD:1795941000:LONG",
+      "attempts": 1,
+      "created_at": 1795941952,
+      "delivered_at": "2026-11-29T08:45:52Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: NIGHTUSD\nDirection: LONG\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 0.05704\nStop reference: 0.055849859\nTarget reference: 0.059420282\nRisk distance: 2.09%\n24h change: 8.49%\n24h quote volume: $5,500,764\nRSI: 58.9 | Relative volume: 2.55x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -0.80%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: NIGHTUSD:1795941000:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -1811,9 +1819,28 @@
       "signal_time": 1795938300,
       "stop": 551.8473961821442,
       "target": 547.3392776357117
+    },
+    {
+      "altname": "ETHUSD",
+      "direction": "SHORT",
+      "entry": 1644.6372700000002,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1795940100,
+      "exit": 1634.2148611111488,
+      "exit_reason": "TARGET",
+      "exit_time": 1795941000,
+      "fees_est": 5.183523258529211,
+      "gross_pnl_est": 6.337208257995606,
+      "last_checked_time": 1795940100,
+      "net_pnl_est": 1.1536849994663951,
+      "pair": "XETHZUSD",
+      "quantity": 0.6080368104512187,
+      "signal_time": 1795939200,
+      "stop": 1650.2568239849334,
+      "target": 1633.3981620301338
     }
   ],
-  "last_scan_utc": "2026-11-29T08:33:40Z",
+  "last_scan_utc": "2026-11-29T08:45:52Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795935666,
@@ -1829,7 +1856,7 @@
     "INJUSD": 1795731915,
     "LINKUSD": 1795937465,
     "NEARUSD": 1795939291,
-    "NIGHTUSD": 1795931148,
+    "NIGHTUSD": 1795941952,
     "ONDOUSD": 1795936547,
     "PEARLUSD": 1795841157,
     "PEPEUSD": 1795935666,
@@ -1857,28 +1884,41 @@
   },
   "open": [
     {
-      "altname": "ETHUSD",
+      "altname": "HYPEUSD",
       "direction": "SHORT",
-      "entry": 1644.6372700000002,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1795940100,
-      "last_checked_time": 1795940100,
-      "pair": "XETHZUSD",
-      "quantity": 0.6080368104512187,
-      "signal_time": 1795939200,
-      "stop": 1650.2568239849334,
-      "target": 1633.3981620301338
+      "entry": 62.14891,
+      "entry_fee": 2.6,
+      "entry_time": 1795941000,
+      "last_checked_time": 1795941000,
+      "pair": "HYPEUSD",
+      "quantity": 16.09038678232651,
+      "signal_time": 1795940100,
+      "stop": 62.71873022407779,
+      "target": 61.009269551844426
+    },
+    {
+      "altname": "SOLUSD",
+      "direction": "SHORT",
+      "entry": 69.90503,
+      "entry_fee": 2.6,
+      "entry_time": 1795941000,
+      "last_checked_time": 1795941000,
+      "pair": "SOLUSD",
+      "quantity": 14.305122249428976,
+      "signal_time": 1795940100,
+      "stop": 70.3736653023124,
+      "target": 68.96775939537518
     }
   ],
   "pending": [
     {
-      "altname": "HYPEUSD",
-      "base": "HYPE",
-      "change_pct": -0.8450255102040782,
-      "created_at": 1795941057,
-      "direction": "SHORT",
-      "distance_pct": -0.8156501609388433,
-      "pair": "HYPEUSD",
+      "altname": "NIGHTUSD",
+      "base": "NIGHT",
+      "change_pct": 8.488416255222187,
+      "created_at": 1795941952,
+      "direction": "LONG",
+      "distance_pct": 1.3285294777673766,
+      "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
@@ -1890,44 +1930,15 @@
         "entry not excessively extended"
       ],
       "quality_score": 9.0,
-      "quote_volume": 8785161.598761186,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 40.12181487957399,
-      "signal_close": 62.22,
-      "signal_time": 1795940100,
-      "stop": 62.71873022407779,
+      "quote_volume": 5500763.542589806,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 58.8572774998676,
+      "signal_close": 0.05704,
+      "signal_time": 1795941000,
+      "stop": 0.0558498589088122,
       "strength": "STRONG",
-      "target_reference": 61.22253955184441,
-      "volume_ratio": 6.109826826437719
-    },
-    {
-      "altname": "SOLUSD",
-      "base": "SOL",
-      "change_pct": -0.6668558456299656,
-      "created_at": 1795941057,
-      "direction": "SHORT",
-      "distance_pct": -0.9210235707929216,
-      "pair": "SOLUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 9.0,
-      "quote_volume": 10326570.50812507,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 34.613219007927725,
-      "signal_close": 69.93,
-      "signal_time": 1795940100,
-      "stop": 70.3736653023124,
-      "strength": "STRONG",
-      "target_reference": 69.04266939537521,
-      "volume_ratio": 20.023059473758156
+      "target_reference": 0.0594202821823756,
+      "volume_ratio": 2.554028094298301
     }
   ],
   "recent_signals": [
@@ -5197,6 +5208,10 @@
       "distance_pct": -0.0877165124473751,
       "entry": 1644.6372700000002,
       "entry_time": 1795940100,
+      "exit": 1634.2148611111488,
+      "exit_reason": "TARGET",
+      "exit_time": 1795941000,
+      "net_pnl_est": 1.1536849994663951,
       "pair": "XETHZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5214,7 +5229,7 @@
       "rsi": 48.036547165184764,
       "signal_close": 1645.43,
       "signal_time": 1795939200,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 1650.2568239849334,
       "strength": "VALID",
       "target_reference": 1635.7763520301337,
@@ -5227,6 +5242,8 @@
       "created_at": 1795941057,
       "direction": "SHORT",
       "distance_pct": -0.8156501609388433,
+      "entry": 62.14891,
+      "entry_time": 1795941000,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5244,7 +5261,7 @@
       "rsi": 40.12181487957399,
       "signal_close": 62.22,
       "signal_time": 1795940100,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 62.71873022407779,
       "strength": "STRONG",
       "target_reference": 61.22253955184441,
@@ -5257,6 +5274,8 @@
       "created_at": 1795941057,
       "direction": "SHORT",
       "distance_pct": -0.9210235707929216,
+      "entry": 69.90503,
+      "entry_time": 1795941000,
       "pair": "SOLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5274,11 +5293,41 @@
       "rsi": 34.613219007927725,
       "signal_close": 69.93,
       "signal_time": 1795940100,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 70.3736653023124,
       "strength": "STRONG",
       "target_reference": 69.04266939537521,
       "volume_ratio": 20.023059473758156
+    },
+    {
+      "altname": "NIGHTUSD",
+      "base": "NIGHT",
+      "change_pct": 8.488416255222187,
+      "created_at": 1795941952,
+      "direction": "LONG",
+      "distance_pct": 1.3285294777673766,
+      "pair": "NIGHTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quote_volume": 5500763.542589806,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 58.8572774998676,
+      "signal_close": 0.05704,
+      "signal_time": 1795941000,
+      "status": "PENDING",
+      "stop": 0.0558498589088122,
+      "strength": "STRONG",
+      "target_reference": 0.0594202821823756,
+      "volume_ratio": 2.554028094298301
     }
   ]
 }
