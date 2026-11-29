@@ -135,6 +135,37 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(account["closed"][0]["exit_reason"], "CHALLENGE_TARGET")
         self.assertAlmostEqual(account["balance"], 120.0*(1-cp.SPREAD-cp.SLIPPAGE)-100.0+10000.0)
 
+    def test_momentum_time_exit_closes_stale_long_at_completed_close(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "LONG", "entry": 100.0, "qty": 2.0,
+            "stop": 80.0, "target": 150.0, "entry_time": 1000,
+            "last_checked_time": 1000,
+        }], "closed": []}
+        exit_time = 1000 + cp.MAX_HOLDING_HOURS * 3600
+        bars = {"P": [{
+            "time": exit_time, "open": 110.0, "high": 112.0,
+            "low": 108.0, "close": 111.0,
+        }]}
+        cp.manage_momentum(account, bars, {})
+        self.assertEqual(account["open"], [])
+        self.assertEqual(account["closed"][0]["exit_reason"], "TIME")
+        self.assertAlmostEqual(account["closed"][0]["exit"],
+                               111.0 * (1-cp.SPREAD-cp.SLIPPAGE))
+
+    def test_momentum_time_exit_does_not_close_before_limit(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "SHORT", "entry": 100.0, "qty": 1.0,
+            "stop": 120.0, "target": 70.0, "entry_time": 1000,
+            "last_checked_time": 1000,
+        }], "closed": []}
+        bars = {"P": [{
+            "time": 1000 + (cp.MAX_HOLDING_HOURS-1)*3600,
+            "open": 99.0, "high": 101.0, "low": 98.0, "close": 99.5,
+        }]}
+        cp.manage_momentum(account, bars, {})
+        self.assertEqual(len(account["open"]), 1)
+        self.assertEqual(account["closed"], [])
+
     def test_momentum_stop_gap_uses_adverse_open(self):
         account = {"balance": 10000.0, "open": [{
             "pair": "P", "direction": "LONG", "entry": 100.0, "qty": 1.0,
