@@ -951,6 +951,14 @@
       "delivered_at": "2026-11-29T22:15:55Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: KNTQUSD\nDirection: LONG\nStrength: VALID (6.0/9; quality score, not win probability)\nEntry reference: 0.24395\nStop reference: 0.23557508\nTarget reference: 0.26069983\nRisk distance: 3.43%\n24h change: 19.51%\n24h quote volume: $771,401\nRSI: 60.2 | Relative volume: 0.25x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: KNTQUSD:1795989600:LONG",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "SOFIDUSD:1795990500:SHORT",
+      "attempts": 1,
+      "created_at": 1795991468,
+      "delivered_at": "2026-11-29T22:31:08Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SOFIDUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.9997\nStop reference: 0.99970515\nTarget reference: 0.9996897\nRisk distance: 0.00%\n24h change: -0.00%\n24h quote volume: $1,392,893\nRSI: 34.6 | Relative volume: 0.00x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: SOFIDUSD:1795990500:SHORT",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -3040,7 +3048,7 @@
       "volume_ratio": 1.8375934406401748
     }
   ],
-  "last_scan_utc": "2026-11-29T22:15:55Z",
+  "last_scan_utc": "2026-11-29T22:31:08Z",
   "last_signal": {
     "AAVEUSD": 1795983356,
     "ADAUSD": 1795981561,
@@ -3066,6 +3074,7 @@
     "QNTUSD": 1795980670,
     "SEIUSD": 1795806290,
     "SKYUSD": 1795829475,
+    "SOFIDUSD": 1795991468,
     "SOLUSD": 1795941057,
     "SUIUSD": 1795981561,
     "TAOUSD": 1795939247,
@@ -3084,15 +3093,14 @@
     "XZECZUSD": 1795985157,
     "ZROUSD": 1795923059
   },
-  "open": [],
-  "pending": [
+  "open": [
     {
       "altname": "KNTQUSD",
-      "base": "KNTQ",
-      "change_pct": 19.507176799098612,
-      "created_at": 1795990555,
       "direction": "LONG",
-      "distance_pct": 2.2791976530909177,
+      "entry": 0.24396192,
+      "entry_fee": 1.8907638052651268,
+      "entry_time": 1795990500,
+      "last_checked_time": 1795990500,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3103,15 +3111,43 @@
         "entry extension acceptable"
       ],
       "quality_score": 6.0,
+      "quantity": 2980.8621287244127,
       "quote_volume": 771400.9029687905,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 60.17174864132772,
-      "signal_close": 0.24395,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1795989600,
       "stop": 0.23557508460795248,
       "strength": "VALID",
-      "target_reference": 0.26069983078409503,
+      "target": 0.26073559078409503,
       "volume_ratio": 0.2525314085693632
+    }
+  ],
+  "pending": [
+    {
+      "altname": "SOFIDUSD",
+      "base": "SOFID",
+      "change_pct": -0.0020005601568451326,
+      "created_at": 1795991468,
+      "direction": "SHORT",
+      "distance_pct": -0.000858640592673197,
+      "pair": "SOFIDUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quote_volume": 1392892.9096491241,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 34.588811105616756,
+      "signal_close": 0.9997,
+      "signal_time": 1795990500,
+      "stop": 0.999705151540597,
+      "strength": "VALID",
+      "target_reference": 0.9996896969188059,
+      "volume_ratio": 0.0
     }
   ],
   "recent_signals": [
@@ -8213,6 +8249,8 @@
       "created_at": 1795990555,
       "direction": "LONG",
       "distance_pct": 2.2791976530909177,
+      "entry": 0.24396192,
+      "entry_time": 1795990500,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8228,11 +8266,39 @@
       "rsi": 60.17174864132772,
       "signal_close": 0.24395,
       "signal_time": 1795989600,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.23557508460795248,
       "strength": "VALID",
       "target_reference": 0.26069983078409503,
       "volume_ratio": 0.2525314085693632
+    },
+    {
+      "altname": "SOFIDUSD",
+      "base": "SOFID",
+      "change_pct": -0.0020005601568451326,
+      "created_at": 1795991468,
+      "direction": "SHORT",
+      "distance_pct": -0.000858640592673197,
+      "pair": "SOFIDUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quote_volume": 1392892.9096491241,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 34.588811105616756,
+      "signal_close": 0.9997,
+      "signal_time": 1795990500,
+      "status": "PENDING",
+      "stop": 0.999705151540597,
+      "strength": "VALID",
+      "target_reference": 0.9996896969188059,
+      "volume_ratio": 0.0
     }
   ]
 }
