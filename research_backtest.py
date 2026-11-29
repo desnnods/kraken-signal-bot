@@ -18,6 +18,7 @@ MAX_NOTIONAL_USD = 1000.0
 INITIAL_EQUITY = 10000.0
 MAX_PORTFOLIO_POSITIONS = 3
 BAR_SECONDS = 900
+COMMISSION_SENSITIVITY_BPS = (0, 5, 10, 26)
 
 
 def execution_price(price: float, direction: str, side: str) -> float:
@@ -69,12 +70,19 @@ def walk_forward_windows(start_time: int, end_time: int, folds: int = 4,
     ]
 
 
-def walk_forward_metrics(trades: Iterable[Trade], windows: list[tuple[int, int]]) -> list[dict]:
-    """Score each chronological forward slice without re-optimizing strategy parameters."""
+def walk_forward_metrics(
+    trades: Iterable[Trade],
+    windows: list[tuple[int, int]],
+    commission_bps_per_side: float = 0.0,
+) -> list[dict]:
+    """Score fixed-parameter forward slices with optional per-side commission."""
     trades = list(trades)
     return [
         {"fold": i + 1, "start_time": start, "end_time": end,
-         **metrics(t for t in trades if start <= t.entry_time < end)}
+         **metrics(
+             (t for t in trades if start <= t.entry_time < end),
+             commission_bps_per_side=commission_bps_per_side,
+         )}
         for i, (start, end) in enumerate(windows)
     ]
 
@@ -237,17 +245,55 @@ def run_pair(pair,m15,strategy,split_time):
         while i<len(h1) and h1[i].time<=xt:i+=1
     return trades
 
-def metrics(trades:Iterable[Trade])->dict:
-    ts=list(trades)
-    if not ts:return {"trades":0,"wins":0,"win_rate_pct":0.0,"net_pnl_usd":0.0,"profit_factor":None,"expectancy_usd":0.0,"max_drawdown_pct":0.0}
-    p=[t.net_pnl for t in ts];wins=[x for x in p if x>0];losses=[x for x in p if x<=0]
-    gw=sum(wins);gl=-sum(losses);eq=INITIAL_EQUITY;peak=eq;dd=0
-    for t in sorted(ts,key=lambda x:(x.exit_time,x.pair)):
-        eq+=t.net_pnl;peak=max(peak,eq);dd=max(dd,(peak-eq)/peak*100 if peak>0 else 0)
-    return {"trades":len(ts),"wins":len(wins),"losses":len(losses),"win_rate_pct":round(100*len(wins)/len(ts),2),
-            "net_pnl_usd":round(sum(p),2),"profit_factor":round(gw/gl,3) if gl else None,
-            "expectancy_usd":round(statistics.mean(p),3),"avg_win_usd":round(statistics.mean(wins),3) if wins else 0.0,
-            "avg_loss_usd":round(statistics.mean(losses),3) if losses else 0.0,"max_drawdown_pct":round(dd,2)}
+def metrics(
+    trades: Iterable[Trade],
+    commission_bps_per_side: float = 0.0,
+) -> dict:
+    """Calculate trade metrics after optional commission on entry and exit notional."""
+    if commission_bps_per_side < 0:
+        raise ValueError("commission_bps_per_side cannot be negative")
+    ts = list(trades)
+    if not ts:
+        return {
+            "trades": 0, "wins": 0, "win_rate_pct": 0.0,
+            "net_pnl_usd": 0.0, "profit_factor": None,
+            "expectancy_usd": 0.0, "max_drawdown_pct": 0.0,
+        }
+
+    commission_rate = commission_bps_per_side / 10_000.0
+    pnl_by_trade = {
+        id(t): t.net_pnl - commission_rate * (
+            t.entry * t.quantity + t.exit * t.quantity
+        )
+        for t in ts
+    }
+    p = [pnl_by_trade[id(t)] for t in ts]
+    wins = [x for x in p if x > 0]
+    losses = [x for x in p if x <= 0]
+    gross_wins = sum(wins)
+    gross_losses = -sum(losses)
+    equity = INITIAL_EQUITY
+    peak = equity
+    drawdown = 0.0
+    for trade in sorted(ts, key=lambda x: (x.exit_time, x.pair)):
+        equity += pnl_by_trade[id(trade)]
+        peak = max(peak, equity)
+        drawdown = max(
+            drawdown,
+            (peak - equity) / peak * 100 if peak > 0 else 0.0,
+        )
+    return {
+        "trades": len(ts),
+        "wins": len(wins),
+        "losses": len(losses),
+        "win_rate_pct": round(100 * len(wins) / len(ts), 2),
+        "net_pnl_usd": round(sum(p), 2),
+        "profit_factor": round(gross_wins / gross_losses, 3) if gross_losses else None,
+        "expectancy_usd": round(statistics.mean(p), 3),
+        "avg_win_usd": round(statistics.mean(wins), 3) if wins else 0.0,
+        "avg_loss_usd": round(statistics.mean(losses), 3) if losses else 0.0,
+        "max_drawdown_pct": round(drawdown, 2),
+    }
 
 def portfolio_filter(trades):
     # Shared account simulation: at most 3 simultaneous positions, each sized to $10 stop-risk.
@@ -289,7 +335,9 @@ def main():
       "assumptions":{"timeframe":"15m source resampled to 1h entries and 4h trend","entry":"next 1h open after completed signal bar",
       "spread_per_side":SPREAD_PER_SIDE,"slippage_per_side":SLIPPAGE_PER_SIDE,
       "total_execution_cost_per_side":EXECUTION_COST_PER_SIDE,
-      "commission_per_side":0,"risk_usd_per_trade":RISK_USD,
+      "commission_per_side":0,
+      "commission_sensitivity_bps_per_side":list(COMMISSION_SENSITIVITY_BPS),
+      "risk_usd_per_trade":RISK_USD,
       "max_notional_usd":MAX_NOTIONAL_USD,"max_portfolio_positions":MAX_PORTFOLIO_POSITIONS,
       "max_holding_bars":96,"same_bar_stop_target":"stop first","split":"first 70% IS, latest 30% OOS per pair",
       "walk_forward":"first 50% warm-up, next 50% split into 4 chronological fixed-parameter forward folds; no parameter re-optimization",
@@ -300,11 +348,28 @@ def main():
     flat=[]
     for name,ts in alltrades.items():
         port=portfolio_filter(ts);flat.extend(ts)
-        report["strategies"][name]={"signals_all_markets":metrics(ts),"portfolio_all":metrics(port),
-          "portfolio_in_sample":metrics(t for t in port if t.split=="IS"),
-          "portfolio_out_of_sample":metrics(t for t in port if t.split=="OOS"),
-          "walk_forward":walk_forward_metrics(port,wf_windows),
-          "long":metrics(t for t in port if t.direction=="LONG"),"short":metrics(t for t in port if t.direction=="SHORT")}
+        report["strategies"][name] = {
+            "signals_all_markets": metrics(ts),
+            "portfolio_all": metrics(port),
+            "portfolio_in_sample": metrics(t for t in port if t.split == "IS"),
+            "portfolio_out_of_sample": metrics(t for t in port if t.split == "OOS"),
+            "walk_forward": walk_forward_metrics(port, wf_windows),
+            "commission_sensitivity": {
+                f"{bps}_bps_per_side": {
+                    "portfolio_all": metrics(port, commission_bps_per_side=bps),
+                    "portfolio_out_of_sample": metrics(
+                        (t for t in port if t.split == "OOS"),
+                        commission_bps_per_side=bps,
+                    ),
+                    "walk_forward": walk_forward_metrics(
+                        port, wf_windows, commission_bps_per_side=bps
+                    ),
+                }
+                for bps in COMMISSION_SENSITIVITY_BPS
+            },
+            "long": metrics(t for t in port if t.direction == "LONG"),
+            "short": metrics(t for t in port if t.direction == "SHORT"),
+        }
     with (a.out/"trades.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(Trade.__dataclass_fields__.keys()));w.writeheader()
         for t in sorted(flat,key=lambda x:(x.entry_time,x.pair,x.strategy)):w.writerow(asdict(t))

@@ -68,6 +68,28 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertEqual(result[1]["trades"], 1)
         self.assertEqual(result[1]["net_pnl_usd"], -2)
 
+    def test_metrics_apply_commission_to_entry_and_exit_notional(self):
+        trade = Trade("x", "PAIR", "LONG", 1, 2, 100, 110, 90, 130,
+                      2, 20, 0, 20, "TARGET", "OOS")
+        base = metrics([trade])
+        costed = metrics([trade], commission_bps_per_side=10)
+        self.assertEqual(base["net_pnl_usd"], 20.0)
+        self.assertEqual(costed["net_pnl_usd"], 19.58)
+        self.assertAlmostEqual(costed["expectancy_usd"], 19.58)
+
+    def test_metrics_reject_negative_commission(self):
+        trade = Trade("x", "PAIR", "LONG", 1, 2, 100, 110, 90, 130,
+                      2, 20, 0, 20, "TARGET", "OOS")
+        with self.assertRaises(ValueError):
+            metrics([trade], commission_bps_per_side=-1)
+
+    def test_walk_forward_metrics_include_commission_sensitivity(self):
+        trade = Trade("x", "PAIR", "LONG", 12, 13, 100, 101, 90, 120,
+                      1, 1, 0, 1, "TARGET", "OOS")
+        result = walk_forward_metrics([trade], [(10, 20)], commission_bps_per_side=10)
+        self.assertEqual(result[0]["trades"], 1)
+        self.assertAlmostEqual(result[0]["net_pnl_usd"], 0.8)
+
     def test_metrics_calculate_net_and_profit_factor(self):
         def trade(pnl, stamp):
             return Trade("x", "PAIR", "LONG", stamp, stamp + 1,
