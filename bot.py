@@ -453,13 +453,32 @@ def activate_pending(state, candles_by_pair):
             "entry": entry, "stop": stop, "target": target,
             "quantity": quantity,
             "entry_fee": entry * quantity * FEE_PER_SIDE,
-            "last_checked_time": next_candle["time"]
+            # Keep signal-quality metadata with the fill so closed-trade
+            # analysis can compare STRONG and VALID setups without joining logs.
+            "strength": signal.get("strength", "VALID"),
+            "quality_score": signal.get("quality_score"),
+            "quality_reasons": signal.get("quality_reasons", []),
+            "volume_ratio": signal.get("volume_ratio"),
+            "quote_volume": signal.get("quote_volume"),
+            "signal_reason": signal.get("reason", ""),
+            # The entry candle starts after the fill at its OPEN, so evaluate
+            # its remaining range immediately rather than skipping it.
+            "last_checked_time": next_candle["time"] - 1
         })
         update_signal_log(state, signal, {
             "status": "OPEN", "entry": entry, "entry_time": next_candle["time"]
         })
         print(f"PAPER ENTRY {direction} {signal['altname']} at {entry:.8g}")
     state["pending"] = remaining
+
+
+def stop_fill_price(direction, candle_open, stop):
+    """Use the adverse candle open when a stop is gapped through."""
+    if direction == "LONG" and candle_open < stop:
+        return candle_open
+    if direction == "SHORT" and candle_open > stop:
+        return candle_open
+    return stop
 
 
 def manage_open(state, candles_by_pair):
@@ -481,7 +500,10 @@ def manage_open(state, candles_by_pair):
 
             # Conservative assumption if both levels trade in one candle.
             if stop_hit:
-                exit_info = ("STOP", trade["stop"], candle["time"])
+                fill = stop_fill_price(
+                    direction, candle["open"], trade["stop"]
+                )
+                exit_info = ("STOP", fill, candle["time"])
                 break
             if target_hit:
                 exit_info = ("TARGET", trade["target"], candle["time"])
