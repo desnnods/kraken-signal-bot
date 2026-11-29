@@ -271,7 +271,7 @@ def upcoming_bls_events(days=10):
     """Parse BLS public iCalendar schedule without third-party dependencies."""
     try:
         raw = fetch(BLS_CALENDAR_URL).decode("utf-8", errors="replace")
-        raw = raw.replace("\\r\\n ", "").replace("\\n ", "")
+        raw = raw.replace("\r\n ", "").replace("\n ", "")
         events, current = [], {}
         for line in raw.splitlines():
             if line == "BEGIN:VEVENT":
