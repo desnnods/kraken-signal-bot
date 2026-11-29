@@ -1,6 +1,10 @@
 import unittest
 
-from research_backtest import Candle, ema, metrics, resample, Trade
+from research_backtest import (
+    Candle, ema, metrics, resample, Trade, execution_price,
+    stop_fill_price, EXECUTION_COST_PER_SIDE, SPREAD_PER_SIDE,
+    SLIPPAGE_PER_SIDE,
+)
 
 
 class ResearchBacktestTests(unittest.TestCase):
@@ -30,6 +34,20 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertIsNone(values[1])
         self.assertAlmostEqual(values[2], 2.0)
         self.assertGreater(values[4], values[3])
+
+    def test_execution_prices_include_spread_and_slippage_on_both_sides(self):
+        self.assertAlmostEqual(EXECUTION_COST_PER_SIDE,
+                               SPREAD_PER_SIDE + SLIPPAGE_PER_SIDE)
+        self.assertAlmostEqual(execution_price(100.0, "LONG", "entry"), 100.06)
+        self.assertAlmostEqual(execution_price(100.0, "LONG", "exit"), 99.94)
+        self.assertAlmostEqual(execution_price(100.0, "SHORT", "entry"), 99.94)
+        self.assertAlmostEqual(execution_price(100.0, "SHORT", "exit"), 100.06)
+
+    def test_stop_gap_fills_at_adverse_candle_open(self):
+        self.assertEqual(stop_fill_price("LONG", 80.0, 90.0), 80.0)
+        self.assertEqual(stop_fill_price("LONG", 95.0, 90.0), 90.0)
+        self.assertEqual(stop_fill_price("SHORT", 110.0, 105.0), 110.0)
+        self.assertEqual(stop_fill_price("SHORT", 100.0, 105.0), 105.0)
 
     def test_metrics_calculate_net_and_profit_factor(self):
         def trade(pnl, stamp):
