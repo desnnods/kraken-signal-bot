@@ -487,6 +487,14 @@
       "delivered_at": "2026-11-29T08:00:48Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BNBUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 550.66\nStop reference: 551.8474\nTarget reference: 548.28521\nRisk distance: 0.22%\n24h change: -0.18%\n24h quote volume: $760,693\nRSI: 45.2 | Relative volume: 0.26x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: BNBUSD:1795938300:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "NEARUSD:1795938300:SHORT",
+      "attempts": 1,
+      "created_at": 1795939291,
+      "delivered_at": "2026-11-29T08:01:31Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: NEARUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 2.933\nStop reference: 2.9487859\nTarget reference: 2.9014282\nRisk distance: 0.54%\n24h change: -1.14%\n24h quote volume: $2,829,521\nRSI: 45.6 | Relative volume: 0.09x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: NEARUSD:1795938300:SHORT",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -1686,7 +1694,7 @@
       "target": 0.015239843475914627
     }
   ],
-  "last_scan_utc": "2026-11-29T08:00:47Z",
+  "last_scan_utc": "2026-11-29T08:01:31Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795935666,
@@ -1701,7 +1709,7 @@
     "HYPEUSD": 1795913161,
     "INJUSD": 1795731915,
     "LINKUSD": 1795937465,
-    "NEARUSD": 1795928474,
+    "NEARUSD": 1795939291,
     "NIGHTUSD": 1795931148,
     "ONDOUSD": 1795936547,
     "PEARLUSD": 1795841157,
@@ -5046,6 +5054,36 @@
       "strength": "VALID",
       "target_reference": 548.2852076357115,
       "volume_ratio": 0.26348554123584117
+    },
+    {
+      "altname": "NEARUSD",
+      "base": "NEAR",
+      "change_pct": -1.1426837900697762,
+      "created_at": 1795939291,
+      "direction": "SHORT",
+      "distance_pct": -0.21051591725950422,
+      "pair": "NEARUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 2829520.643631414,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 45.63455238917721,
+      "signal_close": 2.933,
+      "signal_time": 1795938300,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 2.948785880460961,
+      "strength": "VALID",
+      "target_reference": 2.9014282390780775,
+      "volume_ratio": 0.09425376598367464
     }
   ]
 }
