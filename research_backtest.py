@@ -348,6 +348,258 @@ def portfolio_filter(trades):
 def discover_files(d):
     return sorted(p for p in d.rglob("*.csv") if p.stem.endswith(("_15","-15")) or p.stem.endswith("15"))
 
+
+
+def daily_rs_donchian(closes: list[float], lookbacks=(5, 10, 20, 30, 60, 90)) -> float:
+    """Match the live daily multi-lookback Donchian state score."""
+    active_count = 0
+    for lookback in lookbacks:
+        active = False
+        stop = None
+        for i in range(lookback, len(closes)):
+            previous = closes[i-lookback:i]
+            upper, lower = max(previous), min(previous)
+            midpoint = (upper + lower) / 2.0
+            if active:
+                stop = max(stop, midpoint)
+                if closes[i] <= stop:
+                    active, stop = False, None
+            if not active and closes[i] >= upper:
+                active, stop = True, midpoint
+        active_count += int(active)
+    return active_count / len(lookbacks)
+
+
+def daily_rs_features(bars: list[Candle]) -> dict | None:
+    """Historical counterpart of challenge_paper.daily_features."""
+    if len(bars) < 91:
+        return None
+    closes = [b.close for b in bars]
+    returns = [closes[i] / closes[i-1] - 1 for i in range(len(closes)-90, len(closes))]
+    sigma = statistics.pstdev(returns) * (365 ** 0.5)
+    median_dollar_volume = statistics.median(
+        b.volume * b.close for b in bars[-31:-1]
+    )
+    momentum = closes[-1] / closes[-31] - 1
+    return {
+        "signal": daily_rs_donchian(closes),
+        "sigma": sigma,
+        "median_volume": median_dollar_volume,
+        "momentum": momentum,
+    }
+
+
+def daily_rs_performance(history: list[dict], start: int | None = None,
+                         end: int | None = None) -> dict:
+    rows = [x for x in history
+            if (start is None or x["time"] >= start)
+            and (end is None or x["time"] < end)]
+    if len(rows) < 2:
+        return {"days": len(rows), "net_pnl_usd": 0.0, "return_pct": 0.0,
+                "max_drawdown_pct": 0.0, "sharpe_daily_annualized": 0.0,
+                "avg_exposure_pct": 0.0, "avg_positions": 0.0}
+    initial = rows[0]["equity"]
+    final = rows[-1]["equity"]
+    peak = initial
+    drawdown = 0.0
+    returns = []
+    previous = initial
+    for row in rows[1:]:
+        equity = row["equity"]
+        if previous > 0:
+            returns.append(equity / previous - 1)
+        peak = max(peak, equity)
+        if peak > 0:
+            drawdown = max(drawdown, (peak-equity)/peak*100)
+        previous = equity
+    volatility = statistics.pstdev(returns) if len(returns) > 1 else 0.0
+    sharpe = (statistics.mean(returns)/volatility*(365**0.5)
+              if volatility > 0 else 0.0)
+    return {
+        "days": len(rows),
+        "net_pnl_usd": round(final-initial, 2),
+        "return_pct": round((final/initial-1)*100, 3) if initial else 0.0,
+        "max_drawdown_pct": round(drawdown, 3),
+        "sharpe_daily_annualized": round(sharpe, 3),
+        "avg_exposure_pct": round(statistics.mean(x["exposure_pct"] for x in rows), 2),
+        "avg_positions": round(statistics.mean(x["positions"] for x in rows), 2),
+    }
+
+
+def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
+                          wf_windows: list[tuple[int, int]]) -> dict:
+    """Backtest the exact live daily relative-strength/Donchian allocation rules.
+
+    Signals use completed daily closes and trades execute at the following daily
+    open. Exposure is capped at 30%, per-market weight at 10%, and costs apply
+    to every rebalance dollar. This intentionally avoids same-close fills.
+    """
+    base_cost = EXECUTION_COST_PER_SIDE
+    commission_cases = {}
+    daily_by_pair = {
+        pair: resample(candles, 86400)
+        for pair, candles in loaded
+    }
+    daily_by_pair = {p: b for p, b in daily_by_pair.items() if len(b) >= 210}
+    btc_pair = next((p for p in daily_by_pair
+                     if p.upper().startswith(("BTC", "XBT"))), None)
+    if not btc_pair:
+        return {"error": "BTC daily history unavailable; risk regime cannot be evaluated."}
+    btc_bars = daily_by_pair[btc_pair]
+    btc_closes = [b.close for b in btc_bars]
+    btc_ema50, btc_ema200 = ema(btc_closes, 50), ema(btc_closes, 200)
+    indices = {p: {b.time: i for i, b in enumerate(bars)}
+               for p, bars in daily_by_pair.items()}
+    btc_times = [b.time for b in btc_bars]
+    if len(btc_times) < 220:
+        return {"error": "Insufficient BTC daily history for EMA200 regime."}
+    start_time, end_time = btc_times[0], btc_times[-1] + 86400
+    split_time = start_time + int((end_time-start_time)*0.70)
+
+    def simulate(commission_bps: float) -> tuple[list[dict], dict]:
+        cash = INITIAL_EQUITY
+        positions: dict[str, float] = {}
+        last_prices: dict[str, float] = {}
+        history = []
+        total_cost = turnover = 0.0
+        rebalance_orders = 0
+        cost_rate = base_cost + commission_bps/10000.0
+        for i in range(200, len(btc_bars)-1):
+            signal_bar = btc_bars[i]
+            next_time = btc_bars[i+1].time
+            if next_time != signal_bar.time + 86400:
+                continue
+            btc_bull = (
+                btc_closes[i] > btc_ema200[i]
+                or btc_ema50[i] > btc_ema200[i]
+            )
+            features = []
+            for pair, bars in daily_by_pair.items():
+                j = indices[pair].get(signal_bar.time)
+                if j is None or j+1 >= len(bars) or bars[j+1].time != next_time:
+                    continue
+                f = daily_rs_features(bars[:j+1])
+                if (f and f["signal"] > 0 and f["sigma"] > 0
+                        and f["median_volume"] >= 750_000 and btc_bull):
+                    features.append((pair, f, bars[j+1]))
+            features.sort(key=lambda x: (x[1]["momentum"], x[1]["median_volume"]),
+                           reverse=True)
+            selected = features[:3]
+            weights = {
+                pair: min(0.03/f["sigma"], 0.10)*f["signal"]
+                for pair, f, _ in selected
+            }
+            total_weight = sum(weights.values())
+            if total_weight > 0.30:
+                weights = {p: w*0.30/total_weight for p, w in weights.items()}
+
+            next_bars = {}
+            for pair, bars in daily_by_pair.items():
+                j = indices[pair].get(signal_bar.time)
+                if j is not None and j+1 < len(bars) and bars[j+1].time == next_time:
+                    next_bars[pair] = bars[j+1]
+            for pair in positions:
+                if pair not in next_bars:
+                    next_bars[pair] = None
+            prices_open = {
+                p: b.open for p, b in next_bars.items() if b is not None
+            }
+            equity_open = cash + sum(
+                qty*prices_open.get(pair, last_prices.get(pair, 0.0))
+                for pair, qty in positions.items()
+            )
+            current_weights = {
+                pair: qty*prices_open.get(pair, last_prices.get(pair, 0.0))/equity_open
+                for pair, qty in positions.items()
+            } if equity_open > 0 else {}
+            adjusted = {}
+            for pair in set(positions) | set(weights):
+                wanted = weights.get(pair, 0.0)
+                old = current_weights.get(pair, 0.0)
+                if wanted <= 0:
+                    adjusted[pair] = 0.0
+                elif old <= 0 or abs(wanted-old)/old >= 0.20:
+                    adjusted[pair] = wanted
+                else:
+                    adjusted[pair] = old
+            weights = adjusted
+            total_weight = sum(weights.values())
+            if total_weight > 0.30:
+                weights = {p: w*0.30/total_weight for p, w in weights.items()}
+
+            for pair in set(positions) | set(weights):
+                bar = next_bars.get(pair)
+                price = bar.open if bar is not None else last_prices.get(pair)
+                if not price:
+                    continue
+                current_value = positions.get(pair, 0.0)*price
+                target_value = equity_open*weights.get(pair, 0.0)
+                delta = target_value-current_value
+                cost = abs(delta)*cost_rate
+                if abs(delta) > 1e-8:
+                    turnover += abs(delta)
+                    total_cost += cost
+                    rebalance_orders += 1
+                cash -= delta+cost
+                new_qty = positions.get(pair, 0.0)+delta/price
+                if new_qty > 1e-12:
+                    positions[pair] = new_qty
+                else:
+                    positions.pop(pair, None)
+
+            close_prices = {}
+            for pair, qty in positions.items():
+                bar = next_bars.get(pair)
+                if bar is not None:
+                    close_prices[pair] = bar.close
+                    last_prices[pair] = bar.close
+                else:
+                    close_prices[pair] = last_prices.get(pair, 0.0)
+            equity_close = cash + sum(
+                qty*close_prices.get(pair, 0.0) for pair, qty in positions.items()
+            )
+            gross_exposure = sum(
+                qty*close_prices.get(pair, 0.0) for pair, qty in positions.items()
+            )
+            history.append({
+                "time": next_time, "equity": equity_close,
+                "exposure_pct": gross_exposure/equity_close*100 if equity_close else 0.0,
+                "positions": len(positions),
+            })
+        return history, {"total_estimated_cost_usd": round(total_cost, 2),
+                         "turnover_usd": round(turnover, 2),
+                         "rebalance_orders": rebalance_orders}
+
+    base_history, base_execution = simulate(0.0)
+    if not base_history:
+        return {"error": "No aligned daily observations were available."}
+    result = {
+        "method": "Live daily RS rules; completed daily close signal, next daily open execution",
+        "markets": sorted(daily_by_pair),
+        "base_execution": base_execution,
+        "portfolio_all": daily_rs_performance(base_history),
+        "portfolio_in_sample": daily_rs_performance(base_history, end=split_time),
+        "portfolio_out_of_sample": daily_rs_performance(base_history, start=split_time),
+        "walk_forward": [
+            {"fold": i+1, **daily_rs_performance(base_history, start=start, end=end)}
+            for i, (start, end) in enumerate(wf_windows)
+        ],
+    }
+    for bps in COMMISSION_SENSITIVITY_BPS:
+        history, execution = simulate(float(bps))
+        commission_cases[f"{bps}_bps_per_side"] = {
+            "execution": execution,
+            "portfolio_all": daily_rs_performance(history),
+            "portfolio_out_of_sample": daily_rs_performance(history, start=split_time),
+            "walk_forward": [
+                daily_rs_performance(history, start=start, end=end)
+                for start, end in wf_windows
+            ],
+        }
+    result["commission_sensitivity"] = commission_cases
+    return result
+
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--data-dir",required=True,type=Path);ap.add_argument("--out",default=Path("research_results"),type=Path);ap.add_argument("--pairs",default="")
     a=ap.parse_args();files=discover_files(a.data_dir)
@@ -412,6 +664,7 @@ def main():
             "long": metrics(t for t in port if t.direction == "LONG"),
             "short": metrics(t for t in port if t.direction == "SHORT"),
         }
+    report["strategies"]["daily_relative_strength"] = run_daily_rs_research(loaded, wf_windows)
     with (a.out/"trades.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(Trade.__dataclass_fields__.keys()));w.writeheader()
         for t in sorted(flat,key=lambda x:(x.entry_time,x.pair,x.strategy)):w.writerow(asdict(t))

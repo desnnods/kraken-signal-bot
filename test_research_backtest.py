@@ -121,5 +121,50 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertEqual(result["profit_factor"], 3.0)
 
 
+    def test_daily_rs_features_require_history_and_score_uptrend(self):
+        from research_backtest import daily_rs_features, daily_rs_donchian
+        short = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 10000)
+                 for i in range(60)]
+        self.assertIsNone(daily_rs_features(short))
+        long = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 10000)
+                for i in range(120)]
+        features = daily_rs_features(long)
+        self.assertIsNotNone(features)
+        self.assertGreater(features["signal"], 0)
+        self.assertGreater(features["sigma"], 0)
+        self.assertGreater(features["median_volume"], 750_000)
+        self.assertGreaterEqual(daily_rs_donchian([100+i for i in range(120)]), 0)
+
+    def test_daily_rs_performance_reports_equity_and_drawdown(self):
+        from research_backtest import daily_rs_performance
+        history = [
+            {"time": 1, "equity": 10000, "exposure_pct": 20, "positions": 2},
+            {"time": 2, "equity": 10100, "exposure_pct": 25, "positions": 3},
+            {"time": 3, "equity": 10000, "exposure_pct": 10, "positions": 1},
+        ]
+        result = daily_rs_performance(history)
+        self.assertEqual(result["net_pnl_usd"], 0)
+        self.assertAlmostEqual(result["max_drawdown_pct"], 0.99, places=2)
+        self.assertEqual(result["avg_positions"], 2)
+
+    def test_daily_rs_research_runs_on_completed_bars_and_caps_exposure(self):
+        from research_backtest import run_daily_rs_research
+        start = 1609459200
+        loaded = []
+        for pair, base in (("XBTUSD", 100.0), ("ETHUSD", 50.0)):
+            candles = []
+            for day in range(220):
+                price = base + day*0.1
+                for quarter in range(96):
+                    stamp = start + day*86400 + quarter*900
+                    candles.append(Candle(stamp, price, price, price, price, 1000.0, 1.0))
+            loaded.append((pair, candles))
+        result = run_daily_rs_research(loaded, [(start+200*86400, start+220*86400)])
+        self.assertNotIn("error", result)
+        self.assertGreater(result["portfolio_all"]["days"], 0)
+        self.assertLessEqual(result["portfolio_all"]["avg_exposure_pct"], 30.0)
+        self.assertIn("5_bps_per_side", result["commission_sensitivity"])
+
+
 if __name__ == "__main__":
     unittest.main()
