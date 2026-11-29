@@ -1,5 +1,14 @@
 {
-  "alert_outbox": [],
+  "alert_outbox": [
+    {
+      "alert_id": "SOLUSD:1795910400:SHORT",
+      "attempts": 1,
+      "created_at": 1795911345,
+      "delivered_at": "2026-11-29T00:15:46Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SOLUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 70.3\nStop reference: 70.550639\nTarget reference: 69.798723\nRisk distance: 0.36%\n24h change: -0.23%\n24h quote volume: $9,675,215\nRSI: 43.4 | Relative volume: 0.52x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: SOLUSD:1795910400:SHORT",
+      "status": "DELIVERED"
+    }
+  ],
   "closed": [
     {
       "altname": "XMRUSD",
@@ -948,9 +957,28 @@
       "signal_time": 1795896000,
       "stop": 181.78338787466177,
       "target": 179.2939581006764
+    },
+    {
+      "altname": "ZROUSD",
+      "direction": "SHORT",
+      "entry": 1.053473,
+      "entry_fee": 2.6,
+      "entry_time": 1795894200,
+      "exit": 1.0630430563620152,
+      "exit_reason": "STOP",
+      "exit_time": 1795910400,
+      "fees_est": 5.22361915923924,
+      "gross_pnl_est": -9.084292015092112,
+      "last_checked_time": 1795909500,
+      "net_pnl_est": -14.307911174331352,
+      "pair": "ZROUSD",
+      "quantity": 949.2412240275735,
+      "signal_time": 1795893300,
+      "stop": 1.0625118004617844,
+      "target": 1.0353953990764315
     }
   ],
-  "last_scan_utc": "2026-11-29T00:12:25Z",
+  "last_scan_utc": "2026-11-29T00:15:45Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -970,6 +998,7 @@
     "QNTUSD": 1795905945,
     "SEIUSD": 1795806290,
     "SKYUSD": 1795829475,
+    "SOLUSD": 1795911345,
     "SUIUSD": 1795905945,
     "TAOUSD": 1795896949,
     "TRUMPUSD": 1795858264,
@@ -986,25 +1015,12 @@
   },
   "open": [
     {
-      "altname": "ZROUSD",
-      "direction": "SHORT",
-      "entry": 1.053473,
-      "entry_fee": 2.6,
-      "entry_time": 1795894200,
-      "last_checked_time": 1795909500,
-      "pair": "ZROUSD",
-      "quantity": 949.2412240275735,
-      "signal_time": 1795893300,
-      "stop": 1.0625118004617844,
-      "target": 1.0353953990764315
-    },
-    {
       "altname": "WLFIUSD",
       "direction": "SHORT",
       "entry": 0.017191400000000003,
       "entry_fee": 1.1179614523796633,
       "entry_time": 1795897800,
-      "last_checked_time": 1795909500,
+      "last_checked_time": 1795910400,
       "pair": "WLFIUSD",
       "quantity": 25011.643844723418,
       "signal_time": 1795896900,
@@ -1017,7 +1033,7 @@
       "entry": 0.052346159999999996,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795905900,
-      "last_checked_time": 1795909500,
+      "last_checked_time": 1795910400,
       "pair": "NIGHTUSD",
       "quantity": 19103.598048070766,
       "signal_time": 1795905000,
@@ -1030,23 +1046,36 @@
       "entry": 140.959485,
       "entry_fee": 2.6,
       "entry_time": 1795905900,
-      "last_checked_time": 1795909500,
+      "last_checked_time": 1795910400,
       "pair": "QNTUSD",
       "quantity": 7.094237042650943,
       "signal_time": 1795905000,
       "stop": 141.75041767682757,
       "target": 139.37761964634487
+    },
+    {
+      "altname": "LTCUSD",
+      "direction": "LONG",
+      "entry": 43.791885,
+      "entry_fee": 2.6,
+      "entry_time": 1795910400,
+      "last_checked_time": 1795910400,
+      "pair": "XLTCZUSD",
+      "quantity": 22.83528101153901,
+      "signal_time": 1795909500,
+      "stop": 43.584614292315045,
+      "target": 44.20642641536991
     }
   ],
   "pending": [
     {
-      "altname": "LTCUSD",
-      "base": "LTC",
-      "change_pct": -0.022846698652057018,
-      "created_at": 1795910476,
-      "direction": "LONG",
-      "distance_pct": 0.24418927797818982,
-      "pair": "XLTCZUSD",
+      "altname": "SOLUSD",
+      "base": "SOL",
+      "change_pct": -0.227014755959154,
+      "created_at": 1795911345,
+      "direction": "SHORT",
+      "distance_pct": -0.18700168769081896,
+      "pair": "SOLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
@@ -1058,15 +1087,15 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
-      "quote_volume": 3137090.0442369725,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 54.342563162431304,
-      "signal_close": 43.78,
-      "signal_time": 1795909500,
-      "stop": 43.584614292315045,
+      "quote_volume": 9675214.885926789,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 43.434440780645666,
+      "signal_close": 70.3,
+      "signal_time": 1795910400,
+      "stop": 70.55063860476558,
       "strength": "VALID",
-      "target_reference": 44.17077141536992,
-      "volume_ratio": 0.4511887436870245
+      "target_reference": 69.79872279046883,
+      "volume_ratio": 0.5173151114979183
     }
   ],
   "recent_signals": [
@@ -2077,13 +2106,17 @@
       "direction": "SHORT",
       "entry": 1.053473,
       "entry_time": 1795894200,
+      "exit": 1.0630430563620152,
+      "exit_reason": "STOP",
+      "exit_time": 1795910400,
+      "net_pnl_est": -14.307911174331352,
       "pair": "ZROUSD",
       "quote_volume": 977259.46471146,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 35.63064287130527,
       "signal_close": 1.055,
       "signal_time": 1795893300,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 1.0625118004617844,
       "target_reference": 1.039976399076431
     },
@@ -2342,6 +2375,8 @@
       "created_at": 1795910476,
       "direction": "LONG",
       "distance_pct": 0.24418927797818982,
+      "entry": 43.791885,
+      "entry_time": 1795910400,
       "pair": "XLTCZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2359,11 +2394,41 @@
       "rsi": 54.342563162431304,
       "signal_close": 43.78,
       "signal_time": 1795909500,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 43.584614292315045,
       "strength": "VALID",
       "target_reference": 44.17077141536992,
       "volume_ratio": 0.4511887436870245
+    },
+    {
+      "altname": "SOLUSD",
+      "base": "SOL",
+      "change_pct": -0.227014755959154,
+      "created_at": 1795911345,
+      "direction": "SHORT",
+      "distance_pct": -0.18700168769081896,
+      "pair": "SOLUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 9675214.885926789,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 43.434440780645666,
+      "signal_close": 70.3,
+      "signal_time": 1795910400,
+      "status": "PENDING",
+      "stop": 70.55063860476558,
+      "strength": "VALID",
+      "target_reference": 69.79872279046883,
+      "volume_ratio": 0.5173151114979183
     }
   ]
 }
