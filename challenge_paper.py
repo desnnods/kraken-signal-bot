@@ -15,6 +15,8 @@ MAX_MARKETS = 20
 MAX_POSITIONS = 3
 MAX_NOTIONAL = 1_000.0
 MOMENTUM_RISK_FRACTION = 0.001
+# Release capital from stale hourly breakouts; matches the 96-bar research horizon.
+MAX_HOLDING_HOURS = 96
 DONCHIAN_VOL_TARGET = 0.03
 DONCHIAN_REBALANCE_THRESHOLD = 0.20
 DONCHIAN_VOLUME_FLOOR = 750_000.0
@@ -242,6 +244,9 @@ def manage_momentum(account, data, prices):
                 closed = ("STOP", fill, b["time"]); break
             if target_hit:
                 closed = ("TARGET", trade["target"], b["time"]); break
+            if b["time"] >= int(trade["entry_time"]) + MAX_HOLDING_HOURS * 3600:
+                # Time exit uses the completed candle close, then applies normal exit costs.
+                closed = ("TIME", b["close"], b["time"]); break
             trade["last_checked_time"] = b["time"]
         if not closed:
             still.append(trade); continue
