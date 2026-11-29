@@ -403,7 +403,7 @@ def liquidate_daily_positions(account, prices, reason, timestamp=None):
         cost = notional * (SPREAD+SLIPPAGE)
         account["cash"] += notional - cost
         # Keep the complete transaction ledger; it is the daily strategy execution history.
-    account.setdefault("transactions", []).append({
+        account.setdefault("transactions", []).append({
             "time": timestamp, "pair": pair, "side": "SELL",
             "quantity": pos["qty"], "price": price, "notional": notional,
             "estimated_cost": cost, "reason": reason
