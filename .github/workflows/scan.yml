@@ -8,7 +8,6 @@ on:
       - '.github/workflows/scan.yml'
       - 'bot.py'
       - 'challenge_paper.py'
-      - 'challenge_paper.py'
       - 'signal_quality.py'
       - 'market_intelligence.py'
       - 'research_backtest.py'
@@ -28,7 +27,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -71,17 +70,10 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
-      - name: Send successful scan heartbeat to Telegram
-        if: success() && github.ref == 'refs/heads/main'
-        env:
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: |
-          curl --fail --silent --show-error \
-            --request POST \
-            --data-urlencode "chat_id=$TG_CHAT_ID" \
-            --data-urlencode "text=KRAKEN PAPER SCAN COMPLETE — scanner and history save succeeded." \
-            "https://api.telegram.org/bot${TG_TOKEN}/sendMessage"
+
+      # bot.py sends a best-effort heartbeat after persisting paper state.
+      # Do not send a second curl heartbeat here: a Telegram timeout must not
+      # turn a successful market scan into a failed GitHub Actions run.
 
       - name: Notify Telegram if scanner fails
         if: failure() && github.ref == 'refs/heads/main'
@@ -90,10 +82,9 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: |
           if [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT_ID" ]; then
-            curl --fail --silent --show-error \
+            curl --max-time 10 --fail --silent --show-error \
               --request POST \
               --data-urlencode "chat_id=$TG_CHAT_ID" \
               --data-urlencode "text=WARNING: Kraken paper scanner workflow failed. Check GitHub Actions for the error." \
-              "https://api.telegram.org/bot${TG_TOKEN}/sendMessage"
+              "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" || echo "Telegram failure notification could not be delivered."
           fi
-
