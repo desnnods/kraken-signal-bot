@@ -626,6 +626,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1795949161
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1795950090
       }
     ],
     "last_signal_day": 1795824000,
@@ -655,7 +661,7 @@
         "target": 0.06175572918355696
       }
     ],
-    "equity": 10019.575283343935,
+    "equity": 10009.259050702956,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -776,21 +782,28 @@
         "equity": 10019.57528334,
         "peak": 10022.32035394,
         "time": 1795949161
+      },
+      {
+        "drawdown_pct": 0.130322,
+        "equity": 10009.2590507,
+        "peak": 10022.32035394,
+        "time": 1795950090
       }
     ],
     "last_signal": {
       "ADAUSD": 1795932000,
+      "NEARUSD": 1795946400,
       "NIGHTUSD": 1795917600,
       "XXLMZUSD": 1795924800
     },
-    "max_drawdown_pct": 0.1047090464125569,
+    "max_drawdown_pct": 0.13032214868452996,
     "open": [
       {
         "altname": "XLMUSD",
         "direction": "SHORT",
         "entry": 0.12213367580000001,
         "entry_time": 1795928400,
-        "last_checked_time": 1795942800,
+        "last_checked_time": 1795946400,
         "pair": "XXLMZUSD",
         "qty": 6922.182439414967,
         "signal_time": 1795924800,
@@ -802,7 +815,7 @@
         "direction": "SHORT",
         "entry": 0.14365275660000001,
         "entry_time": 1795935600,
-        "last_checked_time": 1795942800,
+        "last_checked_time": 1795946400,
         "pair": "ADAUSD",
         "qty": 5440.711551656917,
         "signal_time": 1795932000,
@@ -811,9 +824,20 @@
       }
     ],
     "peak": 10022.320353936253,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 35.7253715430696,
+        "altname": "NEARUSD",
+        "direction": "SHORT",
+        "pair": "NEARUSD",
+        "signal_close": 2.8632,
+        "signal_time": 1795946400,
+        "stop_distance": 0.06172471524620825,
+        "target_distance": 0.15431178811552063
+      }
+    ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-11-29T10:46:01Z",
+  "updated_utc": "2026-11-29T11:01:30Z",
   "version": 1
 }
