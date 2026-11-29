@@ -105,6 +105,34 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(account["closed"][0]["exit_reason"], "CHALLENGE_TARGET")
         self.assertAlmostEqual(account["balance"], 120.0*(1-cp.SPREAD-cp.SLIPPAGE)-100.0+10000.0)
 
+    def test_momentum_stop_gap_uses_adverse_open(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "LONG", "entry": 100.0, "qty": 1.0,
+            "stop": 90.0, "target": 120.0, "last_checked_time": 1
+        }], "closed": []}
+        bars = {"P": [{"time": 2, "open": 80.0, "high": 85.0,
+                       "low": 75.0, "close": 82.0}]}
+        cp.manage_momentum(account, bars, {})
+        self.assertEqual(len(account["closed"]), 1)
+        self.assertEqual(account["closed"][0]["exit_reason"], "STOP")
+        self.assertAlmostEqual(account["closed"][0]["exit"],
+                               80.0 * (1 - cp.SPREAD - cp.SLIPPAGE))
+
+    def test_stop_fill_only_moves_to_open_when_gap_is_adverse(self):
+        self.assertEqual(cp.stop_fill_price("LONG", 80.0, 90.0), 80.0)
+        self.assertEqual(cp.stop_fill_price("LONG", 95.0, 90.0), 90.0)
+        self.assertEqual(cp.stop_fill_price("SHORT", 110.0, 105.0), 110.0)
+        self.assertEqual(cp.stop_fill_price("SHORT", 100.0, 105.0), 105.0)
+
+    def test_momentum_equity_history_tracks_mark_to_market_drawdown(self):
+        account = {"balance": 10000.0}
+        cp.record_momentum_equity(account, 10000.0, timestamp=1)
+        cp.record_momentum_equity(account, 9900.0, timestamp=2)
+        cp.record_momentum_equity(account, 10050.0, timestamp=3)
+        self.assertEqual(account["peak"], 10050.0)
+        self.assertAlmostEqual(account["max_drawdown_pct"], 1.0)
+        self.assertEqual(len(account["equity_history"]), 3)
+
     def test_challenge_thresholds_are_explicit(self):
         self.assertEqual(cp.START, 10000.0)
         self.assertEqual(cp.TARGET, 11200.0)
