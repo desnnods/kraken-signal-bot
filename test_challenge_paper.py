@@ -188,5 +188,25 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(len(account["transactions"]), 5002)
 
 
+    def test_held_stablecoin_remains_fetchable_but_new_stablecoins_are_excluded(self):
+        pairs = {
+            "EURCUSD": {"status": "online", "wsname": "EURC/USD", "altname": "EURCUSD"},
+            "PYUSDUSD": {"status": "online", "wsname": "PYUSD/USD", "altname": "PYUSDUSD"},
+            "AAAUSD": {"status": "online", "wsname": "AAA/USD", "altname": "AAAUSD"},
+        }
+        tickers = {
+            "EURCUSD": {"c": ["1"], "v": ["1", "500"]},
+            "PYUSDUSD": {"c": ["1"], "v": ["1", "2000000"]},
+            "AAAUSD": {"c": ["10"], "v": ["1", "200000"]},
+        }
+        with patch.object(cp, "api", side_effect=[pairs, tickers]):
+            universe = cp.get_universe({"EURCUSD"})
+
+        names = {row["altname"] for row in universe}
+        self.assertIn("EURCUSD", names)
+        self.assertNotIn("PYUSDUSD", names)
+        self.assertIn("AAAUSD", names)
+
+
 if __name__ == "__main__":
     unittest.main()

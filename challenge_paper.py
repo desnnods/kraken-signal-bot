@@ -154,7 +154,13 @@ def get_universe(held_pairs=None):
     held_pairs = set(held_pairs or ())
     pairs, tickers = api("AssetPairs"), api("Ticker")
     rows = []
-    excluded = {"USDT","USDC","DAI","EUR","GBP","USD","EURC","PYUSD"}
+    stablecoin_bases = {
+    # Kraken-supported stablecoins; these are not directional momentum markets.
+    "DAI", "EURC", "EURQ", "USDE", "USDG", "PYUSD", "QCAD",
+    "BRL1", "RLUSD", "EUROP", "EURR", "USDR", "USDT", "EURT",
+    "TGBP", "TUSD", "USDC", "USDD", "USDQ", "USDS", "UST", "USDP"
+}
+    excluded = stablecoin_bases | {"EUR","GBP","USD"}
     for key, info in pairs.items():
         if info.get("status") != "online":
             continue
@@ -165,16 +171,17 @@ def get_universe(held_pairs=None):
             base, quote = info.get("base",""), info.get("quote","")
             base = base[1:] if len(base)>3 and base[0] in "XZ" else base
             quote = quote[1:] if len(quote)>3 and quote[0] in "XZ" else quote
-        if quote not in ("USD","ZUSD") or base.upper() in excluded:
+        altname = info.get("altname", key)
+        is_held = key in held_pairs or altname in held_pairs
+        if quote not in ("USD","ZUSD") or (base.upper() in excluded and not is_held):
             continue
-        t = tickers.get(key) or tickers.get(info.get("altname",""))
+        t = tickers.get(key) or tickers.get(altname)
         if not t:
             continue
         try:
             last, vol = float(t["c"][0]), float(t["v"][1])
             qv = last*vol
-            altname = info.get("altname", key)
-            if last > 0 and (qv >= 1_000_000 or key in held_pairs or altname in held_pairs):
+            if last > 0 and (qv >= 1_000_000 or is_held):
                 rows.append({"pair":key,"altname":altname,"base":base,
                              "price":last,"quote_volume":qv})
         except (ValueError, TypeError, KeyError, IndexError):
