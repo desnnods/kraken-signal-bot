@@ -380,6 +380,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1795920368
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1795921278
       }
     ],
     "last_signal_day": 1795824000,
@@ -392,11 +398,24 @@
   "momentum": {
     "balance": 10000.0,
     "closed": [],
-    "last_signal": {},
+    "last_signal": {
+      "NIGHTUSD": 1795917600
+    },
     "open": [],
-    "pending": [],
+    "pending": [
+      {
+        "adx": 33.08172453021246,
+        "altname": "NIGHTUSD",
+        "direction": "LONG",
+        "pair": "NIGHTUSD",
+        "signal_close": 0.05634,
+        "signal_time": 1795917600,
+        "stop_distance": 0.0021607748734227836,
+        "target_distance": 0.005401937183556959
+      }
+    ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-11-29T02:46:08Z",
+  "updated_utc": "2026-11-29T03:01:18Z",
   "version": 1
 }
