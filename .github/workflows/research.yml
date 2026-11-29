@@ -100,7 +100,7 @@ jobs:
           rm -f "$RUNNER_TEMP/Kraken_OHLCVT_Full.zip"
           df -h
 
-      - name: Run four strategy backtests with held-out data
+      - name: Run five strategy backtests with held-out data
         run: |
           python research_backtest.py --data-dir ./data --out ./research_results
 

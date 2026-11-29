@@ -19,6 +19,29 @@ INITIAL_EQUITY = 10000.0
 MAX_PORTFOLIO_POSITIONS = 3
 BAR_SECONDS = 900
 COMMISSION_SENSITIVITY_BPS = (0, 5, 10, 26)
+MOMENTUM_VARIANTS = {
+    # Stricter research candidate retained as a separate benchmark.
+    "momentum_volume": {
+        "breakout_lookback": 55,
+        "adx_min": 25.0,
+        "relative_volume_min": 1.20,
+        "max_holding_bars": 96,
+    },
+    # Exact entry/exit thresholds used by challenge_paper.py at this revision.
+    "momentum_volume_live": {
+        "breakout_lookback": 20,
+        "adx_min": 18.0,
+        "relative_volume_min": 1.05,
+        "max_holding_bars": None,
+    },
+}
+
+
+def holding_window_end(strategy: str, entry_index: int, bar_count: int) -> int:
+    """Return the exclusive exit-window end; None means hold until sample end."""
+    params = MOMENTUM_VARIANTS.get(strategy)
+    max_bars = params.get("max_holding_bars") if params else 96
+    return bar_count if max_bars is None else min(bar_count, entry_index + max_bars)
 
 
 def execution_price(price: float, direction: str, side: str) -> float:
@@ -197,15 +220,22 @@ def signal_for(strategy,i,h1,h4,e20,e50,e200_4,e50_4,rs,ats,adxv):
         if close<mid-2*sd and rs[i]<=28:side="LONG"
         elif close>mid+2*sd and rs[i]>=72:side="SHORT"
         if side:stop_dist=1.5*a;target_dist=max(abs(mid-close),0.8*a)
-    elif strategy=="momentum_volume":
-        # Higher-timeframe trend + 55-bar range escape + ADX and relative-volume confirmation.
-        if i<56 or adxv[i] is None or adxv[i]<25:return None
-        hi=rolling_high(h1,i,55);lo=rolling_low(h1,i,55)
-        avgvol=statistics.mean(x.volume for x in h1[i-20:i])
-        vol_ok=avgvol>0 and c.volume>=1.2*avgvol
-        if up and close>hi and vol_ok:side="LONG"
-        elif dn and close<lo and vol_ok:side="SHORT"
-        stop_dist=2.0*a;target_dist=5.0*a
+    elif strategy in MOMENTUM_VARIANTS:
+        # Keep the stricter benchmark and the live shadow parameters separate.
+        params = MOMENTUM_VARIANTS[strategy]
+        lookback = params["breakout_lookback"]
+        if i < lookback + 1 or adxv[i] is None or adxv[i] < params["adx_min"]:
+            return None
+        hi = rolling_high(h1, i, lookback)
+        lo = rolling_low(h1, i, lookback)
+        avgvol = statistics.mean(x.volume for x in h1[i-20:i])
+        vol_ok = avgvol > 0 and c.volume >= params["relative_volume_min"] * avgvol
+        if up and close > hi and vol_ok:
+            side = "LONG"
+        elif dn and close < lo and vol_ok:
+            side = "SHORT"
+        stop_dist = 2.0 * a
+        target_dist = 5.0 * a
     if not side or stop_dist<=0 or stop_dist>=close*0.12:return None
     stop=close-stop_dist if side=="LONG" else close+stop_dist
     target=close+target_dist if side=="LONG" else close-target_dist
@@ -227,15 +257,26 @@ def run_pair(pair,m15,strategy,split_time):
         qty=min(RISK_USD/unitrisk,MAX_NOTIONAL_USD/entry)
         stop=entry-unitrisk if direction=="LONG" else entry+unitrisk
         reward=abs(signal_target-h1[i].close);target=entry+reward if direction=="LONG" else entry-reward
-        result=None;last=min(len(h1),i+1+96)
-        for j in range(i+1,last):
-            b=h1[j]
-            sh,th=(b.low<=stop,b.high>=target) if direction=="LONG" else (b.high>=stop,b.low<=target)
+        result = None
+        entry_index = i + 1
+        last = holding_window_end(strategy, entry_index, len(h1))
+        for j in range(entry_index, last):
+            b = h1[j]
+            sh, th = ((b.low <= stop, b.high >= target) if direction == "LONG"
+                      else (b.high >= stop, b.low <= target))
             if sh:
-                result=(stop_fill_price(direction,b.open,stop),b.time,"STOP");break
-            if th:result=(target,b.time,"TARGET");break
+                result = (stop_fill_price(direction, b.open, stop), b.time, "STOP")
+                break
+            if th:
+                result = (target, b.time, "TARGET")
+                break
         if result is None:
-            j=last-1;result=(h1[j].close,h1[j].time,"TIME")
+            j = last - 1
+            exit_reason = "END_OF_DATA" if (
+                strategy in MOMENTUM_VARIANTS
+                and MOMENTUM_VARIANTS[strategy]["max_holding_bars"] is None
+            ) else "TIME"
+            result = (h1[j].close, h1[j].time, exit_reason)
         raw,xt,reason=result
         exitp=execution_price(raw,direction,"exit")
         sign=1 if direction=="LONG" else -1;gross=(exitp-entry)*qty*sign
@@ -324,7 +365,7 @@ def main():
             time_bounds.extend((hourly[0].time, hourly[-1].time + 3600))
     wf_windows = walk_forward_windows(min(time_bounds), max(time_bounds),
                                       folds=4, warmup_fraction=0.5)
-    names=("breakout","pullback","mean_reversion","momentum_volume");alltrades={}
+    names=("breakout","pullback","mean_reversion","momentum_volume","momentum_volume_live");alltrades={}
     for name in names:
         ts=[]
         for pair,data in loaded:
@@ -343,7 +384,8 @@ def main():
       "walk_forward":"first 50% warm-up, next 50% split into 4 chronological fixed-parameter forward folds; no parameter re-optimization",
       "walk_forward_windows":[{"fold":i+1,"start_time":start,"end_time":end}
                               for i,(start,end) in enumerate(wf_windows)],
-      "limitations":"OHLCV cannot reveal intrabar ordering; uses 0.04% spread plus 0.02% slippage each side; stop-first on same-bar stop/target and adverse candle-open fills on gaps; accepted trades capped at 3 simultaneous positions."},
+      "momentum_variants":MOMENTUM_VARIANTS,
+      "limitations":"OHLCV cannot reveal intrabar ordering; uses 0.04% spread plus 0.02% slippage each side; stop-first on same-bar stop/target and adverse candle-open fills on gaps; accepted trades capped at 3 simultaneous positions. The live-matched momentum variant is liquidated at the end of the historical sample for measurement only."},
       "markets_loaded":len(loaded),"market_candles":{n:len(d) for n,d in loaded},"strategies":{}}
     flat=[]
     for name,ts in alltrades.items():

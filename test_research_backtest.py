@@ -4,6 +4,7 @@ from research_backtest import (
     Candle, ema, metrics, resample, Trade, execution_price,
     stop_fill_price, walk_forward_windows, walk_forward_metrics,
     EXECUTION_COST_PER_SIDE, SPREAD_PER_SIDE, SLIPPAGE_PER_SIDE,
+    MOMENTUM_VARIANTS, holding_window_end,
 )
 
 
@@ -67,6 +68,25 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertEqual(result[0]["net_pnl_usd"], 5)
         self.assertEqual(result[1]["trades"], 1)
         self.assertEqual(result[1]["net_pnl_usd"], -2)
+
+    def test_momentum_variants_match_live_shadow_and_strict_benchmark(self):
+        self.assertEqual(MOMENTUM_VARIANTS["momentum_volume"], {
+            "breakout_lookback": 55,
+            "adx_min": 25.0,
+            "relative_volume_min": 1.20,
+            "max_holding_bars": 96,
+        })
+        self.assertEqual(MOMENTUM_VARIANTS["momentum_volume_live"], {
+            "breakout_lookback": 20,
+            "adx_min": 18.0,
+            "relative_volume_min": 1.05,
+            "max_holding_bars": None,
+        })
+
+    def test_live_momentum_variant_has_no_time_stop_before_sample_end(self):
+        self.assertEqual(holding_window_end("momentum_volume_live", 100, 500), 500)
+        self.assertEqual(holding_window_end("momentum_volume", 100, 500), 196)
+        self.assertEqual(holding_window_end("breakout", 100, 500), 196)
 
     def test_metrics_apply_commission_to_entry_and_exit_notional(self):
         trade = Trade("x", "PAIR", "LONG", 1, 2, 100, 110, 90, 130,
