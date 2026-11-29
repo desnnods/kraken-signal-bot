@@ -87,6 +87,14 @@
       "delivered_at": "2026-11-29T00:31:09Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BNBUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 550.22\nStop reference: 551.39775\nTarget reference: 547.8645\nRisk distance: 0.21%\n24h change: -0.26%\n24h quote volume: $847,877\nRSI: 44.0 | Relative volume: 0.30x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: BNBUSD:1795911300:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "HYPEUSD:1795912200:SHORT",
+      "attempts": 1,
+      "created_at": 1795913161,
+      "delivered_at": "2026-11-29T00:46:02Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: HYPEUSD\nDirection: SHORT\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 62.55\nStop reference: 62.879104\nTarget reference: 61.891792\nRisk distance: 0.53%\n24h change: -0.27%\n24h quote volume: $6,507,926\nRSI: 48.1 | Relative volume: 0.33x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); Cointelegraph: Franklin Templeton makes room for HYPE in crypto index ETF (https://cointelegraph.com/news/franklin-templeton-hype-crypto-index-etf?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound)\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: HYPEUSD:1795912200:SHORT",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -1056,9 +1064,28 @@
       "signal_time": 1795893300,
       "stop": 1.0625118004617844,
       "target": 1.0353953990764315
+    },
+    {
+      "altname": "WLFIUSD",
+      "direction": "SHORT",
+      "entry": 0.017191400000000003,
+      "entry_fee": 1.1179614523796633,
+      "entry_time": 1795897800,
+      "exit": 0.01519992723946363,
+      "exit_reason": "TARGET",
+      "exit_time": 1795912200,
+      "fees_est": 2.1064168854855163,
+      "gross_pnl_est": 49.81000741300392,
+      "last_checked_time": 1795911300,
+      "net_pnl_est": 47.70359052751841,
+      "pair": "WLFIUSD",
+      "quantity": 25011.643844723418,
+      "signal_time": 1795896900,
+      "stop": 0.01819093446303667,
+      "target": 0.015192331073926667
     }
   ],
-  "last_scan_utc": "2026-11-29T00:31:04Z",
+  "last_scan_utc": "2026-11-29T00:46:01Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795912264,
@@ -1070,6 +1097,7 @@
     "DRVUSD": 1795770645,
     "ENAUSD": 1795873558,
     "EURCUSD": 1795905526,
+    "HYPEUSD": 1795913161,
     "INJUSD": 1795731915,
     "LINKUSD": 1795806290,
     "NEARUSD": 1795886151,
@@ -1100,25 +1128,12 @@
   },
   "open": [
     {
-      "altname": "WLFIUSD",
-      "direction": "SHORT",
-      "entry": 0.017191400000000003,
-      "entry_fee": 1.1179614523796633,
-      "entry_time": 1795897800,
-      "last_checked_time": 1795911300,
-      "pair": "WLFIUSD",
-      "quantity": 25011.643844723418,
-      "signal_time": 1795896900,
-      "stop": 0.01819093446303667,
-      "target": 0.015192331073926667
-    },
-    {
       "altname": "NIGHTUSD",
       "direction": "LONG",
       "entry": 0.052346159999999996,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795905900,
-      "last_checked_time": 1795911300,
+      "last_checked_time": 1795912200,
       "pair": "NIGHTUSD",
       "quantity": 19103.598048070766,
       "signal_time": 1795905000,
@@ -1131,7 +1146,7 @@
       "entry": 140.959485,
       "entry_fee": 2.6,
       "entry_time": 1795905900,
-      "last_checked_time": 1795911300,
+      "last_checked_time": 1795912200,
       "pair": "QNTUSD",
       "quantity": 7.094237042650943,
       "signal_time": 1795905000,
@@ -1144,7 +1159,7 @@
       "entry": 43.791885,
       "entry_fee": 2.6,
       "entry_time": 1795910400,
-      "last_checked_time": 1795911300,
+      "last_checked_time": 1795912200,
       "pair": "XLTCZUSD",
       "quantity": 22.83528101153901,
       "signal_time": 1795909500,
@@ -1157,7 +1172,7 @@
       "entry": 70.30483000000001,
       "entry_fee": 2.6,
       "entry_time": 1795911300,
-      "last_checked_time": 1795911300,
+      "last_checked_time": 1795912200,
       "pair": "SOLUSD",
       "quantity": 14.223773814686698,
       "signal_time": 1795910400,
@@ -1165,7 +1180,36 @@
       "target": 69.81321279046887
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "HYPEUSD",
+      "base": "HYPE",
+      "change_pct": -0.2710459183673519,
+      "created_at": 1795913161,
+      "direction": "SHORT",
+      "distance_pct": -0.10545909583600736,
+      "pair": "HYPEUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quote_volume": 6507925.596872636,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.144800634105934,
+      "signal_close": 62.55,
+      "signal_time": 1795912200,
+      "stop": 62.87910391274984,
+      "strength": "VALID",
+      "target_reference": 61.89179217450031,
+      "volume_ratio": 0.3255609148410471
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -2218,13 +2262,17 @@
       "direction": "SHORT",
       "entry": 0.017191400000000003,
       "entry_time": 1795897800,
+      "exit": 0.01519992723946363,
+      "exit_reason": "TARGET",
+      "exit_time": 1795912200,
+      "net_pnl_est": 47.70359052751841,
       "pair": "WLFIUSD",
       "quote_volume": 1659026.383550514,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "rsi": 44.5729906107011,
       "signal_close": 0.0172,
       "signal_time": 1795896900,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.01819093446303667,
       "target_reference": 0.01521813107392666
     },
@@ -2799,6 +2847,35 @@
       "strength": "VALID",
       "target_reference": 547.8644984789123,
       "volume_ratio": 0.2967891069247035
+    },
+    {
+      "altname": "HYPEUSD",
+      "base": "HYPE",
+      "change_pct": -0.2710459183673519,
+      "created_at": 1795913161,
+      "direction": "SHORT",
+      "distance_pct": -0.10545909583600736,
+      "pair": "HYPEUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quote_volume": 6507925.596872636,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.144800634105934,
+      "signal_close": 62.55,
+      "signal_time": 1795912200,
+      "status": "PENDING",
+      "stop": 62.87910391274984,
+      "strength": "VALID",
+      "target_reference": 61.89179217450031,
+      "volume_ratio": 0.3255609148410471
     }
   ]
 }
