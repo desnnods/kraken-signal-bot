@@ -1,4 +1,6 @@
 import unittest
+from unittest.mock import patch
+
 import market_intelligence as mi
 
 
@@ -61,6 +63,19 @@ class MarketIntelligenceTests(unittest.TestCase):
         tagged = mi.classify(article)
         self.assertEqual(tagged["keyword_context"], "MIXED — conflicting keywords")
 
+    def test_bls_ical_continuation_lines_are_unfolded(self):
+        from datetime import datetime, timedelta, timezone
+        event_day = (datetime.now(timezone.utc).date() + timedelta(days=1)).strftime("%Y%m%d")
+        ics = (
+            "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\n"
+            + "DTSTART;VALUE=DATE:" + event_day + "\r\n"
+            + "SUMMARY:Consumer Price Index rele\r\n ase and employment data\r\n"
+            + "URL:https://www.bls.gov/example\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        )
+        with patch.object(mi, "fetch", return_value=ics.encode("utf-8")):
+            events = mi.upcoming_bls_events(days=2)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Consumer Price Index release and employment data")
 
 if __name__ == "__main__":
     unittest.main()

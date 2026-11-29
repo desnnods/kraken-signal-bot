@@ -35,6 +35,15 @@ class SignalQualityTests(unittest.TestCase):
     def test_score_is_not_reported_as_win_probability(self):
         self.assertNotIn("probability", self.score())
 
+    def test_failed_confirmations_reduce_the_score(self):
+        baseline = self.score()
+        failed = self.score(trend_aligned=False, price_aligned=False,
+                            ema_slope_aligned=False, candle_confirmed=False)
+        self.assertEqual(failed["strength"], "VALID")
+        self.assertLess(failed["score"], baseline["score"])
+        self.assertNotIn("higher-timeframe trend aligned", failed["reasons"])
+        self.assertNotIn("candle direction confirmed", failed["reasons"])
+
     def test_rsi_zone_is_direction_aware(self):
         self.assertGreater(self.score(direction="LONG", rsi_value=65)["score"],
                            self.score(direction="SHORT", rsi_value=65)["score"])

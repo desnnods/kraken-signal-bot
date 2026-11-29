@@ -271,7 +271,7 @@ def upcoming_bls_events(days=10):
     """Parse BLS public iCalendar schedule without third-party dependencies."""
     try:
         raw = fetch(BLS_CALENDAR_URL).decode("utf-8", errors="replace")
-        raw = raw.replace("\\r\\n ", "").replace("\\n ", "")
+        raw = raw.replace("\r\n ", "").replace("\n ", "")
         events, current = [], {}
         for line in raw.splitlines():
             if line == "BEGIN:VEVENT":
@@ -428,7 +428,11 @@ def main():
     OUT.write_text(json.dumps(context, indent=2, ensure_ascii=False))
     message = make_brief(context)
     print(message)
-    telegram(message[:3900])
+    try:
+        telegram(message[:3900])
+    except Exception as exc:
+        # The context JSON is already persisted; Telegram delivery must not fail the data job.
+        print(f"WARNING: market briefing saved, but Telegram delivery failed: {type(exc).__name__}: {str(exc)[:160]}")
 
 
 if __name__ == "__main__":

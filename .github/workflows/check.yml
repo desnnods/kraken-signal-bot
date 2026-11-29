@@ -4,6 +4,25 @@ on:
   push:
     branches:
       - main
+    paths:
+      - '.github/workflows/**'
+      - 'bot.py'
+      - 'challenge_paper.py'
+      - 'market_intelligence.py'
+      - 'research_backtest.py'
+      - 'signal_quality.py'
+      - 'test_*.py'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/**'
+      - 'bot.py'
+      - 'challenge_paper.py'
+      - 'market_intelligence.py'
+      - 'research_backtest.py'
+      - 'signal_quality.py'
+      - 'test_*.py'
   workflow_dispatch:
 
 permissions:
@@ -12,18 +31,20 @@ permissions:
 jobs:
   syntax-and-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Get repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Check Python syntax
-        run: python -m py_compile bot.py research_backtest.py test_research_backtest.py
+        run: |
+          python -m py_compile bot.py challenge_paper.py market_intelligence.py research_backtest.py signal_quality.py test_*.py
 
-      - name: Run research backtester tests
-        run: python -m unittest -v test_research_backtest
+      - name: Run complete test suite
+        run: python -m unittest -v test_bot test_challenge_paper test_market_intelligence test_research_backtest test_signal_quality

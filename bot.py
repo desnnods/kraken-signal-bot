@@ -116,12 +116,14 @@ def load_state():
     if not STATE_PATH.exists():
         return {
             "pending": [], "open": [], "closed": [],
-            "last_signal": {}, "last_scan_utc": None, "recent_signals": []
+            "last_signal": {}, "last_scan_utc": None, "recent_signals": [],
+            "alert_outbox": []
         }
     state = json.loads(STATE_PATH.read_text())
     for key, default in (
         ("pending", []), ("open", []), ("closed", []),
-        ("last_signal", {}), ("last_scan_utc", None), ("recent_signals", [])
+        ("last_signal", {}), ("last_scan_utc", None), ("recent_signals", []),
+        ("alert_outbox", [])
     ):
         state.setdefault(key, default)
     # Keep older paper_state.json files compatible.
@@ -285,8 +287,13 @@ def find_setup(candidate, h1, h4):
     quality = score_signal(
         direction=direction, rsi_value=current_rsi, distance_pct=distance_pct,
         volume_ratio=volume_ratio, quote_volume=candidate["quote_volume"],
-        trend_aligned=True, price_aligned=True,
-        ema_slope_aligned=True, candle_confirmed=True,
+        trend_aligned=(uptrend if direction == "LONG" else downtrend),
+        price_aligned=(latest["close"] > e20_1[-1] if direction == "LONG"
+                       else latest["close"] < e20_1[-1]),
+        ema_slope_aligned=(e20_1[-1] > e20_1[-3] if direction == "LONG"
+                           else e20_1[-1] < e20_1[-3]),
+        candle_confirmed=(latest["close"] > latest["open"] if direction == "LONG"
+                          else latest["close"] < latest["open"]),
     )
     return {
         "pair": candidate["pair"], "altname": candidate["altname"],
@@ -316,6 +323,33 @@ def send_telegram(message):
         raise RuntimeError("Telegram did not confirm message delivery.")
     return True
 
+
+def dispatch_alert_outbox(state):
+    """Retry persisted signal alerts without allowing Telegram to lose paper state."""
+    delivered = 0
+    outbox = state.setdefault("alert_outbox", [])
+    for item in outbox:
+        if item.get("status") == "DELIVERED":
+            continue
+        item["attempts"] = int(item.get("attempts", 0)) + 1
+        try:
+            confirmed = send_telegram(item["message"])
+            if confirmed:
+                item["status"] = "DELIVERED"
+                item["delivered_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                item.pop("last_error", None)
+                delivered += 1
+            else:
+                item["last_error"] = "Telegram is not configured; alert remains queued."
+        except Exception as exc:
+            item["last_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
+            print(f"WARNING: signal alert {item.get('alert_id')} remains queued: {item['last_error']}")
+        save_state(state)
+    delivered_items = [x for x in outbox if x.get("status") == "DELIVERED"]
+    pending_items = [x for x in outbox if x.get("status") != "DELIVERED"]
+    state["alert_outbox"] = pending_items + delivered_items[-200:]
+    save_state(state)
+    return delivered
 
 def daily_context_note(base):
     """Attach fresh, source-linked news context without altering signal decisions."""
@@ -583,14 +617,22 @@ def main():
             f"{daily_context_note(setup.get('base', ''))}\n"
             f"{paper_note}"
         )
-        send_telegram(message)
+        alert_id = f"{pair}:{setup['signal_time']}:{setup['direction']}"
+        message += f"\nAlert ID: {alert_id}"
+        if not any(item.get("alert_id") == alert_id for item in state["alert_outbox"]):
+            state["alert_outbox"].append({
+                "alert_id": alert_id, "message": message,
+                "status": "PENDING", "attempts": 0, "created_at": now
+            })
         sent += 1
         new_signal_names.append(f"{setup.get('strength', 'VALID')} {setup['direction']} {setup['altname']}")
 
     state["last_scan_utc"] = time.strftime(
         "%Y-%m-%dT%H:%M:%SZ", time.gmtime()
     )
+    # Persist signals and paper-state transitions before any external notification.
     save_state(state)
+    alerts_delivered = dispatch_alert_outbox(state)
 
     shadow_note = "SHADOW CHALLENGE: not run"
     try:
@@ -620,7 +662,8 @@ def main():
         f"Liquid markets scanned: {len(universe)}\n"
         f"Markets analysed: {analysed}\n"
         f"Qualifying setups: {len(setups)}\n"
-        f"New signals sent: {sent}\n"
+        f"New signals queued: {sent}\n"
+        f"Signal alerts delivered this scan: {alerts_delivered}\n"
         f"Pending: {len(state['pending'])} | Open: {len(state['open'])}\n"
         f"Closed trades: {len(state['closed'])} | W/L: {wins}/{losses}\n"
         f"Estimated paper net P&L: ${net:.2f}\n"

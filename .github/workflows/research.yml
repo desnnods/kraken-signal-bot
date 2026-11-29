@@ -2,6 +2,8 @@ name: Historical Kraken strategy research
 
 on:
   push:
+    branches:
+      - main
     paths:
       - '.github/workflows/research.yml'
       - 'research_backtest.py'
@@ -11,16 +13,27 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: kraken-historical-research
+  cancel-in-progress: false
+
 jobs:
   historical-backtest:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
       - name: Checkout research code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
 
       - name: Run research-engine unit tests
-        run: python -m unittest -v test_research_backtest.py
+        run: |
+          python -m py_compile research_backtest.py test_research_backtest.py
+          python -m unittest -v test_research_backtest.py
 
       - name: Show available disk
         run: df -h
@@ -33,9 +46,10 @@ jobs:
           : > "$archive"
           for part in 00 01 02 03 04; do
             file="$RUNNER_TEMP/part${part}"
-            curl --fail --location --retry 3 --silent --show-error \
+            curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 300 --silent --show-error \
               "https://assets.kraken.com/marketing/institutions/Kraken_OHLCVT_Full.zip.part${part}" \
               --output "$file"
+            test -s "$file"
             cat "$file" >> "$archive"
             rm "$file"
             echo "Assembled archive part ${part}"
@@ -59,7 +73,7 @@ jobs:
               "ETH": ("XETHZUSD_15.csv", "ETHUSD_15.csv"),
               "SOL": ("SOLUSD_15.csv",),
               "XMR": ("XXMRZUSD_15.csv", "XMRUSD_15.csv"),
-              "ADA": ("ADAUSD_15.csv", "XADA ZUSD_15.csv".replace(" ", "")),
+              "ADA": ("ADAUSD_15.csv", "XADAZUSD_15.csv"),
               "LINK": ("LINKUSD_15.csv",),
               "LTC": ("XLTCZUSD_15.csv", "LTCUSD_15.csv"),
               "XRP": ("XXRPZUSD_15.csv", "XRPUSD_15.csv"),
@@ -91,7 +105,7 @@ jobs:
           python research_backtest.py --data-dir ./data --out ./research_results
 
       - name: Upload report and trades
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kraken-historical-strategy-results
           path: research_results/
