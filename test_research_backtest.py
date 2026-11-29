@@ -164,6 +164,13 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertGreater(result["portfolio_all"]["days"], 0)
         self.assertLessEqual(result["portfolio_all"]["avg_exposure_pct"], 30.0)
         self.assertIn("5_bps_per_side", result["commission_sensitivity"])
+        strict = run_daily_rs_research(
+            loaded, [(start+200*86400, start+220*86400)], btc_regime="and"
+        )
+        self.assertNotIn("error", strict)
+        self.assertIn("BTC regime=AND", strict["method"])
+        with self.assertRaises(ValueError):
+            run_daily_rs_research(loaded, [], btc_regime="invalid")
 
 
 if __name__ == "__main__":
