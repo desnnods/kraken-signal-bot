@@ -759,6 +759,14 @@
       "delivered_at": "2026-11-29T18:45:58Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TRUMPUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.72\nStop reference: 0.72892088\nTarget reference: 0.70215824\nRisk distance: 1.24%\n24h change: -4.64%\n24h quote volume: $780,770\nRSI: 36.4 | Relative volume: 1.32x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TRUMPUSD:1795977000:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "VVVUSD:1795978800:LONG",
+      "attempts": 1,
+      "created_at": 1795979760,
+      "delivered_at": "2026-11-29T19:16:00Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: VVVUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 25.823\nStop reference: 25.464381\nTarget reference: 26.540238\nRisk distance: 1.39%\n24h change: -0.82%\n24h quote volume: $2,761,935\nRSI: 56.3 | Relative volume: 0.23x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: VVVUSD:1795978800:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -2539,7 +2547,7 @@
       "volume_ratio": 0.8242081269883941
     }
   ],
-  "last_scan_utc": "2026-11-29T19:01:22Z",
+  "last_scan_utc": "2026-11-29T19:16:00Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795935666,
@@ -2570,7 +2578,7 @@
     "TRXUSD": 1795975279,
     "UNIUSD": 1795888870,
     "USELESSUSD": 1795731915,
-    "VVVUSD": 1795968077,
+    "VVVUSD": 1795979760,
     "WLFIUSD": 1795946475,
     "XDGUSD": 1795948261,
     "XETHZUSD": 1795940151,
@@ -2588,7 +2596,7 @@
       "entry": 1.09167389,
       "entry_fee": 2.6,
       "entry_time": 1795942800,
-      "last_checked_time": 1795977900,
+      "last_checked_time": 1795978800,
       "pair": "EURCUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2617,7 +2625,7 @@
       "entry": 0.016991500000000003,
       "entry_fee": 1.906220331193486,
       "entry_time": 1795946400,
-      "last_checked_time": 1795977900,
+      "last_checked_time": 1795978800,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2645,7 +2653,7 @@
       "entry": 413.91294000000005,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795976100,
-      "last_checked_time": 1795977900,
+      "last_checked_time": 1795978800,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2673,7 +2681,7 @@
       "entry": 9.32858196,
       "entry_fee": 2.6,
       "entry_time": 1795977000,
-      "last_checked_time": 1795977900,
+      "last_checked_time": 1795978800,
       "pair": "LINKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2701,7 +2709,7 @@
       "entry": 213.69679499999998,
       "entry_fee": 2.6,
       "entry_time": 1795977000,
-      "last_checked_time": 1795977900,
+      "last_checked_time": 1795978800,
       "pair": "BCHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7085,6 +7093,36 @@
       "strength": "VALID",
       "target_reference": 0.7021582361154094,
       "volume_ratio": 1.320476103547851
+    },
+    {
+      "altname": "VVVUSD",
+      "base": "VVV",
+      "change_pct": -0.8231402415570521,
+      "created_at": 1795979760,
+      "direction": "LONG",
+      "distance_pct": 0.5330847283946584,
+      "pair": "VVVUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 2761934.6333145597,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 56.32345079519814,
+      "signal_close": 25.823,
+      "signal_time": 1795978800,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 25.464380891479586,
+      "strength": "VALID",
+      "target_reference": 26.540238217040827,
+      "volume_ratio": 0.23249997808853332
     }
   ]
 }
