@@ -151,6 +151,14 @@
       "delivered_at": "2026-11-29T02:15:59Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SUIUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.653\nStop reference: 0.65544447\nTarget reference: 0.64811106\nRisk distance: 0.37%\n24h change: -0.41%\n24h quote volume: $1,599,443\nRSI: 47.1 | Relative volume: 1.11x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: SUIUSD:1795917600:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "NIGHTUSD:1795918500:LONG",
+      "attempts": 1,
+      "created_at": 1795919459,
+      "delivered_at": "2026-11-29T02:30:59Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: NIGHTUSD\nDirection: LONG\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 0.05463\nStop reference: 0.05394572\nTarget reference: 0.055998559\nRisk distance: 1.25%\n24h change: 3.95%\n24h quote volume: $3,881,550\nRSI: 77.2 | Relative volume: 0.36x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, strong market liquidity, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: NIGHTUSD:1795918500:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -1198,7 +1206,7 @@
       "target": 69.81321279046887
     }
   ],
-  "last_scan_utc": "2026-11-29T02:15:59Z",
+  "last_scan_utc": "2026-11-29T02:30:59Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795912264,
@@ -1214,7 +1222,7 @@
     "INJUSD": 1795731915,
     "LINKUSD": 1795806290,
     "NEARUSD": 1795916753,
-    "NIGHTUSD": 1795905945,
+    "NIGHTUSD": 1795919459,
     "PEARLUSD": 1795841157,
     "PEPEUSD": 1795912264,
     "PIEVERSEUSD": 1795914951,
@@ -1246,7 +1254,7 @@
       "entry": 140.959485,
       "entry_fee": 2.6,
       "entry_time": 1795905900,
-      "last_checked_time": 1795917600,
+      "last_checked_time": 1795918500,
       "pair": "QNTUSD",
       "quantity": 7.094237042650943,
       "signal_time": 1795905000,
@@ -1259,7 +1267,7 @@
       "entry": 43.791885,
       "entry_fee": 2.6,
       "entry_time": 1795910400,
-      "last_checked_time": 1795917600,
+      "last_checked_time": 1795918500,
       "pair": "XLTCZUSD",
       "quantity": 22.83528101153901,
       "signal_time": 1795909500,
@@ -1272,44 +1280,56 @@
       "entry": 62.52872000000001,
       "entry_fee": 2.6,
       "entry_time": 1795913100,
-      "last_checked_time": 1795917600,
+      "last_checked_time": 1795918500,
       "pair": "HYPEUSD",
       "quantity": 15.992651056986292,
       "signal_time": 1795912200,
       "stop": 62.87910391274984,
       "target": 61.82795217450034
+    },
+    {
+      "altname": "SUIUSD",
+      "direction": "SHORT",
+      "entry": 0.6520738,
+      "entry_fee": 2.6,
+      "entry_time": 1795918500,
+      "last_checked_time": 1795918500,
+      "pair": "SUIUSD",
+      "quantity": 1533.5687463596912,
+      "signal_time": 1795917600,
+      "stop": 0.655444470103459,
+      "target": 0.6453324597930822
     }
   ],
   "pending": [
     {
-      "altname": "SUIUSD",
-      "base": "SUI",
-      "change_pct": -0.41215081666922115,
-      "created_at": 1795918559,
-      "direction": "SHORT",
-      "distance_pct": -0.0358742653554015,
-      "pair": "SUIUSD",
+      "altname": "NIGHTUSD",
+      "base": "NIGHT",
+      "change_pct": 3.9498670717812434,
+      "created_at": 1795919459,
+      "direction": "LONG",
+      "distance_pct": 2.2581812839428568,
+      "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
+        "RSI acceptable, not ideal",
+        "strong market liquidity",
+        "entry extension acceptable",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 1599442.569758124,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 47.105805065401185,
-      "signal_close": 0.653,
-      "signal_time": 1795917600,
-      "stop": 0.655444470103459,
+      "quality_score": 7.0,
+      "quote_volume": 3881550.2331076297,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 77.22323793666976,
+      "signal_close": 0.05463,
+      "signal_time": 1795918500,
+      "stop": 0.05394572040335497,
       "strength": "VALID",
-      "target_reference": 0.648111059793082,
-      "volume_ratio": 1.105031480980808
+      "target_reference": 0.05599855919329006,
+      "volume_ratio": 0.3635225241619448
     }
   ],
   "recent_signals": [
@@ -3181,6 +3201,8 @@
       "created_at": 1795918559,
       "direction": "SHORT",
       "distance_pct": -0.0358742653554015,
+      "entry": 0.6520738,
+      "entry_time": 1795918500,
       "pair": "SUIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3199,11 +3221,41 @@
       "rsi": 47.105805065401185,
       "signal_close": 0.653,
       "signal_time": 1795917600,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.655444470103459,
       "strength": "VALID",
       "target_reference": 0.648111059793082,
       "volume_ratio": 1.105031480980808
+    },
+    {
+      "altname": "NIGHTUSD",
+      "base": "NIGHT",
+      "change_pct": 3.9498670717812434,
+      "created_at": 1795919459,
+      "direction": "LONG",
+      "distance_pct": 2.2581812839428568,
+      "pair": "NIGHTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI acceptable, not ideal",
+        "strong market liquidity",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quote_volume": 3881550.2331076297,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 77.22323793666976,
+      "signal_close": 0.05463,
+      "signal_time": 1795918500,
+      "status": "PENDING",
+      "stop": 0.05394572040335497,
+      "strength": "VALID",
+      "target_reference": 0.05599855919329006,
+      "volume_ratio": 0.3635225241619448
     }
   ]
 }
