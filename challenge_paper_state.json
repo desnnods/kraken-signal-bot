@@ -434,6 +434,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1795927561
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1795928492
       }
     ],
     "last_signal_day": 1795824000,
@@ -447,7 +453,8 @@
     "balance": 10000.0,
     "closed": [],
     "last_signal": {
-      "NIGHTUSD": 1795917600
+      "NIGHTUSD": 1795917600,
+      "XXLMZUSD": 1795924800
     },
     "open": [
       {
@@ -455,7 +462,7 @@
         "direction": "LONG",
         "entry": 0.056353792,
         "entry_time": 1795921200,
-        "last_checked_time": 1795921200,
+        "last_checked_time": 1795924800,
         "pair": "NIGHTUSD",
         "qty": 4627.969402550235,
         "signal_time": 1795917600,
@@ -463,9 +470,20 @@
         "target": 0.06175572918355696
       }
     ],
-    "pending": [],
+    "pending": [
+      {
+        "adx": 40.036209832283234,
+        "altname": "XLMUSD",
+        "direction": "SHORT",
+        "pair": "XXLMZUSD",
+        "signal_close": 0.122285,
+        "signal_time": 1795924800,
+        "stop_distance": 0.0014440714200307364,
+        "target_distance": 0.003610178550076841
+      }
+    ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-11-29T04:46:01Z",
+  "updated_utc": "2026-11-29T05:01:32Z",
   "version": 1
 }
