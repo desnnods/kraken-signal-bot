@@ -2,8 +2,8 @@ import unittest
 
 from research_backtest import (
     Candle, ema, metrics, resample, Trade, execution_price,
-    stop_fill_price, EXECUTION_COST_PER_SIDE, SPREAD_PER_SIDE,
-    SLIPPAGE_PER_SIDE,
+    stop_fill_price, walk_forward_windows, walk_forward_metrics,
+    EXECUTION_COST_PER_SIDE, SPREAD_PER_SIDE, SLIPPAGE_PER_SIDE,
 )
 
 
@@ -48,6 +48,25 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertEqual(stop_fill_price("LONG", 95.0, 90.0), 90.0)
         self.assertEqual(stop_fill_price("SHORT", 110.0, 105.0), 110.0)
         self.assertEqual(stop_fill_price("SHORT", 100.0, 105.0), 105.0)
+
+    def test_walk_forward_windows_are_chronological_and_non_overlapping(self):
+        windows = walk_forward_windows(0, 100, folds=4, warmup_fraction=0.5)
+        self.assertEqual(windows, [(50, 62), (62, 75), (75, 87), (87, 100)])
+        for previous, current in zip(windows, windows[1:]):
+            self.assertEqual(previous[1], current[0])
+
+    def test_walk_forward_metrics_separate_forward_folds(self):
+        def trade(pnl, stamp):
+            return Trade("x", "PAIR", "LONG", stamp, stamp + 1,
+                         100, 101, 99, 103, 1, pnl, 0, pnl, "TARGET", "OOS")
+        windows = [(10, 20), (20, 30)]
+        result = walk_forward_metrics(
+            [trade(5, 12), trade(-2, 22), trade(9, 31)], windows
+        )
+        self.assertEqual(result[0]["trades"], 1)
+        self.assertEqual(result[0]["net_pnl_usd"], 5)
+        self.assertEqual(result[1]["trades"], 1)
+        self.assertEqual(result[1]["net_pnl_usd"], -2)
 
     def test_metrics_calculate_net_and_profit_factor(self):
         def trade(pnl, stamp):
