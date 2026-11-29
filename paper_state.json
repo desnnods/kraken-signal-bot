@@ -949,7 +949,7 @@
       "target": 179.2939581006764
     }
   ],
-  "last_scan_utc": "2026-11-28T23:50:07Z",
+  "last_scan_utc": "2026-11-29T00:01:16Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "AKEUSD": 1795848359,
@@ -977,7 +977,7 @@
     "USELESSUSD": 1795731915,
     "VVVUSD": 1795867284,
     "WLFIUSD": 1795897859,
-    "XLTCZUSD": 1795881673,
+    "XLTCZUSD": 1795910476,
     "XXLMZUSD": 1795888870,
     "XXMRZUSD": 1795770645,
     "XZECZUSD": 1795907747,
@@ -990,7 +990,7 @@
       "entry": 1.053473,
       "entry_fee": 2.6,
       "entry_time": 1795894200,
-      "last_checked_time": 1795908600,
+      "last_checked_time": 1795909500,
       "pair": "ZROUSD",
       "quantity": 949.2412240275735,
       "signal_time": 1795893300,
@@ -1003,7 +1003,7 @@
       "entry": 0.017191400000000003,
       "entry_fee": 1.1179614523796633,
       "entry_time": 1795897800,
-      "last_checked_time": 1795908600,
+      "last_checked_time": 1795909500,
       "pair": "WLFIUSD",
       "quantity": 25011.643844723418,
       "signal_time": 1795896900,
@@ -1016,7 +1016,7 @@
       "entry": 0.052346159999999996,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795905900,
-      "last_checked_time": 1795908600,
+      "last_checked_time": 1795909500,
       "pair": "NIGHTUSD",
       "quantity": 19103.598048070766,
       "signal_time": 1795905000,
@@ -1029,7 +1029,7 @@
       "entry": 140.959485,
       "entry_fee": 2.6,
       "entry_time": 1795905900,
-      "last_checked_time": 1795908600,
+      "last_checked_time": 1795909500,
       "pair": "QNTUSD",
       "quantity": 7.094237042650943,
       "signal_time": 1795905000,
@@ -1037,7 +1037,37 @@
       "target": 139.37761964634487
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "altname": "LTCUSD",
+      "base": "LTC",
+      "change_pct": -0.022846698652057018,
+      "created_at": 1795910476,
+      "direction": "LONG",
+      "distance_pct": 0.24418927797818982,
+      "pair": "XLTCZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 3137090.0442369725,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 54.342563162431304,
+      "signal_close": 43.78,
+      "signal_time": 1795909500,
+      "stop": 43.584614292315045,
+      "strength": "VALID",
+      "target_reference": 44.17077141536992,
+      "volume_ratio": 0.4511887436870245
+    }
+  ],
   "recent_signals": [
     {
       "altname": "ZECUSD",
@@ -2303,6 +2333,36 @@
       "strength": "STRONG",
       "target_reference": 705.2299975189586,
       "volume_ratio": 0.31557621288872706
+    },
+    {
+      "altname": "LTCUSD",
+      "base": "LTC",
+      "change_pct": -0.022846698652057018,
+      "created_at": 1795910476,
+      "direction": "LONG",
+      "distance_pct": 0.24418927797818982,
+      "pair": "XLTCZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 3137090.0442369725,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 54.342563162431304,
+      "signal_close": 43.78,
+      "signal_time": 1795909500,
+      "status": "PENDING",
+      "stop": 43.584614292315045,
+      "strength": "VALID",
+      "target_reference": 44.17077141536992,
+      "volume_ratio": 0.4511887436870245
     }
   ]
 }
