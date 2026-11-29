@@ -37,3 +37,71 @@ class AlertOutboxTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PaperExecutionTests(unittest.TestCase):
+    def test_stop_fill_uses_adverse_open_when_gap_crosses_stop(self):
+        self.assertEqual(bot.stop_fill_price("LONG", 90.0, 95.0), 90.0)
+        self.assertEqual(bot.stop_fill_price("LONG", 98.0, 95.0), 95.0)
+        self.assertEqual(bot.stop_fill_price("SHORT", 110.0, 105.0), 110.0)
+        self.assertEqual(bot.stop_fill_price("SHORT", 100.0, 105.0), 105.0)
+
+    def test_entry_candle_is_checked_and_signal_quality_is_kept_in_ledger(self):
+        signal = {
+            "pair": "PAIR", "altname": "PAIR", "direction": "LONG",
+            "signal_time": 900, "created_at": 1800, "signal_close": 100.0,
+            "stop": 95.0, "target_reference": 110.0,
+            "strength": "STRONG", "quality_score": 8.5,
+            "quality_reasons": ["trend aligned"], "volume_ratio": 1.8,
+            "quote_volume": 5_000_000.0, "reason": "test setup",
+        }
+        candles = {"PAIR": [
+            {"time": 900, "open": 100.0, "high": 101.0, "low": 99.0,
+             "close": 100.0, "volume": 100.0},
+            {"time": 1800, "open": 100.0, "high": 101.0, "low": 94.0,
+             "close": 96.0, "volume": 120.0},
+        ]}
+        state = {
+            "pending": [signal], "open": [], "closed": [],
+            "recent_signals": [dict(signal)],
+        }
+
+        bot.activate_pending(state, candles)
+        self.assertEqual(len(state["open"]), 1)
+        trade = state["open"][0]
+        self.assertEqual(trade["last_checked_time"], 1799)
+        self.assertEqual(trade["strength"], "STRONG")
+        self.assertEqual(trade["quality_score"], 8.5)
+        self.assertEqual(trade["signal_reason"], "test setup")
+
+        bot.manage_open(state, candles)
+        self.assertEqual(state["open"], [])
+        self.assertEqual(len(state["closed"]), 1)
+        closed = state["closed"][0]
+        self.assertEqual(closed["exit_reason"], "STOP")
+        self.assertEqual(closed["exit_time"], 1800)
+        self.assertAlmostEqual(
+            closed["exit"], 95.0 * (1.0 - bot.SLIPPAGE_PER_SIDE)
+        )
+        self.assertEqual(closed["strength"], "STRONG")
+        self.assertEqual(closed["quality_score"], 8.5)
+
+    def test_gap_stop_is_filled_at_open_before_exit_slippage(self):
+        state = {
+            "open": [{
+                "pair": "PAIR", "altname": "PAIR", "direction": "LONG",
+                "entry": 100.0, "quantity": 1.0, "entry_fee": 0.0,
+                "stop": 95.0, "target": 110.0, "last_checked_time": 0,
+            }],
+            "closed": [],
+        }
+        candles = {"PAIR": [{
+            "time": 900, "open": 90.0, "high": 96.0, "low": 88.0,
+            "close": 92.0, "volume": 100.0,
+        }]}
+        bot.manage_open(state, candles)
+        self.assertEqual(len(state["closed"]), 1)
+        self.assertEqual(state["closed"][0]["exit_reason"], "STOP")
+        self.assertAlmostEqual(
+            state["closed"][0]["exit"], 90.0 * (1.0 - bot.SLIPPAGE_PER_SIDE)
+        )
