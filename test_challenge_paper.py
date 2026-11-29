@@ -76,6 +76,33 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertTrue(all(x["side"] == "BUY" for x in account["transactions"]))
         self.assertTrue(all(x["estimated_cost"] > 0 for x in account["transactions"]))
 
+    def test_daily_rs_persists_rejection_diagnostics_when_btc_regime_is_bearish(self):
+        btc_bars = make_bars(400, rising=False)
+        account = {"cash": 10000.0, "positions": {}, "status": "RUNNING",
+                   "last_signal_day": None, "equity": 10000.0, "peak": 10000.0}
+        universe = [{"pair":"XXBTZUSD","base":"XBT","price":btc_bars[-1]["close"],
+                     "quote_volume":500_000_000.0}]
+        changed = cp.update_daily_rs(account, universe, {"XXBTZUSD":btc_bars})
+        self.assertTrue(changed)
+        diag = account["diagnostics"]
+        self.assertFalse(diag["btc_bull"])
+        self.assertEqual(diag["selected_markets"], 0)
+        self.assertEqual(diag["target_exposure_pct"], 0.0)
+        self.assertEqual(diag["markets_with_daily_data"], 1)
+
+    def test_daily_rs_refreshes_diagnostics_without_rebalancing_same_day(self):
+        bars = make_bars(400)
+        day = bars[-1]["time"]
+        account = {"cash": 10000.0, "positions": {}, "status": "RUNNING",
+                   "last_signal_day": day, "equity": 10000.0, "peak": 10000.0}
+        universe = [{"pair":"XXBTZUSD","base":"XBT","price":bars[-1]["close"],
+                     "quote_volume":500_000_000.0}]
+        changed = cp.update_daily_rs(account, universe, {"XXBTZUSD":bars})
+        self.assertFalse(changed)
+        self.assertIn("diagnostics", account)
+        self.assertEqual(account["diagnostics"]["latest_daily_bar_time"], day)
+        self.assertGreaterEqual(account["diagnostics"]["eligible_markets"], 0)
+
     def test_daily_liquidation_equity_includes_exit_costs(self):
         account = {"cash": 0.0, "positions": {
             "P": {"qty": 100.0, "last_price": 112.04}}}
