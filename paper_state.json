@@ -799,6 +799,14 @@
       "delivered_at": "2026-11-29T19:46:02Z",
       "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ADAUSD\nDirection: SHORT\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 0.14522\nStop reference: 0.14622865\nTarget reference: 0.1432027\nRisk distance: 0.69%\n24h change: -0.32%\n24h quote volume: $2,533,207\nRSI: 51.3 | Relative volume: 4.24x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: ADAUSD:1795980600:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "XDGUSD:1795981500:LONG",
+      "attempts": 1,
+      "created_at": 1795982479,
+      "delivered_at": "2026-11-29T20:01:20Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XDGUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.0580137\nStop reference: 0.057638557\nTarget reference: 0.058763986\nRisk distance: 0.65%\n24h change: 2.30%\n24h quote volume: $3,022,885\nRSI: 59.1 | Relative volume: 0.08x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XDGUSD:1795981500:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -2613,7 +2621,7 @@
       "volume_ratio": 1.547118034890852
     }
   ],
-  "last_scan_utc": "2026-11-29T19:46:01Z",
+  "last_scan_utc": "2026-11-29T20:01:19Z",
   "last_signal": {
     "AAVEUSD": 1795844758,
     "ADAUSD": 1795981561,
@@ -2646,7 +2654,7 @@
     "USELESSUSD": 1795731915,
     "VVVUSD": 1795979760,
     "WLFIUSD": 1795946475,
-    "XDGUSD": 1795948261,
+    "XDGUSD": 1795982479,
     "XETHZUSD": 1795940151,
     "XLTCZUSD": 1795969869,
     "XXLMZUSD": 1795936547,
@@ -2662,7 +2670,7 @@
       "entry": 1.09167389,
       "entry_fee": 2.6,
       "entry_time": 1795942800,
-      "last_checked_time": 1795980600,
+      "last_checked_time": 1795981500,
       "pair": "EURCUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2691,7 +2699,7 @@
       "entry": 413.91294000000005,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1795976100,
-      "last_checked_time": 1795980600,
+      "last_checked_time": 1795981500,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2719,7 +2727,7 @@
       "entry": 9.32858196,
       "entry_fee": 2.6,
       "entry_time": 1795977000,
-      "last_checked_time": 1795980600,
+      "last_checked_time": 1795981500,
       "pair": "LINKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2747,7 +2755,7 @@
       "entry": 213.69679499999998,
       "entry_fee": 2.6,
       "entry_time": 1795977000,
-      "last_checked_time": 1795980600,
+      "last_checked_time": 1795981500,
       "pair": "BCHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -2776,7 +2784,7 @@
       "entry": 138.89052,
       "entry_fee": 2.6,
       "entry_time": 1795980600,
-      "last_checked_time": 1795980600,
+      "last_checked_time": 1795981500,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7315,6 +7323,36 @@
       "strength": "STRONG",
       "target_reference": 0.1432027001305131,
       "volume_ratio": 4.238006845159333
+    },
+    {
+      "altname": "XDGUSD",
+      "base": "XDG",
+      "change_pct": 2.2971114167813056,
+      "created_at": 1795982479,
+      "direction": "LONG",
+      "distance_pct": 0.2982207812485933,
+      "pair": "XDGUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 3022885.24015502,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 59.124101539572095,
+      "signal_close": 0.0580137,
+      "signal_time": 1795981500,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.05763855678627786,
+      "strength": "VALID",
+      "target_reference": 0.058763986427444286,
+      "volume_ratio": 0.08022943691734781
     }
   ]
 }
