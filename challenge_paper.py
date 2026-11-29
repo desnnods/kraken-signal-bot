@@ -245,7 +245,6 @@ def manage_momentum(account, data, prices):
         account["balance"] += pnl
         account["closed"].append({**trade,"exit":exitp,"exit_time":xt,"exit_reason":reason,"net_pnl":pnl})
     account["open"] = still
-    account["closed"] = account["closed"][-1000:]
 
 
 def momentum_equity(account, prices):
@@ -285,13 +284,13 @@ def close_momentum_positions(account, prices, reason, exit_time=None):
         exit_price = price * (1-SPREAD-SLIPPAGE) if sign == 1 else price * (1+SPREAD+SLIPPAGE)
         pnl = (exit_price-trade["entry"])*trade["qty"]*sign
         account["balance"] += pnl
+        # Keep the complete closed-trade ledger for challenge performance review.
         account.setdefault("closed", []).append({
             **trade, "exit": exit_price, "exit_time": exit_time,
             "exit_reason": reason, "net_pnl": pnl
         })
     account["open"] = []
     account["pending"] = []
-    account["closed"] = account.get("closed", [])[-1000:]
 
 
 def update_momentum(account, universe, hourly, fourhour):
@@ -396,12 +395,12 @@ def liquidate_daily_positions(account, prices, reason, timestamp=None):
         notional = pos["qty"] * price
         cost = notional * (SPREAD+SLIPPAGE)
         account["cash"] += notional - cost
-        account.setdefault("transactions", []).append({
+        # Keep the complete transaction ledger; it is the daily strategy execution history.
+    account.setdefault("transactions", []).append({
             "time": timestamp, "pair": pair, "side": "SELL",
             "quantity": pos["qty"], "price": price, "notional": notional,
             "estimated_cost": cost, "reason": reason
         })
-    account["transactions"] = account.get("transactions", [])[-5000:]
     account["positions"] = {}
     account["equity"] = account["cash"]
 
@@ -470,7 +469,6 @@ def update_daily_rs(account, universe, daily):
                 "notional": abs(delta), "estimated_cost": cost,
                 "reason": "daily_rebalance"
             })
-            account["transactions"] = account["transactions"][-5000:]
         account["cash"]-=delta+cost
         new_qty=pos["qty"]+delta/price
         if new_qty>1e-12:

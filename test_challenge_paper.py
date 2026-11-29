@@ -139,5 +139,54 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(cp.FLOOR, 9700.0)
 
 
+    def test_momentum_closed_trade_history_is_not_truncated(self):
+        existing = [{"id": i} for i in range(1001)]
+        account = {"open": [], "pending": [], "closed": list(existing)}
+        cp.manage_momentum(account, {}, {})
+        self.assertEqual(account["closed"], existing)
+
+        cp.close_momentum_positions(account, {}, "TEST", exit_time=123)
+        self.assertEqual(account["closed"], existing)
+
+    def test_daily_transaction_history_is_not_truncated_on_liquidation(self):
+        existing = [{"id": i} for i in range(5001)]
+        account = {
+            "cash": 0.0,
+            "positions": {"P": {"qty": 1.0, "last_price": 100.0}},
+            "transactions": list(existing),
+        }
+        cp.liquidate_daily_positions(
+            account, {"P": 100.0}, "TEST", timestamp=456
+        )
+        self.assertEqual(len(account["transactions"]), 5002)
+        self.assertEqual(account["transactions"][:5001], existing)
+
+    def test_daily_rebalance_keeps_transactions_beyond_legacy_limit(self):
+        existing = [{"id": i} for i in range(5001)]
+        btc_bars = make_bars(400, rising=False)
+        alt_bars = make_bars(400, start=1_700_000_000, rising=True)
+        account = {
+            "cash": 9900.0,
+            "positions": {"P": {"qty": 1.0, "last_price": 100.0}},
+            "transactions": list(existing),
+            "status": "RUNNING",
+            "last_signal_day": None,
+            "equity": 10000.0,
+            "peak": 10000.0,
+        }
+        universe = [
+            {"pair": "XXBTZUSD", "base": "XBT", "price": btc_bars[-1]["close"],
+             "quote_volume": 500_000_000.0},
+            {"pair": "P", "base": "AAA", "price": alt_bars[-1]["close"],
+             "quote_volume": 2_000_000.0},
+        ]
+        changed = cp.update_daily_rs(
+            account, universe, {"XXBTZUSD": btc_bars, "P": alt_bars}
+        )
+        self.assertTrue(changed)
+        self.assertEqual(account["transactions"][:5001], existing)
+        self.assertEqual(len(account["transactions"]), 5002)
+
+
 if __name__ == "__main__":
     unittest.main()
