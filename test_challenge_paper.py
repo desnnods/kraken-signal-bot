@@ -93,6 +93,36 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(account["transactions"][-1]["reason"], "CHALLENGE_TARGET")
         self.assertAlmostEqual(account["transactions"][-1]["estimated_cost"], 0.6)
 
+    def test_daily_terminal_liquidation_records_every_position(self):
+        account = {
+            "cash": 8000.0,
+            "positions": {
+                "P1": {"qty": 2.0, "last_price": 100.0},
+                "P2": {"qty": 3.0, "last_price": 50.0},
+            },
+            "transactions": [],
+        }
+        cp.liquidate_daily_positions(
+            account, {"P1": 110.0}, "CHALLENGE_TARGET", timestamp=789
+        )
+        self.assertEqual(account["positions"], {})
+        self.assertEqual({x["pair"] for x in account["transactions"]}, {"P1", "P2"})
+        self.assertEqual(len(account["transactions"]), 2)
+        self.assertAlmostEqual(account["cash"], 8000.0 + 220.0*0.9994 + 150.0*0.9994)
+        by_pair = {x["pair"]: x for x in account["transactions"]}
+        self.assertAlmostEqual(by_pair["P1"]["estimated_cost"], 220.0*0.0006)
+        self.assertAlmostEqual(by_pair["P2"]["estimated_cost"], 150.0*0.0006)
+
+    def test_daily_terminal_liquidation_handles_no_positions(self):
+        account = {"cash": 9700.0, "positions": {}, "transactions": []}
+        cp.liquidate_daily_positions(
+            account, {}, "CHALLENGE_FAILURE", timestamp=790
+        )
+        self.assertEqual(account["cash"], 9700.0)
+        self.assertEqual(account["positions"], {})
+        self.assertEqual(account["transactions"], [])
+        self.assertEqual(account["equity"], 9700.0)
+
     def test_momentum_terminal_liquidation_records_closed_trade(self):
         account = {"balance": 10000.0, "open": [{
             "pair": "P", "direction": "LONG", "entry": 100.0, "qty": 1.0,
