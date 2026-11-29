@@ -427,25 +427,57 @@ def update_daily_rs(account, universe, daily):
     btc_bull=bool(btc_bars and b50[-1] is not None and b200[-1] is not None
                   and (btc_bars[-1]["close"]>b200[-1] or b50[-1]>b200[-1]))
     features=[]
+    diagnostics={
+        "universe_markets": len(universe),
+        "markets_with_daily_data": sum(bool(daily.get(x["pair"])) for x in universe),
+        "insufficient_history": 0,
+        "no_donchian_trend": 0,
+        "invalid_volatility": 0,
+        "below_liquidity_floor": 0,
+        "btc_bull": btc_bull,
+        "btc_close": btc_closes[-1] if btc_closes else None,
+        "btc_ema50": b50[-1] if b50 else None,
+        "btc_ema200": b200[-1] if b200 else None,
+        "eligible_markets": 0,
+        "selected_markets": 0,
+        "target_exposure_pct": 0.0,
+    }
     for x in universe:
         bars=daily.get(x["pair"],[])
         f=daily_features(bars) if bars else None
-        if not f or f["signal"]<=0 or f["sigma"]<=0 or f["median_volume"]<DONCHIAN_VOLUME_FLOOR:
+        if not f:
+            diagnostics["insufficient_history"] += 1
+            continue
+        if f["signal"]<=0:
+            diagnostics["no_donchian_trend"] += 1
+            continue
+        if f["sigma"]<=0:
+            diagnostics["invalid_volatility"] += 1
+            continue
+        if f["median_volume"]<DONCHIAN_VOLUME_FLOOR:
+            diagnostics["below_liquidity_floor"] += 1
             continue
         if btc_bull:
             features.append((x,f))
-    # No risk-on exposure unless BTC is in the positive long-term regime.
+    diagnostics["eligible_markets"] = len(features)
+    # Persist rejection counts even when no trade is made; diagnostics never alter signals.
     day=max((bars[-1]["time"] for bars in daily.values() if bars),default=None)
+    diagnostics["latest_daily_bar_time"] = day
     if day is None or day==account["last_signal_day"]:
+        diagnostics["selected_markets"] = min(len(features), MAX_POSITIONS) if btc_bull else 0
+        account["diagnostics"] = diagnostics
         return False
     features.sort(key=lambda z:(z[1]["momentum"],z[0]["quote_volume"]),reverse=True)
     chosen=features[:MAX_POSITIONS] if btc_bull else []
+    diagnostics["selected_markets"] = len(chosen)
     weights={}
     for x,f in chosen:
         weights[x["pair"]]=min(DONCHIAN_VOL_TARGET/f["sigma"],0.10)*f["signal"]
     total=sum(weights.values())
     if total>0.30:
         weights={p:w*0.30/total for p,w in weights.items()}
+    diagnostics["target_exposure_pct"] = round(sum(weights.values())*100, 4)
+    account["diagnostics"] = diagnostics
     prices={x["pair"]:x["price"] for x in universe}
     equity=account["cash"]+sum(pos["qty"]*prices.get(pair,pos["last_price"])
                               for pair,pos in account["positions"].items())
