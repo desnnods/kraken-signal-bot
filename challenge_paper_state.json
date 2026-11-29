@@ -602,6 +602,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1795945557
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1795946490
       }
     ],
     "last_signal_day": 1795824000,
@@ -612,9 +618,26 @@
     "transactions": []
   },
   "momentum": {
-    "balance": 10000.0,
-    "closed": [],
-    "equity": 10015.869627022927,
+    "balance": 9989.849517824943,
+    "closed": [
+      {
+        "altname": "NIGHTUSD",
+        "direction": "LONG",
+        "entry": 0.056353792,
+        "entry_time": 1795921200,
+        "exit": 0.05416050131630128,
+        "exit_reason": "STOP",
+        "exit_time": 1795942800,
+        "last_checked_time": 1795939200,
+        "net_pnl": -10.150482175056176,
+        "pair": "NIGHTUSD",
+        "qty": 4627.969402550235,
+        "signal_time": 1795917600,
+        "stop": 0.05419301712657722,
+        "target": 0.06175572918355696
+      }
+    ],
+    "equity": 10012.570280688784,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -711,6 +734,12 @@
         "equity": 10015.86962702,
         "peak": 10022.32035394,
         "time": 1795945557
+      },
+      {
+        "drawdown_pct": 0.097284,
+        "equity": 10012.57028069,
+        "peak": 10022.32035394,
+        "time": 1795946490
       }
     ],
     "last_signal": {
@@ -721,23 +750,11 @@
     "max_drawdown_pct": 0.1047090464125569,
     "open": [
       {
-        "altname": "NIGHTUSD",
-        "direction": "LONG",
-        "entry": 0.056353792,
-        "entry_time": 1795921200,
-        "last_checked_time": 1795939200,
-        "pair": "NIGHTUSD",
-        "qty": 4627.969402550235,
-        "signal_time": 1795917600,
-        "stop": 0.05419301712657722,
-        "target": 0.06175572918355696
-      },
-      {
         "altname": "XLMUSD",
         "direction": "SHORT",
         "entry": 0.12213367580000001,
         "entry_time": 1795928400,
-        "last_checked_time": 1795939200,
+        "last_checked_time": 1795942800,
         "pair": "XXLMZUSD",
         "qty": 6922.182439414967,
         "signal_time": 1795924800,
@@ -749,7 +766,7 @@
         "direction": "SHORT",
         "entry": 0.14365275660000001,
         "entry_time": 1795935600,
-        "last_checked_time": 1795939200,
+        "last_checked_time": 1795942800,
         "pair": "ADAUSD",
         "qty": 5440.711551656917,
         "signal_time": 1795932000,
@@ -761,6 +778,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-11-29T09:45:57Z",
+  "updated_utc": "2026-11-29T10:01:30Z",
   "version": 1
 }
