@@ -11,14 +11,14 @@ TARGET = 11_200.0
 FLOOR = 9_700.0
 SPREAD = 0.0004
 SLIPPAGE = 0.0002
-MAX_MARKETS = 12
+MAX_MARKETS = 20
 MAX_POSITIONS = 3
 MAX_NOTIONAL = 1_000.0
 MOMENTUM_RISK_FRACTION = 0.001
 DONCHIAN_VOL_TARGET = 0.03
 DONCHIAN_REBALANCE_THRESHOLD = 0.20
-DONCHIAN_VOLUME_FLOOR = 2_000_000.0
-DONCHIAN_LOOKBACKS = (5, 10, 20, 30, 60, 90, 150, 250, 360)
+DONCHIAN_VOLUME_FLOOR = 750_000.0
+DONCHIAN_LOOKBACKS = (5, 10, 20, 30, 60, 90)
 
 
 def api(endpoint, params=None):
@@ -186,14 +186,14 @@ def momentum_signal(h1, h4):
     if e50[-1] is None or e200[-1] is None:
         return None
     a, d = atr(h1), adx(h1)
-    if not a or d is None or d < 25:
+    if not a or d is None or d < 18:
         return None
     latest = h1[-1]
-    previous = h1[-56:-1]
+    previous = h1[-21:-1]
     hi = max(x["high"] for x in previous)
     lo = min(x["low"] for x in previous)
     avgvol = statistics.mean(x["volume"] for x in h1[-21:-1])
-    if avgvol <= 0 or latest["volume"] < 1.2*avgvol:
+    if avgvol <= 0 or latest["volume"] < 1.05*avgvol:
         return None
     up = h4[-1]["close"] > e200[-1] and e50[-1] > e200[-1]
     down = h4[-1]["close"] < e200[-1] and e50[-1] < e200[-1]
@@ -341,7 +341,7 @@ def donchian_signal(closes):
 
 def daily_features(bars):
     closes=[b["close"] for b in bars]
-    if len(closes)<361:
+    if len(closes)<91:
         return None
     sigma_returns=[closes[i]/closes[i-1]-1 for i in range(len(closes)-90,len(closes))]
     sigma=statistics.pstdev(sigma_returns)*math.sqrt(365)
@@ -385,7 +385,7 @@ def update_daily_rs(account, universe, daily):
     btc_closes=[b["close"] for b in btc_bars]
     b50,b200=ema(btc_closes,50),ema(btc_closes,200)
     btc_bull=bool(btc_bars and b50[-1] is not None and b200[-1] is not None
-                  and btc_bars[-1]["close"]>b200[-1] and b50[-1]>b200[-1])
+                  and (btc_bars[-1]["close"]>b200[-1] or b50[-1]>b200[-1]))
     features=[]
     for x in universe:
         bars=daily.get(x["pair"],[])
