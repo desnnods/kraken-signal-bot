@@ -379,14 +379,34 @@ def daily_context_note(base):
         if fear.get("value") is not None:
             parts.append(f"Fear & Greed {fear['value']}/100 ({fear.get('classification', 'unknown')})")
         normalized_base = "BTC" if base.upper() in ("XBT", "XXBT") else base.upper()
-        matching = [a for a in context.get("articles", [])
-                    if normalized_base and normalized_base in [x.upper() for x in a.get("assets", [])]]
-        matching.sort(key=lambda a: (not a.get("risk_flag", False),
-                                     a.get("age_hours") if a.get("age_hours") is not None else 9999))
+        now_epoch = datetime.now(timezone.utc).timestamp()
+        matching = []
+        for article in context.get("articles", []):
+            assets = [x.upper() for x in article.get("assets", [])]
+            if not normalized_base or normalized_base not in assets:
+                continue
+            published_epoch = article.get("published_epoch")
+            if published_epoch is not None:
+                article_age_hours = (now_epoch - float(published_epoch)) / 3600.0
+            elif article.get("age_hours") is not None:
+                # Older context files may not have publisher timestamps. Age their
+                # cached article age by the time elapsed since the briefing.
+                article_age_hours = float(article["age_hours"]) + age_hours
+            else:
+                continue
+            if article_age_hours < -1 or article_age_hours > 36:
+                continue
+            matching.append((article_age_hours, article))
+        matching.sort(key=lambda row: (
+            not row[1].get("risk_flag", False), row[0]
+        ))
         if matching:
-            for article in matching[:2]:
+            for article_age_hours, article in matching[:2]:
                 risk = " [RISK REVIEW]" if article.get("risk_flag") else ""
-                parts.append(f"{article.get('source', 'News')}: {article.get('title', '')}{risk} ({article.get('url', '')})")
+                parts.append(
+                    f"{article.get('source', 'News')}: {article.get('title', '')}"
+                    f"{risk} ({article_age_hours:.0f}h old; {article.get('url', '')})"
+                )
         else:
             parts.append("No fresh coin-specific headline matched in the news feeds")
         return "DAILY CONTEXT (not a trading signal): " + "; ".join(parts)
