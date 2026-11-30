@@ -1543,6 +1543,14 @@
       "delivered_at": "2026-11-30T09:46:03Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XMRUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 381.35\nStop reference: 389.76715\nTarget reference: 364.5157\nRisk distance: 2.21%\n24h change: -6.57%\n24h quote volume: $5,238,568\nRSI: 30.3 | Relative volume: 1.01x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI acceptable, not ideal, volume at or above recent average, strong market liquidity, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: XXMRZUSD:1796031000:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "XDGUSD:1796032800:LONG",
+      "attempts": 1,
+      "created_at": 1796033766,
+      "delivered_at": "2026-11-30T10:16:07Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XDGUSD\nDirection: LONG\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 0.0580567\nStop reference: 0.057731993\nTarget reference: 0.058706115\nRisk distance: 0.56%\n24h change: 1.03%\n24h quote volume: $3,881,513\nRSI: 62.7 | Relative volume: 16.49x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: XDGUSD:1796032800:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -4171,7 +4179,7 @@
       "volume_ratio": 0.7143178369457522
     }
   ],
-  "last_scan_utc": "2026-11-30T10:01:29Z",
+  "last_scan_utc": "2026-11-30T10:16:06Z",
   "last_signal": {
     "AAVEUSD": 1796027477,
     "ADAUSD": 1796024765,
@@ -4211,7 +4219,7 @@
     "USELESSUSD": 1795731915,
     "VVVUSD": 1796009472,
     "WLFIUSD": 1796028360,
-    "XDGUSD": 1796020274,
+    "XDGUSD": 1796033766,
     "XETHZUSD": 1796023872,
     "XLTCZUSD": 1796022079,
     "XXLMZUSD": 1796016669,
@@ -4227,7 +4235,7 @@
       "entry": 66.91344,
       "entry_fee": 2.6,
       "entry_time": 1796008500,
-      "last_checked_time": 1796031900,
+      "last_checked_time": 1796032800,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4255,7 +4263,7 @@
       "entry": 136.63165,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796031900,
+      "last_checked_time": 1796032800,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4283,7 +4291,7 @@
       "entry": 6.388804,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796031900,
+      "last_checked_time": 1796032800,
       "pair": "AVAXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4311,7 +4319,7 @@
       "entry": 380.759525,
       "entry_fee": 2.6,
       "entry_time": 1796031900,
-      "last_checked_time": 1796031900,
+      "last_checked_time": 1796032800,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4333,37 +4341,38 @@
       "volume_ratio": 1.0066053006760871
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "EURCUSD",
-      "base": "EURC",
-      "change_pct": -0.14631113061926992,
-      "created_at": 1795905526,
-      "direction": "SHORT",
-      "distance_pct": -0.047152382172719526,
-      "pair": "EURCUSD",
+      "altname": "XDGUSD",
+      "base": "XDG",
+      "change_pct": 1.031037322436812,
+      "created_at": 1796033766,
+      "direction": "LONG",
+      "distance_pct": 0.6596433571155467,
+      "pair": "XDGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
+        "strong relative volume",
+        "strong market liquidity",
         "entry not excessively extended"
       ],
-      "quality_score": 7.5,
-      "quote_volume": 987014.7244490477,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 45.53960771476749,
-      "signal_close": 1.09272,
-      "signal_time": 1795904100,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 1.0955375654633785,
+      "quality_score": 9.0,
+      "quote_volume": 3881513.497318927,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 62.69367375392182,
+      "signal_close": 0.0580567,
+      "signal_time": 1796032800,
+      "stop": 0.05773199252241317,
       "strength": "STRONG",
-      "target_reference": 1.0870848690732424,
-      "volume_ratio": 0.12996023095641132
-    },
+      "target_reference": 0.05870611495517366,
+      "volume_ratio": 16.49403131328256
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "NIGHTUSD",
       "base": "NIGHT",
@@ -10681,6 +10690,36 @@
       "strength": "VALID",
       "target_reference": 364.51570079306504,
       "volume_ratio": 1.0066053006760871
+    },
+    {
+      "altname": "XDGUSD",
+      "base": "XDG",
+      "change_pct": 1.031037322436812,
+      "created_at": 1796033766,
+      "direction": "LONG",
+      "distance_pct": 0.6596433571155467,
+      "pair": "XDGUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quote_volume": 3881513.497318927,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 62.69367375392182,
+      "signal_close": 0.0580567,
+      "signal_time": 1796032800,
+      "status": "PENDING",
+      "stop": 0.05773199252241317,
+      "strength": "STRONG",
+      "target_reference": 0.05870611495517366,
+      "volume_ratio": 16.49403131328256
     }
   ]
 }
