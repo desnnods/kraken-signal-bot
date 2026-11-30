@@ -1095,6 +1095,14 @@
       "delivered_at": "2026-11-30T01:01:29Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PAXGUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 3681.18\nStop reference: 3669.4322\nTarget reference: 3704.6756\nRisk distance: 0.32%\n24h change: -0.15%\n24h quote volume: $1,226,484\nRSI: 63.7 | Relative volume: 0.30x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: PAXGUSD:1795999500:LONG",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "JUPUSD:1796000400:LONG",
+      "attempts": 1,
+      "created_at": 1796001355,
+      "delivered_at": "2026-11-30T01:15:55Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: JUPUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.24798\nStop reference: 0.24572891\nTarget reference: 0.25248219\nRisk distance: 0.91%\n24h change: -0.62%\n24h quote volume: $754,447\nRSI: 53.6 | Relative volume: 0.48x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: JUPUSD:1796000400:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -3287,7 +3295,7 @@
       "volume_ratio": 0.10755795348659138
     }
   ],
-  "last_scan_utc": "2026-11-30T01:01:28Z",
+  "last_scan_utc": "2026-11-30T01:15:55Z",
   "last_signal": {
     "AAVEUSD": 1795994163,
     "ADAUSD": 1795993279,
@@ -3302,6 +3310,7 @@
     "FETUSD": 1795997765,
     "HYPEUSD": 1795996880,
     "INJUSD": 1795984272,
+    "JUPUSD": 1796001355,
     "KNTQUSD": 1795990555,
     "LINKUSD": 1795996880,
     "NEARUSD": 1795985157,
@@ -3340,7 +3349,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1795999500,
+      "last_checked_time": 1796000400,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3366,7 +3375,7 @@
       "entry": 0.9992001500000001,
       "entry_fee": 2.6,
       "entry_time": 1795991400,
-      "last_checked_time": 1795999500,
+      "last_checked_time": 1796000400,
       "pair": "SOFIDUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3392,7 +3401,7 @@
       "entry": 25.6498185,
       "entry_fee": 2.6,
       "entry_time": 1795996800,
-      "last_checked_time": 1795999500,
+      "last_checked_time": 1796000400,
       "pair": "VVVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3420,7 +3429,7 @@
       "entry": 9.151433429999999,
       "entry_fee": 2.6,
       "entry_time": 1795996800,
-      "last_checked_time": 1795999500,
+      "last_checked_time": 1796000400,
       "pair": "LINKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3448,7 +3457,7 @@
       "entry": 0.0009198398500000001,
       "entry_fee": 1.3377904291155749,
       "entry_time": 1795997700,
-      "last_checked_time": 1795999500,
+      "last_checked_time": 1796000400,
       "pair": "AKEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9163,6 +9172,36 @@
       "strength": "VALID",
       "target_reference": 3704.6755737854724,
       "volume_ratio": 0.29648501217513223
+    },
+    {
+      "altname": "JUPUSD",
+      "base": "JUP",
+      "change_pct": -0.6211677954554573,
+      "created_at": 1796001355,
+      "direction": "LONG",
+      "distance_pct": 0.19756589376723938,
+      "pair": "JUPUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 754446.8565912372,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 53.648813791065514,
+      "signal_close": 0.24798,
+      "signal_time": 1796000400,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.2457289071932126,
+      "strength": "VALID",
+      "target_reference": 0.2524821856135748,
+      "volume_ratio": 0.4789065600822094
     }
   ]
 }
