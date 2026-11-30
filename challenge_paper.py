@@ -32,6 +32,35 @@ def stop_fill_price(direction, candle_open, stop):
     return stop
 
 
+def execution_fill_price(reference_price, direction, side):
+    """Apply the modeled spread and slippage adversely to an entry or exit."""
+    if direction not in ("LONG", "SHORT"):
+        raise ValueError("direction must be LONG or SHORT")
+    if side not in ("entry", "exit"):
+        raise ValueError("side must be entry or exit")
+    rate = SPREAD + SLIPPAGE
+    adverse = ((direction == "LONG" and side == "entry")
+               or (direction == "SHORT" and side == "exit"))
+    return float(reference_price) * (1 + rate if adverse else 1 - rate)
+
+
+def entry_reference_price(trade):
+    """Recover the pre-cost entry reference for legacy trades if not recorded."""
+    if trade.get("entry_reference_price") is not None:
+        return float(trade["entry_reference_price"])
+    rate = SPREAD + SLIPPAGE
+    divisor = 1 + rate if trade["direction"] == "LONG" else 1 - rate
+    return float(trade["entry"]) / divisor
+
+
+def entry_execution_cost(trade):
+    """Return entry friction without charging it again against fill-based P&L."""
+    if trade.get("entry_execution_cost") is not None:
+        return float(trade["entry_execution_cost"])
+    reference = entry_reference_price(trade)
+    return abs(float(trade["entry"]) - reference) * float(trade.get("qty", 0.0))
+
+
 def api(endpoint, params=None):
     url = API + endpoint
     if params:
@@ -251,11 +280,24 @@ def manage_momentum(account, data, prices):
         if not closed:
             still.append(trade); continue
         reason, raw, xt = closed
-        exitp = raw*(1-SPREAD-SLIPPAGE) if trade["direction"]=="LONG" else raw*(1+SPREAD+SLIPPAGE)
+        exitp = execution_fill_price(raw, trade["direction"], "exit")
         sign = 1 if trade["direction"]=="LONG" else -1
         pnl = (exitp-trade["entry"])*trade["qty"]*sign
+        entry_ref = entry_reference_price(trade)
+        entry_cost = entry_execution_cost(trade)
+        exit_cost = abs(exitp-raw)*trade["qty"]
         account["balance"] += pnl
-        account["closed"].append({**trade,"exit":exitp,"exit_time":xt,"exit_reason":reason,"net_pnl":pnl})
+        account["closed"].append({
+            **trade,
+            "entry_reference_price": entry_ref,
+            "entry_execution_cost": entry_cost,
+            "exit_reference_price": raw,
+            "exit_execution_cost": exit_cost,
+            "total_execution_cost": entry_cost + exit_cost,
+            "execution_cost_model": "spread_plus_slippage_only",
+            "exit": exitp, "exit_time": xt,
+            "exit_reason": reason, "net_pnl": pnl
+        })
     account["open"] = still
 
 
@@ -293,12 +335,22 @@ def close_momentum_positions(account, prices, reason, exit_time=None):
     for trade in list(account.get("open", [])):
         price = prices.get(trade["pair"], trade["entry"])
         sign = 1 if trade["direction"] == "LONG" else -1
-        exit_price = price * (1-SPREAD-SLIPPAGE) if sign == 1 else price * (1+SPREAD+SLIPPAGE)
+        exit_price = execution_fill_price(price, trade["direction"], "exit")
         pnl = (exit_price-trade["entry"])*trade["qty"]*sign
+        entry_ref = entry_reference_price(trade)
+        entry_cost = entry_execution_cost(trade)
+        exit_cost = abs(exit_price-price)*trade["qty"]
         account["balance"] += pnl
-        # Keep the complete closed-trade ledger for challenge performance review.
+        # Keep the complete closed-trade ledger and its round-trip cost audit.
         account.setdefault("closed", []).append({
-            **trade, "exit": exit_price, "exit_time": exit_time,
+            **trade,
+            "entry_reference_price": entry_ref,
+            "entry_execution_cost": entry_cost,
+            "exit_reference_price": price,
+            "exit_execution_cost": exit_cost,
+            "total_execution_cost": entry_cost + exit_cost,
+            "execution_cost_model": "spread_plus_slippage_only",
+            "exit": exit_price, "exit_time": exit_time,
             "exit_reason": reason, "net_pnl": pnl
         })
     account["open"] = []
@@ -319,7 +371,8 @@ def update_momentum(account, universe, hourly, fourhour):
         if not nxt:
             remaining.append(s); continue
         sign = 1 if s["direction"]=="LONG" else -1
-        entry = nxt["open"]*(1+SPREAD+SLIPPAGE if sign==1 else 1-SPREAD-SLIPPAGE)
+        entry_reference = nxt["open"]
+        entry = execution_fill_price(entry_reference, s["direction"], "entry")
         dist = s["stop_distance"]
         stop = entry-sign*dist
         target = entry+sign*s["target_distance"]
@@ -329,8 +382,12 @@ def update_momentum(account, universe, hourly, fourhour):
         if qty > 0 and ((sign==1 and entry>stop) or (sign==-1 and entry<stop)):
             account["open"].append({"pair":s["pair"],"altname":s["altname"],
                 "direction":s["direction"],"signal_time":s["signal_time"],
-                "entry_time":nxt["time"],"entry":entry,"stop":stop,"target":target,
-                "qty":qty,"last_checked_time":nxt["time"]-1})
+                "entry_time":nxt["time"],"entry":entry,"entry_reference_price":entry_reference,
+                "entry_execution_cost":abs(entry-entry_reference)*qty,
+                "initial_stop_risk_usd":abs(entry-stop)*qty,
+                "execution_cost_model":"spread_plus_slippage_only",
+                "stop":stop,"target":target,"qty":qty,
+                "last_checked_time":nxt["time"]-1})
         open_pairs.add(s["pair"])
     account["pending"] = remaining
     new = 0
