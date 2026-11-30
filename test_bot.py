@@ -1,7 +1,41 @@
+import json
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 import bot
+
+
+class DailyContextFreshnessTests(unittest.TestCase):
+    def test_expired_coin_headlines_are_not_attached_to_a_recent_briefing(self):
+        now = datetime.now(timezone.utc)
+        context = {
+            "generated_utc": (now - timedelta(hours=13)).isoformat(),
+            "market": {"XXBTZUSD": {"change_24h_pct": 1.2}},
+            "fear_greed": {},
+            "articles": [
+                {
+                    "source": "CoinDesk", "title": "Old BTC headline",
+                    "url": "https://example.com/old", "assets": ["BTC"],
+                    "risk_flag": True, "age_hours": 28.0,
+                    "published_epoch": int((now - timedelta(hours=41)).timestamp()),
+                },
+                {
+                    "source": "CoinDesk", "title": "Fresh BTC headline",
+                    "url": "https://example.com/fresh", "assets": ["BTC"],
+                    "risk_flag": False, "age_hours": 7.0,
+                    "published_epoch": int((now - timedelta(hours=20)).timestamp()),
+                },
+            ],
+        }
+        with patch.object(bot, "Path") as path:
+            path.return_value.exists.return_value = True
+            path.return_value.read_text.return_value = json.dumps(context)
+            note = bot.daily_context_note("BTC")
+
+        self.assertIn("Fresh BTC headline", note)
+        self.assertNotIn("Old BTC headline", note)
+        self.assertIn("20h old", note)
 
 
 class AlertOutboxTests(unittest.TestCase):
