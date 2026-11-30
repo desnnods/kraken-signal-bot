@@ -3459,9 +3459,44 @@
       "strength": "VALID",
       "target": 0.9156815350420126,
       "volume_ratio": 0.30496305109123734
+    },
+    {
+      "altname": "INJUSD",
+      "direction": "SHORT",
+      "entry": 6.032982,
+      "entry_fee": 2.6,
+      "entry_time": 1796003100,
+      "exit": 6.11008227147468,
+      "exit_reason": "STOP",
+      "exit_time": 1796006700,
+      "fees_est": 5.233227466257014,
+      "gross_pnl_est": -12.77979471423596,
+      "last_checked_time": 1796005800,
+      "net_pnl_est": -18.013022180492975,
+      "pair": "INJUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 165.75550863569626,
+      "quote_volume": 1095858.1083601709,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796002200,
+      "stop": 6.107028757096132,
+      "strength": "VALID",
+      "target": 5.884888485807735,
+      "volume_ratio": 1.067245210689509
     }
   ],
-  "last_scan_utc": "2026-11-30T02:48:55Z",
+  "last_scan_utc": "2026-11-30T03:01:19Z",
   "last_signal": {
     "AAVEUSD": 1795994163,
     "ADAUSD": 1795993279,
@@ -3515,7 +3550,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1796005800,
+      "last_checked_time": 1796006700,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3541,7 +3576,7 @@
       "entry": 0.9992001500000001,
       "entry_fee": 2.6,
       "entry_time": 1795991400,
-      "last_checked_time": 1796005800,
+      "last_checked_time": 1796006700,
       "pair": "SOFIDUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3567,7 +3602,7 @@
       "entry": 0.0009198398500000001,
       "entry_fee": 1.3377904291155749,
       "entry_time": 1795997700,
-      "last_checked_time": 1796005800,
+      "last_checked_time": 1796006700,
       "pair": "AKEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3590,43 +3625,12 @@
       "volume_ratio": 0.8499709182585402
     },
     {
-      "altname": "INJUSD",
-      "direction": "SHORT",
-      "entry": 6.032982,
-      "entry_fee": 2.6,
-      "entry_time": 1796003100,
-      "last_checked_time": 1796005800,
-      "pair": "INJUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 165.75550863569626,
-      "quote_volume": 1095858.1083601709,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796002200,
-      "stop": 6.107028757096132,
-      "strength": "VALID",
-      "target": 5.884888485807735,
-      "volume_ratio": 1.067245210689509
-    }
-  ],
-  "pending": [
-    {
       "altname": "BCHUSD",
-      "base": "BCH",
-      "change_pct": 0.8848294562580294,
-      "created_at": 1796006765,
       "direction": "LONG",
-      "distance_pct": 0.675716815220138,
+      "entry": 212.16602999999998,
+      "entry_fee": 2.6,
+      "entry_time": 1796006700,
+      "last_checked_time": 1796006700,
       "pair": "BCHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3639,17 +3643,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 4.713289870202125,
       "quote_volume": 1549565.533867649,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 57.5763211038287,
-      "signal_close": 211.9,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796005800,
       "stop": 210.23497841659062,
       "strength": "VALID",
-      "target_reference": 215.23004316681875,
+      "target": 216.0281331668187,
       "volume_ratio": 0.5006631347812782
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "SUIUSD",
@@ -9305,6 +9309,10 @@
       "distance_pct": -0.6741525336984086,
       "entry": 6.032982,
       "entry_time": 1796003100,
+      "exit": 6.11008227147468,
+      "exit_reason": "STOP",
+      "exit_time": 1796006700,
+      "net_pnl_est": -18.013022180492975,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9323,7 +9331,7 @@
       "rsi": 43.327577291474064,
       "signal_close": 6.043,
       "signal_time": 1796002200,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 6.107028757096132,
       "strength": "VALID",
       "target_reference": 5.914942485807737,
@@ -9524,6 +9532,8 @@
       "created_at": 1796006765,
       "direction": "LONG",
       "distance_pct": 0.675716815220138,
+      "entry": 212.16602999999998,
+      "entry_time": 1796006700,
       "pair": "BCHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9541,7 +9551,7 @@
       "rsi": 57.5763211038287,
       "signal_close": 211.9,
       "signal_time": 1796005800,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 210.23497841659062,
       "strength": "VALID",
       "target_reference": 215.23004316681875,
