@@ -1527,6 +1527,14 @@
       "delivered_at": "2026-11-30T09:16:05Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: CRVUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.17068\nStop reference: 0.17161809\nTarget reference: 0.16880382\nRisk distance: 0.55%\n24h change: 0.56%\n24h quote volume: $836,486\nRSI: 50.8 | Relative volume: 0.39x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: CRVUSD:1796029200:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "ENAUSD:1796030100:SHORT",
+      "attempts": 1,
+      "created_at": 1796031082,
+      "delivered_at": "2026-11-30T09:31:23Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ENAUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.0998\nStop reference: 0.10053207\nTarget reference: 0.098335854\nRisk distance: 0.73%\n24h change: 0.50%\n24h quote volume: $967,265\nRSI: 42.9 | Relative volume: 2.04x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: ENAUSD:1796030100:SHORT",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -4089,7 +4097,7 @@
       "volume_ratio": 1.408696859164736
     }
   ],
-  "last_scan_utc": "2026-11-30T09:16:04Z",
+  "last_scan_utc": "2026-11-30T09:31:22Z",
   "last_signal": {
     "AAVEUSD": 1796027477,
     "ADAUSD": 1796024765,
@@ -4100,7 +4108,7 @@
     "CCUSD": 1796026559,
     "CRVUSD": 1796030164,
     "DRVUSD": 1795770645,
-    "ENAUSD": 1796020274,
+    "ENAUSD": 1796031082,
     "EURCUSD": 1795942874,
     "FETUSD": 1796015765,
     "HYPEUSD": 1796008563,
@@ -4145,7 +4153,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1796029200,
+      "last_checked_time": 1796030100,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4171,7 +4179,7 @@
       "entry": 66.91344,
       "entry_fee": 2.6,
       "entry_time": 1796008500,
-      "last_checked_time": 1796029200,
+      "last_checked_time": 1796030100,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4199,7 +4207,7 @@
       "entry": 136.63165,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796029200,
+      "last_checked_time": 1796030100,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4227,7 +4235,7 @@
       "entry": 6.388804,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796029200,
+      "last_checked_time": 1796030100,
       "pair": "AVAXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4255,7 +4263,7 @@
       "entry": 5.958019500000001,
       "entry_fee": 2.6,
       "entry_time": 1796024700,
-      "last_checked_time": 1796029200,
+      "last_checked_time": 1796030100,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4280,28 +4288,6 @@
   ],
   "pending": [],
   "recent_signals": [
-    {
-      "altname": "WLFIUSD",
-      "base": "WLFI",
-      "change_pct": -52.23463687150838,
-      "created_at": 1795897859,
-      "direction": "SHORT",
-      "entry": 0.017191400000000003,
-      "entry_time": 1795897800,
-      "exit": 0.01519992723946363,
-      "exit_reason": "TARGET",
-      "exit_time": 1795912200,
-      "net_pnl_est": 47.70359052751841,
-      "pair": "WLFIUSD",
-      "quote_volume": 1659026.383550514,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 44.5729906107011,
-      "signal_close": 0.0172,
-      "signal_time": 1795896900,
-      "status": "CLOSED",
-      "stop": 0.01819093446303667,
-      "target_reference": 0.01521813107392666
-    },
     {
       "altname": "BCHUSD",
       "base": "BCH",
@@ -10608,6 +10594,36 @@
       "strength": "VALID",
       "target_reference": 0.1688038176284948,
       "volume_ratio": 0.3940451187091004
+    },
+    {
+      "altname": "ENAUSD",
+      "base": "ENA",
+      "change_pct": 0.5035246727089548,
+      "created_at": 1796031082,
+      "direction": "SHORT",
+      "distance_pct": -0.6302934482322601,
+      "pair": "ENAUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 967264.698324932,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 42.8501469672245,
+      "signal_close": 0.0998,
+      "signal_time": 1796030100,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.10053207281014816,
+      "strength": "VALID",
+      "target_reference": 0.09833585437970369,
+      "volume_ratio": 2.0440774676463853
     }
   ]
 }
