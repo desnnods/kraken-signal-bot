@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - 'research/**'
     paths:
       - '.github/workflows/research.yml'
       - 'research_backtest.py'
