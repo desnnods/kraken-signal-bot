@@ -80,13 +80,14 @@ class ResearchBacktestTests(unittest.TestCase):
             "breakout_lookback": 20,
             "adx_min": 18.0,
             "relative_volume_min": 1.05,
-            "max_holding_bars": None,
+            "max_holding_bars": 96,
         })
 
-    def test_live_momentum_variant_has_no_time_stop_before_sample_end(self):
-        self.assertEqual(holding_window_end("momentum_volume_live", 100, 500), 500)
-        self.assertEqual(holding_window_end("momentum_volume", 100, 500), 196)
-        self.assertEqual(holding_window_end("breakout", 100, 500), 196)
+    def test_momentum_variants_apply_96_elapsed_hour_time_stop(self):
+        self.assertEqual(holding_window_end("momentum_volume_live", 100, 500), 197)
+        self.assertEqual(holding_window_end("momentum_volume", 100, 500), 197)
+        self.assertEqual(holding_window_end("breakout", 100, 500), 197)
+        self.assertEqual(holding_window_end("momentum_volume_live", 100, 150), 150)
 
     def test_metrics_apply_commission_to_entry_and_exit_notional(self):
         trade = Trade("x", "PAIR", "LONG", 1, 2, 100, 110, 90, 130,
