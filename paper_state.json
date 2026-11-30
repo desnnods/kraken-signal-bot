@@ -4806,9 +4806,43 @@
       "strength": "VALID",
       "target": 1.0466557762676587,
       "volume_ratio": 2.777273758281438
+    },
+    {
+      "altname": "TAOUSD",
+      "direction": "SHORT",
+      "entry": 180.72329315000002,
+      "entry_fee": 2.6,
+      "entry_time": 1796050800,
+      "exit": 182.5436262,
+      "exit_reason": "STOP",
+      "exit_time": 1796058900,
+      "fees_est": 5.226188466619362,
+      "gross_pnl_est": -10.072487161293118,
+      "last_checked_time": 1796058000,
+      "net_pnl_est": -15.29867562791248,
+      "pair": "TAOUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quantity": 5.533321037759099,
+      "quote_volume": 3510579.8331858353,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796049900,
+      "stop": 182.30345478159134,
+      "strength": "STRONG",
+      "target": 177.56296988681737,
+      "volume_ratio": 2.1879544075135247
     }
   ],
-  "last_scan_utc": "2026-11-30T17:16:12Z",
+  "last_scan_utc": "2026-11-30T17:31:18Z",
   "last_signal": {
     "AAVEUSD": 1796050896,
     "ADAUSD": 1796050896,
@@ -4864,7 +4898,7 @@
       "entry": 382.378715,
       "entry_fee": 2.6,
       "entry_time": 1796042700,
-      "last_checked_time": 1796058000,
+      "last_checked_time": 1796058900,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4892,7 +4926,7 @@
       "entry": 0.29563710750000005,
       "entry_fee": 2.6,
       "entry_time": 1796049000,
-      "last_checked_time": 1796058000,
+      "last_checked_time": 1796058900,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4916,40 +4950,12 @@
       "volume_ratio": 5.289754897062583
     },
     {
-      "altname": "TAOUSD",
-      "direction": "SHORT",
-      "entry": 180.72329315000002,
-      "entry_fee": 2.6,
-      "entry_time": 1796050800,
-      "last_checked_time": 1796058000,
-      "pair": "TAOUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 9.0,
-      "quantity": 5.533321037759099,
-      "quote_volume": 3510579.8331858353,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796049900,
-      "stop": 182.30345478159134,
-      "strength": "STRONG",
-      "target": 177.56296988681737,
-      "volume_ratio": 2.1879544075135247
-    },
-    {
       "altname": "NIGHTUSD",
       "direction": "LONG",
       "entry": 0.051665819999999994,
       "entry_fee": 2.6,
       "entry_time": 1796056200,
-      "last_checked_time": 1796058000,
+      "last_checked_time": 1796058900,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4970,16 +4976,14 @@
       "strength": "STRONG",
       "target": 0.053319775579202124,
       "volume_ratio": 3.741863348494817
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "XDGUSD",
-      "base": "XDG",
-      "change_pct": 1.577720401202698,
-      "created_at": 1796058972,
       "direction": "LONG",
-      "distance_pct": 0.6643530084328563,
+      "entry": 0.0582258984,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796058900,
+      "last_checked_time": 1796058900,
       "pair": "XDGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4992,17 +4996,17 @@
         "entry not excessively extended"
       ],
       "quality_score": 9.0,
+      "quantity": 17174.48811403827,
       "quote_volume": 3534126.9576270073,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 57.670145634231346,
-      "signal_close": 0.0582055,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796058000,
       "stop": 0.057725331260837946,
       "strength": "STRONG",
-      "target_reference": 0.05916583747832411,
+      "target": 0.0592270326783241,
       "volume_ratio": 4.423028487474747
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "XRPUSD",
@@ -10694,6 +10698,10 @@
       "distance_pct": -0.9061951029044946,
       "entry": 180.72329315000002,
       "entry_time": 1796050800,
+      "exit": 182.5436262,
+      "exit_reason": "STOP",
+      "exit_time": 1796058900,
+      "net_pnl_est": -15.29867562791248,
       "pair": "TAOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10711,7 +10719,7 @@
       "rsi": 37.5649964589668,
       "signal_close": 180.8077,
       "signal_time": 1796049900,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 182.30345478159134,
       "strength": "STRONG",
       "target_reference": 177.81619043681738,
@@ -11328,6 +11336,8 @@
       "created_at": 1796058972,
       "direction": "LONG",
       "distance_pct": 0.6643530084328563,
+      "entry": 0.0582258984,
+      "entry_time": 1796058900,
       "pair": "XDGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11345,7 +11355,7 @@
       "rsi": 57.670145634231346,
       "signal_close": 0.0582055,
       "signal_time": 1796058000,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.057725331260837946,
       "strength": "STRONG",
       "target_reference": 0.05916583747832411,
