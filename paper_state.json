@@ -1087,6 +1087,14 @@
       "delivered_at": "2026-11-30T00:45:55Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PIEVERSEUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 3.8465\nStop reference: 3.8062418\nTarget reference: 3.9270164\nRisk distance: 1.05%\n24h change: 0.71%\n24h quote volume: $961,970\nRSI: 50.8 | Relative volume: 0.26x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: PIEVERSEUSD:1795998600:LONG",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "PAXGUSD:1795999500:LONG",
+      "attempts": 1,
+      "created_at": 1796000488,
+      "delivered_at": "2026-11-30T01:01:29Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PAXGUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 3681.18\nStop reference: 3669.4322\nTarget reference: 3704.6756\nRisk distance: 0.32%\n24h change: -0.15%\n24h quote volume: $1,226,484\nRSI: 63.7 | Relative volume: 0.30x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: PAXGUSD:1795999500:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -3279,7 +3287,7 @@
       "volume_ratio": 0.10755795348659138
     }
   ],
-  "last_scan_utc": "2026-11-30T00:45:54Z",
+  "last_scan_utc": "2026-11-30T01:01:28Z",
   "last_signal": {
     "AAVEUSD": 1795994163,
     "ADAUSD": 1795993279,
@@ -3299,7 +3307,7 @@
     "NEARUSD": 1795985157,
     "NIGHTUSD": 1795976158,
     "ONDOUSD": 1795984272,
-    "PAXGUSD": 1795986085,
+    "PAXGUSD": 1796000488,
     "PEARLUSD": 1795841157,
     "PEPEUSD": 1795947344,
     "PIEVERSEUSD": 1795999554,
@@ -3332,7 +3340,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1795998600,
+      "last_checked_time": 1795999500,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3358,7 +3366,7 @@
       "entry": 0.9992001500000001,
       "entry_fee": 2.6,
       "entry_time": 1795991400,
-      "last_checked_time": 1795998600,
+      "last_checked_time": 1795999500,
       "pair": "SOFIDUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3384,7 +3392,7 @@
       "entry": 25.6498185,
       "entry_fee": 2.6,
       "entry_time": 1795996800,
-      "last_checked_time": 1795998600,
+      "last_checked_time": 1795999500,
       "pair": "VVVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3412,7 +3420,7 @@
       "entry": 9.151433429999999,
       "entry_fee": 2.6,
       "entry_time": 1795996800,
-      "last_checked_time": 1795998600,
+      "last_checked_time": 1795999500,
       "pair": "LINKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3440,7 +3448,7 @@
       "entry": 0.0009198398500000001,
       "entry_fee": 1.3377904291155749,
       "entry_time": 1795997700,
-      "last_checked_time": 1795998600,
+      "last_checked_time": 1795999500,
       "pair": "AKEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9125,6 +9133,36 @@
       "strength": "VALID",
       "target_reference": 3.9270164381505586,
       "volume_ratio": 0.2615598824575972
+    },
+    {
+      "altname": "PAXGUSD",
+      "base": "PAXG",
+      "change_pct": -0.14583633198540502,
+      "created_at": 1796000488,
+      "direction": "LONG",
+      "distance_pct": 0.4494098984246225,
+      "pair": "PAXGUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 1226483.8279487074,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 63.66644730339579,
+      "signal_close": 3681.18,
+      "signal_time": 1795999500,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 3669.4322131072636,
+      "strength": "VALID",
+      "target_reference": 3704.6755737854724,
+      "volume_ratio": 0.29648501217513223
     }
   ]
 }
