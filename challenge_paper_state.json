@@ -9,14 +9,14 @@
       "btc_ema200": 74385.78287032337,
       "btc_ema50": 70148.81212248829,
       "eligible_markets": 0,
-      "insufficient_history": 1,
+      "insufficient_history": 2,
       "invalid_volatility": 0,
-      "latest_daily_bar_time": 1795910400,
+      "latest_daily_bar_time": 1795996800,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 10,
+      "no_donchian_trend": 9,
       "selected_markets": 0,
       "strategy_qualified_markets": 7,
-      "target_exposure_pct": 0.0,
+      "target_exposure_pct": 0,
       "universe_markets": 20
     },
     "equity": 10000.0,
@@ -1532,9 +1532,15 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796069785
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796070696
       }
     ],
-    "last_signal_day": 1795910400,
+    "last_signal_day": 1795996800,
     "max_drawdown_pct": 0.0,
     "peak": 10000.0,
     "positions": {},
@@ -1609,7 +1615,7 @@
         "target": 0.1390552128795894
       }
     ],
-    "equity": 9966.121101444724,
+    "equity": 9966.361832860792,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -2618,6 +2624,12 @@
         "equity": 9966.12110144,
         "peak": 10022.32035394,
         "time": 1796069785
+      },
+      {
+        "drawdown_pct": 0.558339,
+        "equity": 9966.36183286,
+        "peak": 10022.32035394,
+        "time": 1796070696
       }
     ],
     "last_signal": {
@@ -2679,6 +2691,6 @@
     ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-11-30T20:16:25Z",
+  "updated_utc": "2026-11-30T20:31:36Z",
   "version": 1
 }
