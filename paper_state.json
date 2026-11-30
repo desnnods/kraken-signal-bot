@@ -4496,9 +4496,43 @@
       "strength": "STRONG",
       "target": 0.12097393310406174,
       "volume_ratio": 1.3013575543064773
+    },
+    {
+      "altname": "XDGUSD",
+      "direction": "LONG",
+      "entry": 0.05820979035,
+      "entry_fee": 2.6,
+      "entry_time": 1796045400,
+      "exit": 0.05786475577173684,
+      "exit_reason": "STOP",
+      "exit_time": 1796045400,
+      "fees_est": 5.184588676611095,
+      "gross_pnl_est": -5.927432072655809,
+      "last_checked_time": 1796045399,
+      "net_pnl_est": -11.112020749266904,
+      "pair": "XDGUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 17179.24070826,
+      "quote_volume": 3342184.801759624,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796044500,
+      "stop": 0.05789370262304836,
+      "strength": "VALID",
+      "target": 0.05884196580390327,
+      "volume_ratio": 0.14713385540747217
     }
   ],
-  "last_scan_utc": "2026-11-30T13:31:17Z",
+  "last_scan_utc": "2026-11-30T13:46:03Z",
   "last_signal": {
     "AAVEUSD": 1796040088,
     "ADAUSD": 1796040088,
@@ -4554,7 +4588,7 @@
       "entry": 136.63165,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796044500,
+      "last_checked_time": 1796045400,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4582,7 +4616,7 @@
       "entry": 0.29703041050000006,
       "entry_fee": 2.6,
       "entry_time": 1796038200,
-      "last_checked_time": 1796044500,
+      "last_checked_time": 1796045400,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4610,7 +4644,7 @@
       "entry": 382.378715,
       "entry_fee": 2.6,
       "entry_time": 1796042700,
-      "last_checked_time": 1796044500,
+      "last_checked_time": 1796045400,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4631,45 +4665,14 @@
       "strength": "VALID",
       "target": 368.28859831349934,
       "volume_ratio": 0.49498910082371844
-    }
-  ],
-  "pending": [
-    {
-      "altname": "XDGUSD",
-      "base": "XDG",
-      "change_pct": 1.316740167103947,
-      "created_at": 1796045477,
-      "direction": "LONG",
-      "distance_pct": 0.3966117732878363,
-      "pair": "XDGUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quote_volume": 3342184.801759624,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 59.16304062755997,
-      "signal_close": 0.0582279,
-      "signal_time": 1796044500,
-      "stop": 0.05789370262304836,
-      "strength": "VALID",
-      "target_reference": 0.058896294753903275,
-      "volume_ratio": 0.14713385540747217
     },
     {
       "altname": "ENAUSD",
-      "base": "ENA",
-      "change_pct": 0.5035246727089548,
-      "created_at": 1796045477,
       "direction": "SHORT",
-      "distance_pct": -0.37948596084872677,
+      "entry": 0.09975010000000001,
+      "entry_fee": 2.6,
+      "entry_time": 1796045400,
+      "last_checked_time": 1796045400,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4682,17 +4685,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 10025.052606463552,
       "quote_volume": 903534.718622118,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 45.752972139449575,
-      "signal_close": 0.0997,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796044500,
       "stop": 0.10048899119427872,
       "strength": "VALID",
-      "target_reference": 0.09812201761144257,
+      "target": 0.09827231761144259,
       "volume_ratio": 0.08640429623500072
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "NIGHTUSD",
@@ -10994,6 +10997,12 @@
       "created_at": 1796045477,
       "direction": "LONG",
       "distance_pct": 0.3966117732878363,
+      "entry": 0.05820979035,
+      "entry_time": 1796045400,
+      "exit": 0.05786475577173684,
+      "exit_reason": "STOP",
+      "exit_time": 1796045400,
+      "net_pnl_est": -11.112020749266904,
       "pair": "XDGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11011,7 +11020,7 @@
       "rsi": 59.16304062755997,
       "signal_close": 0.0582279,
       "signal_time": 1796044500,
-      "status": "PENDING",
+      "status": "CLOSED",
       "stop": 0.05789370262304836,
       "strength": "VALID",
       "target_reference": 0.058896294753903275,
@@ -11024,6 +11033,8 @@
       "created_at": 1796045477,
       "direction": "SHORT",
       "distance_pct": -0.37948596084872677,
+      "entry": 0.09975010000000001,
+      "entry_time": 1796045400,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11041,7 +11052,7 @@
       "rsi": 45.752972139449575,
       "signal_close": 0.0997,
       "signal_time": 1796044500,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.10048899119427872,
       "strength": "VALID",
       "target_reference": 0.09812201761144257,
