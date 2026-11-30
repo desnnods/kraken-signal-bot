@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "TAOUSD:1795924800:SHORT",
-      "attempts": 1,
-      "created_at": 1795925751,
-      "delivered_at": "2026-11-29T04:15:51Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TAOUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 180.7417\nStop reference: 181.48531\nTarget reference: 179.25447\nRisk distance: 0.41%\n24h change: -0.55%\n24h quote volume: $2,875,672\nRSI: 46.9 | Relative volume: 0.20x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TAOUSD:1795924800:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "XZECZUSD:1795924800:SHORT",
       "attempts": 1,
       "created_at": 1795925751,
@@ -1598,6 +1590,14 @@
       "created_at": 1796050896,
       "delivered_at": "2026-11-30T15:01:41Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: AVAXUSD\nDirection: SHORT\nStrength: VALID (8.5/9; quality score, not win probability)\nEntry reference: 6.361\nStop reference: 6.409745\nTarget reference: 6.2635101\nRisk distance: 0.77%\n24h change: -0.45%\n24h quote volume: $1,589,090\nRSI: 43.7 | Relative volume: 2.05x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: AVAXUSD:1796049900:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "WLFIUSD:1796050800:SHORT",
+      "attempts": 1,
+      "created_at": 1796051765,
+      "delivered_at": "2026-11-30T15:16:06Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: WLFIUSD\nDirection: SHORT\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 0.01269\nStop reference: 0.01309145\nTarget reference: 0.0118871\nRisk distance: 3.16%\n24h change: -17.53%\n24h quote volume: $1,031,881\nRSI: 35.0 | Relative volume: 5.13x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: WLFIUSD:1796050800:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -4738,7 +4738,7 @@
       "volume_ratio": 0.05564784949396865
     }
   ],
-  "last_scan_utc": "2026-11-30T15:01:36Z",
+  "last_scan_utc": "2026-11-30T15:16:05Z",
   "last_signal": {
     "AAVEUSD": 1796050896,
     "ADAUSD": 1796050896,
@@ -4777,7 +4777,7 @@
     "UNIUSD": 1796040967,
     "USELESSUSD": 1795731915,
     "VVVUSD": 1796009472,
-    "WLFIUSD": 1796039166,
+    "WLFIUSD": 1796051765,
     "XDGUSD": 1796045477,
     "XETHZUSD": 1796050896,
     "XLTCZUSD": 1796034688,
@@ -4794,7 +4794,7 @@
       "entry": 382.378715,
       "entry_fee": 2.6,
       "entry_time": 1796042700,
-      "last_checked_time": 1796049900,
+      "last_checked_time": 1796050800,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4822,7 +4822,7 @@
       "entry": 0.29563710750000005,
       "entry_fee": 2.6,
       "entry_time": 1796049000,
-      "last_checked_time": 1796049900,
+      "last_checked_time": 1796050800,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4844,16 +4844,14 @@
       "strength": "VALID",
       "target": 0.29403308452326693,
       "volume_ratio": 5.289754897062583
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "INJUSD",
-      "base": "INJ",
-      "change_pct": -6.1801446416830945,
-      "created_at": 1796050896,
       "direction": "SHORT",
-      "distance_pct": -1.6342067530303195,
+      "entry": 5.707145000000001,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796050800,
+      "last_checked_time": 1796050800,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4867,23 +4865,22 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 175.2189579903787,
       "quote_volume": 1265231.4968094067,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 28.184103537092454,
-      "signal_close": 5.725,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796049900,
       "stop": 5.7851460931604715,
       "strength": "VALID",
-      "target_reference": 5.604707813679055,
+      "target": 5.551142813679059,
       "volume_ratio": 2.939798308003988
     },
     {
       "altname": "ZROUSD",
-      "base": "ZRO",
-      "change_pct": -5.179982440737485,
-      "created_at": 1796050896,
       "direction": "SHORT",
-      "distance_pct": -1.388640093820714,
+      "entry": 1.0774610000000002,
+      "entry_fee": 2.6,
+      "entry_time": 1796050800,
+      "last_checked_time": 1796050800,
       "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4897,23 +4894,22 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.5,
+      "quantity": 928.1078387059947,
       "quote_volume": 1195068.8809836,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 40.14153042675385,
-      "signal_close": 1.079,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796049900,
       "stop": 1.092863611866171,
       "strength": "VALID",
-      "target_reference": 1.0512727762676577,
+      "target": 1.0466557762676587,
       "volume_ratio": 2.777273758281438
     },
     {
       "altname": "TAOUSD",
-      "base": "TAO",
-      "change_pct": -2.408919886207217,
-      "created_at": 1796050896,
       "direction": "SHORT",
-      "distance_pct": -0.9061951029044946,
+      "entry": 180.72329315000002,
+      "entry_fee": 2.6,
+      "entry_time": 1796050800,
+      "last_checked_time": 1796050800,
       "pair": "TAOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4926,48 +4922,18 @@
         "entry not excessively extended"
       ],
       "quality_score": 9.0,
+      "quantity": 5.533321037759099,
       "quote_volume": 3510579.8331858353,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 37.5649964589668,
-      "signal_close": 180.8077,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796049900,
       "stop": 182.30345478159134,
       "strength": "STRONG",
-      "target_reference": 177.81619043681738,
+      "target": 177.56296988681737,
       "volume_ratio": 2.1879544075135247
     }
   ],
+  "pending": [],
   "recent_signals": [
-    {
-      "altname": "TAOUSD",
-      "base": "TAO",
-      "change_pct": -0.5510819224888053,
-      "created_at": 1795925751,
-      "direction": "SHORT",
-      "distance_pct": -0.12712211410978522,
-      "pair": "TAOUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quote_volume": 2875671.766520432,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 46.93987540633514,
-      "signal_close": 180.7417,
-      "signal_time": 1795924800,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 181.48531275797137,
-      "strength": "VALID",
-      "target_reference": 179.25447448405728,
-      "volume_ratio": 0.19507772262466888
-    },
     {
       "altname": "ZECUSD",
       "base": "ZEC",
@@ -10992,6 +10958,8 @@
       "created_at": 1796050896,
       "direction": "SHORT",
       "distance_pct": -1.6342067530303195,
+      "entry": 5.707145000000001,
+      "entry_time": 1796050800,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11010,7 +10978,7 @@
       "rsi": 28.184103537092454,
       "signal_close": 5.725,
       "signal_time": 1796049900,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 5.7851460931604715,
       "strength": "VALID",
       "target_reference": 5.604707813679055,
@@ -11023,6 +10991,8 @@
       "created_at": 1796050896,
       "direction": "SHORT",
       "distance_pct": -1.388640093820714,
+      "entry": 1.0774610000000002,
+      "entry_time": 1796050800,
       "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11041,7 +11011,7 @@
       "rsi": 40.14153042675385,
       "signal_close": 1.079,
       "signal_time": 1796049900,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 1.092863611866171,
       "strength": "VALID",
       "target_reference": 1.0512727762676577,
@@ -11054,6 +11024,8 @@
       "created_at": 1796050896,
       "direction": "SHORT",
       "distance_pct": -0.9061951029044946,
+      "entry": 180.72329315000002,
+      "entry_time": 1796050800,
       "pair": "TAOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11071,7 +11043,7 @@
       "rsi": 37.5649964589668,
       "signal_close": 180.8077,
       "signal_time": 1796049900,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 182.30345478159134,
       "strength": "STRONG",
       "target_reference": 177.81619043681738,
@@ -11317,6 +11289,36 @@
       "strength": "VALID",
       "target_reference": 6.263510093317233,
       "volume_ratio": 2.045060800456576
+    },
+    {
+      "altname": "WLFIUSD",
+      "base": "WLFI",
+      "change_pct": -17.532467532467543,
+      "created_at": 1796051765,
+      "direction": "SHORT",
+      "distance_pct": -3.1388742679218216,
+      "pair": "WLFIUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quote_volume": 1031881.0694934491,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 34.981466668316486,
+      "signal_close": 0.01269,
+      "signal_time": 1796050800,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.013091450012091483,
+      "strength": "VALID",
+      "target_reference": 0.011887099975817031,
+      "volume_ratio": 5.126334276892132
     }
   ]
 }
