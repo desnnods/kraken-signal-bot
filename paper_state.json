@@ -1199,6 +1199,22 @@
       "delivered_at": "2026-11-30T03:16:04Z",
       "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XMRUSD\nDirection: SHORT\nStrength: STRONG (8.5/9; quality score, not win probability)\nEntry reference: 407.03\nStop reference: 410.83319\nTarget reference: 399.42362\nRisk distance: 0.93%\n24h change: -0.22%\n24h quote volume: $4,156,007\nRSI: 45.5 | Relative volume: 1.18x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XXMRZUSD:1796007600:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "VVVUSD:1796008500:LONG",
+      "attempts": 1,
+      "created_at": 1796009472,
+      "delivered_at": "2026-11-30T03:31:12Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: VVVUSD\nDirection: LONG\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 25.799\nStop reference: 25.468612\nTarget reference: 26.459777\nRisk distance: 1.28%\n24h change: 0.42%\n24h quote volume: $3,084,972\nRSI: 61.3 | Relative volume: 2.45x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: VVVUSD:1796008500:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "TRXUSD:1796008500:SHORT",
+      "attempts": 1,
+      "created_at": 1796009472,
+      "delivered_at": "2026-11-30T03:31:12Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TRXUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.29773\nStop reference: 0.29819281\nTarget reference: 0.29680438\nRisk distance: 0.16%\n24h change: -0.11%\n24h quote volume: $955,652\nRSI: 46.1 | Relative volume: 0.13x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TRXUSD:1796008500:SHORT",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -3528,7 +3544,7 @@
       "volume_ratio": 1.067245210689509
     }
   ],
-  "last_scan_utc": "2026-11-30T03:16:03Z",
+  "last_scan_utc": "2026-11-30T03:31:12Z",
   "last_signal": {
     "AAVEUSD": 1795994163,
     "ADAUSD": 1795993279,
@@ -3561,10 +3577,10 @@
     "SUIUSD": 1795994163,
     "TAOUSD": 1795939247,
     "TRUMPUSD": 1795997765,
-    "TRXUSD": 1795997765,
+    "TRXUSD": 1796009472,
     "UNIUSD": 1795994163,
     "USELESSUSD": 1795731915,
-    "VVVUSD": 1795996880,
+    "VVVUSD": 1796009472,
     "WLFIUSD": 1795994163,
     "XDGUSD": 1796008563,
     "XETHZUSD": 1795986965,
@@ -3582,7 +3598,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1796007600,
+      "last_checked_time": 1796008500,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3608,7 +3624,7 @@
       "entry": 0.9992001500000001,
       "entry_fee": 2.6,
       "entry_time": 1795991400,
-      "last_checked_time": 1796007600,
+      "last_checked_time": 1796008500,
       "pair": "SOFIDUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3634,7 +3650,7 @@
       "entry": 0.0009198398500000001,
       "entry_fee": 1.3377904291155749,
       "entry_time": 1795997700,
-      "last_checked_time": 1796007600,
+      "last_checked_time": 1796008500,
       "pair": "AKEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3662,7 +3678,7 @@
       "entry": 212.16602999999998,
       "entry_fee": 2.6,
       "entry_time": 1796006700,
-      "last_checked_time": 1796007600,
+      "last_checked_time": 1796008500,
       "pair": "BCHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3683,16 +3699,14 @@
       "strength": "VALID",
       "target": 216.0281331668187,
       "volume_ratio": 0.5006631347812782
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "HYPEUSD",
-      "base": "HYPE",
-      "change_pct": 1.5938069216757889,
-      "created_at": 1796008563,
       "direction": "LONG",
-      "distance_pct": 2.1325896292474456,
+      "entry": 66.91344,
+      "entry_fee": 2.6,
+      "entry_time": 1796008500,
+      "last_checked_time": 1796008500,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3705,60 +3719,18 @@
         "entry extension acceptable"
       ],
       "quality_score": 8.0,
+      "quantity": 14.944680769663016,
       "quote_volume": 16584278.127760798,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 65.66378136964252,
-      "signal_close": 66.79,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796007600,
       "stop": 65.92442363654527,
       "strength": "STRONG",
-      "target_reference": 68.52115272690946,
+      "target": 68.89147272690944,
       "volume_ratio": 1.4049584362708758
     }
   ],
+  "pending": [],
   "recent_signals": [
-    {
-      "altname": "VVVUSD",
-      "change_pct": 3.387694305465372,
-      "created_at": 1795752157,
-      "direction": "LONG",
-      "entry": 27.15357,
-      "entry_time": 1795752000,
-      "exit": 26.721779540514277,
-      "exit_reason": "STOP",
-      "exit_time": 1795760100,
-      "net_pnl_est": -21.060448710466396,
-      "pair": "VVVUSD",
-      "quote_volume": 5605371.1665769005,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 64.03565249490524,
-      "signal_close": 27.086,
-      "signal_time": 1795751100,
-      "status": "CLOSED",
-      "stop": 26.73514711407131,
-      "target_reference": 27.78770577185737
-    },
-    {
-      "altname": "LINKUSD",
-      "change_pct": 3.7081792709229067,
-      "created_at": 1795770645,
-      "direction": "LONG",
-      "entry": 9.621018105,
-      "entry_time": 1795770000,
-      "exit": 9.547091667696707,
-      "exit_reason": "STOP",
-      "exit_time": 1795774500,
-      "net_pnl_est": -12.863869640572084,
-      "pair": "LINKUSD",
-      "quote_volume": 4975088.94201478,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 62.48301172312426,
-      "signal_close": 9.61327,
-      "signal_time": 1795769100,
-      "status": "CLOSED",
-      "stop": 9.551867601497454,
-      "target_reference": 9.73607479700509
-    },
     {
       "altname": "LTCUSD",
       "change_pct": 1.7604023776863098,
@@ -9542,6 +9514,8 @@
       "created_at": 1796008563,
       "direction": "LONG",
       "distance_pct": 2.1325896292474456,
+      "entry": 66.91344,
+      "entry_time": 1796008500,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9559,7 +9533,7 @@
       "rsi": 65.66378136964252,
       "signal_close": 66.79,
       "signal_time": 1796007600,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 65.92442363654527,
       "strength": "STRONG",
       "target_reference": 68.52115272690946,
@@ -9654,6 +9628,66 @@
       "strength": "STRONG",
       "target_reference": 399.4236244870931,
       "volume_ratio": 1.1843947117091802
+    },
+    {
+      "altname": "VVVUSD",
+      "base": "VVV",
+      "change_pct": 0.41736552638764746,
+      "created_at": 1796009472,
+      "direction": "LONG",
+      "distance_pct": 1.4446012780119883,
+      "pair": "VVVUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quote_volume": 3084972.1411468796,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 61.30663926616992,
+      "signal_close": 25.799,
+      "signal_time": 1796008500,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 25.46861161181928,
+      "strength": "STRONG",
+      "target_reference": 26.459776776361437,
+      "volume_ratio": 2.445072785646837
+    },
+    {
+      "altname": "TRXUSD",
+      "base": "TRX",
+      "change_pct": -0.11473737888832991,
+      "created_at": 1796009472,
+      "direction": "SHORT",
+      "distance_pct": -0.04235855719260004,
+      "pair": "TRXUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 955651.6944345693,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 46.10234528243392,
+      "signal_close": 0.29773,
+      "signal_time": 1796008500,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.2981928104792712,
+      "strength": "VALID",
+      "target_reference": 0.2968043790414575,
+      "volume_ratio": 0.1312598384073633
     }
   ]
 }
