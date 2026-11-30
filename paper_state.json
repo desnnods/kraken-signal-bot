@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "BNBUSD:1795955400:SHORT",
-      "attempts": 1,
-      "created_at": 1795956346,
-      "delivered_at": "2026-11-29T12:45:47Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BNBUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 545.15\nStop reference: 547.36366\nTarget reference: 540.72268\nRisk distance: 0.41%\n24h change: -1.18%\n24h quote volume: $759,117\nRSI: 44.1 | Relative volume: 0.38x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -1.10%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: BNBUSD:1795955400:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "BCHUSD:1795958100:LONG",
       "attempts": 1,
       "created_at": 1795959067,
@@ -1598,6 +1590,14 @@
       "created_at": 1796076083,
       "delivered_at": "2026-11-30T22:01:24Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TRUMPUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.7337\nStop reference: 0.74644368\nTarget reference: 0.70821265\nRisk distance: 1.74%\n24h change: 3.48%\n24h quote volume: $828,055\nRSI: 51.7 | Relative volume: 0.25x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: TRUMPUSD:1796075100:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "KNTQUSD:1796076000:LONG",
+      "attempts": 1,
+      "created_at": 1796076962,
+      "delivered_at": "2026-11-30T22:16:02Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: KNTQUSD\nDirection: LONG\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.23236\nStop reference: 0.22760842\nTarget reference: 0.24186315\nRisk distance: 2.04%\n24h change: -9.23%\n24h quote volume: $766,863\nRSI: 49.6 | Relative volume: 0.01x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: KNTQUSD:1796076000:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -5046,9 +5046,43 @@
       "strength": "VALID",
       "target": 1.0525226494232818,
       "volume_ratio": 1.7945955620550489
+    },
+    {
+      "altname": "NEARUSD",
+      "direction": "SHORT",
+      "entry": 2.9613186000000002,
+      "entry_fee": 2.6,
+      "entry_time": 1796064300,
+      "exit": 2.998301111888435,
+      "exit_reason": "STOP",
+      "exit_time": 1796076000,
+      "fees_est": 5.232470174235873,
+      "gross_pnl_est": -12.48852855225872,
+      "last_checked_time": 1796075100,
+      "net_pnl_est": -17.720998726494592,
+      "pair": "NEARUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 337.6874072246059,
+      "quote_volume": 4950145.669584477,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796063400,
+      "stop": 2.9968027105331685,
+      "strength": "VALID",
+      "target": 2.8903503789336638,
+      "volume_ratio": 0.6728332176524393
     }
   ],
-  "last_scan_utc": "2026-11-30T22:01:23Z",
+  "last_scan_utc": "2026-11-30T22:16:02Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796065291,
@@ -5069,7 +5103,7 @@
     "ICPUSD": 1796067082,
     "INJUSD": 1796050896,
     "JUPUSD": 1796071570,
-    "KNTQUSD": 1796055372,
+    "KNTQUSD": 1796076962,
     "LINKUSD": 1796008563,
     "NEARUSD": 1796064360,
     "NIGHTUSD": 1796056275,
@@ -5108,7 +5142,7 @@
       "entry": 0.049294634999999996,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796061600,
-      "last_checked_time": 1796075100,
+      "last_checked_time": 1796076000,
       "pair": "SKYUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5131,40 +5165,12 @@
       "volume_ratio": 0.15553262062761367
     },
     {
-      "altname": "NEARUSD",
-      "direction": "SHORT",
-      "entry": 2.9613186000000002,
-      "entry_fee": 2.6,
-      "entry_time": 1796064300,
-      "last_checked_time": 1796075100,
-      "pair": "NEARUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 337.6874072246059,
-      "quote_volume": 4950145.669584477,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796063400,
-      "stop": 2.9968027105331685,
-      "strength": "VALID",
-      "target": 2.8903503789336638,
-      "volume_ratio": 0.6728332176524393
-    },
-    {
       "altname": "TRXUSD",
       "direction": "SHORT",
       "entry": 0.29390597350000003,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796075100,
-      "last_checked_time": 1796075100,
+      "last_checked_time": 1796076000,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5185,16 +5191,14 @@
       "strength": "STRONG",
       "target": 0.2926812511144291,
       "volume_ratio": 3.4840583857571032
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "TRUMPUSD",
-      "base": "TRUMP",
-      "change_pct": 3.4837799717912565,
-      "created_at": 1796076083,
       "direction": "SHORT",
-      "distance_pct": -0.17498863342054705,
+      "entry": 0.7330333000000001,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796076000,
+      "last_checked_time": 1796076000,
       "pair": "TRUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5207,32 +5211,25 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 1364.19450521552,
       "quote_volume": 828055.26971783,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 51.672472440110205,
-      "signal_close": 0.7337,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796075100,
       "stop": 0.7464436766641841,
       "strength": "VALID",
-      "target_reference": 0.7082126466716319,
+      "target": 0.7062125466716321,
       "volume_ratio": 0.24644048129312746
     }
   ],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "BNBUSD",
-      "base": "BNB",
-      "change_pct": -1.1764919150170416,
-      "created_at": 1795956346,
-      "direction": "SHORT",
-      "distance_pct": -0.1191421468357656,
-      "entry": 544.78747,
-      "entry_time": 1795956300,
-      "exit": 547.6373397156692,
-      "exit_reason": "STOP",
-      "exit_time": 1795957200,
-      "net_pnl_est": -10.444759716903857,
-      "pair": "BNBUSD",
+      "altname": "KNTQUSD",
+      "base": "KNTQ",
+      "change_pct": -9.234374999999995,
+      "created_at": 1796076962,
+      "direction": "LONG",
+      "distance_pct": 0.16997227405630871,
+      "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
@@ -5242,17 +5239,18 @@
         "entry not excessively extended"
       ],
       "quality_score": 6.5,
-      "quote_volume": 759116.8884155,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 44.06660109325424,
-      "signal_close": 545.15,
-      "signal_time": 1795955400,
-      "status": "CLOSED",
-      "stop": 547.3636578867258,
+      "quote_volume": 766863.0486319481,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 49.57412439087827,
+      "signal_close": 0.23236,
+      "signal_time": 1796076000,
+      "stop": 0.22760842467075226,
       "strength": "VALID",
-      "target_reference": 540.7226842265483,
-      "volume_ratio": 0.3782099391851591
-    },
+      "target_reference": 0.2418631506584955,
+      "volume_ratio": 0.01160308464751113
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "BCHUSD",
       "base": "BCH",
@@ -10853,6 +10851,10 @@
       "distance_pct": -0.14401765628407734,
       "entry": 2.9613186000000002,
       "entry_time": 1796064300,
+      "exit": 2.998301111888435,
+      "exit_reason": "STOP",
+      "exit_time": 1796076000,
+      "net_pnl_est": -17.720998726494592,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10870,7 +10872,7 @@
       "rsi": 48.69874764495519,
       "signal_close": 2.9629,
       "signal_time": 1796063400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 2.9968027105331685,
       "strength": "VALID",
       "target_reference": 2.8950945789336626,
@@ -11524,6 +11526,8 @@
       "created_at": 1796076083,
       "direction": "SHORT",
       "distance_pct": -0.17498863342054705,
+      "entry": 0.7330333000000001,
+      "entry_time": 1796076000,
       "pair": "TRUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11541,11 +11545,39 @@
       "rsi": 51.672472440110205,
       "signal_close": 0.7337,
       "signal_time": 1796075100,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.7464436766641841,
       "strength": "VALID",
       "target_reference": 0.7082126466716319,
       "volume_ratio": 0.24644048129312746
+    },
+    {
+      "altname": "KNTQUSD",
+      "base": "KNTQ",
+      "change_pct": -9.234374999999995,
+      "created_at": 1796076962,
+      "direction": "LONG",
+      "distance_pct": 0.16997227405630871,
+      "pair": "KNTQUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quote_volume": 766863.0486319481,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 49.57412439087827,
+      "signal_close": 0.23236,
+      "signal_time": 1796076000,
+      "status": "PENDING",
+      "stop": 0.22760842467075226,
+      "strength": "VALID",
+      "target_reference": 0.2418631506584955,
+      "volume_ratio": 0.01160308464751113
     }
   ]
 }
