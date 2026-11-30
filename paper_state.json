@@ -1503,6 +1503,14 @@
       "delivered_at": "2026-11-30T08:46:01Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ZROUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 1.119\nStop reference: 1.1296986\nTarget reference: 1.0976027\nRisk distance: 0.96%\n24h change: -1.76%\n24h quote volume: $970,967\nRSI: 45.2 | Relative volume: 0.44x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: ZROUSD:1796027400:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "PIEVERSEUSD:1796028300:LONG",
+      "attempts": 1,
+      "created_at": 1796029293,
+      "delivered_at": "2026-11-30T09:01:33Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PIEVERSEUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 4.076\nStop reference: 3.9185332\nTarget reference: 4.3909337\nRisk distance: 3.86%\n24h change: 6.72%\n24h quote volume: $1,156,331\nRSI: 55.7 | Relative volume: 4.32x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: PIEVERSEUSD:1796028300:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -4065,7 +4073,7 @@
       "volume_ratio": 1.408696859164736
     }
   ],
-  "last_scan_utc": "2026-11-30T08:46:00Z",
+  "last_scan_utc": "2026-11-30T09:01:33Z",
   "last_signal": {
     "AAVEUSD": 1796027477,
     "ADAUSD": 1796024765,
@@ -4090,7 +4098,7 @@
     "PAXGUSD": 1796014889,
     "PEARLUSD": 1795841157,
     "PEPEUSD": 1795947344,
-    "PIEVERSEUSD": 1796015765,
+    "PIEVERSEUSD": 1796029293,
     "PUMPUSD": 1796022079,
     "QNTUSD": 1796019363,
     "SEIUSD": 1795806290,
@@ -4121,7 +4129,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1796027400,
+      "last_checked_time": 1796028300,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4147,7 +4155,7 @@
       "entry": 66.91344,
       "entry_fee": 2.6,
       "entry_time": 1796008500,
-      "last_checked_time": 1796027400,
+      "last_checked_time": 1796028300,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4175,7 +4183,7 @@
       "entry": 136.63165,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796027400,
+      "last_checked_time": 1796028300,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4203,7 +4211,7 @@
       "entry": 6.388804,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796027400,
+      "last_checked_time": 1796028300,
       "pair": "AVAXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4231,7 +4239,7 @@
       "entry": 5.958019500000001,
       "entry_fee": 2.6,
       "entry_time": 1796024700,
-      "last_checked_time": 1796027400,
+      "last_checked_time": 1796028300,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4256,28 +4264,6 @@
   ],
   "pending": [],
   "recent_signals": [
-    {
-      "altname": "PIEVERSEUSD",
-      "base": "PIEVERSE",
-      "change_pct": 3.1838553405352243,
-      "created_at": 1795891548,
-      "direction": "LONG",
-      "entry": 3.9850915499999995,
-      "entry_time": 1795891500,
-      "exit": 3.909485016875589,
-      "exit_reason": "STOP",
-      "exit_time": 1795893300,
-      "net_pnl_est": -24.12301724869708,
-      "pair": "PIEVERSEUSD",
-      "quote_volume": 778040.2161483,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 64.02772869025856,
-      "signal_close": 3.983,
-      "signal_time": 1795890600,
-      "status": "CLOSED",
-      "stop": 3.911440737244211,
-      "target_reference": 4.126118525511579
-    },
     {
       "altname": "ZROUSD",
       "base": "ZRO",
@@ -10559,6 +10545,37 @@
       "strength": "VALID",
       "target_reference": 1.097602744494192,
       "volume_ratio": 0.44151221652962586
+    },
+    {
+      "altname": "PIEVERSEUSD",
+      "base": "PIEVERSE",
+      "change_pct": 6.721126908072139,
+      "created_at": 1796029293,
+      "direction": "LONG",
+      "distance_pct": 2.0025359633536866,
+      "pair": "PIEVERSEUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 1156331.10998976,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 55.74533984886414,
+      "signal_close": 4.076,
+      "signal_time": 1796028300,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 3.918533151382547,
+      "strength": "VALID",
+      "target_reference": 4.390933697234905,
+      "volume_ratio": 4.322166607753916
     }
   ]
 }
