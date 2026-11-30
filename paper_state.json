@@ -1375,6 +1375,14 @@
       "delivered_at": "2026-11-30T07:01:21Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: LTCUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 43.58\nStop reference: 43.314084\nTarget reference: 44.111831\nRisk distance: 0.61%\n24h change: 0.02%\n24h quote volume: $2,416,184\nRSI: 52.7 | Relative volume: 0.50x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XLTCZUSD:1796021100:LONG",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "BCHUSD:1796022000:LONG",
+      "attempts": 1,
+      "created_at": 1796022963,
+      "delivered_at": "2026-11-30T07:16:04Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BCHUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 211.49\nStop reference: 210.32069\nTarget reference: 213.82863\nRisk distance: 0.55%\n24h change: 0.61%\n24h quote volume: $1,534,346\nRSI: 57.3 | Relative volume: 1.41x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: BCHUSD:1796022000:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -3866,15 +3874,49 @@
       "strength": "VALID",
       "target": 0.012916141948401356,
       "volume_ratio": 0.04885346882464834
+    },
+    {
+      "altname": "AKEUSD",
+      "direction": "SHORT",
+      "entry": 0.0009198398500000001,
+      "entry_fee": 1.3377904291155749,
+      "entry_time": 1795997700,
+      "exit": 0.000830869491843743,
+      "exit_reason": "TARGET",
+      "exit_time": 1796022000,
+      "fees_est": 2.5461847534457074,
+      "gross_pnl_est": 49.76773260978552,
+      "last_checked_time": 1796021100,
+      "net_pnl_est": 47.22154785633981,
+      "pair": "AKEUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quantity": 559374.3089398304,
+      "quote_volume": 1017263.7122702049,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1795996800,
+      "stop": 0.0009645326426443064,
+      "strength": "VALID",
+      "target": 0.0008304542647113874,
+      "volume_ratio": 0.8499709182585402
     }
   ],
-  "last_scan_utc": "2026-11-30T07:01:19Z",
+  "last_scan_utc": "2026-11-30T07:16:03Z",
   "last_signal": {
     "AAVEUSD": 1795994163,
     "ADAUSD": 1795993279,
     "AKEUSD": 1795997765,
     "AVAXUSD": 1796019363,
-    "BCHUSD": 1796006765,
+    "BCHUSD": 1796022963,
     "BNBUSD": 1796003156,
     "CCUSD": 1796011276,
     "CRVUSD": 1796004960,
@@ -3924,7 +3966,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1796021100,
+      "last_checked_time": 1796022000,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3945,40 +3987,12 @@
       "volume_ratio": 0.2525314085693632
     },
     {
-      "altname": "AKEUSD",
-      "direction": "SHORT",
-      "entry": 0.0009198398500000001,
-      "entry_fee": 1.3377904291155749,
-      "entry_time": 1795997700,
-      "last_checked_time": 1796021100,
-      "pair": "AKEUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry extension acceptable",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.0,
-      "quantity": 559374.3089398304,
-      "quote_volume": 1017263.7122702049,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1795996800,
-      "stop": 0.0009645326426443064,
-      "strength": "VALID",
-      "target": 0.0008304542647113874,
-      "volume_ratio": 0.8499709182585402
-    },
-    {
       "altname": "HYPEUSD",
       "direction": "LONG",
       "entry": 66.91344,
       "entry_fee": 2.6,
       "entry_time": 1796008500,
-      "last_checked_time": 1796021100,
+      "last_checked_time": 1796022000,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4006,7 +4020,7 @@
       "entry": 136.63165,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796021100,
+      "last_checked_time": 1796022000,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4034,7 +4048,7 @@
       "entry": 6.388804,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796021100,
+      "last_checked_time": 1796022000,
       "pair": "AVAXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4057,29 +4071,39 @@
       "volume_ratio": 0.6112501680945545
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "AKEUSD",
-      "change_pct": -6.962788428793642,
-      "created_at": 1795848359,
-      "direction": "SHORT",
-      "entry": 0.001021339075,
-      "entry_time": 1795848300,
-      "exit": 0.0010728290135733854,
-      "exit_reason": "STOP",
-      "exit_time": 1795849200,
-      "net_pnl_est": -27.934513415335736,
-      "pair": "AKEUSD",
-      "quote_volume": 836386.0528638454,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 43.626695126461364,
-      "signal_close": 0.00101084,
-      "signal_time": 1795847400,
-      "status": "CLOSED",
-      "stop": 0.0010722928671398155,
-      "target_reference": 0.0008879342657203692
-    },
+      "altname": "BCHUSD",
+      "base": "BCH",
+      "change_pct": 0.6089148946291756,
+      "created_at": 1796022963,
+      "direction": "LONG",
+      "distance_pct": 0.45941971770803436,
+      "pair": "BCHUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 1534345.5879002113,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 57.32053196563482,
+      "signal_close": 211.49,
+      "signal_time": 1796022000,
+      "stop": 210.32068503370476,
+      "strength": "VALID",
+      "target_reference": 213.8286299325905,
+      "volume_ratio": 1.408696859164736
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "XLMUSD",
       "change_pct": -1.834080434370855,
@@ -8926,6 +8950,10 @@
       "distance_pct": -2.1197011365802187,
       "entry": 0.0009198398500000001,
       "entry_time": 1795997700,
+      "exit": 0.000830869491843743,
+      "exit_reason": "TARGET",
+      "exit_time": 1796022000,
+      "net_pnl_est": 47.22154785633981,
       "pair": "AKEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8943,7 +8971,7 @@
       "rsi": 42.64537431273074,
       "signal_close": 0.00092371,
       "signal_time": 1795996800,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.0009645326426443064,
       "strength": "VALID",
       "target_reference": 0.0008420647147113872,
@@ -10215,6 +10243,37 @@
       "strength": "VALID",
       "target_reference": 44.11183109119594,
       "volume_ratio": 0.4975291141495756
+    },
+    {
+      "altname": "BCHUSD",
+      "base": "BCH",
+      "change_pct": 0.6089148946291756,
+      "created_at": 1796022963,
+      "direction": "LONG",
+      "distance_pct": 0.45941971770803436,
+      "pair": "BCHUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 1534345.5879002113,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 57.32053196563482,
+      "signal_close": 211.49,
+      "signal_time": 1796022000,
+      "status": "PENDING",
+      "stop": 210.32068503370476,
+      "strength": "VALID",
+      "target_reference": 213.8286299325905,
+      "volume_ratio": 1.408696859164736
     }
   ]
 }
