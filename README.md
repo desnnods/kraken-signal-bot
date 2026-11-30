@@ -21,6 +21,13 @@ The runner tests five fixed, interpretable candidates:
 
 The two momentum variants are deliberately reported separately. Neither is promoted based on a single backtest; both receive the same held-out and fixed-parameter walk-forward evaluation.
 
+The daily relative-strength research also compares three Bitcoin-regime treatments on the same market data and execution assumptions:
+- `strict_btc`: the legacy hard gate, retained as the baseline.
+- `btc_risk_scaled`: qualifying altcoins remain eligible during weak BTC regimes, but target exposure is cut by 50%.
+- `independent_strength`: ranks qualifying markets by 30-day relative strength versus BTC, with broad market breadth scaling exposure (50%, 75%, or 100%) rather than vetoing trades.
+
+These variants are research-only and are not connected to the live scanner or either existing $10k shadow account. The historical workflow now attempts to load all non-stablecoin USD 15-minute archive markets rather than a fixed eight-market shortlist. Results must be checked for sample size, listing/survivorship bias, liquidity and cost sensitivity before any candidate is added to challenge paper trading.
+
 Execution assumptions are intentionally cautious: signal after a completed 1h bar, entry at the next 1h open, 0.04% spread plus 0.02% slippage on each side (6 bps per side), no separate commission, stop-first if stop and target occur in the same candle, adverse candle-open fills when a stop is gapped through, and a 96-bar time stop. The latest 30% of each market's history is held out as out-of-sample; thresholds are fixed, not optimized on that holdout. A separate fixed-parameter walk-forward report divides the later half of the combined sample into four chronological forward folds; parameters are not re-optimized between folds.
 
 Outputs:
