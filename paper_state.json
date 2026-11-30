@@ -3403,7 +3403,7 @@
       "volume_ratio": 0.17054589948082705
     }
   ],
-  "last_scan_utc": "2026-11-30T01:45:56Z",
+  "last_scan_utc": "2026-11-30T02:01:19Z",
   "last_signal": {
     "AAVEUSD": 1795994163,
     "ADAUSD": 1795993279,
@@ -3457,7 +3457,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1796002200,
+      "last_checked_time": 1796003100,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3483,7 +3483,7 @@
       "entry": 0.9992001500000001,
       "entry_fee": 2.6,
       "entry_time": 1795991400,
-      "last_checked_time": 1796002200,
+      "last_checked_time": 1796003100,
       "pair": "SOFIDUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3509,7 +3509,7 @@
       "entry": 0.0009198398500000001,
       "entry_fee": 1.3377904291155749,
       "entry_time": 1795997700,
-      "last_checked_time": 1796002200,
+      "last_checked_time": 1796003100,
       "pair": "AKEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3530,16 +3530,14 @@
       "strength": "VALID",
       "target": 0.0008304542647113874,
       "volume_ratio": 0.8499709182585402
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "INJUSD",
-      "base": "INJ",
-      "change_pct": -0.8053911900065658,
-      "created_at": 1796003156,
       "direction": "SHORT",
-      "distance_pct": -0.6741525336984086,
+      "entry": 6.032982,
+      "entry_fee": 2.6,
+      "entry_time": 1796003100,
+      "last_checked_time": 1796003100,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3553,23 +3551,22 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 165.75550863569626,
       "quote_volume": 1095858.1083601709,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 43.327577291474064,
-      "signal_close": 6.043,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796002200,
       "stop": 6.107028757096132,
       "strength": "VALID",
-      "target_reference": 5.914942485807737,
+      "target": 5.884888485807735,
       "volume_ratio": 1.067245210689509
     },
     {
       "altname": "XRPUSD",
-      "base": "XRP",
-      "change_pct": -0.5651826179685404,
-      "created_at": 1796003156,
       "direction": "SHORT",
-      "distance_pct": -0.36009827955860785,
+      "entry": 0.9319837750000001,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796003100,
+      "last_checked_time": 1796003100,
       "pair": "XXRPZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3582,17 +3579,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 1072.980052683857,
       "quote_volume": 15534083.109960284,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 45.021568292199824,
-      "signal_close": 0.93305,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796002200,
       "stop": 0.9401348949789938,
       "strength": "VALID",
-      "target_reference": 0.9188802100420125,
+      "target": 0.9156815350420126,
       "volume_ratio": 0.30496305109123734
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "INJUSD",
@@ -9309,6 +9306,8 @@
       "created_at": 1796003156,
       "direction": "SHORT",
       "distance_pct": -0.6741525336984086,
+      "entry": 6.032982,
+      "entry_time": 1796003100,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9327,7 +9326,7 @@
       "rsi": 43.327577291474064,
       "signal_close": 6.043,
       "signal_time": 1796002200,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 6.107028757096132,
       "strength": "VALID",
       "target_reference": 5.914942485807737,
@@ -9340,6 +9339,8 @@
       "created_at": 1796003156,
       "direction": "SHORT",
       "distance_pct": -0.36009827955860785,
+      "entry": 0.9319837750000001,
+      "entry_time": 1796003100,
       "pair": "XXRPZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9357,7 +9358,7 @@
       "rsi": 45.021568292199824,
       "signal_close": 0.93305,
       "signal_time": 1796002200,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.9401348949789938,
       "strength": "VALID",
       "target_reference": 0.9188802100420125,
