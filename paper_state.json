@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "NIGHTUSD:1795918500:LONG",
-      "attempts": 1,
-      "created_at": 1795919459,
-      "delivered_at": "2026-11-29T02:30:59Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: NIGHTUSD\nDirection: LONG\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 0.05463\nStop reference: 0.05394572\nTarget reference: 0.055998559\nRisk distance: 1.25%\n24h change: 3.95%\n24h quote volume: $3,881,550\nRSI: 77.2 | Relative volume: 0.36x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, strong market liquidity, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.08%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: NIGHTUSD:1795918500:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "WLFIUSD:1795919400:SHORT",
       "attempts": 1,
       "created_at": 1795920353,
@@ -1598,6 +1590,14 @@
       "created_at": 1796045477,
       "delivered_at": "2026-11-30T13:31:18Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ENAUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.0997\nStop reference: 0.10048899\nTarget reference: 0.098122018\nRisk distance: 0.79%\n24h change: 0.50%\n24h quote volume: $903,535\nRSI: 45.8 | Relative volume: 0.09x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ENAUSD:1796044500:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "QNTUSD:1796047200:SHORT",
+      "attempts": 1,
+      "created_at": 1796048160,
+      "delivered_at": "2026-11-30T14:16:00Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: QNTUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 133.43\nStop reference: 134.37302\nTarget reference: 131.54396\nRisk distance: 0.71%\n24h change: -1.96%\n24h quote volume: $1,239,674\nRSI: 28.6 | Relative volume: 2.72x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: QNTUSD:1796047200:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -4598,9 +4598,43 @@
       "strength": "VALID",
       "target": 0.09827231761144259,
       "volume_ratio": 0.08640429623500072
+    },
+    {
+      "altname": "QNTUSD",
+      "direction": "SHORT",
+      "entry": 136.63165,
+      "entry_fee": 2.6,
+      "entry_time": 1796019300,
+      "exit": 133.91024791201906,
+      "exit_reason": "TARGET",
+      "exit_time": 1796047200,
+      "fees_est": 5.1482137160112575,
+      "gross_pnl_est": 19.91780153413172,
+      "last_checked_time": 1796046300,
+      "net_pnl_est": 14.769587818120462,
+      "pair": "QNTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quantity": 7.318948428127743,
+      "quote_volume": 1251517.327295942,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796018400,
+      "stop": 138.0258118755527,
+      "strength": "VALID",
+      "target": 133.8433262488946,
+      "volume_ratio": 0.33592665183305637
     }
   ],
-  "last_scan_utc": "2026-11-30T14:01:29Z",
+  "last_scan_utc": "2026-11-30T14:16:00Z",
   "last_signal": {
     "AAVEUSD": 1796040088,
     "ADAUSD": 1796040088,
@@ -4627,7 +4661,7 @@
     "PEPEUSD": 1796040088,
     "PIEVERSEUSD": 1796029293,
     "PUMPUSD": 1796036482,
-    "QNTUSD": 1796019363,
+    "QNTUSD": 1796048160,
     "SEIUSD": 1795806290,
     "SKYUSD": 1795829475,
     "SOFIDUSD": 1796034688,
@@ -4651,40 +4685,12 @@
   },
   "open": [
     {
-      "altname": "QNTUSD",
-      "direction": "SHORT",
-      "entry": 136.63165,
-      "entry_fee": 2.6,
-      "entry_time": 1796019300,
-      "last_checked_time": 1796046300,
-      "pair": "QNTUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quantity": 7.318948428127743,
-      "quote_volume": 1251517.327295942,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796018400,
-      "stop": 138.0258118755527,
-      "strength": "VALID",
-      "target": 133.8433262488946,
-      "volume_ratio": 0.33592665183305637
-    },
-    {
       "altname": "XMRUSD",
       "direction": "SHORT",
       "entry": 382.378715,
       "entry_fee": 2.6,
       "entry_time": 1796042700,
-      "last_checked_time": 1796046300,
+      "last_checked_time": 1796047200,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4707,44 +4713,39 @@
       "volume_ratio": 0.49498910082371844
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "NIGHTUSD",
-      "base": "NIGHT",
-      "change_pct": 3.9498670717812434,
-      "created_at": 1795919459,
-      "direction": "LONG",
-      "distance_pct": 2.2581812839428568,
-      "entry": 0.0548274,
-      "entry_time": 1795919400,
-      "exit": 0.05656246381369341,
-      "exit_reason": "TARGET",
-      "exit_time": 1795921200,
-      "net_pnl_est": 26.36364605612906,
-      "pair": "NIGHTUSD",
+      "altname": "QNTUSD",
+      "base": "QNT",
+      "change_pct": -1.9553072625698276,
+      "created_at": 1796048160,
+      "direction": "SHORT",
+      "distance_pct": -1.219497389947652,
+      "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI acceptable, not ideal",
-        "strong market liquidity",
-        "entry extension acceptable",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 7.0,
-      "quote_volume": 3881550.2331076297,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 77.22323793666976,
-      "signal_close": 0.05463,
-      "signal_time": 1795918500,
-      "status": "CLOSED",
-      "stop": 0.05394572040335497,
+      "quality_score": 8.0,
+      "quote_volume": 1239673.5761487712,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 28.621463150745,
+      "signal_close": 133.43,
+      "signal_time": 1796047200,
+      "stop": 134.3730180682772,
       "strength": "VALID",
-      "target_reference": 0.05599855919329006,
-      "volume_ratio": 0.3635225241619448
-    },
+      "target_reference": 131.54396386344567,
+      "volume_ratio": 2.722040083650779
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "WLFIUSD",
       "base": "WLFI",
@@ -9335,6 +9336,10 @@
       "distance_pct": -0.48930979330370294,
       "entry": 136.63165,
       "entry_time": 1796019300,
+      "exit": 133.91024791201906,
+      "exit_reason": "TARGET",
+      "exit_time": 1796047200,
+      "net_pnl_est": 14.769587818120462,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9352,7 +9357,7 @@
       "rsi": 45.71878278381175,
       "signal_close": 136.85,
       "signal_time": 1796018400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 138.0258118755527,
       "strength": "VALID",
       "target_reference": 134.49837624889454,
@@ -11077,6 +11082,37 @@
       "strength": "VALID",
       "target_reference": 0.09812201761144257,
       "volume_ratio": 0.08640429623500072
+    },
+    {
+      "altname": "QNTUSD",
+      "base": "QNT",
+      "change_pct": -1.9553072625698276,
+      "created_at": 1796048160,
+      "direction": "SHORT",
+      "distance_pct": -1.219497389947652,
+      "pair": "QNTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI acceptable, not ideal",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 1239673.5761487712,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 28.621463150745,
+      "signal_close": 133.43,
+      "signal_time": 1796047200,
+      "status": "PENDING",
+      "stop": 134.3730180682772,
+      "strength": "VALID",
+      "target_reference": 131.54396386344567,
+      "volume_ratio": 2.722040083650779
     }
   ]
 }
