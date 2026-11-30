@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "PIEVERSEUSD:1795951800:LONG",
-      "attempts": 1,
-      "created_at": 1795952747,
-      "delivered_at": "2026-11-29T11:45:47Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PIEVERSEUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 3.8382\nStop reference: 3.7687304\nTarget reference: 3.9771393\nRisk distance: 1.81%\n24h change: -0.02%\n24h quote volume: $862,635\nRSI: 50.7 | Relative volume: 0.05x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -1.10%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: PIEVERSEUSD:1795951800:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "LINKUSD:1795953600:LONG",
       "attempts": 1,
       "created_at": 1795954547,
@@ -1598,6 +1590,14 @@
       "created_at": 1796074275,
       "delivered_at": "2026-11-30T21:31:16Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: FIGHTUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.02191\nStop reference: 0.019863264\nTarget reference: 0.026003472\nRisk distance: 9.34%\n24h change: 100.18%\n24h quote volume: $2,778,227\nRSI: 53.5 | Relative volume: 0.27x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: FIGHTUSD:1796073300:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "TRXUSD:1796074200:SHORT",
+      "attempts": 1,
+      "created_at": 1796075170,
+      "delivered_at": "2026-11-30T21:46:11Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TRXUSD\nDirection: SHORT\nStrength: STRONG (8.5/9; quality score, not win probability)\nEntry reference: 0.29394\nStop reference: 0.29451833\nTarget reference: 0.29278333\nRisk distance: 0.20%\n24h change: -1.39%\n24h quote volume: $2,059,087\nRSI: 25.5 | Relative volume: 3.48x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: TRXUSD:1796074200:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -4943,9 +4943,43 @@
       "strength": "STRONG",
       "target": 0.053319775579202124,
       "volume_ratio": 3.741863348494817
+    },
+    {
+      "altname": "TRXUSD",
+      "direction": "SHORT",
+      "entry": 0.29534725250000005,
+      "entry_fee": 2.6,
+      "entry_time": 1796063400,
+      "exit": 0.2939437488717786,
+      "exit_reason": "TARGET",
+      "exit_time": 1796074200,
+      "fees_est": 5.187644681294688,
+      "gross_pnl_est": 4.75204565588924,
+      "last_checked_time": 1796073300,
+      "net_pnl_est": -0.43559902540544826,
+      "pair": "TRXUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quantity": 3385.844938577852,
+      "quote_volume": 1797018.5140667309,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796062500,
+      "stop": 0.2961224535267224,
+      "strength": "VALID",
+      "target": 0.29379685044655535,
+      "volume_ratio": 0.5578831484017298
     }
   ],
-  "last_scan_utc": "2026-11-30T21:31:15Z",
+  "last_scan_utc": "2026-11-30T21:46:10Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796065291,
@@ -4984,7 +5018,7 @@
     "SUIUSD": 1796065291,
     "TAOUSD": 1796062569,
     "TRUMPUSD": 1795997765,
-    "TRXUSD": 1796063478,
+    "TRXUSD": 1796075170,
     "UNIUSD": 1796067974,
     "USELESSUSD": 1795731915,
     "VVVUSD": 1796009472,
@@ -5005,7 +5039,7 @@
       "entry": 382.378715,
       "entry_fee": 2.6,
       "entry_time": 1796042700,
-      "last_checked_time": 1796073300,
+      "last_checked_time": 1796074200,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5033,7 +5067,7 @@
       "entry": 0.049294634999999996,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796061600,
-      "last_checked_time": 1796073300,
+      "last_checked_time": 1796074200,
       "pair": "SKYUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5056,40 +5090,12 @@
       "volume_ratio": 0.15553262062761367
     },
     {
-      "altname": "TRXUSD",
-      "direction": "SHORT",
-      "entry": 0.29534725250000005,
-      "entry_fee": 2.6,
-      "entry_time": 1796063400,
-      "last_checked_time": 1796073300,
-      "pair": "TRXUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quantity": 3385.844938577852,
-      "quote_volume": 1797018.5140667309,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796062500,
-      "stop": 0.2961224535267224,
-      "strength": "VALID",
-      "target": 0.29379685044655535,
-      "volume_ratio": 0.5578831484017298
-    },
-    {
       "altname": "NEARUSD",
       "direction": "SHORT",
       "entry": 2.9613186000000002,
       "entry_fee": 2.6,
       "entry_time": 1796064300,
-      "last_checked_time": 1796073300,
+      "last_checked_time": 1796074200,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5117,7 +5123,7 @@
       "entry": 1.0854570000000001,
       "entry_fee": 2.6,
       "entry_time": 1796067900,
-      "last_checked_time": 1796073300,
+      "last_checked_time": 1796074200,
       "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5141,44 +5147,38 @@
       "volume_ratio": 1.7945955620550489
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "PIEVERSEUSD",
-      "base": "PIEVERSE",
-      "change_pct": -0.023442994451827737,
-      "created_at": 1795952747,
-      "direction": "LONG",
-      "distance_pct": 0.24333319547670812,
-      "entry": 3.8735357999999995,
-      "entry_time": 1795952700,
-      "exit": 3.7668460010349456,
-      "exit_reason": "STOP",
-      "exit_time": 1795967100,
-      "net_pnl_est": -30.18803202299856,
-      "pair": "PIEVERSEUSD",
+      "altname": "TRXUSD",
+      "base": "TRX",
+      "change_pct": -1.3862422501945915,
+      "created_at": 1796075170,
+      "direction": "SHORT",
+      "distance_pct": -0.421959292641385,
+      "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
+        "RSI acceptable, not ideal",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
       ],
-      "quality_score": 7.5,
-      "quote_volume": 862635.15042849,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 50.66370937001051,
-      "signal_close": 3.8382,
-      "signal_time": 1795951800,
-      "status": "CLOSED",
-      "stop": 3.7687303662180542,
-      "strength": "VALID",
-      "target_reference": 3.9771392675638912,
-      "volume_ratio": 0.04902920908406086
-    },
+      "quality_score": 8.5,
+      "quote_volume": 2059086.5005383529,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 25.47689795169299,
+      "signal_close": 0.29394,
+      "signal_time": 1796074200,
+      "stop": 0.2945183346927855,
+      "strength": "STRONG",
+      "target_reference": 0.29278333061442896,
+      "volume_ratio": 3.4840583857571032
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "LINKUSD",
       "base": "LINK",
@@ -10749,6 +10749,10 @@
       "distance_pct": -0.17287464614782067,
       "entry": 0.29534725250000005,
       "entry_time": 1796063400,
+      "exit": 0.2939437488717786,
+      "exit_reason": "TARGET",
+      "exit_time": 1796074200,
+      "net_pnl_est": -0.43559902540544826,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10766,7 +10770,7 @@
       "rsi": 39.40602781295708,
       "signal_close": 0.295458,
       "signal_time": 1796062500,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.2961224535267224,
       "strength": "VALID",
       "target_reference": 0.29412909294655515,
@@ -11468,6 +11472,36 @@
       "strength": "VALID",
       "target_reference": 0.02600347191560209,
       "volume_ratio": 0.27179228915687265
+    },
+    {
+      "altname": "TRXUSD",
+      "base": "TRX",
+      "change_pct": -1.3862422501945915,
+      "created_at": 1796075170,
+      "direction": "SHORT",
+      "distance_pct": -0.421959292641385,
+      "pair": "TRXUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI acceptable, not ideal",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 8.5,
+      "quote_volume": 2059086.5005383529,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 25.47689795169299,
+      "signal_close": 0.29394,
+      "signal_time": 1796074200,
+      "status": "PENDING",
+      "stop": 0.2945183346927855,
+      "strength": "STRONG",
+      "target_reference": 0.29278333061442896,
+      "volume_ratio": 3.4840583857571032
     }
   ]
 }
