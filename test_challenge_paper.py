@@ -3,6 +3,50 @@ from unittest.mock import patch
 import challenge_paper as cp
 
 
+class MomentumExecutionCostTests(unittest.TestCase):
+    def test_execution_fill_prices_apply_adverse_costs_to_both_directions(self):
+        self.assertAlmostEqual(cp.execution_fill_price(100.0, "LONG", "entry"), 100.06)
+        self.assertAlmostEqual(cp.execution_fill_price(100.0, "LONG", "exit"), 99.94)
+        self.assertAlmostEqual(cp.execution_fill_price(100.0, "SHORT", "entry"), 99.94)
+        self.assertAlmostEqual(cp.execution_fill_price(100.0, "SHORT", "exit"), 100.06)
+
+    def test_closed_trade_records_round_trip_cost_without_double_charging_pnl(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "LONG", "entry": 100.06,
+            "entry_reference_price": 100.0, "entry_execution_cost": 0.6,
+            "qty": 10.0, "stop": 90.0, "target": 110.0,
+            "entry_time": 1, "last_checked_time": 1,
+        }], "closed": []}
+        bars = {"P": [{
+            "time": 2, "open": 100.0, "high": 111.0,
+            "low": 99.0, "close": 109.0,
+        }]}
+
+        cp.manage_momentum(account, bars, {})
+
+        trade = account["closed"][0]
+        self.assertEqual(trade["exit_reason"], "TARGET")
+        self.assertAlmostEqual(trade["exit"], 110.0 * 0.9994)
+        self.assertAlmostEqual(trade["entry_execution_cost"], 0.6)
+        self.assertAlmostEqual(trade["exit_execution_cost"], 0.66)
+        self.assertAlmostEqual(trade["total_execution_cost"], 1.26)
+        self.assertEqual(trade["execution_cost_model"], "spread_plus_slippage_only")
+        self.assertAlmostEqual(trade["net_pnl"], 98.74)
+        self.assertAlmostEqual(account["balance"], 10098.74)
+
+    def test_legacy_trade_entry_cost_is_reconstructed_on_terminal_close(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "LONG", "entry": 100.06, "qty": 10.0,
+            "stop": 90.0, "target": 150.0,
+        }], "pending": [], "closed": []}
+        cp.close_momentum_positions(account, {"P": 110.0}, "TEST", exit_time=456)
+        trade = account["closed"][0]
+        self.assertAlmostEqual(trade["entry_reference_price"], 100.0)
+        self.assertAlmostEqual(trade["entry_execution_cost"], 0.6)
+        self.assertAlmostEqual(trade["exit_execution_cost"], 0.66)
+        self.assertAlmostEqual(trade["total_execution_cost"], 1.26)
+
+
 def make_bars(count, start=1_700_000_000, step=86400, rising=True):
     rows = []
     for i in range(count):
@@ -160,6 +204,12 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(account["pending"], [])
         self.assertEqual(len(account["closed"]), 1)
         self.assertEqual(account["closed"][0]["exit_reason"], "CHALLENGE_TARGET")
+        self.assertGreater(account["closed"][0]["total_execution_cost"], 0.0)
+        self.assertAlmostEqual(
+            account["closed"][0]["total_execution_cost"],
+            account["closed"][0]["entry_execution_cost"]
+            + account["closed"][0]["exit_execution_cost"],
+        )
         self.assertAlmostEqual(account["balance"], 120.0*(1-cp.SPREAD-cp.SLIPPAGE)-100.0+10000.0)
 
     def test_momentum_time_exit_closes_stale_long_at_completed_close(self):
