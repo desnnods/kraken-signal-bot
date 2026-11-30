@@ -58,7 +58,7 @@ jobs:
           test -s "$archive"
           unzip -tq "$archive"
 
-      - name: Extract selected liquid USD markets at 15-minute interval
+      - name: Extract all available non-stablecoin USD markets at 15-minute interval
         shell: bash
         run: |
           set -euo pipefail
@@ -68,39 +68,52 @@ jobs:
           from pathlib import Path
 
           archive = Path(os.environ["RUNNER_TEMP"]) / "Kraken_OHLCVT_Full.zip"
-          wanted = {
-              "BTC": ("XXBTZUSD_15.csv", "XBTUSD_15.csv"),
-              "ETH": ("XETHZUSD_15.csv", "ETHUSD_15.csv"),
-              "SOL": ("SOLUSD_15.csv",),
-              "XMR": ("XXMRZUSD_15.csv", "XMRUSD_15.csv"),
-              "ADA": ("ADAUSD_15.csv", "XADAZUSD_15.csv"),
-              "LINK": ("LINKUSD_15.csv",),
-              "LTC": ("XLTCZUSD_15.csv", "LTCUSD_15.csv"),
-              "XRP": ("XXRPZUSD_15.csv", "XRPUSD_15.csv"),
+          stable_bases = {
+              "DAI", "EURC", "EURQ", "USDE", "USDG", "PYUSD", "QCAD",
+              "BRL1", "RLUSD", "EUROP", "EURR", "USDR", "USDT", "EURT",
+              "TGBP", "TUSD", "USDC", "USDD", "USDQ", "USDS", "UST", "USDP",
           }
+          fiat_bases = {"EUR", "GBP", "CAD", "AUD", "CHF", "JPY"}
           with zipfile.ZipFile(archive) as zf:
               names = zf.namelist()
-              for label, candidates in wanted.items():
-                  match = next((n for n in names
-                                if Path(n).name in candidates), None)
-                  if not match:
-                      print(f"SKIP {label}: no matching 15m CSV in archive")
+              selected = {}
+              for name in names:
+                  filename = Path(name).name
+                  if not filename.endswith("_15.csv"):
                       continue
-                  target = Path("data") / f"{label}_15.csv"
+                  stem = filename[:-7]
+                  if stem.endswith("ZUSD"):
+                      raw_base = stem[:-4]
+                  elif stem.endswith("USD"):
+                      raw_base = stem[:-3]
+                  else:
+                      continue
+                  base = raw_base
+                  if len(base) > 3 and base[0] in "XZ":
+                      base = base[1:]
+                  base = base.upper()
+                  if not base or base in stable_bases or base in fiat_bases:
+                      continue
+                  # Prefer the conventional XBT ticker name for the BTC benchmark.
+                  if base in ("XBT", "XXBT", "BTC"):
+                      base = "XBT"
+                  selected.setdefault(base, name)
+              for base, match in sorted(selected.items()):
+                  target = Path("data") / f"{base}USD_15.csv"
                   with zf.open(match) as src, target.open("wb") as dst:
                       while True:
                           block = src.read(1024 * 1024)
                           if not block:
                               break
                           dst.write(block)
-                  print(f"Extracted {label}: {match} ({target.stat().st_size} bytes)")
+                  print(f"Extracted {base}: {match} ({target.stat().st_size} bytes)")
           if not list(Path("data").glob("*.csv")):
               raise SystemExit("No selected Kraken 15m CSVs found; archive naming may have changed.")
           PY
           rm -f "$RUNNER_TEMP/Kraken_OHLCVT_Full.zip"
           df -h
 
-      - name: Run five strategy backtests with held-out data
+      - name: Run strategy backtests and BTC-regime opportunity comparisons with held-out data
         run: |
           python research_backtest.py --data-dir ./data --out ./research_results
 
