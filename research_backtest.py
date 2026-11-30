@@ -458,7 +458,9 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
     start_time, end_time = btc_times[0], btc_times[-1] + 86400
     split_time = start_time + int((end_time-start_time)*0.70)
 
-    def simulate(commission_bps: float) -> tuple[list[dict], dict]:
+    def simulate(commission_bps: float, mode: str) -> tuple[list[dict], dict]:
+        if mode not in ("strict_btc", "btc_risk_scaled", "independent_strength"):
+            raise ValueError(f"unknown BTC regime mode: {mode}")
         cash = INITIAL_EQUITY
         positions: dict[str, float] = {}
         last_prices: dict[str, float] = {}
@@ -466,6 +468,10 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
         total_cost = turnover = 0.0
         rebalance_orders = 0
         cost_rate = base_cost + commission_bps/10000.0
+        blocked_by_btc = 0
+        btc_bear_days = 0
+        breadth_sum = 0.0
+        breadth_days = 0
         for i in range(200, len(btc_bars)-1):
             signal_bar = btc_bars[i]
             next_time = btc_bars[i+1].time
@@ -475,20 +481,54 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
                 btc_closes[i] > btc_ema200[i]
                 or btc_ema50[i] > btc_ema200[i]
             )
+            if not btc_bull:
+                btc_bear_days += 1
             features = []
+            observed = positive = 0
             for pair, bars in daily_by_pair.items():
                 j = indices[pair].get(signal_bar.time)
                 if j is None or j+1 >= len(bars) or bars[j+1].time != next_time:
                     continue
                 f = daily_rs_features(bars[:j+1])
-                if (f and f["signal"] > 0 and f["sigma"] > 0
-                        and f["median_volume"] >= 750_000 and btc_bull):
+                if not f or f["sigma"] <= 0 or f["median_volume"] < 750_000:
+                    continue
+                observed += 1
+                positive += int(f["signal"] > 0)
+                if f["signal"] > 0:
+                    btc_momentum = (btc_closes[i] / btc_closes[i-30] - 1
+                                    if i >= 30 and btc_closes[i-30] else 0.0)
+                    f["relative_strength"] = f["momentum"] - btc_momentum
                     features.append((pair, f, bars[j+1]))
-            features.sort(key=lambda x: (x[1]["momentum"], x[1]["median_volume"]),
-                           reverse=True)
-            selected = features[:3]
+            breadth = positive / observed if observed else 0.0
+            breadth_sum += breadth
+            breadth_days += 1
+
+            if mode == "strict_btc" and not btc_bull:
+                blocked_by_btc += len(features)
+                selected = []
+                risk_multiplier = 1.0
+            else:
+                features.sort(
+                    key=lambda x: (x[1]["relative_strength"], x[1]["momentum"],
+                                   x[1]["median_volume"]),
+                    reverse=True,
+                )
+                selected = features[:3]
+                if mode == "btc_risk_scaled":
+                    # BTC changes portfolio risk, not whether an independently
+                    # qualifying altcoin is allowed to enter.
+                    risk_multiplier = 1.0 if btc_bull else 0.50
+                elif mode == "independent_strength":
+                    # Broad market participation scales exposure; it never
+                    # hard-vetoes a qualifying relative-strength leader.
+                    risk_multiplier = 1.0 if breadth >= 0.50 else (
+                        0.75 if breadth >= 0.25 else 0.50
+                    )
+                else:
+                    risk_multiplier = 1.0
+
             weights = {
-                pair: min(0.03/f["sigma"], 0.10)*f["signal"]
+                pair: min(0.03/f["sigma"], 0.10)*f["signal"]*risk_multiplier
                 for pair, f, _ in selected
             }
             total_weight = sum(weights.values())
@@ -568,36 +608,61 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
                 "exposure_pct": gross_exposure/equity_close*100 if equity_close else 0.0,
                 "positions": len(positions),
             })
-        return history, {"total_estimated_cost_usd": round(total_cost, 2),
-                         "turnover_usd": round(turnover, 2),
-                         "rebalance_orders": rebalance_orders}
+        return history, {
+            "total_estimated_cost_usd": round(total_cost, 2),
+            "turnover_usd": round(turnover, 2),
+            "rebalance_orders": rebalance_orders,
+            "blocked_candidate_days": blocked_by_btc,
+            "btc_bear_days": btc_bear_days,
+            "average_market_breadth_pct": round(
+                breadth_sum/breadth_days*100, 2
+            ) if breadth_days else 0.0,
+        }
 
-    base_history, base_execution = simulate(0.0)
-    if not base_history:
-        return {"error": "No aligned daily observations were available."}
-    result = {
-        "method": "Live daily RS rules; completed daily close signal, next daily open execution",
-        "markets": sorted(daily_by_pair),
-        "base_execution": base_execution,
-        "portfolio_all": daily_rs_performance(base_history),
-        "portfolio_in_sample": daily_rs_performance(base_history, end=split_time),
-        "portfolio_out_of_sample": daily_rs_performance(base_history, start=split_time),
-        "walk_forward": [
-            {"fold": i+1, **daily_rs_performance(base_history, start=start, end=end)}
-            for i, (start, end) in enumerate(wf_windows)
-        ],
-    }
-    for bps in COMMISSION_SENSITIVITY_BPS:
-        history, execution = simulate(float(bps))
-        commission_cases[f"{bps}_bps_per_side"] = {
+    def summarize_mode(mode: str) -> dict:
+        history, execution = simulate(0.0, mode)
+        if not history:
+            return {"error": "No aligned daily observations were available."}
+        return {
             "execution": execution,
             "portfolio_all": daily_rs_performance(history),
+            "portfolio_in_sample": daily_rs_performance(history, end=split_time),
             "portfolio_out_of_sample": daily_rs_performance(history, start=split_time),
             "walk_forward": [
-                daily_rs_performance(history, start=start, end=end)
-                for start, end in wf_windows
+                {"fold": i+1, **daily_rs_performance(history, start=start, end=end)}
+                for i, (start, end) in enumerate(wf_windows)
             ],
         }
+
+    modes = ("strict_btc", "btc_risk_scaled", "independent_strength")
+    variants = {mode: summarize_mode(mode) for mode in modes}
+    if "error" in variants["strict_btc"]:
+        return variants["strict_btc"]
+    result = {
+        "method": "Daily RS/Donchian; completed daily close signal, next daily open execution",
+        "markets": sorted(daily_by_pair),
+        "btc_regime_variants": variants,
+        # Keep the original strict-gate result at the legacy top-level keys.
+        "base_execution": variants["strict_btc"]["execution"],
+        "portfolio_all": variants["strict_btc"]["portfolio_all"],
+        "portfolio_in_sample": variants["strict_btc"]["portfolio_in_sample"],
+        "portfolio_out_of_sample": variants["strict_btc"]["portfolio_out_of_sample"],
+        "walk_forward": variants["strict_btc"]["walk_forward"],
+    }
+    commission_cases = {}
+    for bps in COMMISSION_SENSITIVITY_BPS:
+        commission_cases[f"{bps}_bps_per_side"] = {}
+        for mode in modes:
+            history, execution = simulate(float(bps), mode)
+            commission_cases[f"{bps}_bps_per_side"][mode] = {
+                "execution": execution,
+                "portfolio_all": daily_rs_performance(history),
+                "portfolio_out_of_sample": daily_rs_performance(history, start=split_time),
+                "walk_forward": [
+                    daily_rs_performance(history, start=start, end=end)
+                    for start, end in wf_windows
+                ],
+            }
     result["commission_sensitivity"] = commission_cases
     return result
 
