@@ -1247,6 +1247,14 @@
       "delivered_at": "2026-11-30T04:46:05Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: INJUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 6.051\nStop reference: 6.1055183\nTarget reference: 5.9419634\nRisk distance: 0.90%\n24h change: -0.54%\n24h quote volume: $1,081,468\nRSI: 43.6 | Relative volume: 0.06x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: INJUSD:1796013000:SHORT",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "PAXGUSD:1796013900:LONG",
+      "attempts": 1,
+      "created_at": 1796014889,
+      "delivered_at": "2026-11-30T05:01:29Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PAXGUSD\nDirection: LONG\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 3662.57\nStop reference: 3651.2319\nTarget reference: 3685.2462\nRisk distance: 0.31%\n24h change: -0.48%\n24h quote volume: $1,283,175\nRSI: 52.0 | Relative volume: 0.55x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: PAXGUSD:1796013900:LONG",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -3574,9 +3582,43 @@
       "strength": "VALID",
       "target": 5.884888485807735,
       "volume_ratio": 1.067245210689509
+    },
+    {
+      "altname": "BCHUSD",
+      "direction": "LONG",
+      "entry": 212.16602999999998,
+      "entry_fee": 2.6,
+      "entry_time": 1796006700,
+      "exit": 210.08490500000002,
+      "exit_reason": "STOP",
+      "exit_time": 1796013900,
+      "fees_est": 5.174496742009078,
+      "gross_pnl_est": -9.808945381124197,
+      "last_checked_time": 1796013000,
+      "net_pnl_est": -14.983442123133274,
+      "pair": "BCHUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quantity": 4.713289870202125,
+      "quote_volume": 1549565.533867649,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796005800,
+      "stop": 210.23497841659062,
+      "strength": "VALID",
+      "target": 216.0281331668187,
+      "volume_ratio": 0.5006631347812782
     }
   ],
-  "last_scan_utc": "2026-11-30T04:46:04Z",
+  "last_scan_utc": "2026-11-30T05:01:29Z",
   "last_signal": {
     "AAVEUSD": 1795994163,
     "ADAUSD": 1795993279,
@@ -3598,7 +3640,7 @@
     "NEARUSD": 1795985157,
     "NIGHTUSD": 1795976158,
     "ONDOUSD": 1795984272,
-    "PAXGUSD": 1796000488,
+    "PAXGUSD": 1796014889,
     "PEARLUSD": 1795841157,
     "PEPEUSD": 1795947344,
     "PIEVERSEUSD": 1795999554,
@@ -3632,7 +3674,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1796013000,
+      "last_checked_time": 1796013900,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3658,7 +3700,7 @@
       "entry": 0.9992001500000001,
       "entry_fee": 2.6,
       "entry_time": 1795991400,
-      "last_checked_time": 1796013000,
+      "last_checked_time": 1796013900,
       "pair": "SOFIDUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3684,7 +3726,7 @@
       "entry": 0.0009198398500000001,
       "entry_fee": 1.3377904291155749,
       "entry_time": 1795997700,
-      "last_checked_time": 1796013000,
+      "last_checked_time": 1796013900,
       "pair": "AKEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3707,40 +3749,12 @@
       "volume_ratio": 0.8499709182585402
     },
     {
-      "altname": "BCHUSD",
-      "direction": "LONG",
-      "entry": 212.16602999999998,
-      "entry_fee": 2.6,
-      "entry_time": 1796006700,
-      "last_checked_time": 1796013000,
-      "pair": "BCHUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quantity": 4.713289870202125,
-      "quote_volume": 1549565.533867649,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796005800,
-      "stop": 210.23497841659062,
-      "strength": "VALID",
-      "target": 216.0281331668187,
-      "volume_ratio": 0.5006631347812782
-    },
-    {
       "altname": "HYPEUSD",
       "direction": "LONG",
       "entry": 66.91344,
       "entry_fee": 2.6,
       "entry_time": 1796008500,
-      "last_checked_time": 1796013000,
+      "last_checked_time": 1796013900,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3763,29 +3777,36 @@
       "volume_ratio": 1.4049584362708758
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "AKEUSD",
-      "change_pct": -28.117025695804408,
-      "created_at": 1795806290,
-      "direction": "SHORT",
-      "entry": 0.0010906244150000002,
-      "entry_time": 1795806000,
-      "exit": 0.001132355452040527,
-      "exit_reason": "STOP",
-      "exit_time": 1795842000,
-      "net_pnl_est": -28.853771713313133,
-      "pair": "AKEUSD",
-      "quote_volume": 1358911.056049789,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 46.70043348888767,
-      "signal_close": 0.00108916,
-      "signal_time": 1795805100,
-      "status": "CLOSED",
-      "stop": 0.0011317895572618961,
-      "target_reference": 0.0010039008854762076
-    },
+      "altname": "PAXGUSD",
+      "base": "PAXG",
+      "change_pct": -0.47634436927823653,
+      "created_at": 1796014889,
+      "direction": "LONG",
+      "distance_pct": 0.07657530113634252,
+      "pair": "PAXGUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quote_volume": 1283175.2701023237,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 51.9592951152378,
+      "signal_close": 3662.57,
+      "signal_time": 1796013900,
+      "stop": 3651.2318800088538,
+      "strength": "VALID",
+      "target_reference": 3685.246239982293,
+      "volume_ratio": 0.5499036849826651
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "NIGHTUSD",
       "change_pct": 2.847121931091401,
@@ -9434,6 +9455,10 @@
       "distance_pct": 0.675716815220138,
       "entry": 212.16602999999998,
       "entry_time": 1796006700,
+      "exit": 210.08490500000002,
+      "exit_reason": "STOP",
+      "exit_time": 1796013900,
+      "net_pnl_est": -14.983442123133274,
       "pair": "BCHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9451,7 +9476,7 @@
       "rsi": 57.5763211038287,
       "signal_close": 211.9,
       "signal_time": 1796005800,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 210.23497841659062,
       "strength": "VALID",
       "target_reference": 215.23004316681875,
@@ -9753,6 +9778,34 @@
       "strength": "VALID",
       "target_reference": 5.941963351939164,
       "volume_ratio": 0.05597132796175907
+    },
+    {
+      "altname": "PAXGUSD",
+      "base": "PAXG",
+      "change_pct": -0.47634436927823653,
+      "created_at": 1796014889,
+      "direction": "LONG",
+      "distance_pct": 0.07657530113634252,
+      "pair": "PAXGUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quote_volume": 1283175.2701023237,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 51.9592951152378,
+      "signal_close": 3662.57,
+      "signal_time": 1796013900,
+      "status": "PENDING",
+      "stop": 3651.2318800088538,
+      "strength": "VALID",
+      "target_reference": 3685.246239982293,
+      "volume_ratio": 0.5499036849826651
     }
   ]
 }
