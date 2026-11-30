@@ -17,7 +17,7 @@ The runner tests five fixed, interpretable candidates:
 - Trend pullback: 4h EMA50/EMA200 alignment, 1h EMA20/EMA50 structure and RSI recovery.
 - Range mean reversion: 1h Bollinger extremes, RSI exhaustion and ADX range filter.
 - Hourly momentum-volume benchmark: 4h trend alignment, 1h 55-bar breakout, ADX >=25, relative volume >=1.20x and a 96-bar time stop.
-- Hourly momentum-volume live-matched: the current shadow entry thresholds, 1h 20-bar breakout, ADX >=18, relative volume >=1.05x, 2 ATR stop and 5 ATR target, with no time stop. Any position still open at the end of the historical sample is liquidated at the final close for measurement only.
+- Hourly momentum-volume live-matched: the current shadow entry thresholds, 1h 20-bar breakout, ADX >=18, relative volume >=1.05x, 2 ATR stop and 5 ATR target, with the same 96-hour time stop used by the live shadow account. Any position still open at the end of the historical sample is liquidated at the final close for measurement only.
 
 The two momentum variants are deliberately reported separately. Neither is promoted based on a single backtest; both receive the same held-out and fixed-parameter walk-forward evaluation.
 
