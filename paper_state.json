@@ -1383,6 +1383,14 @@
       "delivered_at": "2026-11-30T07:16:04Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BCHUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 211.49\nStop reference: 210.32069\nTarget reference: 213.82863\nRisk distance: 0.55%\n24h change: 0.61%\n24h quote volume: $1,534,346\nRSI: 57.3 | Relative volume: 1.41x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: BCHUSD:1796022000:LONG",
       "status": "DELIVERED"
+    },
+    {
+      "alert_id": "XETHZUSD:1796022900:SHORT",
+      "attempts": 1,
+      "created_at": 1796023872,
+      "delivered_at": "2026-11-30T07:31:13Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ETHUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 1667.02\nStop reference: 1676.5142\nTarget reference: 1648.0316\nRisk distance: 0.57%\n24h change: 0.74%\n24h quote volume: $64,109,388\nRSI: 49.4 | Relative volume: 0.24x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); CoinDesk: Trump-linked crypto token WLFI plunges 50% to record lows (https://www.coindesk.com/markets/2026/11/28/trump-linked-crypto-token-wlfi-plunges-over-50)\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XETHZUSD:1796022900:SHORT",
+      "status": "DELIVERED"
     }
   ],
   "closed": [
@@ -3910,7 +3918,7 @@
       "volume_ratio": 0.8499709182585402
     }
   ],
-  "last_scan_utc": "2026-11-30T07:16:03Z",
+  "last_scan_utc": "2026-11-30T07:31:12Z",
   "last_signal": {
     "AAVEUSD": 1795994163,
     "ADAUSD": 1795993279,
@@ -3951,7 +3959,7 @@
     "VVVUSD": 1796009472,
     "WLFIUSD": 1796016669,
     "XDGUSD": 1796020274,
-    "XETHZUSD": 1795986965,
+    "XETHZUSD": 1796023872,
     "XLTCZUSD": 1796022079,
     "XXLMZUSD": 1796016669,
     "XXMRZUSD": 1796020274,
@@ -3966,7 +3974,7 @@
       "entry": 0.24396192,
       "entry_fee": 1.8907638052651268,
       "entry_time": 1795990500,
-      "last_checked_time": 1796022000,
+      "last_checked_time": 1796022900,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -3992,7 +4000,7 @@
       "entry": 66.91344,
       "entry_fee": 2.6,
       "entry_time": 1796008500,
-      "last_checked_time": 1796022000,
+      "last_checked_time": 1796022900,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4020,7 +4028,7 @@
       "entry": 136.63165,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796022000,
+      "last_checked_time": 1796022900,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4048,7 +4056,7 @@
       "entry": 6.388804,
       "entry_fee": 2.6,
       "entry_time": 1796019300,
-      "last_checked_time": 1796022000,
+      "last_checked_time": 1796022900,
       "pair": "AVAXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4069,16 +4077,14 @@
       "strength": "VALID",
       "target": 6.269871177132483,
       "volume_ratio": 0.6112501680945545
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "BCHUSD",
-      "base": "BCH",
-      "change_pct": 0.6089148946291756,
-      "created_at": 1796022963,
       "direction": "LONG",
-      "distance_pct": 0.45941971770803436,
+      "entry": 211.435665,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796022900,
+      "last_checked_time": 1796022900,
       "pair": "BCHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -4092,39 +4098,18 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 4.729571049425365,
       "quote_volume": 1534345.5879002113,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 57.32053196563482,
-      "signal_close": 211.49,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796022000,
       "stop": 210.32068503370476,
       "strength": "VALID",
-      "target_reference": 213.8286299325905,
+      "target": 213.66562493259048,
       "volume_ratio": 1.408696859164736
     }
   ],
+  "pending": [],
   "recent_signals": [
-    {
-      "altname": "XLMUSD",
-      "change_pct": -1.834080434370855,
-      "created_at": 1795848359,
-      "direction": "SHORT",
-      "entry": 0.124279829,
-      "entry_time": 1795848300,
-      "exit": 0.12310898771712482,
-      "exit_reason": "TARGET",
-      "exit_time": 1795872600,
-      "net_pnl_est": 4.245502779140846,
-      "pair": "XXLMZUSD",
-      "quote_volume": 2405816.07947341,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 31.236718918996402,
-      "signal_close": 0.12434,
-      "signal_time": 1795847400,
-      "status": "CLOSED",
-      "stop": 0.12489601150743386,
-      "target_reference": 0.1232279769851323
-    },
     {
       "altname": "BNBUSD",
       "change_pct": -0.6151570364223646,
@@ -10251,6 +10236,8 @@
       "created_at": 1796022963,
       "direction": "LONG",
       "distance_pct": 0.45941971770803436,
+      "entry": 211.435665,
+      "entry_time": 1796022900,
       "pair": "BCHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10269,11 +10256,41 @@
       "rsi": 57.32053196563482,
       "signal_close": 211.49,
       "signal_time": 1796022000,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 210.32068503370476,
       "strength": "VALID",
       "target_reference": 213.8286299325905,
       "volume_ratio": 1.408696859164736
+    },
+    {
+      "altname": "ETHUSD",
+      "base": "ETH",
+      "change_pct": 0.7397826586241552,
+      "created_at": 1796023872,
+      "direction": "SHORT",
+      "distance_pct": -0.1271736886795291,
+      "pair": "XETHZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 64109387.881287605,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 49.428185495017004,
+      "signal_close": 1667.02,
+      "signal_time": 1796022900,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 1676.5142202434952,
+      "strength": "VALID",
+      "target_reference": 1648.0315595130096,
+      "volume_ratio": 0.24287033585075007
     }
   ]
 }
