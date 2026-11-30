@@ -32,7 +32,7 @@ MOMENTUM_VARIANTS = {
         "breakout_lookback": 20,
         "adx_min": 18.0,
         "relative_volume_min": 1.05,
-        "max_holding_bars": None,
+        "max_holding_bars": 96,
     },
 }
 
@@ -41,7 +41,7 @@ def holding_window_end(strategy: str, entry_index: int, bar_count: int) -> int:
     """Return the exclusive exit-window end; None means hold until sample end."""
     params = MOMENTUM_VARIANTS.get(strategy)
     max_bars = params.get("max_holding_bars") if params else 96
-    return bar_count if max_bars is None else min(bar_count, entry_index + max_bars)
+    # The entry candle is index entry_index; the live 96h timer expires\n    # on the candle whose timestamp is entry_time + 96 hours. Include it.\n    return bar_count if max_bars is None else min(bar_count, entry_index + max_bars + 1)
 
 
 def execution_price(price: float, direction: str, side: str) -> float:
