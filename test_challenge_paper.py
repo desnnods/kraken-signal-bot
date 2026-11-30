@@ -134,6 +134,31 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(diag["target_exposure_pct"], 0.0)
         self.assertEqual(diag["markets_with_daily_data"], 1)
 
+    def test_daily_rs_reports_setups_blocked_by_btc_regime(self):
+        btc_bars = make_bars(400, rising=False)
+        alt_bars = make_bars(400, rising=True)
+        account = {"cash": 10000.0, "positions": {}, "status": "RUNNING",
+                   "last_signal_day": None, "equity": 10000.0, "peak": 10000.0}
+        universe = [
+            {"pair": "XXBTZUSD", "base": "XBT", "price": btc_bars[-1]["close"],
+             "quote_volume": 500_000_000.0},
+            {"pair": "AAAUSD", "base": "AAA", "price": alt_bars[-1]["close"],
+             "quote_volume": 10_000_000.0},
+        ]
+
+        changed = cp.update_daily_rs(
+            account, universe, {"XXBTZUSD": btc_bars, "AAAUSD": alt_bars}
+        )
+
+        self.assertTrue(changed)
+        diag = account["diagnostics"]
+        self.assertFalse(diag["btc_bull"])
+        self.assertEqual(diag["strategy_qualified_markets"], 1)
+        self.assertEqual(diag["blocked_by_btc_regime"], 1)
+        self.assertEqual(diag["eligible_markets"], 0)
+        self.assertEqual(diag["selected_markets"], 0)
+        self.assertEqual(account["transactions"], [])
+
     def test_daily_rs_refreshes_diagnostics_without_rebalancing_same_day(self):
         bars = make_bars(400)
         day = bars[-1]["time"]
