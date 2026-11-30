@@ -495,6 +495,8 @@ def update_daily_rs(account, universe, daily):
         "btc_close": btc_closes[-1] if btc_closes else None,
         "btc_ema50": b50[-1] if b50 else None,
         "btc_ema200": b200[-1] if b200 else None,
+        "strategy_qualified_markets": 0,
+        "blocked_by_btc_regime": 0,
         "eligible_markets": 0,
         "selected_markets": 0,
         "target_exposure_pct": 0.0,
@@ -514,8 +516,11 @@ def update_daily_rs(account, universe, daily):
         if f["median_volume"]<DONCHIAN_VOLUME_FLOOR:
             diagnostics["below_liquidity_floor"] += 1
             continue
+        diagnostics["strategy_qualified_markets"] += 1
         if btc_bull:
             features.append((x,f))
+        else:
+            diagnostics["blocked_by_btc_regime"] += 1
     diagnostics["eligible_markets"] = len(features)
     # Persist rejection counts even when no trade is made; diagnostics never alter signals.
     day=max((bars[-1]["time"] for bars in daily.values() if bars),default=None)
