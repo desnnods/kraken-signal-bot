@@ -261,7 +261,14 @@ def momentum_signal(h1, h4):
 def manage_momentum(account, data, prices):
     still = []
     for trade in account["open"]:
-        bars = [b for b in data.get(trade["pair"],[]) if b["time"] > trade["last_checked_time"]]
+        pair = trade["pair"]
+        if pair in prices:
+            trade["last_price"] = float(prices[pair])
+        else:
+            latest = data.get(pair, [])
+            if latest:
+                trade["last_price"] = float(latest[-1]["close"])
+        bars = [b for b in data.get(pair,[]) if b["time"] > trade["last_checked_time"]]
         closed = None
         for b in bars:
             if trade["direction"] == "LONG":
@@ -305,7 +312,10 @@ def momentum_equity(account, prices):
     unreal = 0.0
     for t in account["open"]:
         p = prices.get(t["pair"])
-        if p:
+        if p is None:
+            p = t.get("last_price", t["entry"])
+        if p is not None and float(p) > 0:
+            p = float(p)
             sign = 1 if t["direction"]=="LONG" else -1
             mark = p*(1-SPREAD-SLIPPAGE) if sign==1 else p*(1+SPREAD+SLIPPAGE)
             unreal += (mark-t["entry"])*t["qty"]*sign
@@ -360,7 +370,8 @@ def close_momentum_positions(account, prices, reason, exit_time=None):
 def update_momentum(account, universe, hourly, fourhour):
     if account["status"] != "RUNNING":
         return 0
-    manage_momentum(account, hourly, {x["pair"]:x["price"] for x in universe})
+    current_prices = {x["pair"]: x["price"] for x in universe}
+    manage_momentum(account, hourly, current_prices)
     open_pairs = {t["pair"] for t in account["open"]}
     pending_pairs = {t["pair"] for t in account["pending"]}
     # Activate only after the next completed hourly candle exists; fill at its OPEN.
@@ -376,7 +387,7 @@ def update_momentum(account, universe, hourly, fourhour):
         dist = s["stop_distance"]
         stop = entry-sign*dist
         target = entry+sign*s["target_distance"]
-        equity = momentum_equity(account,{x["pair"]:x["price"] for x in universe})
+        equity = momentum_equity(account, current_prices)
         risk = equity*MOMENTUM_RISK_FRACTION
         qty = min(risk/dist, MAX_NOTIONAL/entry)
         if qty > 0 and ((sign==1 and entry>stop) or (sign==-1 and entry<stop)):
@@ -387,6 +398,7 @@ def update_momentum(account, universe, hourly, fourhour):
                 "initial_stop_risk_usd":abs(entry-stop)*qty,
                 "execution_cost_model":"spread_plus_slippage_only",
                 "stop":stop,"target":target,"qty":qty,
+                "last_price":current_prices.get(s["pair"], entry),
                 "last_checked_time":nxt["time"]-1})
         open_pairs.add(s["pair"])
     account["pending"] = remaining
@@ -403,8 +415,8 @@ def update_momentum(account, universe, hourly, fourhour):
             account["last_signal"][pair]=sig["signal_time"]
             new+=1
             if len(account["open"])+len(account["pending"])>=MAX_POSITIONS: break
-    equity=momentum_equity(account,{x["pair"]:x["price"] for x in universe})
-    prices={x["pair"]:x["price"] for x in universe}
+    equity=momentum_equity(account, current_prices)
+    prices=current_prices
     if equity <= FLOOR:
         account["status"]="FAILED"
         close_momentum_positions(account, prices, "CHALLENGE_FAILURE")
