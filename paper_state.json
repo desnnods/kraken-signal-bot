@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "ADAUSD:1796023800:SHORT",
-      "attempts": 1,
-      "created_at": 1796024765,
-      "delivered_at": "2026-11-30T07:46:06Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ADAUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.144067\nStop reference: 0.14489032\nTarget reference: 0.14242035\nRisk distance: 0.57%\n24h change: -0.01%\n24h quote volume: $2,716,051\nRSI: 45.8 | Relative volume: 0.24x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: ADAUSD:1796023800:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "XZECZUSD:1796024700:SHORT",
       "attempts": 1,
       "created_at": 1796025687,
@@ -1598,6 +1590,14 @@
       "created_at": 1796148095,
       "delivered_at": "2026-12-01T18:01:36Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: WLFIUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.01472\nStop reference: 0.015357744\nTarget reference: 0.013444512\nRisk distance: 4.33%\n24h change: 12.16%\n24h quote volume: $1,029,252\nRSI: 50.3 | Relative volume: 1.03x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); Decrypt: What Happened to WLFI? Trump-Backed Token Halves in Weekend Plunge (32h old; https://decrypt.co/384236/what-happened-to-wlfi-trump-backed-token-halves-in-weekend-plunge)\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: WLFIUSD:1796147100:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "DRVUSD:1796148000:LONG",
+      "attempts": 1,
+      "created_at": 1796148945,
+      "delivered_at": "2026-12-01T18:15:46Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: DRVUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.40781\nStop reference: 0.40356366\nTarget reference: 0.41630268\nRisk distance: 1.04%\n24h change: -0.99%\n24h quote volume: $1,337,085\nRSI: 52.0 | Relative volume: 0.75x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: DRVUSD:1796148000:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -6169,9 +6169,43 @@
       "strength": "VALID",
       "target": 0.09771372412497718,
       "volume_ratio": 1.6035357556304735
+    },
+    {
+      "altname": "NIGHTUSD",
+      "direction": "LONG",
+      "entry": 0.051985979999999994,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796084100,
+      "exit": 0.05137849460829447,
+      "exit_reason": "STOP",
+      "exit_time": 1796148000,
+      "fees_est": 5.169617538835771,
+      "gross_pnl_est": -11.68556198624181,
+      "last_checked_time": 1796147100,
+      "net_pnl_est": -16.85517952507758,
+      "pair": "NIGHTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 8.5,
+      "quantity": 19235.95554032068,
+      "quote_volume": 2977289.002105255,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796083200,
+      "stop": 0.05140419670664779,
+      "strength": "STRONG",
+      "target": 0.053149546586704406,
+      "volume_ratio": 1.1613716679927033
     }
   ],
-  "last_scan_utc": "2026-12-01T18:10:12Z",
+  "last_scan_utc": "2026-12-01T18:15:45Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796140893,
@@ -6182,7 +6216,7 @@
     "BNBUSD": 1796069770,
     "CCUSD": 1796054491,
     "CRVUSD": 1796139092,
-    "DRVUSD": 1796124687,
+    "DRVUSD": 1796148945,
     "ENAUSD": 1796140893,
     "EULUSD": 1796122898,
     "EURCUSD": 1795942874,
@@ -6231,40 +6265,12 @@
   },
   "open": [
     {
-      "altname": "NIGHTUSD",
-      "direction": "LONG",
-      "entry": 0.051985979999999994,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1796084100,
-      "last_checked_time": 1796147100,
-      "pair": "NIGHTUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 8.5,
-      "quantity": 19235.95554032068,
-      "quote_volume": 2977289.002105255,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796083200,
-      "stop": 0.05140419670664779,
-      "strength": "STRONG",
-      "target": 0.053149546586704406,
-      "volume_ratio": 1.1613716679927033
-    },
-    {
       "altname": "TRXUSD",
       "direction": "SHORT",
       "entry": 0.290022916,
       "entry_fee": 2.6,
       "entry_time": 1796133600,
-      "last_checked_time": 1796147100,
+      "last_checked_time": 1796148000,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6292,7 +6298,7 @@
       "entry": 43.391684999999995,
       "entry_fee": 2.6,
       "entry_time": 1796139900,
-      "last_checked_time": 1796147100,
+      "last_checked_time": 1796148000,
       "pair": "XLTCZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6320,7 +6326,7 @@
       "entry": 14.6621274,
       "entry_fee": 1.06914502988471,
       "entry_time": 1796146200,
-      "last_checked_time": 1796147100,
+      "last_checked_time": 1796148000,
       "pair": "EVAAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6341,16 +6347,14 @@
       "strength": "STRONG",
       "target": 16.44493189211417,
       "volume_ratio": 1.6856265895494253
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "WLFIUSD",
-      "base": "WLFI",
-      "change_pct": 12.155963302752305,
-      "created_at": 1796148095,
       "direction": "SHORT",
-      "distance_pct": -0.9772978906756223,
+      "entry": 0.01469265,
+      "entry_fee": 1.435920567703371,
+      "entry_time": 1796148000,
+      "last_checked_time": 1796148000,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6364,48 +6368,48 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 37588.66790023403,
       "quote_volume": 1029251.6793216631,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 50.33895502501521,
-      "signal_close": 0.01472,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796147100,
       "stop": 0.015357744066816992,
       "strength": "VALID",
-      "target_reference": 0.013444511866366016,
+      "target": 0.013362461866366014,
       "volume_ratio": 1.033289688936902
     }
   ],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "ADAUSD",
-      "base": "ADA",
-      "change_pct": -0.012488725456194505,
-      "created_at": 1796024765,
-      "direction": "SHORT",
-      "distance_pct": -0.23524192577935235,
-      "pair": "ADAUSD",
+      "altname": "DRVUSD",
+      "base": "DRV",
+      "change_pct": -0.9905557308990232,
+      "created_at": 1796148945,
+      "direction": "LONG",
+      "distance_pct": 0.4431081286064674,
+      "pair": "DRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong market liquidity",
+        "minimum liquidity filter passed",
         "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 2716051.4954983545,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 45.78922828152984,
-      "signal_close": 0.144067,
-      "signal_time": 1796023800,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.1448903235509273,
+      "quality_score": 7.5,
+      "quote_volume": 1337084.649791306,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 51.95824845179068,
+      "signal_close": 0.40781,
+      "signal_time": 1796148000,
+      "stop": 0.4035636581158258,
       "strength": "VALID",
-      "target_reference": 0.14242035289814545,
-      "volume_ratio": 0.23854562286034417
-    },
+      "target_reference": 0.41630268376834845,
+      "volume_ratio": 0.7465601800625631
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "ZECUSD",
       "base": "ZEC",
@@ -9775,6 +9779,10 @@
       "distance_pct": 0.516923712359271,
       "entry": 0.051985979999999994,
       "entry_time": 1796084100,
+      "exit": 0.05137849460829447,
+      "exit_reason": "STOP",
+      "exit_time": 1796148000,
+      "net_pnl_est": -16.85517952507758,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9792,7 +9800,7 @@
       "rsi": 56.18485856237034,
       "signal_close": 0.05204,
       "signal_time": 1796083200,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.05140419670664779,
       "strength": "STRONG",
       "target_reference": 0.05331160658670444,
@@ -12685,6 +12693,8 @@
       "created_at": 1796148095,
       "direction": "SHORT",
       "distance_pct": -0.9772978906756223,
+      "entry": 0.01469265,
+      "entry_time": 1796148000,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12703,11 +12713,41 @@
       "rsi": 50.33895502501521,
       "signal_close": 0.01472,
       "signal_time": 1796147100,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.015357744066816992,
       "strength": "VALID",
       "target_reference": 0.013444511866366016,
       "volume_ratio": 1.033289688936902
+    },
+    {
+      "altname": "DRVUSD",
+      "base": "DRV",
+      "change_pct": -0.9905557308990232,
+      "created_at": 1796148945,
+      "direction": "LONG",
+      "distance_pct": 0.4431081286064674,
+      "pair": "DRVUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 1337084.649791306,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 51.95824845179068,
+      "signal_close": 0.40781,
+      "signal_time": 1796148000,
+      "status": "PENDING",
+      "stop": 0.4035636581158258,
+      "strength": "VALID",
+      "target_reference": 0.41630268376834845,
+      "volume_ratio": 0.7465601800625631
     }
   ]
 }
