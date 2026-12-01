@@ -5998,9 +5998,43 @@
       "strength": "VALID",
       "target": 3673.9458682362038,
       "volume_ratio": 1.7605066980899975
+    },
+    {
+      "altname": "EVAAUSD",
+      "direction": "LONG",
+      "entry": 12.661327499999999,
+      "entry_fee": 0.7541656501646467,
+      "entry_time": 1796126400,
+      "exit": 14.83641359575547,
+      "exit_reason": "TARGET",
+      "exit_time": 1796137200,
+      "fees_est": 1.637889217504211,
+      "gross_pnl_est": 49.829968144199135,
+      "last_checked_time": 1796136300,
+      "net_pnl_est": 48.192078926694926,
+      "pair": "EVAAUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 8.5,
+      "quantity": 22.909423328777116,
+      "quote_volume": 2987800.96945945,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796125500,
+      "stop": 11.570073493243886,
+      "strength": "STRONG",
+      "target": 14.843835513512225,
+      "volume_ratio": 1.0404480632483866
     }
   ],
-  "last_scan_utc": "2026-12-01T15:01:35Z",
+  "last_scan_utc": "2026-12-01T15:16:08Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796065291,
@@ -6065,7 +6099,7 @@
       "entry": 0.051985979999999994,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796084100,
-      "last_checked_time": 1796136300,
+      "last_checked_time": 1796137200,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6088,40 +6122,12 @@
       "volume_ratio": 1.1613716679927033
     },
     {
-      "altname": "EVAAUSD",
-      "direction": "LONG",
-      "entry": 12.661327499999999,
-      "entry_fee": 0.7541656501646467,
-      "entry_time": 1796126400,
-      "last_checked_time": 1796136300,
-      "pair": "EVAAUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 8.5,
-      "quantity": 22.909423328777116,
-      "quote_volume": 2987800.96945945,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796125500,
-      "stop": 11.570073493243886,
-      "strength": "STRONG",
-      "target": 14.843835513512225,
-      "volume_ratio": 1.0404480632483866
-    },
-    {
       "altname": "INJUSD",
       "direction": "SHORT",
       "entry": 6.1719125,
       "entry_fee": 2.6,
       "entry_time": 1796132700,
-      "last_checked_time": 1796136300,
+      "last_checked_time": 1796137200,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6150,7 +6156,7 @@
       "entry": 0.290022916,
       "entry_fee": 2.6,
       "entry_time": 1796133600,
-      "last_checked_time": 1796136300,
+      "last_checked_time": 1796137200,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6171,16 +6177,14 @@
       "strength": "VALID",
       "target": 0.28765838960689255,
       "volume_ratio": 0.6963004683303006
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "USELESSUSD",
-      "base": "USELESS",
-      "change_pct": 13.188787733588892,
-      "created_at": 1796137295,
       "direction": "LONG",
-      "distance_pct": 1.633121406426866,
+      "entry": 0.09396696,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796137200,
+      "last_checked_time": 1796137200,
       "pair": "USELESSUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6193,17 +6197,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 10642.038435637376,
       "quote_volume": 1525063.6553307408,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 65.03492719294333,
-      "signal_close": 0.09449,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796136300,
       "stop": 0.09209357793751141,
       "strength": "VALID",
-      "target_reference": 0.0992828441249772,
+      "target": 0.09771372412497718,
       "volume_ratio": 1.6035357556304735
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "NIGHTUSD",
@@ -11996,6 +12000,10 @@
       "distance_pct": 0.7824355028476331,
       "entry": 12.661327499999999,
       "entry_time": 1796126400,
+      "exit": 14.83641359575547,
+      "exit_reason": "TARGET",
+      "exit_time": 1796137200,
+      "net_pnl_est": 48.192078926694926,
       "pair": "EVAAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12013,7 +12021,7 @@
       "rsi": 50.40381000735983,
       "signal_close": 12.6555,
       "signal_time": 1796125500,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 11.570073493243886,
       "strength": "STRONG",
       "target_reference": 14.826353013512229,
@@ -12486,6 +12494,8 @@
       "created_at": 1796137295,
       "direction": "LONG",
       "distance_pct": 1.633121406426866,
+      "entry": 0.09396696,
+      "entry_time": 1796137200,
       "pair": "USELESSUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12503,7 +12513,7 @@
       "rsi": 65.03492719294333,
       "signal_close": 0.09449,
       "signal_time": 1796136300,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.09209357793751141,
       "strength": "VALID",
       "target_reference": 0.0992828441249772,
