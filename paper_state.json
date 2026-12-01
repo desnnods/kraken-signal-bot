@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "NIGHTUSD:1795975200:LONG",
-      "attempts": 1,
-      "created_at": 1795976158,
-      "delivered_at": "2026-11-29T18:15:59Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: NIGHTUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.0545\nStop reference: 0.053665382\nTarget reference: 0.056169236\nRisk distance: 1.53%\n24h change: 3.53%\n24h quote volume: $4,499,278\nRSI: 51.0 | Relative volume: 0.62x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -1.10%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: NIGHTUSD:1795975200:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "LINKUSD:1795976100:LONG",
       "attempts": 1,
       "created_at": 1795977073,
@@ -1598,6 +1590,14 @@
       "created_at": 1796085967,
       "delivered_at": "2026-12-01T00:46:09Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BCHUSD\nDirection: LONG\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 212.36\nStop reference: 211.04566\nTarget reference: 214.98867\nRisk distance: 0.62%\n24h change: -0.17%\n24h quote volume: $934,717\nRSI: 60.2 | Relative volume: 0.48x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: BCHUSD:1796085000:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "ICPUSD:1796087700:SHORT",
+      "attempts": 1,
+      "created_at": 1796088678,
+      "delivered_at": "2026-12-01T01:31:18Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ICPUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 1.936\nStop reference: 1.9487011\nTarget reference: 1.9105977\nRisk distance: 0.66%\n24h change: -0.87%\n24h quote volume: $884,970\nRSI: 48.7 | Relative volume: 0.42x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ICPUSD:1796087700:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -5253,7 +5253,7 @@
       "volume_ratio": 0.2421362926761173
     }
   ],
-  "last_scan_utc": "2026-12-01T01:16:07Z",
+  "last_scan_utc": "2026-12-01T01:31:18Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796065291,
@@ -5271,7 +5271,7 @@
     "FIGHTUSD": 1796074275,
     "HBARUSD": 1796068893,
     "HYPEUSD": 1796085967,
-    "ICPUSD": 1796067082,
+    "ICPUSD": 1796088678,
     "INJUSD": 1796050896,
     "JUPUSD": 1796071570,
     "KNTQUSD": 1796076962,
@@ -5314,7 +5314,7 @@
       "entry": 0.049294634999999996,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796061600,
-      "last_checked_time": 1796086800,
+      "last_checked_time": 1796087700,
       "pair": "SKYUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5342,7 +5342,7 @@
       "entry": 0.23565777,
       "entry_fee": 1.9029814753185104,
       "entry_time": 1796076900,
-      "last_checked_time": 1796086800,
+      "last_checked_time": 1796087700,
       "pair": "KNTQUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5368,7 +5368,7 @@
       "entry": 0.051985979999999994,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796084100,
-      "last_checked_time": 1796086800,
+      "last_checked_time": 1796087700,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5391,38 +5391,38 @@
       "volume_ratio": 1.1613716679927033
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "NIGHTUSD",
-      "base": "NIGHT",
-      "change_pct": 3.53209266995822,
-      "created_at": 1795976158,
-      "direction": "LONG",
-      "distance_pct": 0.19307703581917746,
-      "pair": "NIGHTUSD",
+      "altname": "ICPUSD",
+      "base": "ICP",
+      "change_pct": -0.8704557091653964,
+      "created_at": 1796088678,
+      "direction": "SHORT",
+      "distance_pct": -0.20923642322044642,
+      "pair": "ICPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong market liquidity",
+        "minimum liquidity filter passed",
         "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 4499278.078708711,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 51.04575391594829,
-      "signal_close": 0.0545,
-      "signal_time": 1795975200,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.05366538179418607,
+      "quality_score": 7.5,
+      "quote_volume": 884969.6649834181,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.705733199176606,
+      "signal_close": 1.936,
+      "signal_time": 1796087700,
+      "stop": 1.9487011373852836,
       "strength": "VALID",
-      "target_reference": 0.05616923641162786,
-      "volume_ratio": 0.6160064686278127
-    },
+      "target_reference": 1.9105977252294324,
+      "volume_ratio": 0.4219739116532612
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "LINKUSD",
       "base": "LINK",
@@ -11709,6 +11709,36 @@
       "strength": "VALID",
       "target_reference": 214.98867347476119,
       "volume_ratio": 0.48261608171208187
+    },
+    {
+      "altname": "ICPUSD",
+      "base": "ICP",
+      "change_pct": -0.8704557091653964,
+      "created_at": 1796088678,
+      "direction": "SHORT",
+      "distance_pct": -0.20923642322044642,
+      "pair": "ICPUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 884969.6649834181,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.705733199176606,
+      "signal_close": 1.936,
+      "signal_time": 1796087700,
+      "status": "PENDING",
+      "stop": 1.9487011373852836,
+      "strength": "VALID",
+      "target_reference": 1.9105977252294324,
+      "volume_ratio": 0.4219739116532612
     }
   ]
 }
