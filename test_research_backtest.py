@@ -136,6 +136,39 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertGreater(features["median_volume"], 750_000)
         self.assertGreaterEqual(daily_rs_donchian([100+i for i in range(120)]), 0)
 
+    def test_altcoin_strength_can_trade_while_bitcoin_regime_is_bearish(self):
+        from research_backtest import run_daily_rs_research
+        start = 1609459200
+        loaded = []
+        # Bitcoin trends down while an independently strong altcoin trends up.
+        for pair, price_fn in (
+            ("XBTUSD", lambda day: 500.0 - day * 0.5),
+            ("ALTUSD", lambda day: 50.0 + day * 0.2),
+        ):
+            candles = []
+            for day in range(230):
+                price = price_fn(day)
+                for quarter in range(96):
+                    stamp = start + day*86400 + quarter*900
+                    candles.append(Candle(stamp, price, price*1.002,
+                                          price*0.998, price, 20000.0, 5.0))
+            loaded.append((pair, candles))
+        result = run_daily_rs_research(loaded, [
+            (start+210*86400, start+217*86400),
+            (start+217*86400, start+224*86400),
+            (start+224*86400, start+227*86400),
+            (start+227*86400, start+230*86400),
+        ])
+        variants = result["btc_regime_variants"]
+        self.assertGreater(variants["strict_btc"]["execution"]["btc_bear_days"], 0)
+        self.assertGreater(variants["strict_btc"]["execution"]["blocked_candidate_days"], 0)
+        self.assertGreater(variants["btc_risk_scaled"]["portfolio_all"]["avg_positions"], 0)
+        self.assertGreater(variants["independent_strength"]["portfolio_all"]["avg_positions"], 0)
+        self.assertGreater(
+            variants["independent_strength"]["execution"]["average_market_breadth_pct"],
+            0,
+        )
+
     def test_daily_rs_performance_reports_equity_and_drawdown(self):
         from research_backtest import daily_rs_performance
         history = [
