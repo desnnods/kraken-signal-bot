@@ -5621,9 +5621,43 @@
       "strength": "VALID",
       "target": 0.05372599533175494,
       "volume_ratio": 0.4650349136766494
+    },
+    {
+      "altname": "EULUSD",
+      "direction": "LONG",
+      "entry": 1.192596,
+      "entry_fee": 0.7970010833130339,
+      "entry_time": 1796105700,
+      "exit": 1.3864284982769772,
+      "exit_reason": "TARGET",
+      "exit_time": 1796107500,
+      "fees_est": 1.7235386660844112,
+      "gross_pnl_est": 49.82173056090136,
+      "last_checked_time": 1796106600,
+      "net_pnl_est": 48.09819189481695,
+      "pair": "EULUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quantity": 257.03497093510356,
+      "quote_volume": 986156.2605844893,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796104800,
+      "stop": 1.0953329703466848,
+      "strength": "VALID",
+      "target": 1.3871220593066305,
+      "volume_ratio": 0.26882538600885225
     }
   ],
-  "last_scan_utc": "2026-12-01T06:46:13Z",
+  "last_scan_utc": "2026-12-01T07:01:32Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796065291,
@@ -5684,7 +5718,7 @@
       "entry": 0.051985979999999994,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796084100,
-      "last_checked_time": 1796106600,
+      "last_checked_time": 1796107500,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5712,7 +5746,7 @@
       "entry": 69.30463499999999,
       "entry_fee": 2.6,
       "entry_time": 1796097600,
-      "last_checked_time": 1796106600,
+      "last_checked_time": 1796107500,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5735,40 +5769,12 @@
       "volume_ratio": 0.20711355084712837
     },
     {
-      "altname": "EULUSD",
-      "direction": "LONG",
-      "entry": 1.192596,
-      "entry_fee": 0.7970010833130339,
-      "entry_time": 1796105700,
-      "last_checked_time": 1796106600,
-      "pair": "EULUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry extension acceptable",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.0,
-      "quantity": 257.03497093510356,
-      "quote_volume": 986156.2605844893,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796104800,
-      "stop": 1.0953329703466848,
-      "strength": "VALID",
-      "target": 1.3871220593066305,
-      "volume_ratio": 0.26882538600885225
-    },
-    {
       "altname": "ICPUSD",
       "direction": "SHORT",
       "entry": 1.9690150000000002,
       "entry_fee": 2.6,
       "entry_time": 1796106600,
-      "last_checked_time": 1796106600,
+      "last_checked_time": 1796107500,
       "pair": "ICPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5790,16 +5796,14 @@
       "strength": "VALID",
       "target": 1.9503894254998988,
       "volume_ratio": 1.3461437659894864
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "DRVUSD",
-      "base": "DRV",
-      "change_pct": 1.2843234844254647,
-      "created_at": 1796107573,
       "direction": "LONG",
-      "distance_pct": 0.06109050265044508,
+      "entry": 0.41568774,
+      "entry_fee": 2.6,
+      "entry_time": 1796107500,
+      "last_checked_time": 1796107500,
       "pair": "DRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5810,17 +5814,17 @@
         "entry not excessively extended"
       ],
       "quality_score": 6.5,
+      "quantity": 2405.6518963008148,
       "quote_volume": 1161056.952466288,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 54.465842029293796,
-      "signal_close": 0.41718,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796106600,
       "stop": 0.4120517031661307,
       "strength": "VALID",
-      "target_reference": 0.42743659366773856,
+      "target": 0.4229598136677385,
       "volume_ratio": 0.08721723088530822
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "LTCUSD",
@@ -12051,6 +12055,10 @@
       "distance_pct": 2.2566684982905754,
       "entry": 1.192596,
       "entry_time": 1796105700,
+      "exit": 1.3864284982769772,
+      "exit_reason": "TARGET",
+      "exit_time": 1796107500,
+      "net_pnl_est": 48.09819189481695,
       "pair": "EULUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12068,7 +12076,7 @@
       "rsi": 52.36987140711364,
       "signal_close": 1.1786,
       "signal_time": 1796104800,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 1.0953329703466848,
       "strength": "VALID",
       "target_reference": 1.3451340593066305,
@@ -12149,6 +12157,8 @@
       "created_at": 1796107573,
       "direction": "LONG",
       "distance_pct": 0.06109050265044508,
+      "entry": 0.41568774,
+      "entry_time": 1796107500,
       "pair": "DRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12164,7 +12174,7 @@
       "rsi": 54.465842029293796,
       "signal_close": 0.41718,
       "signal_time": 1796106600,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.4120517031661307,
       "strength": "VALID",
       "target_reference": 0.42743659366773856,
