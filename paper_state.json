@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "CRVUSD:1796004000:SHORT",
-      "attempts": 1,
-      "created_at": 1796004960,
-      "delivered_at": "2026-11-30T02:16:01Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: CRVUSD\nDirection: SHORT\nStrength: VALID (8.5/9; quality score, not win probability)\nEntry reference: 0.16816\nStop reference: 0.16965805\nTarget reference: 0.1651639\nRisk distance: 0.89%\n24h change: -0.92%\n24h quote volume: $980,375\nRSI: 46.0 | Relative volume: 2.37x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: CRVUSD:1796004000:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "QNTUSD:1796004000:SHORT",
       "attempts": 1,
       "created_at": 1796004960,
@@ -1598,6 +1590,14 @@
       "created_at": 1796127373,
       "delivered_at": "2026-12-01T12:16:13Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SOLUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 73.71\nStop reference: 73.349884\nTarget reference: 74.430232\nRisk distance: 0.49%\n24h change: 1.67%\n24h quote volume: $22,914,358\nRSI: 61.8 | Relative volume: 0.68x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: SOLUSD:1796126400:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "CRVUSD:1796127300:SHORT",
+      "attempts": 1,
+      "created_at": 1796128291,
+      "delivered_at": "2026-12-01T12:31:31Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: CRVUSD\nDirection: SHORT\nStrength: VALID (8.5/9; quality score, not win probability)\nEntry reference: 0.17428\nStop reference: 0.17499985\nTarget reference: 0.1728403\nRisk distance: 0.41%\n24h change: 1.46%\n24h quote volume: $787,162\nRSI: 49.0 | Relative volume: 7.40x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: CRVUSD:1796127300:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -5859,9 +5859,43 @@
       "strength": "VALID",
       "target": 0.09135192394509706,
       "volume_ratio": 4.8551982869409605
+    },
+    {
+      "altname": "HYPEUSD",
+      "direction": "LONG",
+      "entry": 69.30463499999999,
+      "entry_fee": 2.6,
+      "entry_time": 1796097600,
+      "exit": 70.97165545119957,
+      "exit_reason": "TARGET",
+      "exit_time": 1796127300,
+      "fees_est": 5.26253915301796,
+      "gross_pnl_est": 24.053520391523257,
+      "last_checked_time": 1796126400,
+      "net_pnl_est": 18.790981238505296,
+      "pair": "HYPEUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI acceptable, not ideal",
+        "strong market liquidity",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quantity": 14.429049370218891,
+      "quote_volume": 16973783.54726157,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796096700,
+      "stop": 68.45337298464253,
+      "strength": "VALID",
+      "target": 71.00715903071492,
+      "volume_ratio": 0.20711355084712837
     }
   ],
-  "last_scan_utc": "2026-12-01T12:16:13Z",
+  "last_scan_utc": "2026-12-01T12:31:31Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796065291,
@@ -5871,7 +5905,7 @@
     "BCHUSD": 1796123773,
     "BNBUSD": 1796069770,
     "CCUSD": 1796054491,
-    "CRVUSD": 1796030164,
+    "CRVUSD": 1796128291,
     "DRVUSD": 1796124687,
     "ENAUSD": 1796067974,
     "EULUSD": 1796122898,
@@ -5926,7 +5960,7 @@
       "entry": 0.051985979999999994,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796084100,
-      "last_checked_time": 1796126400,
+      "last_checked_time": 1796127300,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5949,40 +5983,12 @@
       "volume_ratio": 1.1613716679927033
     },
     {
-      "altname": "HYPEUSD",
-      "direction": "LONG",
-      "entry": 69.30463499999999,
-      "entry_fee": 2.6,
-      "entry_time": 1796097600,
-      "last_checked_time": 1796126400,
-      "pair": "HYPEUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI acceptable, not ideal",
-        "strong market liquidity",
-        "entry extension acceptable",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.0,
-      "quantity": 14.429049370218891,
-      "quote_volume": 16973783.54726157,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796096700,
-      "stop": 68.45337298464253,
-      "strength": "VALID",
-      "target": 71.00715903071492,
-      "volume_ratio": 0.20711355084712837
-    },
-    {
       "altname": "PAXGUSD",
       "direction": "LONG",
       "entry": 3642.64041,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796112000,
-      "last_checked_time": 1796126400,
+      "last_checked_time": 1796127300,
       "pair": "PAXGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6011,7 +6017,7 @@
       "entry": 0.415137465,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796124600,
-      "last_checked_time": 1796126400,
+      "last_checked_time": 1796127300,
       "pair": "DRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6040,7 +6046,7 @@
       "entry": 12.661327499999999,
       "entry_fee": 0.7541656501646467,
       "entry_time": 1796126400,
-      "last_checked_time": 1796126400,
+      "last_checked_time": 1796127300,
       "pair": "EVAAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6063,15 +6069,14 @@
       "volume_ratio": 1.0404480632483866
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
       "altname": "CRVUSD",
       "base": "CRV",
-      "change_pct": -0.924998527072407,
-      "created_at": 1796004960,
+      "change_pct": 1.4553498661078246,
+      "created_at": 1796128291,
       "direction": "SHORT",
-      "distance_pct": -0.42835836913460584,
+      "distance_pct": -0.0956299797018846,
       "pair": "CRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6085,17 +6090,18 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.5,
-      "quote_volume": 980375.0968076072,
+      "quote_volume": 787162.4218409206,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 46.02761373961437,
-      "signal_close": 0.16816,
-      "signal_time": 1796004000,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.16965805242729584,
+      "rsi": 48.97577312466418,
+      "signal_close": 0.17428,
+      "signal_time": 1796127300,
+      "stop": 0.1749998512921292,
       "strength": "VALID",
-      "target_reference": 0.1651638951454083,
-      "volume_ratio": 2.3749551928635277
-    },
+      "target_reference": 0.17284029741574158,
+      "volume_ratio": 7.398627368177154
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "QNTUSD",
       "base": "QNT",
@@ -10984,6 +10990,10 @@
       "distance_pct": 2.0111745373620353,
       "entry": 69.30463499999999,
       "entry_time": 1796097600,
+      "exit": 70.97165545119957,
+      "exit_reason": "TARGET",
+      "exit_time": 1796127300,
+      "net_pnl_est": 18.790981238505296,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11001,7 +11011,7 @@
       "rsi": 70.05935750447627,
       "signal_close": 69.22,
       "signal_time": 1796096700,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 68.45337298464253,
       "strength": "VALID",
       "target_reference": 70.75325403071494,
@@ -12389,6 +12399,37 @@
       "strength": "VALID",
       "target_reference": 74.43023205525175,
       "volume_ratio": 0.6803974705188286
+    },
+    {
+      "altname": "CRVUSD",
+      "base": "CRV",
+      "change_pct": 1.4553498661078246,
+      "created_at": 1796128291,
+      "direction": "SHORT",
+      "distance_pct": -0.0956299797018846,
+      "pair": "CRVUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.5,
+      "quote_volume": 787162.4218409206,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.97577312466418,
+      "signal_close": 0.17428,
+      "signal_time": 1796127300,
+      "status": "PENDING",
+      "stop": 0.1749998512921292,
+      "strength": "VALID",
+      "target_reference": 0.17284029741574158,
+      "volume_ratio": 7.398627368177154
     }
   ]
 }
