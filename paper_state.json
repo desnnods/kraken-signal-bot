@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "ADAUSD:1795992300:SHORT",
-      "attempts": 1,
-      "created_at": 1795993279,
-      "delivered_at": "2026-11-29T23:01:19Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ADAUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.14172\nStop reference: 0.14280414\nTarget reference: 0.13955172\nRisk distance: 0.76%\n24h change: -2.52%\n24h quote volume: $2,795,661\nRSI: 31.2 | Relative volume: 0.20x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ADAUSD:1795992300:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "WLFIUSD:1795993200:SHORT",
       "attempts": 1,
       "created_at": 1795994163,
@@ -1598,6 +1590,14 @@
       "created_at": 1796112964,
       "delivered_at": "2026-12-01T08:16:05Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: HBARUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.05231\nStop reference: 0.052635971\nTarget reference: 0.051658058\nRisk distance: 0.62%\n24h change: 1.00%\n24h quote volume: $832,419\nRSI: 45.6 | Relative volume: 0.11x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: HBARUSD:1796112000:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "PEARLUSD:1796112900:SHORT",
+      "attempts": 1,
+      "created_at": 1796113894,
+      "delivered_at": "2026-12-01T08:31:34Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PEARLUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 1.6383\nStop reference: 1.6622783\nTarget reference: 1.5903433\nRisk distance: 1.46%\n24h change: -1.39%\n24h quote volume: $750,092\nRSI: 37.1 | Relative volume: 0.05x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: PEARLUSD:1796112900:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -5724,7 +5724,7 @@
       "volume_ratio": 0.08721723088530822
     }
   ],
-  "last_scan_utc": "2026-12-01T08:16:04Z",
+  "last_scan_utc": "2026-12-01T08:31:34Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796065291,
@@ -5751,7 +5751,7 @@
     "NIGHTUSD": 1796084162,
     "ONDOUSD": 1795984272,
     "PAXGUSD": 1796112091,
-    "PEARLUSD": 1795841157,
+    "PEARLUSD": 1796113894,
     "PEPEUSD": 1796065291,
     "PIEVERSEUSD": 1796054491,
     "PUMPUSD": 1796103964,
@@ -5786,7 +5786,7 @@
       "entry": 0.051985979999999994,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796084100,
-      "last_checked_time": 1796112000,
+      "last_checked_time": 1796112900,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5814,7 +5814,7 @@
       "entry": 69.30463499999999,
       "entry_fee": 2.6,
       "entry_time": 1796097600,
-      "last_checked_time": 1796112000,
+      "last_checked_time": 1796112900,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5842,7 +5842,7 @@
       "entry": 0.777611,
       "entry_fee": 2.6,
       "entry_time": 1796110200,
-      "last_checked_time": 1796112000,
+      "last_checked_time": 1796112900,
       "pair": "TRUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5870,7 +5870,7 @@
       "entry": 3.26733285,
       "entry_fee": 2.6,
       "entry_time": 1796111100,
-      "last_checked_time": 1796112000,
+      "last_checked_time": 1796112900,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5898,7 +5898,7 @@
       "entry": 3642.64041,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796112000,
-      "last_checked_time": 1796112000,
+      "last_checked_time": 1796112900,
       "pair": "PAXGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5924,42 +5924,6 @@
   ],
   "pending": [],
   "recent_signals": [
-    {
-      "altname": "ADAUSD",
-      "base": "ADA",
-      "change_pct": -2.5176745143798307,
-      "created_at": 1795993279,
-      "direction": "SHORT",
-      "distance_pct": -1.2311185011115953,
-      "entry": 0.1419299995,
-      "entry_time": 1795993200,
-      "exit": 0.14287554268424799,
-      "exit_reason": "STOP",
-      "exit_time": 1795995000,
-      "net_pnl_est": -11.879360247070554,
-      "pair": "ADAUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI acceptable, not ideal",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quote_volume": 2795661.2339278874,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 31.152426949148335,
-      "signal_close": 0.14172,
-      "signal_time": 1795992300,
-      "status": "CLOSED",
-      "stop": 0.14280414061394103,
-      "strength": "VALID",
-      "target_reference": 0.139551718772118,
-      "volume_ratio": 0.20077004038329235
-    },
     {
       "altname": "WLFIUSD",
       "base": "WLFI",
@@ -12273,6 +12237,36 @@
       "strength": "VALID",
       "target_reference": 0.051658057533290204,
       "volume_ratio": 0.10666725289278131
+    },
+    {
+      "altname": "PEARLUSD",
+      "base": "PEARL",
+      "change_pct": -1.3903936439147668,
+      "created_at": 1796113894,
+      "direction": "SHORT",
+      "distance_pct": -1.4856016062999122,
+      "pair": "PEARLUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 750091.8757040281,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 37.13283141555414,
+      "signal_close": 1.6383,
+      "signal_time": 1796112900,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 1.6622783485964683,
+      "strength": "VALID",
+      "target_reference": 1.5903433028070637,
+      "volume_ratio": 0.045661390612998946
     }
   ]
 }
