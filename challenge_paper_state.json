@@ -2,14 +2,14 @@
   "daily_rs": {
     "cash": 10000.0,
     "diagnostics": {
-      "below_liquidity_floor": 0,
+      "below_liquidity_floor": 1,
       "blocked_by_btc_regime": 8,
       "btc_bull": false,
       "btc_close": 59538.0,
       "btc_ema200": 74241.40953006402,
       "btc_ema50": 69732.7018438328,
       "eligible_markets": 0,
-      "insufficient_history": 1,
+      "insufficient_history": 0,
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1795996800,
       "markets_with_daily_data": 20,
@@ -2090,6 +2090,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796150789
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796151704
       }
     ],
     "last_signal_day": 1795996800,
@@ -2236,7 +2242,7 @@
         "total_execution_cost": 0.23415485855811516
       }
     ],
-    "equity": 9929.387652887826,
+    "equity": 9929.38247469499,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -3803,6 +3809,12 @@
         "equity": 9929.38765289,
         "peak": 10022.32035394,
         "time": 1796150789
+      },
+      {
+        "drawdown_pct": 0.927309,
+        "equity": 9929.38247469,
+        "peak": 10022.32035394,
+        "time": 1796151704
       }
     ],
     "last_signal": {
@@ -3826,8 +3838,8 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796144400,
-        "last_price": 387.07,
+        "last_checked_time": 1796148000,
+        "last_price": 387.08,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
@@ -3839,6 +3851,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-01T18:46:29Z",
+  "updated_utc": "2026-12-01T19:01:44Z",
   "version": 1
 }
