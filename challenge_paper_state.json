@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 10000.0,
     "diagnostics": {
-      "below_liquidity_floor": 1,
+      "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 8,
       "btc_bull": false,
       "btc_close": 59538.0,
@@ -13,7 +13,7 @@
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1795996800,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 9,
+      "no_donchian_trend": 10,
       "selected_markets": 0,
       "strategy_qualified_markets": 8,
       "target_exposure_pct": 0.0,
@@ -1868,6 +1868,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796119315
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796120173
       }
     ],
     "last_signal_day": 1795996800,
@@ -1991,7 +1997,7 @@
         "total_execution_cost": 0.47364383805960814
       }
     ],
-    "equity": 9938.053646114338,
+    "equity": 9937.715046654359,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -3336,6 +3342,12 @@
         "equity": 9938.05364611,
         "peak": 10022.32035394,
         "time": 1796119315
+      },
+      {
+        "drawdown_pct": 0.844169,
+        "equity": 9937.71504665,
+        "peak": 10022.32035394,
+        "time": 1796120173
       }
     ],
     "last_signal": {
@@ -3387,6 +3399,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-01T10:01:55Z",
+  "updated_utc": "2026-12-01T10:16:13Z",
   "version": 1
 }
