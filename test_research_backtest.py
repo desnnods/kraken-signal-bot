@@ -136,6 +136,26 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertGreater(features["median_volume"], 750_000)
         self.assertGreaterEqual(daily_rs_donchian([100+i for i in range(120)]), 0)
 
+    def test_daily_rs_feature_series_matches_scalar_reference_for_every_prefix(self):
+        from research_backtest import daily_rs_feature_series, daily_rs_features
+
+        bars = []
+        for i in range(180):
+            close = 100.0 + i * 0.08 + ((i * 17) % 19) * 0.2
+            volume = 10000.0 + (i % 7) * 250.0
+            bars.append(Candle(i * 86400, close, close * 1.01,
+                               close * 0.99, close, volume, 5.0))
+
+        series = daily_rs_feature_series(bars)
+        self.assertEqual(len(series), len(bars))
+        self.assertTrue(all(x is None for x in series[:90]))
+        for end in range(90, len(bars)):
+            expected = daily_rs_features(bars[:end+1])
+            actual = series[end]
+            self.assertIsNotNone(actual)
+            for key in ("signal", "sigma", "median_volume", "momentum"):
+                self.assertAlmostEqual(actual[key], expected[key], places=12)
+
     def test_altcoin_strength_can_trade_while_bitcoin_regime_is_bearish(self):
         from research_backtest import run_daily_rs_research
         start = 1609459200

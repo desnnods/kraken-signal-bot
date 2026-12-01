@@ -2,7 +2,7 @@
 """Offline Kraken Funded research. Public historical data only; no order execution."""
 from __future__ import annotations
 import argparse, csv, json, statistics, sys
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -372,6 +372,53 @@ def daily_rs_donchian(closes: list[float], lookbacks=(5, 10, 20, 30, 60, 90)) ->
     return active_count / len(lookbacks)
 
 
+def daily_rs_donchian_series(
+    closes: list[float],
+    lookbacks: tuple[int, ...] = (5, 10, 20, 30, 60, 90),
+) -> list[float]:
+    """Compute the live multi-lookback Donchian state score at every close in O(n*k).
+
+    Monotonic deques keep the prior-window high and low without rescanning each
+    lookback window. The state transition is identical to daily_rs_donchian().
+    """
+    if not lookbacks or any(period < 1 for period in lookbacks):
+        raise ValueError("lookbacks must contain positive periods")
+    active_counts = [0] * len(closes)
+    for lookback in lookbacks:
+        max_queue: deque[int] = deque()
+        min_queue: deque[int] = deque()
+        active = False
+        stop = None
+        for i, close in enumerate(closes):
+            added = i - 1
+            if added >= 0:
+                while max_queue and closes[max_queue[-1]] <= closes[added]:
+                    max_queue.pop()
+                max_queue.append(added)
+                while min_queue and closes[min_queue[-1]] >= closes[added]:
+                    min_queue.pop()
+                min_queue.append(added)
+            left = i - lookback
+            while max_queue and max_queue[0] < left:
+                max_queue.popleft()
+            while min_queue and min_queue[0] < left:
+                min_queue.popleft()
+            if i < lookback:
+                continue
+            upper = closes[max_queue[0]]
+            lower = closes[min_queue[0]]
+            midpoint = (upper + lower) / 2.0
+            if active:
+                stop = max(stop, midpoint)
+                if close <= stop:
+                    active, stop = False, None
+            if not active and close >= upper:
+                active, stop = True, midpoint
+            active_counts[i] += int(active)
+    divisor = float(len(lookbacks))
+    return [count / divisor for count in active_counts]
+
+
 def daily_rs_features(bars: list[Candle]) -> dict | None:
     """Historical counterpart of challenge_paper.daily_features."""
     if len(bars) < 91:
@@ -389,6 +436,31 @@ def daily_rs_features(bars: list[Candle]) -> dict | None:
         "median_volume": median_dollar_volume,
         "momentum": momentum,
     }
+
+
+def daily_rs_feature_series(bars: list[Candle]) -> list[dict | None]:
+    """Precompute live-matched daily features once per market and completed bar."""
+    if not bars:
+        return []
+    closes = [b.close for b in bars]
+    signal_series = daily_rs_donchian_series(closes)
+    features: list[dict | None] = [None] * len(bars)
+    for i in range(90, len(bars)):
+        returns = [
+            closes[k] / closes[k-1] - 1
+            for k in range(i-89, i+1)
+        ]
+        sigma = statistics.pstdev(returns) * (365 ** 0.5)
+        median_dollar_volume = statistics.median(
+            b.volume * b.close for b in bars[i-30:i]
+        )
+        features[i] = {
+            "signal": signal_series[i],
+            "sigma": sigma,
+            "median_volume": median_dollar_volume,
+            "momentum": closes[i] / closes[i-30] - 1,
+        }
+    return features
 
 
 def daily_rs_performance(history: list[dict], start: int | None = None,
@@ -452,6 +524,13 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
     btc_ema50, btc_ema200 = ema(btc_closes, 50), ema(btc_closes, 200)
     indices = {p: {b.time: i for i, b in enumerate(bars)}
                for p, bars in daily_by_pair.items()}
+    # Feature construction is the expensive historical step. Cache it once per
+    # market so the three regime modes and commission sensitivities reuse exactly
+    # the same completed-bar observations rather than recomputing every prefix.
+    feature_series_by_pair = {
+        pair: daily_rs_feature_series(bars)
+        for pair, bars in daily_by_pair.items()
+    }
     btc_times = [b.time for b in btc_bars]
     if len(btc_times) < 220:
         return {"error": "Insufficient BTC daily history for EMA200 regime."}
@@ -489,7 +568,7 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
                 j = indices[pair].get(signal_bar.time)
                 if j is None or j+1 >= len(bars) or bars[j+1].time != next_time:
                     continue
-                f = daily_rs_features(bars[:j+1])
+                f = feature_series_by_pair[pair][j]
                 if not f or f["sigma"] <= 0 or f["median_volume"] < 750_000:
                     continue
                 observed += 1
