@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "VVVUSD:1795978800:LONG",
-      "attempts": 1,
-      "created_at": 1795979760,
-      "delivered_at": "2026-11-29T19:16:00Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: VVVUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 25.823\nStop reference: 25.464381\nTarget reference: 26.540238\nRisk distance: 1.39%\n24h change: -0.82%\n24h quote volume: $2,761,935\nRSI: 56.3 | Relative volume: 0.23x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: VVVUSD:1795978800:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "QNTUSD:1795979700:SHORT",
       "attempts": 1,
       "created_at": 1795980670,
@@ -1598,6 +1590,14 @@
       "created_at": 1796094095,
       "delivered_at": "2026-12-01T03:01:36Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: DRVUSD\nDirection: LONG\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.42553\nStop reference: 0.41675886\nTarget reference: 0.44307229\nRisk distance: 2.06%\n24h change: 3.55%\n24h quote volume: $1,170,006\nRSI: 72.1 | Relative volume: 0.40x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, minimum liquidity filter passed, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: DRVUSD:1796093100:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "XCNUSD:1796093100:LONG",
+      "attempts": 1,
+      "created_at": 1796094360,
+      "delivered_at": "2026-12-01T03:06:00Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XCNUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.00302\nStop reference: 0.002975494\nTarget reference: 0.003109012\nRisk distance: 1.47%\n24h change: 0.00%\n24h quote volume: $752,288\nRSI: 60.3 | Relative volume: 0.75x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: XCNUSD:1796093100:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -5354,7 +5354,7 @@
       "volume_ratio": 2.481252948160018
     }
   ],
-  "last_scan_utc": "2026-12-01T03:01:35Z",
+  "last_scan_utc": "2026-12-01T03:06:00Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796065291,
@@ -5398,7 +5398,7 @@
     "USELESSUSD": 1795731915,
     "VVVUSD": 1796009472,
     "WLFIUSD": 1796083297,
-    "XCNUSD": 1796083297,
+    "XCNUSD": 1796094360,
     "XDGUSD": 1796085967,
     "XETHZUSD": 1796062569,
     "XLTCZUSD": 1796085967,
@@ -5522,39 +5522,38 @@
       "strength": "VALID",
       "target_reference": 0.4430722867177206,
       "volume_ratio": 0.4035676147697502
-    }
-  ],
-  "recent_signals": [
+    },
     {
-      "altname": "VVVUSD",
-      "base": "VVV",
-      "change_pct": -0.8231402415570521,
-      "created_at": 1795979760,
+      "altname": "XCNUSD",
+      "base": "XCN",
+      "change_pct": 0.0,
+      "created_at": 1796094360,
       "direction": "LONG",
-      "distance_pct": 0.5330847283946584,
-      "pair": "VVVUSD",
+      "distance_pct": 1.453602932095125,
+      "pair": "XCNUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong market liquidity",
+        "minimum liquidity filter passed",
         "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 2761934.6333145597,
+      "quality_score": 7.5,
+      "quote_volume": 752287.5651604402,
       "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 56.32345079519814,
-      "signal_close": 25.823,
-      "signal_time": 1795978800,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 25.464380891479586,
+      "rsi": 60.3213797378069,
+      "signal_close": 0.00302,
+      "signal_time": 1796093100,
+      "stop": 0.002975494010959089,
       "strength": "VALID",
-      "target_reference": 26.540238217040827,
-      "volume_ratio": 0.23249997808853332
-    },
+      "target_reference": 0.0031090119780818218,
+      "volume_ratio": 0.7505395460473404
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "QNTUSD",
       "base": "QNT",
@@ -11845,6 +11844,36 @@
       "strength": "VALID",
       "target_reference": 0.4430722867177206,
       "volume_ratio": 0.4035676147697502
+    },
+    {
+      "altname": "XCNUSD",
+      "base": "XCN",
+      "change_pct": 0.0,
+      "created_at": 1796094360,
+      "direction": "LONG",
+      "distance_pct": 1.453602932095125,
+      "pair": "XCNUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 752287.5651604402,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 60.3213797378069,
+      "signal_close": 0.00302,
+      "signal_time": 1796093100,
+      "status": "PENDING",
+      "stop": 0.002975494010959089,
+      "strength": "VALID",
+      "target_reference": 0.0031090119780818218,
+      "volume_ratio": 0.7505395460473404
     }
   ]
 }
