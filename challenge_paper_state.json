@@ -2192,6 +2192,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796165186
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796166095
       }
     ],
     "last_signal_day": 1795996800,
@@ -2338,7 +2344,7 @@
         "total_execution_cost": 0.23415485855811516
       }
     ],
-    "equity": 9931.930145570514,
+    "equity": 9935.6781088141,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -4007,6 +4013,12 @@
         "equity": 9931.93014557,
         "peak": 10022.32035394,
         "time": 1796165186
+      },
+      {
+        "drawdown_pct": 0.864493,
+        "equity": 9935.67810881,
+        "peak": 10022.32035394,
+        "time": 1796166095
       }
     ],
     "last_signal": {
@@ -4031,30 +4043,36 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796158800,
-        "last_price": 382.16,
+        "last_checked_time": 1796162400,
+        "last_price": 385.69,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
         "stop": 409.13921175422564,
         "target": 341.78769761443584
+      },
+      {
+        "altname": "LINKUSD",
+        "direction": "SHORT",
+        "entry": 9.047138458,
+        "entry_execution_cost": 0.3171902983427425,
+        "entry_reference_price": 9.05257,
+        "entry_time": 1796162400,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 9.930102243499256,
+        "last_checked_time": 1796162399,
+        "last_price": 8.94629,
+        "pair": "LINKUSD",
+        "qty": 58.39783588946419,
+        "signal_time": 1796158800,
+        "stop": 9.217180756524469,
+        "target": 8.622032711688826
       }
     ],
     "peak": 10022.320353936253,
-    "pending": [
-      {
-        "adx": 21.905930648845196,
-        "altname": "LINKUSD",
-        "direction": "SHORT",
-        "pair": "LINKUSD",
-        "signal_close": 9.05031,
-        "signal_time": 1796158800,
-        "stop_distance": 0.1700422985244696,
-        "target_distance": 0.425105746311174
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-01T22:46:26Z",
+  "updated_utc": "2026-12-01T23:01:35Z",
   "version": 1
 }
