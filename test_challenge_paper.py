@@ -296,6 +296,35 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertAlmostEqual(account["max_drawdown_pct"], 1.0)
         self.assertEqual(len(account["equity_history"]), 3)
 
+    def test_momentum_equity_uses_last_known_price_when_ticker_is_missing(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "LONG", "entry": 100.0,
+            "qty": 2.0, "last_price": 90.0,
+        }]}
+        expected = 10000.0 + (
+            90.0 * (1 - cp.SPREAD - cp.SLIPPAGE) - 100.0
+        ) * 2.0
+        self.assertAlmostEqual(cp.momentum_equity(account, {}), expected)
+
+    def test_manage_momentum_refreshes_last_known_price_from_ticker_or_candle(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "LONG", "entry": 100.0,
+            "qty": 1.0, "stop": 80.0, "target": 120.0,
+            "entry_time": 1000, "last_checked_time": 1000,
+        }], "closed": []}
+        cp.manage_momentum(account, {}, {"P": 95.0})
+        self.assertEqual(account["open"][0]["last_price"], 95.0)
+
+        cp.manage_momentum(account, {"P": [{
+            "time": 1001, "open": 92.0, "high": 94.0,
+            "low": 91.0, "close": 93.0,
+        }]}, {})
+        self.assertEqual(account["open"][0]["last_price"], 93.0)
+        expected = 10000.0 + (
+            93.0 * (1 - cp.SPREAD - cp.SLIPPAGE) - 100.0
+        )
+        self.assertAlmostEqual(cp.momentum_equity(account, {}), expected)
+
     def test_challenge_thresholds_are_explicit(self):
         self.assertEqual(cp.START, 10000.0)
         self.assertEqual(cp.TARGET, 11200.0)
