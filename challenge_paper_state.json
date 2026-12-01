@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 10000.0,
     "diagnostics": {
-      "below_liquidity_floor": 1,
+      "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 8,
       "btc_bull": false,
       "btc_close": 59538.0,
@@ -13,7 +13,7 @@
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1795996800,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 9,
+      "no_donchian_trend": 10,
       "selected_markets": 0,
       "strategy_qualified_markets": 8,
       "target_exposure_pct": 0.0,
@@ -1886,6 +1886,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796121973
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796122910
       }
     ],
     "last_signal_day": 1795996800,
@@ -2009,7 +2015,7 @@
         "total_execution_cost": 0.47364383805960814
       }
     ],
-    "equity": 9938.867970549478,
+    "equity": 9938.171738212417,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -3372,6 +3378,12 @@
         "equity": 9938.86797055,
         "peak": 10022.32035394,
         "time": 1796121973
+      },
+      {
+        "drawdown_pct": 0.839612,
+        "equity": 9938.17173821,
+        "peak": 10022.32035394,
+        "time": 1796122910
       }
     ],
     "last_signal": {
@@ -3395,7 +3407,7 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796115600,
+        "last_checked_time": 1796119200,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
@@ -3411,7 +3423,7 @@
         "entry_time": 1796097600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.937637411336944,
-        "last_checked_time": 1796115600,
+        "last_checked_time": 1796119200,
         "pair": "VVVUSD",
         "qty": 7.671045601382646,
         "signal_time": 1796094000,
@@ -3423,6 +3435,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-01T10:46:13Z",
+  "updated_utc": "2026-12-01T11:01:50Z",
   "version": 1
 }
