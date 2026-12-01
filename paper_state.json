@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "QNTUSD:1795979700:SHORT",
-      "attempts": 1,
-      "created_at": 1795980670,
-      "delivered_at": "2026-11-29T19:31:11Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: QNTUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 139.06\nStop reference: 140.07538\nTarget reference: 137.02923\nRisk distance: 0.73%\n24h change: -1.61%\n24h quote volume: $985,691\nRSI: 44.9 | Relative volume: 0.35x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +1.93%; Fear & Greed 11/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: QNTUSD:1795979700:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "SUIUSD:1795980600:SHORT",
       "attempts": 1,
       "created_at": 1795981561,
@@ -1598,6 +1590,14 @@
       "created_at": 1796094360,
       "delivered_at": "2026-12-01T03:06:00Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XCNUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.00302\nStop reference: 0.002975494\nTarget reference: 0.003109012\nRisk distance: 1.47%\n24h change: 0.00%\n24h quote volume: $752,288\nRSI: 60.3 | Relative volume: 0.75x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: XCNUSD:1796093100:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "SKYUSD:1796094000:LONG",
+      "attempts": 1,
+      "created_at": 1796094970,
+      "delivered_at": "2026-12-01T03:16:10Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SKYUSD\nDirection: LONG\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.05147\nStop reference: 0.050839643\nTarget reference: 0.052730714\nRisk distance: 1.22%\n24h change: 3.07%\n24h quote volume: $1,053,394\nRSI: 70.1 | Relative volume: 0.57x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, minimum liquidity filter passed, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: SKYUSD:1796094000:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -5352,9 +5352,43 @@
       "strength": "VALID",
       "target": 5.837734731505376,
       "volume_ratio": 2.481252948160018
+    },
+    {
+      "altname": "SKYUSD",
+      "direction": "LONG",
+      "entry": 0.049294634999999996,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796061600,
+      "exit": 0.05128605317459281,
+      "exit_reason": "TARGET",
+      "exit_time": 1796094000,
+      "fees_est": 5.305035512565237,
+      "gross_pnl_est": 40.398274063553046,
+      "last_checked_time": 1796093100,
+      "net_pnl_est": 35.093238550987806,
+      "pair": "SKYUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quantity": 20286.183273291303,
+      "quote_volume": 900746.0338119481,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796060700,
+      "stop": 0.048286097985446315,
+      "strength": "VALID",
+      "target": 0.05131170902910736,
+      "volume_ratio": 0.15553262062761367
     }
   ],
-  "last_scan_utc": "2026-12-01T03:06:00Z",
+  "last_scan_utc": "2026-12-01T03:16:10Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796065291,
@@ -5387,7 +5421,7 @@
     "PUMPUSD": 1796085967,
     "QNTUSD": 1796063478,
     "SEIUSD": 1795806290,
-    "SKYUSD": 1796061684,
+    "SKYUSD": 1796094970,
     "SOFIDUSD": 1796034688,
     "SOLUSD": 1796085967,
     "SUIUSD": 1796065291,
@@ -5410,40 +5444,12 @@
   },
   "open": [
     {
-      "altname": "SKYUSD",
-      "direction": "LONG",
-      "entry": 0.049294634999999996,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1796061600,
-      "last_checked_time": 1796093100,
-      "pair": "SKYUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quantity": 20286.183273291303,
-      "quote_volume": 900746.0338119481,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796060700,
-      "stop": 0.048286097985446315,
-      "strength": "VALID",
-      "target": 0.05131170902910736,
-      "volume_ratio": 0.15553262062761367
-    },
-    {
       "altname": "NIGHTUSD",
       "direction": "LONG",
       "entry": 0.051985979999999994,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796084100,
-      "last_checked_time": 1796093100,
+      "last_checked_time": 1796094000,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5471,7 +5477,7 @@
       "entry": 0.24694341,
       "entry_fee": 2.6,
       "entry_time": 1796092200,
-      "last_checked_time": 1796093100,
+      "last_checked_time": 1796094000,
       "pair": "JUPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5492,16 +5498,14 @@
       "strength": "VALID",
       "target": 0.2526672151046089,
       "volume_ratio": 0.17680945685444416
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "DRVUSD",
-      "base": "DRV",
-      "change_pct": 3.551919201728615,
-      "created_at": 1796094095,
       "direction": "LONG",
-      "distance_pct": 3.302814445490853,
+      "entry": 0.42673326,
+      "entry_fee": 2.6,
+      "entry_time": 1796094000,
+      "last_checked_time": 1796094000,
       "pair": "DRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5513,23 +5517,22 @@
         "entry extension acceptable"
       ],
       "quality_score": 6.5,
+      "quantity": 2343.3842489802646,
       "quote_volume": 1170006.2889723289,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 72.07009955155998,
-      "signal_close": 0.42553,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796093100,
       "stop": 0.4167588566411397,
       "strength": "VALID",
-      "target_reference": 0.4430722867177206,
+      "target": 0.4466820667177206,
       "volume_ratio": 0.4035676147697502
     },
     {
       "altname": "XCNUSD",
-      "base": "XCN",
-      "change_pct": 0.0,
-      "created_at": 1796094360,
       "direction": "LONG",
-      "distance_pct": 1.453602932095125,
+      "entry": 0.002991495,
+      "entry_fee": 2.6,
+      "entry_time": 1796094000,
+      "last_checked_time": 1796094000,
       "pair": "XCNUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -5542,54 +5545,47 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 334281.0200251045,
       "quote_volume": 752287.5651604402,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 60.3213797378069,
-      "signal_close": 0.00302,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796093100,
       "stop": 0.002975494010959089,
       "strength": "VALID",
-      "target_reference": 0.0031090119780818218,
+      "target": 0.0030234969780818213,
       "volume_ratio": 0.7505395460473404
     }
   ],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "QNTUSD",
-      "base": "QNT",
-      "change_pct": -1.6077625894185266,
-      "created_at": 1795980670,
-      "direction": "SHORT",
-      "distance_pct": -0.4461274603358491,
-      "entry": 138.89052,
-      "entry_time": 1795980600,
-      "exit": 136.58905258094455,
-      "exit_reason": "TARGET",
-      "exit_time": 1795986900,
-      "net_pnl_est": 11.413453778882818,
-      "pair": "QNTUSD",
+      "altname": "SKYUSD",
+      "base": "SKY",
+      "change_pct": 3.0704394942805635,
+      "created_at": 1796094970,
+      "direction": "LONG",
+      "distance_pct": 2.6643244660114687,
+      "pair": "SKYUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
-        "RSI in preferred momentum zone",
+        "RSI acceptable, not ideal",
         "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
+        "entry extension acceptable"
       ],
-      "quality_score": 7.5,
-      "quote_volume": 985691.2704364975,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 44.8603112830454,
-      "signal_close": 139.06,
-      "signal_time": 1795979700,
-      "status": "CLOSED",
-      "stop": 140.07538390757395,
+      "quality_score": 6.5,
+      "quote_volume": 1053394.2241354513,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 70.09159433409148,
+      "signal_close": 0.05147,
+      "signal_time": 1796094000,
+      "stop": 0.0508396427527584,
       "strength": "VALID",
-      "target_reference": 137.02923218485213,
-      "volume_ratio": 0.35077050218008127
-    },
+      "target_reference": 0.05273071449448321,
+      "volume_ratio": 0.5671698069157085
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "SUIUSD",
       "base": "SUI",
@@ -10372,6 +10368,10 @@
       "distance_pct": 0.2860017611991632,
       "entry": 0.049294634999999996,
       "entry_time": 1796061600,
+      "exit": 0.05128605317459281,
+      "exit_reason": "TARGET",
+      "exit_time": 1796094000,
+      "net_pnl_est": 35.093238550987806,
       "pair": "SKYUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10389,7 +10389,7 @@
       "rsi": 52.82793414170342,
       "signal_close": 0.0493,
       "signal_time": 1796060700,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.048286097985446315,
       "strength": "VALID",
       "target_reference": 0.05132780402910736,
@@ -11823,6 +11823,8 @@
       "created_at": 1796094095,
       "direction": "LONG",
       "distance_pct": 3.302814445490853,
+      "entry": 0.42673326,
+      "entry_time": 1796094000,
       "pair": "DRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11839,7 +11841,7 @@
       "rsi": 72.07009955155998,
       "signal_close": 0.42553,
       "signal_time": 1796093100,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.4167588566411397,
       "strength": "VALID",
       "target_reference": 0.4430722867177206,
@@ -11852,6 +11854,8 @@
       "created_at": 1796094360,
       "direction": "LONG",
       "distance_pct": 1.453602932095125,
+      "entry": 0.002991495,
+      "entry_time": 1796094000,
       "pair": "XCNUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11869,11 +11873,40 @@
       "rsi": 60.3213797378069,
       "signal_close": 0.00302,
       "signal_time": 1796093100,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.002975494010959089,
       "strength": "VALID",
       "target_reference": 0.0031090119780818218,
       "volume_ratio": 0.7505395460473404
+    },
+    {
+      "altname": "SKYUSD",
+      "base": "SKY",
+      "change_pct": 3.0704394942805635,
+      "created_at": 1796094970,
+      "direction": "LONG",
+      "distance_pct": 2.6643244660114687,
+      "pair": "SKYUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI acceptable, not ideal",
+        "minimum liquidity filter passed",
+        "entry extension acceptable"
+      ],
+      "quality_score": 6.5,
+      "quote_volume": 1053394.2241354513,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 70.09159433409148,
+      "signal_close": 0.05147,
+      "signal_time": 1796094000,
+      "status": "PENDING",
+      "stop": 0.0508396427527584,
+      "strength": "VALID",
+      "target_reference": 0.05273071449448321,
+      "volume_ratio": 0.5671698069157085
     }
   ]
 }
