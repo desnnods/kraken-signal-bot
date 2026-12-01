@@ -1718,6 +1718,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796096777
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796097702
       }
     ],
     "last_signal_day": 1795996800,
@@ -1841,7 +1847,7 @@
         "total_execution_cost": 0.47364383805960814
       }
     ],
-    "equity": 9936.80372229029,
+    "equity": 9937.911855557286,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -3036,6 +3042,12 @@
         "equity": 9936.80372229,
         "peak": 10022.32035394,
         "time": 1796096777
+      },
+      {
+        "drawdown_pct": 0.842205,
+        "equity": 9937.91185556,
+        "peak": 10022.32035394,
+        "time": 1796097702
       }
     ],
     "last_signal": {
@@ -3043,6 +3055,7 @@
       "NEARUSD": 1795946400,
       "NIGHTUSD": 1795917600,
       "TAOUSD": 1796065200,
+      "VVVUSD": 1796094000,
       "XXBTZUSD": 1796061600,
       "XXLMZUSD": 1795924800,
       "XXMRZUSD": 1796025600
@@ -3058,7 +3071,7 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796090400,
+        "last_checked_time": 1796094000,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
@@ -3067,9 +3080,20 @@
       }
     ],
     "peak": 10022.320353936253,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 21.535498481673475,
+        "altname": "VVVUSD",
+        "direction": "LONG",
+        "pair": "VVVUSD",
+        "signal_close": 26.057,
+        "signal_time": 1796094000,
+        "stop_distance": 1.2954736456716895,
+        "target_distance": 3.238684114179224
+      }
+    ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-01T03:46:17Z",
+  "updated_utc": "2026-12-01T04:01:42Z",
   "version": 1
 }
