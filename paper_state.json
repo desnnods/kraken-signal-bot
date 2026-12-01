@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "WLFIUSD:1796038200:SHORT",
-      "attempts": 1,
-      "created_at": 1796039166,
-      "delivered_at": "2026-11-30T11:46:06Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: WLFIUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.0135\nStop reference: 0.013922634\nTarget reference: 0.012654733\nRisk distance: 3.13%\n24h change: -12.34%\n24h quote volume: $1,040,637\nRSI: 45.0 | Relative volume: 0.67x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: WLFIUSD:1796038200:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "ZROUSD:1796038200:SHORT",
       "attempts": 1,
       "created_at": 1796039166,
@@ -1598,6 +1590,14 @@
       "created_at": 1796164298,
       "delivered_at": "2026-12-01T22:31:39Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: HBARUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.05145\nStop reference: 0.051835512\nTarget reference: 0.050678976\nRisk distance: 0.75%\n24h change: -0.79%\n24h quote volume: $787,740\nRSI: 48.2 | Relative volume: 0.69x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: HBARUSD:1796163300:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "XAUTUSD:1796164200:SHORT",
+      "attempts": 1,
+      "created_at": 1796165169,
+      "delivered_at": "2026-12-01T22:46:09Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XAUTUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 3597.2\nStop reference: 3603.1543\nTarget reference: 3585.2914\nRisk distance: 0.17%\n24h change: -0.42%\n24h quote volume: $877,505\nRSI: 37.6 | Relative volume: 0.39x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: XAUTUSD:1796164200:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -6305,9 +6305,77 @@
       "strength": "VALID",
       "target": 44.01474831917422,
       "volume_ratio": 0.2927378710932811
+    },
+    {
+      "altname": "XLMUSD",
+      "direction": "SHORT",
+      "entry": 0.125853042,
+      "entry_fee": 2.6,
+      "entry_time": 1796155200,
+      "exit": 0.12423978997614545,
+      "exit_reason": "TARGET",
+      "exit_time": 1796164200,
+      "fees_est": 5.1666718007338925,
+      "gross_pnl_est": 12.81853817927224,
+      "last_checked_time": 1796163300,
+      "net_pnl_est": 7.651866378538347,
+      "pair": "XXLMZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 7945.775359168513,
+      "quote_volume": 3328551.423905442,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796154300,
+      "stop": 0.12669071243720867,
+      "strength": "VALID",
+      "target": 0.12417770112558266,
+      "volume_ratio": 0.5395679308860943
+    },
+    {
+      "altname": "NIGHTUSD",
+      "direction": "LONG",
+      "entry": 0.05226612,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796163300,
+      "exit": 0.051784289681625364,
+      "exit_reason": "STOP",
+      "exit_time": 1796164200,
+      "fees_est": 5.1760311492842,
+      "gross_pnl_est": -9.218788736845871,
+      "last_checked_time": 1796163300,
+      "net_pnl_est": -14.394819886130072,
+      "pair": "NIGHTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quantity": 19132.853175250046,
+      "quote_volume": 1396967.64329386,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796162400,
+      "stop": 0.05181019477901487,
+      "strength": "VALID",
+      "target": 0.05317797044197026,
+      "volume_ratio": 0.3883653444708923
     }
   ],
-  "last_scan_utc": "2026-12-01T22:31:38Z",
+  "last_scan_utc": "2026-12-01T22:46:09Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796152576,
@@ -6355,7 +6423,7 @@
     "USELESSUSD": 1796149890,
     "VVVUSD": 1796118366,
     "WLFIUSD": 1796148095,
-    "XAUTUSD": 1796154366,
+    "XAUTUSD": 1796165169,
     "XCNUSD": 1796094360,
     "XDGUSD": 1796152576,
     "XETHZUSD": 1796062569,
@@ -6373,7 +6441,7 @@
       "entry": 0.290022916,
       "entry_fee": 2.6,
       "entry_time": 1796133600,
-      "last_checked_time": 1796163300,
+      "last_checked_time": 1796164200,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6401,7 +6469,7 @@
       "entry": 0.01469265,
       "entry_fee": 1.435920567703371,
       "entry_time": 1796148000,
-      "last_checked_time": 1796163300,
+      "last_checked_time": 1796164200,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6425,40 +6493,12 @@
       "volume_ratio": 1.033289688936902
     },
     {
-      "altname": "XLMUSD",
-      "direction": "SHORT",
-      "entry": 0.125853042,
-      "entry_fee": 2.6,
-      "entry_time": 1796155200,
-      "last_checked_time": 1796163300,
-      "pair": "XXLMZUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 7945.775359168513,
-      "quote_volume": 3328551.423905442,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796154300,
-      "stop": 0.12669071243720867,
-      "strength": "VALID",
-      "target": 0.12417770112558266,
-      "volume_ratio": 0.5395679308860943
-    },
-    {
       "altname": "PAXGUSD",
       "direction": "SHORT",
       "entry": 3600.0390800000005,
       "entry_fee": 2.6,
       "entry_time": 1796158800,
-      "last_checked_time": 1796163300,
+      "last_checked_time": 1796164200,
       "pair": "PAXGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6479,15 +6519,17 @@
       "strength": "VALID",
       "target": 3578.7737172809702,
       "volume_ratio": 0.7356536652309494
-    },
+    }
+  ],
+  "pending": [
     {
-      "altname": "NIGHTUSD",
-      "direction": "LONG",
-      "entry": 0.05226612,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1796163300,
-      "last_checked_time": 1796163300,
-      "pair": "NIGHTUSD",
+      "altname": "XAUTUSD",
+      "base": "XAUT",
+      "change_pct": -0.41800465064776304,
+      "created_at": 1796165169,
+      "direction": "SHORT",
+      "distance_pct": -0.1782971427943303,
+      "pair": "XAUTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
@@ -6499,46 +6541,18 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
-      "quantity": 19132.853175250046,
-      "quote_volume": 1396967.64329386,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796162400,
-      "stop": 0.05181019477901487,
+      "quote_volume": 877504.857174162,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 37.649611141182646,
+      "signal_close": 3597.2,
+      "signal_time": 1796164200,
+      "stop": 3603.1543185632013,
       "strength": "VALID",
-      "target": 0.05317797044197026,
-      "volume_ratio": 0.3883653444708923
+      "target_reference": 3585.2913628735973,
+      "volume_ratio": 0.38653785401974583
     }
   ],
-  "pending": [],
   "recent_signals": [
-    {
-      "altname": "WLFIUSD",
-      "base": "WLFI",
-      "change_pct": -12.337662337662337,
-      "created_at": 1796039166,
-      "direction": "SHORT",
-      "distance_pct": -1.135137774935021,
-      "pair": "WLFIUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended"
-      ],
-      "quality_score": 6.5,
-      "quote_volume": 1040636.8658685599,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 45.01483149402814,
-      "signal_close": 0.0135,
-      "signal_time": 1796038200,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.013922633510523951,
-      "strength": "VALID",
-      "target_reference": 0.012654732978952098,
-      "volume_ratio": 0.6707153619125269
-    },
     {
       "altname": "ZROUSD",
       "base": "ZRO",
@@ -12483,6 +12497,10 @@
       "distance_pct": -0.0626326235332103,
       "entry": 0.125853042,
       "entry_time": 1796155200,
+      "exit": 0.12423978997614545,
+      "exit_reason": "TARGET",
+      "exit_time": 1796164200,
+      "net_pnl_est": 7.651866378538347,
       "pair": "XXLMZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12500,7 +12518,7 @@
       "rsi": 50.12406791862931,
       "signal_close": 0.125954,
       "signal_time": 1796154300,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.12669071243720867,
       "strength": "VALID",
       "target_reference": 0.12448057512558271,
@@ -12757,6 +12775,10 @@
       "distance_pct": 0.5285302971772456,
       "entry": 0.05226612,
       "entry_time": 1796163300,
+      "exit": 0.051784289681625364,
+      "exit_reason": "STOP",
+      "exit_time": 1796164200,
+      "net_pnl_est": -14.394819886130072,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12774,7 +12796,7 @@
       "rsi": 56.53908094318942,
       "signal_close": 0.05225,
       "signal_time": 1796162400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.05181019477901487,
       "strength": "VALID",
       "target_reference": 0.05312961044197025,
@@ -12837,6 +12859,36 @@
       "strength": "VALID",
       "target_reference": 0.05067897618423854,
       "volume_ratio": 0.6882759078803713
+    },
+    {
+      "altname": "XAUTUSD",
+      "base": "XAUT",
+      "change_pct": -0.41800465064776304,
+      "created_at": 1796165169,
+      "direction": "SHORT",
+      "distance_pct": -0.1782971427943303,
+      "pair": "XAUTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 877504.857174162,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 37.649611141182646,
+      "signal_close": 3597.2,
+      "signal_time": 1796164200,
+      "status": "PENDING",
+      "stop": 3603.1543185632013,
+      "strength": "VALID",
+      "target_reference": 3585.2913628735973,
+      "volume_ratio": 0.38653785401974583
     }
   ]
 }
