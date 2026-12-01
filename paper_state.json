@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "NIGHTUSD:1796036400:LONG",
-      "attempts": 1,
-      "created_at": 1796037365,
-      "delivered_at": "2026-11-30T11:16:05Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: NIGHTUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.05206\nStop reference: 0.051328217\nTarget reference: 0.053523565\nRisk distance: 1.41%\n24h change: -3.81%\n24h quote volume: $2,879,227\nRSI: 49.8 | Relative volume: 0.34x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: NIGHTUSD:1796036400:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "INJUSD:1796036400:SHORT",
       "attempts": 1,
       "created_at": 1796037365,
@@ -1598,6 +1590,14 @@
       "created_at": 1796161571,
       "delivered_at": "2026-12-01T21:46:11Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: RIVERUSD\nDirection: LONG\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 0.8459\nStop reference: 0.81255797\nTarget reference: 0.91258406\nRisk distance: 3.94%\n24h change: -1.70%\n24h quote volume: $1,089,422\nRSI: 50.3 | Relative volume: 1.07x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: RIVERUSD:1796160600:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "XXMRZUSD:1796161500:SHORT",
+      "attempts": 1,
+      "created_at": 1796162492,
+      "delivered_at": "2026-12-01T22:01:32Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XMRUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 387.59\nStop reference: 391.62764\nTarget reference: 379.51473\nRisk distance: 1.04%\n24h change: -1.65%\n24h quote volume: $3,754,522\nRSI: 45.2 | Relative volume: 0.61x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XXMRZUSD:1796161500:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -6273,7 +6273,7 @@
       "volume_ratio": 0.7465601800625631
     }
   ],
-  "last_scan_utc": "2026-12-01T21:46:11Z",
+  "last_scan_utc": "2026-12-01T22:01:32Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796152576,
@@ -6327,7 +6327,7 @@
     "XETHZUSD": 1796062569,
     "XLTCZUSD": 1796139979,
     "XXLMZUSD": 1796155295,
-    "XXMRZUSD": 1796135480,
+    "XXMRZUSD": 1796162492,
     "XXRPZUSD": 1796152576,
     "XZECZUSD": 1796152576,
     "ZROUSD": 1796067974
@@ -6339,7 +6339,7 @@
       "entry": 0.290022916,
       "entry_fee": 2.6,
       "entry_time": 1796133600,
-      "last_checked_time": 1796160600,
+      "last_checked_time": 1796161500,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6367,7 +6367,7 @@
       "entry": 43.391684999999995,
       "entry_fee": 2.6,
       "entry_time": 1796139900,
-      "last_checked_time": 1796160600,
+      "last_checked_time": 1796161500,
       "pair": "XLTCZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6395,7 +6395,7 @@
       "entry": 0.01469265,
       "entry_fee": 1.435920567703371,
       "entry_time": 1796148000,
-      "last_checked_time": 1796160600,
+      "last_checked_time": 1796161500,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6424,7 +6424,7 @@
       "entry": 0.125853042,
       "entry_fee": 2.6,
       "entry_time": 1796155200,
-      "last_checked_time": 1796160600,
+      "last_checked_time": 1796161500,
       "pair": "XXLMZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6452,7 +6452,7 @@
       "entry": 3600.0390800000005,
       "entry_fee": 2.6,
       "entry_time": 1796158800,
-      "last_checked_time": 1796160600,
+      "last_checked_time": 1796161500,
       "pair": "PAXGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6477,42 +6477,6 @@
   ],
   "pending": [],
   "recent_signals": [
-    {
-      "altname": "NIGHTUSD",
-      "base": "NIGHT",
-      "change_pct": -3.8063562453806377,
-      "created_at": 1796037365,
-      "direction": "LONG",
-      "distance_pct": 0.3843718545810044,
-      "entry": 0.05208603,
-      "entry_time": 1796037300,
-      "exit": 0.05130255324845964,
-      "exit_reason": "STOP",
-      "exit_time": 1796040900,
-      "net_pnl_est": -20.2028656817644,
-      "pair": "NIGHTUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quote_volume": 2879226.6237980067,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 49.84064698179002,
-      "signal_close": 0.05206,
-      "signal_time": 1796036400,
-      "status": "CLOSED",
-      "stop": 0.05132821735713821,
-      "strength": "VALID",
-      "target_reference": 0.05352356528572359,
-      "volume_ratio": 0.3387450515967269
-    },
     {
       "altname": "INJUSD",
       "base": "INJ",
@@ -12811,6 +12775,36 @@
       "strength": "VALID",
       "target_reference": 0.9125840580444863,
       "volume_ratio": 1.0695432979813453
+    },
+    {
+      "altname": "XMRUSD",
+      "base": "XMR",
+      "change_pct": -1.651735722284442,
+      "created_at": 1796162492,
+      "direction": "SHORT",
+      "distance_pct": -0.6276452936013253,
+      "pair": "XXMRZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 3754521.550211246,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 45.16071061425889,
+      "signal_close": 387.59,
+      "signal_time": 1796161500,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 391.627635959209,
+      "strength": "VALID",
+      "target_reference": 379.5147280815819,
+      "volume_ratio": 0.6100546333638694
     }
   ]
 }

@@ -2168,6 +2168,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796161580
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796162503
       }
     ],
     "last_signal_day": 1795996800,
@@ -2314,7 +2320,7 @@
         "total_execution_cost": 0.23415485855811516
       }
     ],
-    "equity": 9928.937150111056,
+    "equity": 9929.848512050268,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -3959,10 +3965,17 @@
         "equity": 9928.93715011,
         "peak": 10022.32035394,
         "time": 1796161580
+      },
+      {
+        "drawdown_pct": 0.922659,
+        "equity": 9929.84851205,
+        "peak": 10022.32035394,
+        "time": 1796162503
       }
     ],
     "last_signal": {
       "ADAUSD": 1795932000,
+      "LINKUSD": 1796158800,
       "NEARUSD": 1795946400,
       "NIGHTUSD": 1795917600,
       "TAOUSD": 1796065200,
@@ -3982,8 +3995,8 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796155200,
-        "last_price": 387.94,
+        "last_checked_time": 1796158800,
+        "last_price": 386.18,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
@@ -3992,9 +4005,20 @@
       }
     ],
     "peak": 10022.320353936253,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 21.905930648845196,
+        "altname": "LINKUSD",
+        "direction": "SHORT",
+        "pair": "LINKUSD",
+        "signal_close": 9.05031,
+        "signal_time": 1796158800,
+        "stop_distance": 0.1700422985244696,
+        "target_distance": 0.425105746311174
+      }
+    ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-01T21:46:20Z",
+  "updated_utc": "2026-12-01T22:01:43Z",
   "version": 1
 }
