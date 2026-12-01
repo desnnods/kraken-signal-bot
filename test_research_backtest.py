@@ -136,6 +136,25 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertGreater(features["median_volume"], 750_000)
         self.assertGreaterEqual(daily_rs_donchian([100+i for i in range(120)]), 0)
 
+    def test_btc_regime_variants_keep_baseline_ranking_separate(self):
+        from research_backtest import rank_daily_rs_candidates
+
+        candidates = [
+            ("A", {"momentum": 0.30, "median_volume": 1_000_000,
+                   "relative_strength": 0.05}, None),
+            ("B", {"momentum": 0.20, "median_volume": 2_000_000,
+                   "relative_strength": 0.25}, None),
+            ("C", {"momentum": 0.10, "median_volume": 3_000_000,
+                   "relative_strength": -0.10}, None),
+        ]
+        strict = rank_daily_rs_candidates(candidates, "strict_btc")
+        risk_scaled = rank_daily_rs_candidates(candidates, "btc_risk_scaled")
+        independent = rank_daily_rs_candidates(candidates, "independent_strength")
+
+        self.assertEqual([x[0] for x in strict], ["A", "B", "C"])
+        self.assertEqual([x[0] for x in risk_scaled], ["A", "B", "C"])
+        self.assertEqual([x[0] for x in independent], ["B", "A", "C"])
+
     def test_daily_rs_feature_series_matches_scalar_reference_for_every_prefix(self):
         from research_backtest import daily_rs_feature_series, daily_rs_features
 

@@ -500,6 +500,27 @@ def daily_rs_performance(history: list[dict], start: int | None = None,
     }
 
 
+def rank_daily_rs_candidates(features: list[tuple], mode: str) -> list[tuple]:
+    """Keep the legacy momentum ranking isolated from the relative-strength variant."""
+    if mode == "independent_strength":
+        return sorted(
+            features,
+            key=lambda x: (
+                x[1]["relative_strength"],
+                x[1]["momentum"],
+                x[1]["median_volume"],
+            ),
+            reverse=True,
+        )
+    if mode in ("strict_btc", "btc_risk_scaled"):
+        return sorted(
+            features,
+            key=lambda x: (x[1]["momentum"], x[1]["median_volume"]),
+            reverse=True,
+        )
+    raise ValueError(f"unknown BTC regime mode: {mode}")
+
+
 def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
                           wf_windows: list[tuple[int, int]]) -> dict:
     """Backtest the exact live daily relative-strength/Donchian allocation rules.
@@ -587,11 +608,7 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
                 selected = []
                 risk_multiplier = 1.0
             else:
-                features.sort(
-                    key=lambda x: (x[1]["relative_strength"], x[1]["momentum"],
-                                   x[1]["median_volume"]),
-                    reverse=True,
-                )
+                features = rank_daily_rs_candidates(features, mode)
                 selected = features[:3]
                 if mode == "btc_risk_scaled":
                     # BTC changes portfolio risk, not whether an independently
