@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "DRVUSD:1796106600:LONG",
-      "attempts": 1,
-      "created_at": 1796107573,
-      "delivered_at": "2026-12-01T06:46:13Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: DRVUSD\nDirection: LONG\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.41718\nStop reference: 0.4120517\nTarget reference: 0.42743659\nRisk distance: 1.23%\n24h change: 1.28%\n24h quote volume: $1,161,057\nRSI: 54.5 | Relative volume: 0.09x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: DRVUSD:1796106600:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "TRUMPUSD:1796109300:SHORT",
       "attempts": 1,
       "created_at": 1796110285,
@@ -1598,6 +1590,14 @@
       "created_at": 1796217369,
       "delivered_at": "2026-12-02T13:16:10Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XLMUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.122972\nStop reference: 0.12346333\nTarget reference: 0.12198935\nRisk distance: 0.40%\n24h change: -0.34%\n24h quote volume: $3,263,015\nRSI: 45.1 | Relative volume: 0.73x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XXLMZUSD:1796216400:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "XXMRZUSD:1796219100:SHORT",
+      "attempts": 1,
+      "created_at": 1796220095,
+      "delivered_at": "2026-12-02T14:01:35Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XMRUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 387.01\nStop reference: 391.02126\nTarget reference: 378.98749\nRisk distance: 1.04%\n24h change: -0.28%\n24h quote volume: $4,577,124\nRSI: 47.7 | Relative volume: 0.75x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: XXMRZUSD:1796219100:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -7261,9 +7261,44 @@
       "strength": "VALID",
       "target": 4.904791537704363,
       "volume_ratio": 6.734293252285374
+    },
+    {
+      "altname": "VVVUSD",
+      "direction": "LONG",
+      "entry": 25.185586499999996,
+      "entry_fee": 2.6,
+      "entry_time": 1796212800,
+      "exit": 24.973281569064643,
+      "exit_reason": "STOP",
+      "exit_time": 1796219100,
+      "fees_est": 5.178082987250191,
+      "gross_pnl_est": -8.429620288388096,
+      "last_checked_time": 1796218200,
+      "net_pnl_est": -13.607703275638286,
+      "pair": "VVVUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.5,
+      "quantity": 39.705249667304756,
+      "quote_volume": 1949113.73369385,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796211900,
+      "stop": 24.985774456292788,
+      "strength": "VALID",
+      "target": 25.585210587414412,
+      "volume_ratio": 2.7845627184689152
     }
   ],
-  "last_scan_utc": "2026-12-02T13:46:14Z",
+  "last_scan_utc": "2026-12-02T14:01:35Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796212890,
@@ -7317,7 +7352,7 @@
     "XETHZUSD": 1796206564,
     "XLTCZUSD": 1796139979,
     "XXLMZUSD": 1796217369,
-    "XXMRZUSD": 1796207477,
+    "XXMRZUSD": 1796220095,
     "XXRPZUSD": 1796199361,
     "XZECZUSD": 1796211973,
     "ZEUSUSD": 1796203885,
@@ -7330,7 +7365,7 @@
       "entry": 0.0029154569999999998,
       "entry_fee": 2.6,
       "entry_time": 1796184900,
-      "last_checked_time": 1796218200,
+      "last_checked_time": 1796219100,
       "pair": "PUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7359,7 +7394,7 @@
       "entry": 3.0034975,
       "entry_fee": 1.3163373833532508,
       "entry_time": 1796211900,
-      "last_checked_time": 1796218200,
+      "last_checked_time": 1796219100,
       "pair": "PIEVERSEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7388,7 +7423,7 @@
       "entry": 66.71334,
       "entry_fee": 2.6,
       "entry_time": 1796212800,
-      "last_checked_time": 1796218200,
+      "last_checked_time": 1796219100,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7411,41 +7446,12 @@
       "volume_ratio": 7.1247984850283155
     },
     {
-      "altname": "VVVUSD",
-      "direction": "LONG",
-      "entry": 25.185586499999996,
-      "entry_fee": 2.6,
-      "entry_time": 1796212800,
-      "last_checked_time": 1796218200,
-      "pair": "VVVUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.5,
-      "quantity": 39.705249667304756,
-      "quote_volume": 1949113.73369385,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796211900,
-      "stop": 24.985774456292788,
-      "strength": "VALID",
-      "target": 25.585210587414412,
-      "volume_ratio": 2.7845627184689152
-    },
-    {
       "altname": "ADAUSD",
       "direction": "LONG",
       "entry": 0.14868730649999998,
       "entry_fee": 2.6,
       "entry_time": 1796212800,
-      "last_checked_time": 1796218200,
+      "last_checked_time": 1796219100,
       "pair": "ADAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7468,42 +7474,38 @@
       "volume_ratio": 2.1302674456150736
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "DRVUSD",
-      "base": "DRV",
-      "change_pct": 1.2843234844254647,
-      "created_at": 1796107573,
-      "direction": "LONG",
-      "distance_pct": 0.06109050265044508,
-      "entry": 0.41568774,
-      "entry_time": 1796107500,
-      "exit": 0.41163408,
-      "exit_reason": "STOP",
-      "exit_time": 1796111100,
-      "net_pnl_est": -14.92634045930717,
-      "pair": "DRVUSD",
+      "altname": "XMRUSD",
+      "base": "XMR",
+      "change_pct": -0.28338099286395746,
+      "created_at": 1796220095,
+      "direction": "SHORT",
+      "distance_pct": -0.18178393461850584,
+      "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
+        "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended"
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 6.5,
-      "quote_volume": 1161056.952466288,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 54.465842029293796,
-      "signal_close": 0.41718,
-      "signal_time": 1796106600,
-      "status": "CLOSED",
-      "stop": 0.4120517031661307,
+      "quality_score": 8.0,
+      "quote_volume": 4577124.038749361,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 47.69263637369129,
+      "signal_close": 387.01,
+      "signal_time": 1796219100,
+      "stop": 391.02125506490086,
       "strength": "VALID",
-      "target_reference": 0.42743659366773856,
-      "volume_ratio": 0.08721723088530822
-    },
+      "target_reference": 378.9874898701982,
+      "volume_ratio": 0.7545661399995512
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "TRUMPUSD",
       "base": "TRUMP",
@@ -13302,6 +13304,10 @@
       "distance_pct": 1.4624263796284465,
       "entry": 25.185586499999996,
       "entry_time": 1796212800,
+      "exit": 24.973281569064643,
+      "exit_reason": "STOP",
+      "exit_time": 1796219100,
+      "net_pnl_est": -13.607703275638286,
       "pair": "VVVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13320,7 +13326,7 @@
       "rsi": 63.59345726020421,
       "signal_close": 25.213,
       "signal_time": 1796211900,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 24.985774456292788,
       "strength": "VALID",
       "target_reference": 25.667451087414424,
@@ -13747,6 +13753,36 @@
       "strength": "VALID",
       "target_reference": 0.12198934703593883,
       "volume_ratio": 0.7323728272466992
+    },
+    {
+      "altname": "XMRUSD",
+      "base": "XMR",
+      "change_pct": -0.28338099286395746,
+      "created_at": 1796220095,
+      "direction": "SHORT",
+      "distance_pct": -0.18178393461850584,
+      "pair": "XXMRZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 4577124.038749361,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 47.69263637369129,
+      "signal_close": 387.01,
+      "signal_time": 1796219100,
+      "status": "PENDING",
+      "stop": 391.02125506490086,
+      "strength": "VALID",
+      "target_reference": 378.9874898701982,
+      "volume_ratio": 0.7545661399995512
     }
   ]
 }
