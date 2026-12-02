@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "EVAAUSD:1796145300:LONG",
-      "attempts": 1,
-      "created_at": 1796146281,
-      "delivered_at": "2026-12-01T17:31:22Z",
-      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: EVAAUSD\nDirection: LONG\nStrength: STRONG (8.5/9; quality score, not win probability)\nEntry reference: 14.6664\nStop reference: 13.770725\nTarget reference: 16.45775\nRisk distance: 6.11%\n24h change: -5.23%\n24h quote volume: $2,964,515\nRSI: 59.8 | Relative volume: 1.69x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: EVAAUSD:1796145300:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "MONUSD:1796145300:SHORT",
       "attempts": 1,
       "created_at": 1796146281,
@@ -1598,6 +1590,14 @@
       "created_at": 1796247116,
       "delivered_at": "2026-12-02T21:31:57Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: AVAXUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 6.475\nStop reference: 6.5079083\nTarget reference: 6.4091834\nRisk distance: 0.51%\n24h change: -0.52%\n24h quote volume: $962,962\nRSI: 45.8 | Relative volume: 0.14x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: AVAXUSD:1796246100:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "INJUSD:1796247000:SHORT",
+      "attempts": 1,
+      "created_at": 1796247953,
+      "delivered_at": "2026-12-02T21:45:53Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: INJUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 6.094\nStop reference: 6.1551151\nTarget reference: 5.9717699\nRisk distance: 1.00%\n24h change: -0.15%\n24h quote volume: $880,770\nRSI: 48.9 | Relative volume: 0.53x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: INJUSD:1796247000:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -7776,9 +7776,43 @@
       "strength": "VALID",
       "target": 0.4086560875921089,
       "volume_ratio": 0.07845688548002189
+    },
+    {
+      "altname": "BNBUSD",
+      "direction": "LONG",
+      "entry": 565.58265,
+      "entry_fee": 2.6,
+      "entry_time": 1796244300,
+      "exit": 562.903502072907,
+      "exit_reason": "STOP",
+      "exit_time": 1796247000,
+      "fees_est": 5.187683878544645,
+      "gross_pnl_est": -4.736969790521179,
+      "last_checked_time": 1796246100,
+      "net_pnl_est": -9.924653669065824,
+      "pair": "BNBUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quantity": 1.7680881830445119,
+      "quote_volume": 1516428.8833239,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796243400,
+      "stop": 563.1850946202171,
+      "strength": "VALID",
+      "target": 570.3777607595656,
+      "volume_ratio": 0.21398328436569988
     }
   ],
-  "last_scan_utc": "2026-12-02T21:44:34Z",
+  "last_scan_utc": "2026-12-02T21:45:53Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796212890,
@@ -7802,7 +7836,7 @@
     "HBARUSD": 1796215570,
     "HYPEUSD": 1796238973,
     "ICPUSD": 1796247033,
-    "INJUSD": 1796226371,
+    "INJUSD": 1796247953,
     "JUPUSD": 1796223699,
     "KNTQUSD": 1796076962,
     "LINKUSD": 1796246166,
@@ -7849,7 +7883,7 @@
       "entry": 0.10615305,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796228100,
-      "last_checked_time": 1796246100,
+      "last_checked_time": 1796247000,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7877,7 +7911,7 @@
       "entry": 0.024242115,
       "entry_fee": 0.6873072758228608,
       "entry_time": 1796230800,
-      "last_checked_time": 1796246100,
+      "last_checked_time": 1796247000,
       "pair": "FIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7900,40 +7934,12 @@
       "volume_ratio": 2.920064466290709
     },
     {
-      "altname": "BNBUSD",
-      "direction": "LONG",
-      "entry": 565.58265,
-      "entry_fee": 2.6,
-      "entry_time": 1796244300,
-      "last_checked_time": 1796246100,
-      "pair": "BNBUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quantity": 1.7680881830445119,
-      "quote_volume": 1516428.8833239,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796243400,
-      "stop": 563.1850946202171,
-      "strength": "VALID",
-      "target": 570.3777607595656,
-      "volume_ratio": 0.21398328436569988
-    },
-    {
       "altname": "TRUMPUSD",
       "direction": "SHORT",
       "entry": 0.7848074,
       "entry_fee": 2.6,
       "entry_time": 1796245200,
-      "last_checked_time": 1796246100,
+      "last_checked_time": 1796247000,
       "pair": "TRUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7961,7 +7967,7 @@
       "entry": 8.94846353,
       "entry_fee": 2.6,
       "entry_time": 1796246100,
-      "last_checked_time": 1796246100,
+      "last_checked_time": 1796247000,
       "pair": "LINKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7984,44 +7990,38 @@
       "volume_ratio": 0.42380245268181127
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "EVAAUSD",
-      "base": "EVAA",
-      "change_pct": -5.229464690271213,
-      "created_at": 1796146281,
-      "direction": "LONG",
-      "distance_pct": 4.14475278920459,
-      "entry": 14.6621274,
-      "entry_time": 1796146200,
-      "exit": 13.763839791365944,
-      "exit_reason": "STOP",
-      "exit_time": 1796154300,
-      "net_pnl_est": -27.265892800693802,
-      "pair": "EVAAUSD",
+      "altname": "INJUSD",
+      "base": "INJ",
+      "change_pct": -0.14819693726330074,
+      "created_at": 1796247953,
+      "direction": "SHORT",
+      "distance_pct": -0.2628308895129641,
+      "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong relative volume",
-        "strong market liquidity",
-        "entry extension acceptable"
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.5,
-      "quote_volume": 2964515.1549836886,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 59.79399773213617,
-      "signal_close": 14.6664,
-      "signal_time": 1796145300,
-      "status": "CLOSED",
-      "stop": 13.770725153942914,
-      "strength": "STRONG",
-      "target_reference": 16.45774969211417,
-      "volume_ratio": 1.6856265895494253
-    },
+      "quality_score": 7.5,
+      "quote_volume": 880769.6021260098,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.87763677606566,
+      "signal_close": 6.094,
+      "signal_time": 1796247000,
+      "stop": 6.1551150642867345,
+      "strength": "VALID",
+      "target_reference": 5.971769871426532,
+      "volume_ratio": 0.5288458847029421
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "MONUSD",
       "base": "MON",
@@ -13992,6 +13992,10 @@
       "distance_pct": 0.19404186728091627,
       "entry": 565.58265,
       "entry_time": 1796244300,
+      "exit": 562.903502072907,
+      "exit_reason": "STOP",
+      "exit_time": 1796247000,
+      "net_pnl_est": -9.924653669065824,
       "pair": "BNBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -14009,7 +14013,7 @@
       "rsi": 56.70533051904199,
       "signal_close": 565.11,
       "signal_time": 1796243400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 563.1850946202171,
       "strength": "VALID",
       "target_reference": 568.9598107595658,
@@ -14257,6 +14261,36 @@
       "strength": "VALID",
       "target_reference": 6.409183437980884,
       "volume_ratio": 0.14007683431259357
+    },
+    {
+      "altname": "INJUSD",
+      "base": "INJ",
+      "change_pct": -0.14819693726330074,
+      "created_at": 1796247953,
+      "direction": "SHORT",
+      "distance_pct": -0.2628308895129641,
+      "pair": "INJUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 880769.6021260098,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.87763677606566,
+      "signal_close": 6.094,
+      "signal_time": 1796247000,
+      "status": "PENDING",
+      "stop": 6.1551150642867345,
+      "strength": "VALID",
+      "target_reference": 5.971769871426532,
+      "volume_ratio": 0.5288458847029421
     }
   ]
 }
