@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "SKYUSD:1796048100:LONG",
-      "attempts": 1,
-      "created_at": 1796049081,
-      "delivered_at": "2026-11-30T14:31:21Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SKYUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.05076\nStop reference: 0.049683303\nTarget reference: 0.052913394\nRisk distance: 2.12%\n24h change: 9.67%\n24h quote volume: $890,228\nRSI: 73.7 | Relative volume: 23.01x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, strong relative volume, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: SKYUSD:1796048100:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "DRVUSD:1796048100:LONG",
       "attempts": 1,
       "created_at": 1796049081,
@@ -1598,6 +1590,14 @@
       "created_at": 1796175075,
       "delivered_at": "2026-12-02T01:31:16Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SKYUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.05132\nStop reference: 0.050919398\nTarget reference: 0.052121204\nRisk distance: 0.78%\n24h change: 1.04%\n24h quote volume: $786,116\nRSI: 49.8 | Relative volume: 0.98x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: SKYUSD:1796174100:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "HBARUSD:1796175000:SHORT",
+      "attempts": 1,
+      "created_at": 1796175970,
+      "delivered_at": "2026-12-02T01:46:10Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: HBARUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.05101\nStop reference: 0.051364108\nTarget reference: 0.050301783\nRisk distance: 0.69%\n24h change: -0.49%\n24h quote volume: $855,129\nRSI: 42.5 | Relative volume: 1.14x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: HBARUSD:1796175000:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -6477,7 +6477,7 @@
       "volume_ratio": 0.06093775089028624
     }
   ],
-  "last_scan_utc": "2026-12-02T01:31:15Z",
+  "last_scan_utc": "2026-12-02T01:46:10Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796152576,
@@ -6495,7 +6495,7 @@
     "EVAAUSD": 1796157085,
     "FETUSD": 1796015765,
     "FIGHTUSD": 1796074275,
-    "HBARUSD": 1796164298,
+    "HBARUSD": 1796175970,
     "HYPEUSD": 1796134577,
     "ICPUSD": 1796169687,
     "INJUSD": 1796169687,
@@ -6543,7 +6543,7 @@
       "entry": 0.290022916,
       "entry_fee": 2.6,
       "entry_time": 1796133600,
-      "last_checked_time": 1796174100,
+      "last_checked_time": 1796175000,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6571,7 +6571,7 @@
       "entry": 0.01469265,
       "entry_fee": 1.435920567703371,
       "entry_time": 1796148000,
-      "last_checked_time": 1796174100,
+      "last_checked_time": 1796175000,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6600,7 +6600,7 @@
       "entry": 0.008655669999999999,
       "entry_fee": 2.6,
       "entry_time": 1796168700,
-      "last_checked_time": 1796174100,
+      "last_checked_time": 1796175000,
       "pair": "MONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6629,7 +6629,7 @@
       "entry": 3576.5008550000002,
       "entry_fee": 2.6,
       "entry_time": 1796172300,
-      "last_checked_time": 1796174100,
+      "last_checked_time": 1796175000,
       "pair": "PAXGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6651,16 +6651,14 @@
       "strength": "VALID",
       "target": 3556.879918044511,
       "volume_ratio": 2.0579540483193
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "SKYUSD",
-      "base": "SKY",
-      "change_pct": 1.0437179992123014,
-      "created_at": 1796175075,
       "direction": "LONG",
-      "distance_pct": 0.30088874687806905,
+      "entry": 0.051255615,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796175000,
+      "last_checked_time": 1796175000,
       "pair": "SKYUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6673,55 +6671,18 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 19510.05758100844,
       "quote_volume": 786116.4206740699,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 49.79558363801094,
-      "signal_close": 0.05132,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796174100,
       "stop": 0.05091939817387995,
       "strength": "VALID",
-      "target_reference": 0.05212120365224009,
+      "target": 0.05192804865224009,
       "volume_ratio": 0.9788208598246005
     }
   ],
+  "pending": [],
   "recent_signals": [
-    {
-      "altname": "SKYUSD",
-      "base": "SKY",
-      "change_pct": 9.669156883671292,
-      "created_at": 1796049081,
-      "direction": "LONG",
-      "distance_pct": 3.2100275388134607,
-      "entry": 0.050695334999999994,
-      "entry_time": 1796049000,
-      "exit": 0.049658461440481846,
-      "exit_reason": "STOP",
-      "exit_time": 1796049000,
-      "net_pnl_est": -25.599859045480233,
-      "pair": "SKYUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI acceptable, not ideal",
-        "strong relative volume",
-        "minimum liquidity filter passed",
-        "entry extension acceptable",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quote_volume": 890227.6110756394,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 73.69882937771136,
-      "signal_close": 0.05076,
-      "signal_time": 1796048100,
-      "status": "CLOSED",
-      "stop": 0.049683303092027856,
-      "strength": "VALID",
-      "target_reference": 0.052913393815944294,
-      "volume_ratio": 23.013018077931108
-    },
     {
       "altname": "DRVUSD",
       "base": "DRV",
@@ -12984,6 +12945,8 @@
       "created_at": 1796175075,
       "direction": "LONG",
       "distance_pct": 0.30088874687806905,
+      "entry": 0.051255615,
+      "entry_time": 1796175000,
       "pair": "SKYUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13001,11 +12964,42 @@
       "rsi": 49.79558363801094,
       "signal_close": 0.05132,
       "signal_time": 1796174100,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.05091939817387995,
       "strength": "VALID",
       "target_reference": 0.05212120365224009,
       "volume_ratio": 0.9788208598246005
+    },
+    {
+      "altname": "HBARUSD",
+      "base": "HBAR",
+      "change_pct": -0.48770971517753114,
+      "created_at": 1796175970,
+      "direction": "SHORT",
+      "distance_pct": -0.4704924676137957,
+      "pair": "HBARUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 855128.598589962,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 42.527014420403134,
+      "signal_close": 0.05101,
+      "signal_time": 1796175000,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.051364108342421715,
+      "strength": "VALID",
+      "target_reference": 0.05030178331515658,
+      "volume_ratio": 1.1401368149069824
     }
   ]
 }
