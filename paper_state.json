@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "SUIUSD:1796064300:SHORT",
-      "attempts": 1,
-      "created_at": 1796065291,
-      "delivered_at": "2026-11-30T19:01:31Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SUIUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.6468\nStop reference: 0.65191864\nTarget reference: 0.63656273\nRisk distance: 0.79%\n24h change: -1.31%\n24h quote volume: $4,807,107\nRSI: 45.6 | Relative volume: 0.37x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -0.45%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: SUIUSD:1796064300:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "SOLUSD:1796064300:SHORT",
       "attempts": 1,
       "created_at": 1796065291,
@@ -1598,6 +1590,14 @@
       "created_at": 1796192164,
       "delivered_at": "2026-12-02T06:16:07Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XLMUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.123386\nStop reference: 0.12394891\nTarget reference: 0.12226018\nRisk distance: 0.46%\n24h change: -0.00%\n24h quote volume: $3,100,205\nRSI: 46.3 | Relative volume: 0.64x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XXLMZUSD:1796191200:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "MONUSD:1796192100:SHORT",
+      "attempts": 1,
+      "created_at": 1796193079,
+      "delivered_at": "2026-12-02T06:31:19Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: MONUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.00851\nStop reference: 0.0086596334\nTarget reference: 0.0082107332\nRisk distance: 1.76%\n24h change: -1.28%\n24h quote volume: $1,081,432\nRSI: 45.2 | Relative volume: 0.73x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: MONUSD:1796192100:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -6787,7 +6787,7 @@
       "volume_ratio": 1.0132377621803652
     }
   ],
-  "last_scan_utc": "2026-12-02T06:16:04Z",
+  "last_scan_utc": "2026-12-02T06:31:19Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796184973,
@@ -6812,7 +6812,7 @@
     "JUPUSD": 1796154366,
     "KNTQUSD": 1796076962,
     "LINKUSD": 1796111165,
-    "MONUSD": 1796180494,
+    "MONUSD": 1796193079,
     "NEARUSD": 1796186761,
     "NIGHTUSD": 1796179563,
     "ONDOUSD": 1795984272,
@@ -6853,7 +6853,7 @@
       "entry": 0.01469265,
       "entry_fee": 1.435920567703371,
       "entry_time": 1796148000,
-      "last_checked_time": 1796191200,
+      "last_checked_time": 1796192100,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6882,7 +6882,7 @@
       "entry": 0.0029154569999999998,
       "entry_fee": 2.6,
       "entry_time": 1796184900,
-      "last_checked_time": 1796191200,
+      "last_checked_time": 1796192100,
       "pair": "PUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6911,7 +6911,7 @@
       "entry": 3.4412785e-06,
       "entry_fee": 2.6,
       "entry_time": 1796185800,
-      "last_checked_time": 1796191200,
+      "last_checked_time": 1796192100,
       "pair": "PEPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6932,16 +6932,14 @@
       "strength": "VALID",
       "target": 3.3851271131635565e-06,
       "volume_ratio": 0.47475984745240707
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "INJUSD",
-      "base": "INJ",
-      "change_pct": -1.7618969207969681,
-      "created_at": 1796192164,
       "direction": "SHORT",
-      "distance_pct": -0.6217268206530903,
+      "entry": 5.961018000000001,
+      "entry_fee": 2.6,
+      "entry_time": 1796192100,
+      "last_checked_time": 1796192100,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6952,23 +6950,22 @@
         "entry not excessively extended"
       ],
       "quality_score": 6.5,
+      "quantity": 167.75658117455774,
       "quote_volume": 1006695.8959931429,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 37.6671871346574,
-      "signal_close": 5.963,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796191200,
       "stop": 6.000632157699247,
       "strength": "VALID",
-      "target_reference": 5.887735684601507,
+      "target": 5.881789684601509,
       "volume_ratio": 0.661609930179679
     },
     {
       "altname": "XDGUSD",
-      "base": "XDG",
-      "change_pct": 1.2815160061690145,
-      "created_at": 1796192164,
       "direction": "LONG",
-      "distance_pct": 0.5810026058843686,
+      "entry": 0.0594471087,
+      "entry_fee": 2.6,
+      "entry_time": 1796192100,
+      "last_checked_time": 1796192100,
       "pair": "XDGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6981,48 +6978,18 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 16821.675971601962,
       "quote_volume": 3254990.8816985935,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 62.93722284967219,
-      "signal_close": 0.0594337,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796191200,
       "stop": 0.05913827173086214,
       "strength": "VALID",
-      "target_reference": 0.060024556538275715,
+      "target": 0.06006478263827572,
       "volume_ratio": 0.9862663721420444
     }
   ],
+  "pending": [],
   "recent_signals": [
-    {
-      "altname": "SUIUSD",
-      "base": "SUI",
-      "change_pct": -1.3117754728492859,
-      "created_at": 1796065291,
-      "direction": "SHORT",
-      "distance_pct": -0.3142714318480319,
-      "pair": "SUIUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quote_volume": 4807106.62451392,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 45.61865138119971,
-      "signal_close": 0.6468,
-      "signal_time": 1796064300,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.6519186366372333,
-      "strength": "VALID",
-      "target_reference": 0.6365627267255336,
-      "volume_ratio": 0.37482248669331264
-    },
     {
       "altname": "SOLUSD",
       "base": "SOL",
@@ -13126,6 +13093,8 @@
       "created_at": 1796192164,
       "direction": "SHORT",
       "distance_pct": -0.6217268206530903,
+      "entry": 5.961018000000001,
+      "entry_time": 1796192100,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13141,7 +13110,7 @@
       "rsi": 37.6671871346574,
       "signal_close": 5.963,
       "signal_time": 1796191200,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 6.000632157699247,
       "strength": "VALID",
       "target_reference": 5.887735684601507,
@@ -13154,6 +13123,8 @@
       "created_at": 1796192164,
       "direction": "LONG",
       "distance_pct": 0.5810026058843686,
+      "entry": 0.0594471087,
+      "entry_time": 1796192100,
       "pair": "XDGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13171,7 +13142,7 @@
       "rsi": 62.93722284967219,
       "signal_close": 0.0594337,
       "signal_time": 1796191200,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.05913827173086214,
       "strength": "VALID",
       "target_reference": 0.060024556538275715,
@@ -13296,6 +13267,36 @@
       "strength": "VALID",
       "target_reference": 0.12226018431328452,
       "volume_ratio": 0.6377130439478815
+    },
+    {
+      "altname": "MONUSD",
+      "base": "MON",
+      "change_pct": -1.2761020881670415,
+      "created_at": 1796193079,
+      "direction": "SHORT",
+      "distance_pct": -0.5417908654251284,
+      "pair": "MONUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 1081432.0634593035,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 45.212776701137386,
+      "signal_close": 0.00851,
+      "signal_time": 1796192100,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.008659633383676812,
+      "strength": "VALID",
+      "target_reference": 0.008210733232646376,
+      "volume_ratio": 0.7291315658505151
     }
   ]
 }
