@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "WLFIUSD:1796147100:SHORT",
-      "attempts": 1,
-      "created_at": 1796148095,
-      "delivered_at": "2026-12-01T18:01:36Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: WLFIUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.01472\nStop reference: 0.015357744\nTarget reference: 0.013444512\nRisk distance: 4.33%\n24h change: 12.16%\n24h quote volume: $1,029,252\nRSI: 50.3 | Relative volume: 1.03x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); Decrypt: What Happened to WLFI? Trump-Backed Token Halves in Weekend Plunge (32h old; https://decrypt.co/384236/what-happened-to-wlfi-trump-backed-token-halves-in-weekend-plunge)\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: WLFIUSD:1796147100:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "DRVUSD:1796148000:LONG",
       "attempts": 1,
       "created_at": 1796148945,
@@ -1598,6 +1590,14 @@
       "created_at": 1796249764,
       "delivered_at": "2026-12-02T22:16:04Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PIEVERSEUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 2.8935\nStop reference: 2.9525584\nTarget reference: 2.7753832\nRisk distance: 2.04%\n24h change: 1.94%\n24h quote volume: $1,611,309\nRSI: 47.7 | Relative volume: 0.30x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: PIEVERSEUSD:1796248800:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "APEUSD:1796251500:SHORT",
+      "attempts": 1,
+      "created_at": 1796252487,
+      "delivered_at": "2026-12-02T23:01:28Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: APEUSD\nDirection: SHORT\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 0.05817\nStop reference: 0.060363329\nTarget reference: 0.053783342\nRisk distance: 3.77%\n24h change: -18.12%\n24h quote volume: $753,213\nRSI: 32.3 | Relative volume: 0.20x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: APEUSD:1796251500:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -7880,12 +7880,13 @@
       "volume_ratio": 0.5288458847029421
     }
   ],
-  "last_scan_utc": "2026-12-02T22:46:10Z",
+  "last_scan_utc": "2026-12-02T23:01:27Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796212890,
     "AKEUSD": 1796164298,
     "ALGOUSD": 1796215570,
+    "APEUSD": 1796252487,
     "ARBUSD": 1796229083,
     "ATOMUSD": 1796240760,
     "AVAXUSD": 1796247116,
@@ -7951,7 +7952,7 @@
       "entry": 0.024242115,
       "entry_fee": 0.6873072758228608,
       "entry_time": 1796230800,
-      "last_checked_time": 1796250600,
+      "last_checked_time": 1796251500,
       "pair": "FIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7979,7 +7980,7 @@
       "entry": 0.7848074,
       "entry_fee": 2.6,
       "entry_time": 1796245200,
-      "last_checked_time": 1796250600,
+      "last_checked_time": 1796251500,
       "pair": "TRUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8007,7 +8008,7 @@
       "entry": 8.94846353,
       "entry_fee": 2.6,
       "entry_time": 1796246100,
-      "last_checked_time": 1796250600,
+      "last_checked_time": 1796251500,
       "pair": "LINKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8035,7 +8036,7 @@
       "entry": 2.8950517500000004,
       "entry_fee": 2.6,
       "entry_time": 1796249700,
-      "last_checked_time": 1796250600,
+      "last_checked_time": 1796251500,
       "pair": "PIEVERSEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8058,45 +8059,38 @@
       "volume_ratio": 0.3021887401751988
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "WLFIUSD",
-      "base": "WLFI",
-      "change_pct": 12.155963302752305,
-      "created_at": 1796148095,
+      "altname": "APEUSD",
+      "base": "APE",
+      "change_pct": -18.11797752808989,
+      "created_at": 1796252487,
       "direction": "SHORT",
-      "distance_pct": -0.9772978906756223,
-      "entry": 0.01469265,
-      "entry_time": 1796148000,
-      "exit": 0.013369143097299196,
-      "exit_reason": "TARGET",
-      "exit_time": 1796209200,
-      "net_pnl_est": 47.006367333597254,
-      "pair": "WLFIUSD",
+      "distance_pct": -3.005755681738533,
+      "pair": "APEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "volume at or above recent average",
         "minimum liquidity filter passed",
-        "entry not excessively extended",
+        "entry extension acceptable",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 1029251.6793216631,
+      "quality_score": 7.0,
+      "quote_volume": 753213.0321929952,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 50.33895502501521,
-      "signal_close": 0.01472,
-      "signal_time": 1796147100,
-      "status": "CLOSED",
-      "stop": 0.015357744066816992,
+      "rsi": 32.26122965805463,
+      "signal_close": 0.05817,
+      "signal_time": 1796251500,
+      "stop": 0.06036332895945211,
       "strength": "VALID",
-      "target_reference": 0.013444511866366016,
-      "volume_ratio": 1.033289688936902
-    },
+      "target_reference": 0.05378334208109578,
+      "volume_ratio": 0.19532667475739954
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "DRVUSD",
       "base": "DRV",
@@ -14341,6 +14335,36 @@
       "strength": "VALID",
       "target_reference": 2.7753832064456088,
       "volume_ratio": 0.3021887401751988
+    },
+    {
+      "altname": "APEUSD",
+      "base": "APE",
+      "change_pct": -18.11797752808989,
+      "created_at": 1796252487,
+      "direction": "SHORT",
+      "distance_pct": -3.005755681738533,
+      "pair": "APEUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quote_volume": 753213.0321929952,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 32.26122965805463,
+      "signal_close": 0.05817,
+      "signal_time": 1796251500,
+      "status": "PENDING",
+      "stop": 0.06036332895945211,
+      "strength": "VALID",
+      "target_reference": 0.05378334208109578,
+      "volume_ratio": 0.19532667475739954
     }
   ]
 }
