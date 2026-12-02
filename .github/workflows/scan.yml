@@ -11,6 +11,7 @@ on:
       - 'signal_quality.py'
       - 'market_intelligence.py'
       - 'research_backtest.py'
+      - 'live_research.py'
       - 'test_*.py'
   schedule:
     # Offset from the quarter-hour to avoid GitHub's busiest scheduling minutes.
@@ -43,8 +44,8 @@ jobs:
 
       - name: Run complete regression suite
         run: |
-          python -m py_compile bot.py challenge_paper.py market_intelligence.py research_backtest.py signal_quality.py test_*.py
-          python -m unittest -v test_bot test_challenge_paper test_market_intelligence test_research_backtest test_signal_quality
+          python -m py_compile bot.py challenge_paper.py live_research.py market_intelligence.py research_backtest.py signal_quality.py test_*.py
+          python -m unittest -v test_bot test_challenge_paper test_live_research test_market_intelligence test_research_backtest test_signal_quality
 
       - name: Run paper scanner
         if: github.ref == 'refs/heads/main'
@@ -81,6 +82,36 @@ jobs:
               sleep 2
             done
             echo "Could not publish paper state after three attempts."
+            exit 1
+          fi
+
+      - name: Run unrestricted live-signal research
+        if: github.ref == 'refs/heads/main'
+        run: python live_research.py
+
+      - name: Save independent live-research history
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f live_research_state.json ]; then
+            git add live_research_state.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update unrestricted live research history"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "Could not rebase live-research state on latest main."
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push raced with another main-branch update; retrying ($attempt/3)."
+              sleep 2
+            done
+            echo "Could not publish live-research state after three attempts."
             exit 1
           fi
 
