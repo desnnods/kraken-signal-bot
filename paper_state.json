@@ -6443,7 +6443,7 @@
       "volume_ratio": 0.38653785401974583
     }
   ],
-  "last_scan_utc": "2026-12-02T00:46:02Z",
+  "last_scan_utc": "2026-12-02T01:01:31Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796152576,
@@ -6509,7 +6509,7 @@
       "entry": 0.290022916,
       "entry_fee": 2.6,
       "entry_time": 1796133600,
-      "last_checked_time": 1796171400,
+      "last_checked_time": 1796172300,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6537,7 +6537,7 @@
       "entry": 0.01469265,
       "entry_fee": 1.435920567703371,
       "entry_time": 1796148000,
-      "last_checked_time": 1796171400,
+      "last_checked_time": 1796172300,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6566,7 +6566,7 @@
       "entry": 0.008655669999999999,
       "entry_fee": 2.6,
       "entry_time": 1796168700,
-      "last_checked_time": 1796171400,
+      "last_checked_time": 1796172300,
       "pair": "MONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6588,16 +6588,14 @@
       "strength": "VALID",
       "target": 0.00835532321676512,
       "volume_ratio": 1.2180694604376485
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "PIEVERSEUSD",
-      "base": "PIEVERSE",
-      "change_pct": -0.9759362998978172,
-      "created_at": 1796172362,
       "direction": "SHORT",
-      "distance_pct": -2.7710070428451052,
+      "entry": 2.8123931000000004,
+      "entry_fee": 2.6,
+      "entry_time": 1796172300,
+      "last_checked_time": 1796172300,
       "pair": "PIEVERSEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6610,23 +6608,22 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.0,
+      "quantity": 355.5690703408424,
       "quote_volume": 802222.95477636,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 35.73808827967524,
-      "signal_close": 2.8106,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796171400,
       "stop": 2.8693663480063853,
       "strength": "VALID",
-      "target_reference": 2.6930673039872293,
+      "target": 2.6984466039872306,
       "volume_ratio": 0.06093775089028624
     },
     {
       "altname": "PAXGUSD",
-      "base": "PAXG",
-      "change_pct": -0.26506494230448263,
-      "created_at": 1796172362,
       "direction": "SHORT",
-      "distance_pct": -0.45553681330636625,
+      "entry": 3576.5008550000002,
+      "entry_fee": 2.6,
+      "entry_time": 1796172300,
+      "last_checked_time": 1796172300,
       "pair": "PAXGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6640,17 +6637,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 0.2796028969493983,
       "quote_volume": 1353807.9812357535,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 26.169763594631462,
-      "signal_close": 3578.72,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796171400,
       "stop": 3586.3113234777447,
       "strength": "VALID",
-      "target_reference": 3563.5373530445104,
+      "target": 3556.879918044511,
       "volume_ratio": 2.0579540483193
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "QNTUSD",
@@ -12919,6 +12916,8 @@
       "created_at": 1796172362,
       "direction": "SHORT",
       "distance_pct": -2.7710070428451052,
+      "entry": 2.8123931000000004,
+      "entry_time": 1796172300,
       "pair": "PIEVERSEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12936,7 +12935,7 @@
       "rsi": 35.73808827967524,
       "signal_close": 2.8106,
       "signal_time": 1796171400,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 2.8693663480063853,
       "strength": "VALID",
       "target_reference": 2.6930673039872293,
@@ -12949,6 +12948,8 @@
       "created_at": 1796172362,
       "direction": "SHORT",
       "distance_pct": -0.45553681330636625,
+      "entry": 3576.5008550000002,
+      "entry_time": 1796172300,
       "pair": "PAXGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12967,7 +12968,7 @@
       "rsi": 26.169763594631462,
       "signal_close": 3578.72,
       "signal_time": 1796171400,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 3586.3113234777447,
       "strength": "VALID",
       "target_reference": 3563.5373530445104,

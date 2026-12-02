@@ -2240,6 +2240,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796172372
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796173305
       }
     ],
     "last_signal_day": 1796083200,
@@ -2386,7 +2392,7 @@
         "total_execution_cost": 0.23415485855811516
       }
     ],
-    "equity": 9936.726952611158,
+    "equity": 9935.4674108911,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -4103,6 +4109,12 @@
         "equity": 9936.72695261,
         "peak": 10022.32035394,
         "time": 1796172372
+      },
+      {
+        "drawdown_pct": 0.866595,
+        "equity": 9935.46741089,
+        "peak": 10022.32035394,
+        "time": 1796173305
       }
     ],
     "last_signal": {
@@ -4114,7 +4126,8 @@
       "VVVUSD": 1796094000,
       "XXBTZUSD": 1796061600,
       "XXLMZUSD": 1795924800,
-      "XXMRZUSD": 1796025600
+      "XXMRZUSD": 1796025600,
+      "XZECZUSD": 1796169600
     },
     "max_drawdown_pct": 0.9666272935661873,
     "open": [
@@ -4127,8 +4140,8 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796166000,
-        "last_price": 390.1,
+        "last_checked_time": 1796169600,
+        "last_price": 390.64,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
@@ -4144,8 +4157,8 @@
         "entry_time": 1796162400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.930102243499256,
-        "last_checked_time": 1796166000,
-        "last_price": 8.88926,
+        "last_checked_time": 1796169600,
+        "last_price": 8.90603,
         "pair": "LINKUSD",
         "qty": 58.39783588946419,
         "signal_time": 1796158800,
@@ -4154,9 +4167,20 @@
       }
     ],
     "peak": 10022.320353936253,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 33.6783850721582,
+        "altname": "ZECUSD",
+        "direction": "SHORT",
+        "pair": "XZECZUSD",
+        "signal_close": 815.96,
+        "signal_time": 1796169600,
+        "stop_distance": 37.71810784264661,
+        "target_distance": 94.29526960661653
+      }
+    ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-02T00:46:12Z",
+  "updated_utc": "2026-12-02T01:01:45Z",
   "version": 1
 }
