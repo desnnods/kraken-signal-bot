@@ -1,0 +1,44 @@
+import unittest
+from market_team import board_consensus, classify_regime, coordinate, strategy_statistics
+
+
+class MarketTeamTests(unittest.TestCase):
+    def test_board_consensus_does_not_force_tie(self):
+        snap = {"readings": {"a": {"bias": "LONG"}, "b": {"bias": "SHORT"}}}
+        self.assertEqual(board_consensus(snap)["bias"], "MIXED/NEUTRAL")
+
+    def test_regime_uses_adx_and_ema_direction(self):
+        self.assertEqual(classify_regime({"adx_trend_strength": {"bias": "TRENDING"},
+            "ema_trend": {"bias": "LONG"}}), "TRENDING_UP")
+        self.assertEqual(classify_regime({"adx_trend_strength": {"bias": "RANGING"}}), "RANGING")
+
+    def test_strategy_stats_exclude_incomplete_markouts(self):
+        stats = strategy_statistics([
+            {"strategy": "trend", "direction": "LONG", "status": "TRACKING", "markouts": {}},
+            {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
+             "markouts": {"24": {"net_return_pct": 1.2}}},
+            {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
+             "markouts": {"24": {"net_return_pct": -0.2}}},
+        ])
+        row = stats["trend:LONG"]
+        self.assertEqual(row["signals"], 3)
+        self.assertEqual(row["completed_24h"], 2)
+        self.assertEqual(row["tracking"], 1)
+        self.assertEqual(row["win_rate_24h_pct"], 50.0)
+
+    def test_coordinator_links_specialists(self):
+        research = {"candle_board": {"x": {"pair": "XXBTZUSD", "altname": "XBTUSD",
+            "candle_time": 100, "close": 100,
+            "readings": {"ema_trend": {"bias": "LONG"},
+                         "adx_trend_strength": {"bias": "TRENDING"}}}},
+            "signals": [{"id": "s1", "strategy": "trend", "pair": "XXBTZUSD",
+                "base": "XBT", "direction": "LONG", "signal_time": 100,
+                "status": "TRACKING", "markouts": {}}]}
+        result = coordinate(research, {"articles": [], "fear_greed": {}})
+        self.assertEqual(result["specialists"]["candle_analyst"]["markets_with_board"], 1)
+        self.assertTrue(result["specialists"]["strategy_lab"]["recent_discoveries"][0]["board_agrees"])
+        self.assertEqual(result["coordination"]["board_agreements"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
