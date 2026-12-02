@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Independent, unrestricted Kraken live-signal discovery. Public data only; no orders."""
+from __future__ import annotations
+import json, time
+from pathlib import Path
+import bot
+
+STATE_PATH = Path("live_research_state.json")
+MAX_MARKETS = 40
+MIN_QUOTE_VOLUME = 100_000.0
+FEE_PER_SIDE = 0.0026
+SLIPPAGE_PER_SIDE = 0.0005
+HORIZONS = (1, 4, 24, 72, 168)
+STRATEGIES = ("trend_continuation", "donchian20_breakout", "rsi_mean_reversion", "hourly_impulse")
+
+
+def now_utc():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def fresh_state():
+    return {"version": 1, "created_utc": now_utc(), "updated_utc": None,
+            "config": {"timeframe": "1h", "market_limit": MAX_MARKETS,
+                       "minimum_quote_volume_usd": MIN_QUOTE_VOLUME,
+                       "fee_per_side": FEE_PER_SIDE, "slippage_per_side": SLIPPAGE_PER_SIDE,
+                       "markout_horizons_hours": list(HORIZONS),
+                       "mode": "unrestricted_discovery_no_strength_gate_no_capacity_no_cooldown"},
+            "signals": [], "seen": {}, "diagnostics": {}}
+
+
+def load_state():
+    if not STATE_PATH.exists():
+        return fresh_state()
+    state = json.loads(STATE_PATH.read_text())
+    state.setdefault("signals", [])
+    state.setdefault("seen", {})
+    state.setdefault("config", fresh_state()["config"])
+    state.setdefault("diagnostics", {})
+    return state
+
+
+def save_state(state):
+    state["updated_utc"] = now_utc()
+    tmp = STATE_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=2, sort_keys=True))
+    tmp.replace(STATE_PATH)
+
+
+def hourly_bars(pair, count=220):
+    result = bot.kraken("OHLC", {"pair": pair, "interval": 60})
+    key = next((k for k in result if k != "last"), None)
+    if not key:
+        return [], None
+    rows = result[key]
+    closed = rows[:-1]  # never use Kraken's still-forming candle as a signal candle
+    bars = [{"time": int(r[0]), "open": float(r[1]), "high": float(r[2]),
+             "low": float(r[3]), "close": float(r[4]), "volume": float(r[6])}
+            for r in closed[-count:]]
+    next_open = float(rows[-1][1]) if rows else None
+    return bars, next_open
+
+
+def calc_features(bars):
+    if len(bars) < 55:
+        return None
+    closes = [b["close"] for b in bars]
+    e20, e50 = bot.ema(closes, 20), bot.ema(closes, 50)
+    rsi = bot.rsi(closes)
+    atr = bot.atr(bars)
+    prior = bars[-21:-1]
+    avg_volume = sum(b["volume"] for b in bars[-21:-1]) / 20
+    if not e20 or not e50 or rsi is None or not atr:
+        return None
+    return {"close": closes[-1], "ema20": e20[-1], "ema50": e50[-1],
+            "ema20_3bars_ago": e20[-4], "rsi14": rsi, "atr14": atr,
+            "atr_pct": atr / closes[-1] * 100 if closes[-1] else None,
+            "relative_volume": bars[-1]["volume"] / avg_volume if avg_volume else None,
+            "prior20_high": max(x["high"] for x in prior),
+            "prior20_low": min(x["low"] for x in prior),
+            "return_4h_pct": (closes[-1] / closes[-5] - 1) * 100,
+            "return_24h_pct": (closes[-1] / closes[-25] - 1) * 100}
+
+
+def discover(bars, f):
+    """Deliberately broad hypotheses: no BTC gate, RSI confirmation, volume gate or scoring."""
+    b = bars[-1]
+    hits = []
+    if f["close"] > f["ema20"] and f["ema20"] > f["ema20_3bars_ago"]:
+        hits.append(("trend_continuation", "LONG", "close above rising EMA20"))
+    if f["close"] < f["ema20"] and f["ema20"] < f["ema20_3bars_ago"]:
+        hits.append(("trend_continuation", "SHORT", "close below falling EMA20"))
+    if f["close"] > f["prior20_high"]:
+        hits.append(("donchian20_breakout", "LONG", "close above prior 20-bar high"))
+    if f["close"] < f["prior20_low"]:
+        hits.append(("donchian20_breakout", "SHORT", "close below prior 20-bar low"))
+    if f["rsi14"] <= 30:
+        hits.append(("rsi_mean_reversion", "LONG", "RSI14 <= 30"))
+    if f["rsi14"] >= 70:
+        hits.append(("rsi_mean_reversion", "SHORT", "RSI14 >= 70"))
+    if b["close"] > b["open"] and b["close"] > bars[-2]["close"]:
+        hits.append(("hourly_impulse", "LONG", "positive candle and higher close"))
+    if b["close"] < b["open"] and b["close"] < bars[-2]["close"]:
+        hits.append(("hourly_impulse", "SHORT", "negative candle and lower close"))
+    return hits
+
+
+def signed_return(entry, price, direction):
+    r = price / entry - 1.0
+    return r if direction == "LONG" else -r
+
+
+def fill_price(price, direction, side):
+    adverse = (direction == "LONG" and side == "entry") or (direction == "SHORT" and side == "exit")
+    return price * (1 + SLIPPAGE_PER_SIDE if adverse else 1 - SLIPPAGE_PER_SIDE)
+
+
+def update_outcome(signal, bars):
+    future = [b for b in bars if b["time"] > signal["signal_time"]]
+    if signal.get("entry_price") is None and future:
+        signal["entry_reference"] = future[0]["open"]
+        signal["entry_price"] = fill_price(future[0]["open"], signal["direction"], "entry")
+        signal["entry_status"] = "ENTERED"
+    if signal.get("entry_price") is None or not future:
+        return
+    entry = signal["entry_price"]
+    fav, adv = [], []
+    for b in future:
+        if signal["direction"] == "LONG":
+            fav.append(signed_return(entry, b["high"], "LONG") * 100)
+            adv.append(signed_return(entry, b["low"], "LONG") * 100)
+        else:
+            fav.append(signed_return(entry, b["low"], "SHORT") * 100)
+            adv.append(signed_return(entry, b["high"], "SHORT") * 100)
+    signal["mfe_pct"] = round(max([0.0] + fav), 6)
+    signal["mae_pct"] = round(min([0.0] + adv), 6)
+    signal["bars_observed"] = len(future)
+    for h in HORIZONS:
+        if len(future) >= h and str(h) not in signal["markouts"]:
+            bar = future[h - 1]
+            exit_fill = fill_price(bar["close"], signal["direction"], "exit")
+            gross = signed_return(entry, bar["close"], signal["direction"])
+            net = signed_return(entry, exit_fill, signal["direction"]) - 2 * FEE_PER_SIDE
+            signal["markouts"][str(h)] = {"exit_time": bar["time"],
+                "gross_return_pct": round(gross * 100, 6),
+                "net_return_pct": round(net * 100, 6)}
+    signal["status"] = "COMPLETE" if len(future) >= max(HORIZONS) else "TRACKING"
+
+
+def run():
+    state = load_state()
+    old_limit, old_floor = bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD
+    bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD = MAX_MARKETS, MIN_QUOTE_VOLUME
+    try:
+        universe = bot.get_universe()
+    finally:
+        bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD = old_limit, old_floor
+
+    observed, added, errors = 0, 0, []
+    for candidate in universe:
+        pair = candidate["pair"]
+        try:
+            bars, next_open = hourly_bars(pair)
+            if len(bars) < 55:
+                continue
+            observed += 1
+            f = calc_features(bars)
+            if not f:
+                continue
+            for old in state["signals"]:
+                if old["pair"] == pair and old["status"] != "COMPLETE":
+                    update_outcome(old, bars)
+            for strategy, direction, reason in discover(bars, f):
+                sid = f"{strategy}:{pair}:{bars[-1]['time']}:{direction}"
+                if sid in state["seen"]:
+                    continue
+                entry_ref = next_open if next_open and next_open > 0 else None
+                signal = {"id": sid, "strategy": strategy, "pair": pair,
+                    "altname": candidate.get("altname", pair), "base": candidate.get("base", ""),
+                    "direction": direction, "signal_time": bars[-1]["time"],
+                    "signal_close": bars[-1]["close"], "reason": reason,
+                    "features": f, "entry_reference": entry_ref,
+                    "entry_price": fill_price(entry_ref, direction, "entry") if entry_ref else None,
+                    "entry_status": "ENTERED" if entry_ref else "AWAITING_NEXT_CANDLE_OPEN",
+                    "markouts": {}, "mfe_pct": 0.0, "mae_pct": 0.0,
+                    "bars_observed": 0, "status": "TRACKING"}
+                state["signals"].append(signal)
+                state["seen"][sid] = True
+                added += 1
+        except Exception as exc:
+            errors.append(f"{candidate.get('altname', pair)}: {type(exc).__name__}: {str(exc)[:120]}")
+        time.sleep(0.20)
+
+    # Keep all unfinished records; cap only the oldest completed records to bound state size.
+    if len(state["signals"]) > 25000:
+        active = [x for x in state["signals"] if x["status"] != "COMPLETE"]
+        done = [x for x in state["signals"] if x["status"] == "COMPLETE"]
+        state["signals"] = done[-(25000-len(active)):] + active
+        state["seen"] = {x["id"]: True for x in state["signals"]}
+    counts = {}
+    for x in state["signals"]:
+        key = f'{x["strategy"]}_{x["direction"]}'
+        counts[key] = counts.get(key, 0) + 1
+    state["diagnostics"] = {"last_run_utc": now_utc(), "markets_available": len(universe),
+        "markets_observed": observed, "new_signals": added, "signal_counts": counts,
+        "errors": errors[:20], "error_count": len(errors)}
+    save_state(state)
+    print("LIVE RESEARCH:", json.dumps(state["diagnostics"], sort_keys=True))
+    return state["diagnostics"]
+
+
+if __name__ == "__main__":
+    run()
