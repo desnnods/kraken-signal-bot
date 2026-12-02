@@ -1540,6 +1540,61 @@
       "rolling_vwap24": 0.2976727037935618,
       "rsi14": 38.7087915265452
     },
+    "ICNTUSD:1796245200": {
+      "adx14": 40.43947740833211,
+      "altname": "ICNTUSD",
+      "bollinger": {
+        "lower": 0.2624486979934826,
+        "middle": 0.290435,
+        "stddev": 0.013993151003258698,
+        "upper": 0.3184213020065174
+      },
+      "candle_time": 1796245200,
+      "close": 0.2736,
+      "macd": {
+        "histogram": -0.0015795261212844785,
+        "histogram_prev": -0.00149778344241634,
+        "line": -0.004836039202659959,
+        "signal": -0.00325651308137548
+      },
+      "pair": "ICNTUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.2974187282029321,
+      "rsi14": 37.37315038578222
+    },
     "LUNAUSD:1796241600": {
       "adx14": 31.138562791659815,
       "altname": "LUNAUSD",
@@ -4418,22 +4473,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 80,
+    "candle_board_snapshots": 81,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-02T22:02:07Z",
+    "last_run_utc": "2026-12-02T22:16:37Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 90,
+    "new_signals": 2,
     "signal_counts": {
       "donchian20_breakout_LONG": 5,
       "donchian20_breakout_SHORT": 12,
       "hourly_impulse_LONG": 26,
-      "hourly_impulse_SHORT": 42,
+      "hourly_impulse_SHORT": 43,
       "rsi_mean_reversion_LONG": 10,
       "rsi_mean_reversion_SHORT": 4,
       "trend_continuation_LONG": 26,
-      "trend_continuation_SHORT": 52
+      "trend_continuation_SHORT": 53
     }
   },
   "seen": {
@@ -4476,6 +4531,7 @@
     "hourly_impulse:HYPEUSD:1796241600:SHORT": true,
     "hourly_impulse:HYPEUSD:1796245200:SHORT": true,
     "hourly_impulse:ICNTUSD:1796241600:SHORT": true,
+    "hourly_impulse:ICNTUSD:1796245200:SHORT": true,
     "hourly_impulse:LUNAUSD:1796241600:SHORT": true,
     "hourly_impulse:LUNAUSD:1796245200:SHORT": true,
     "hourly_impulse:MEMEUSD:1796245200:LONG": true,
@@ -4563,6 +4619,7 @@
     "trend_continuation:HYPEUSD:1796241600:SHORT": true,
     "trend_continuation:HYPEUSD:1796245200:SHORT": true,
     "trend_continuation:ICNTUSD:1796241600:SHORT": true,
+    "trend_continuation:ICNTUSD:1796245200:SHORT": true,
     "trend_continuation:LUNAUSD:1796241600:SHORT": true,
     "trend_continuation:LUNAUSD:1796245200:SHORT": true,
     "trend_continuation:MEMEUSD:1796241600:LONG": true,
@@ -7915,7 +7972,7 @@
     },
     {
       "altname": "ICNTUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ICNT",
       "direction": "SHORT",
       "entry_price": 0.27506240000000004,
@@ -7936,9 +7993,15 @@
         "rsi14": 38.7087915265452
       },
       "id": "trend_continuation:ICNTUSD:1796241600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.08638,
+      "markouts": {
+        "1": {
+          "exit_time": 1796245200,
+          "gross_return_pct": 0.531661,
+          "net_return_pct": -0.038073
+        }
+      },
+      "mfe_pct": 0.822504,
       "pair": "ICNTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.2756,
@@ -7948,7 +8011,7 @@
     },
     {
       "altname": "ICNTUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ICNT",
       "direction": "SHORT",
       "entry_price": 0.27506240000000004,
@@ -7969,9 +8032,15 @@
         "rsi14": 38.7087915265452
       },
       "id": "hourly_impulse:ICNTUSD:1796241600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.08638,
+      "markouts": {
+        "1": {
+          "exit_time": 1796245200,
+          "gross_return_pct": 0.531661,
+          "net_return_pct": -0.038073
+        }
+      },
+      "mfe_pct": 0.822504,
       "pair": "ICNTUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.2756,
@@ -10948,8 +11017,74 @@
       "signal_time": 1796245200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ICNTUSD",
+      "bars_observed": 0,
+      "base": "ICNT",
+      "direction": "SHORT",
+      "entry_price": 0.27286350000000004,
+      "entry_reference": 0.273,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.007025210664021273,
+        "atr_pct": 2.5676939561481262,
+        "close": 0.2736,
+        "ema20": 0.2851632690239314,
+        "ema20_3bars_ago": 0.2884957915775812,
+        "ema50": 0.2922528450906947,
+        "prior20_high": 0.3299,
+        "prior20_low": 0.2732,
+        "relative_volume": 0.5816274277270401,
+        "return_24h_pct": -2.737291148240306,
+        "return_4h_pct": -2.005730659025784,
+        "rsi14": 37.37315038578222
+      },
+      "id": "trend_continuation:ICNTUSD:1796245200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ICNTUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.2736,
+      "signal_time": 1796245200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "ICNTUSD",
+      "bars_observed": 0,
+      "base": "ICNT",
+      "direction": "SHORT",
+      "entry_price": 0.27286350000000004,
+      "entry_reference": 0.273,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.007025210664021273,
+        "atr_pct": 2.5676939561481262,
+        "close": 0.2736,
+        "ema20": 0.2851632690239314,
+        "ema20_3bars_ago": 0.2884957915775812,
+        "ema50": 0.2922528450906947,
+        "prior20_high": 0.3299,
+        "prior20_low": 0.2732,
+        "relative_volume": 0.5816274277270401,
+        "return_24h_pct": -2.737291148240306,
+        "return_4h_pct": -2.005730659025784,
+        "rsi14": 37.37315038578222
+      },
+      "id": "hourly_impulse:ICNTUSD:1796245200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ICNTUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.2736,
+      "signal_time": 1796245200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-02T22:02:07Z",
+  "updated_utc": "2026-12-02T22:16:37Z",
   "version": 1
 }
