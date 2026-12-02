@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "WLFIUSD:1796082300:SHORT",
-      "attempts": 1,
-      "created_at": 1796083297,
-      "delivered_at": "2026-12-01T00:01:38Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: WLFIUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.01312\nStop reference: 0.013429308\nTarget reference: 0.012501384\nRisk distance: 2.36%\n24h change: -0.15%\n24h quote volume: $976,243\nRSI: 49.9 | Relative volume: 0.24x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); Decrypt: What Happened to WLFI? Trump-Backed Token Halves in Weekend Plunge (14h old; https://decrypt.co/384236/what-happened-to-wlfi-trump-backed-token-halves-in-weekend-plunge)\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: WLFIUSD:1796082300:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "NIGHTUSD:1796083200:LONG",
       "attempts": 1,
       "created_at": 1796084162,
@@ -1598,6 +1590,14 @@
       "created_at": 1796202972,
       "delivered_at": "2026-12-02T09:16:13Z",
       "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XLMUSD\nDirection: SHORT\nStrength: STRONG (8.5/9; quality score, not win probability)\nEntry reference: 0.123151\nStop reference: 0.12371586\nTarget reference: 0.12202128\nRisk distance: 0.46%\n24h change: -0.19%\n24h quote volume: $3,181,588\nRSI: 44.5 | Relative volume: 1.38x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XXLMZUSD:1796202000:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "ZEUSUSD:1796202900:LONG",
+      "attempts": 1,
+      "created_at": 1796203885,
+      "delivered_at": "2026-12-02T09:31:26Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ZEUSUSD\nDirection: LONG\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 0.00554\nStop reference: 0.005038404\nTarget reference: 0.0065431919\nRisk distance: 9.05%\n24h change: 10.71%\n24h quote volume: $1,042,374\nRSI: 54.0 | Relative volume: 0.99x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ZEUSUSD:1796202900:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -6952,9 +6952,43 @@
       "strength": "VALID",
       "target": 0.0820507316634871,
       "volume_ratio": 7.068265413986931
+    },
+    {
+      "altname": "ZECUSD",
+      "direction": "LONG",
+      "entry": 809.9147549999999,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796199300,
+      "exit": 798.6647972825742,
+      "exit_reason": "STOP",
+      "exit_time": 1796202900,
+      "fees_est": 5.1638852238649395,
+      "gross_pnl_est": -13.890298513484513,
+      "last_checked_time": 1796202000,
+      "net_pnl_est": -19.054183737349454,
+      "pair": "XZECZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 8.5,
+      "quantity": 1.2346978417500247,
+      "quote_volume": 31282599.662373655,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796198400,
+      "stop": 799.0643294472978,
+      "strength": "STRONG",
+      "target": 831.615606105404,
+      "volume_ratio": 1.076399544325616
     }
   ],
-  "last_scan_utc": "2026-12-02T09:16:12Z",
+  "last_scan_utc": "2026-12-02T09:31:25Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796196680,
@@ -7011,6 +7045,7 @@
     "XXMRZUSD": 1796195759,
     "XXRPZUSD": 1796199361,
     "XZECZUSD": 1796199361,
+    "ZEUSUSD": 1796203885,
     "ZROUSD": 1796201162
   },
   "open": [
@@ -7020,7 +7055,7 @@
       "entry": 0.01469265,
       "entry_fee": 1.435920567703371,
       "entry_time": 1796148000,
-      "last_checked_time": 1796202000,
+      "last_checked_time": 1796202900,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7049,7 +7084,7 @@
       "entry": 0.0029154569999999998,
       "entry_fee": 2.6,
       "entry_time": 1796184900,
-      "last_checked_time": 1796202000,
+      "last_checked_time": 1796202900,
       "pair": "PUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7073,40 +7108,12 @@
       "volume_ratio": 1.6137094107883414
     },
     {
-      "altname": "ZECUSD",
-      "direction": "LONG",
-      "entry": 809.9147549999999,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1796199300,
-      "last_checked_time": 1796202000,
-      "pair": "XZECZUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 8.5,
-      "quantity": 1.2346978417500247,
-      "quote_volume": 31282599.662373655,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796198400,
-      "stop": 799.0643294472978,
-      "strength": "STRONG",
-      "target": 831.615606105404,
-      "volume_ratio": 1.076399544325616
-    },
-    {
       "altname": "USELESSUSD",
       "direction": "LONG",
       "entry": 0.093216585,
       "entry_fee": 2.6,
       "entry_time": 1796199300,
-      "last_checked_time": 1796202000,
+      "last_checked_time": 1796202900,
       "pair": "USELESSUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7128,16 +7135,14 @@
       "strength": "VALID",
       "target": 0.09540105696263738,
       "volume_ratio": 1.2879089648598792
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "XDGUSD",
-      "base": "XDG",
-      "change_pct": 1.4589173575549008,
-      "created_at": 1796202972,
       "direction": "LONG",
-      "distance_pct": 0.22180875131134714,
+      "entry": 0.0595663683,
+      "entry_fee": 2.6,
+      "entry_time": 1796202900,
+      "last_checked_time": 1796202900,
       "pair": "XDGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7150,32 +7155,25 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 16787.996793150138,
       "quote_volume": 3429228.535371771,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 57.15473631970402,
-      "signal_close": 0.0595335,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796202000,
       "stop": 0.05919908508297931,
       "strength": "VALID",
-      "target_reference": 0.06020232983404139,
+      "target": 0.06030093473404138,
       "volume_ratio": 0.23043353565456637
     }
   ],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "WLFIUSD",
-      "base": "WLFI",
-      "change_pct": -0.1529051987767538,
-      "created_at": 1796083297,
-      "direction": "SHORT",
-      "distance_pct": -0.1597313322029962,
-      "entry": 0.01307346,
-      "entry_time": 1796083200,
-      "exit": 0.01343602265910571,
-      "exit_reason": "STOP",
-      "exit_time": 1796086800,
-      "net_pnl_est": -30.3140180520542,
-      "pair": "WLFIUSD",
+      "altname": "ZEUSUSD",
+      "base": "ZEUS",
+      "change_pct": 10.714285714285698,
+      "created_at": 1796203885,
+      "direction": "LONG",
+      "distance_pct": 3.9128249553575953,
+      "pair": "ZEUSUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
@@ -7183,21 +7181,22 @@
         "candle direction confirmed",
         "RSI in preferred momentum zone",
         "minimum liquidity filter passed",
-        "entry not excessively extended",
+        "entry extension acceptable",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 7.5,
-      "quote_volume": 976242.7813445531,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 49.940379794742725,
-      "signal_close": 0.01312,
-      "signal_time": 1796082300,
-      "status": "CLOSED",
-      "stop": 0.013429308005103158,
+      "quality_score": 7.0,
+      "quote_volume": 1042373.8928872908,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 53.9604812917818,
+      "signal_close": 0.00554,
+      "signal_time": 1796202900,
+      "stop": 0.005038404046026879,
       "strength": "VALID",
-      "target_reference": 0.012501383989793684,
-      "volume_ratio": 0.2421362926761173
-    },
+      "target_reference": 0.00654319190794624,
+      "volume_ratio": 0.9937922526462437
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "NIGHTUSD",
       "base": "NIGHT",
@@ -13065,6 +13064,10 @@
       "distance_pct": 0.5196494915985574,
       "entry": 809.9147549999999,
       "entry_time": 1796199300,
+      "exit": 798.6647972825742,
+      "exit_reason": "STOP",
+      "exit_time": 1796202900,
+      "net_pnl_est": -19.054183737349454,
       "pair": "XZECZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13082,7 +13085,7 @@
       "rsi": 52.37491733700148,
       "signal_close": 807.85,
       "signal_time": 1796198400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 799.0643294472978,
       "strength": "STRONG",
       "target_reference": 825.4213411054044,
@@ -13376,6 +13379,8 @@
       "created_at": 1796202972,
       "direction": "LONG",
       "distance_pct": 0.22180875131134714,
+      "entry": 0.0595663683,
+      "entry_time": 1796202900,
       "pair": "XDGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13393,7 +13398,7 @@
       "rsi": 57.15473631970402,
       "signal_close": 0.0595335,
       "signal_time": 1796202000,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.05919908508297931,
       "strength": "VALID",
       "target_reference": 0.06020232983404139,
@@ -13458,6 +13463,36 @@
       "strength": "STRONG",
       "target_reference": 0.12202128278632468,
       "volume_ratio": 1.3804185188676885
+    },
+    {
+      "altname": "ZEUSUSD",
+      "base": "ZEUS",
+      "change_pct": 10.714285714285698,
+      "created_at": 1796203885,
+      "direction": "LONG",
+      "distance_pct": 3.9128249553575953,
+      "pair": "ZEUSUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quote_volume": 1042373.8928872908,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 53.9604812917818,
+      "signal_close": 0.00554,
+      "signal_time": 1796202900,
+      "status": "PENDING",
+      "stop": 0.005038404046026879,
+      "strength": "VALID",
+      "target_reference": 0.00654319190794624,
+      "volume_ratio": 0.9937922526462437
     }
   ]
 }
