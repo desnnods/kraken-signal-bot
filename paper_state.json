@@ -6580,7 +6580,7 @@
       "volume_ratio": 0.7795672967933113
     }
   ],
-  "last_scan_utc": "2026-12-02T03:01:34Z",
+  "last_scan_utc": "2026-12-02T03:16:07Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796152576,
@@ -6646,7 +6646,7 @@
       "entry": 0.290022916,
       "entry_fee": 2.6,
       "entry_time": 1796133600,
-      "last_checked_time": 1796179500,
+      "last_checked_time": 1796180400,
       "pair": "TRXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6674,7 +6674,7 @@
       "entry": 0.01469265,
       "entry_fee": 1.435920567703371,
       "entry_time": 1796148000,
-      "last_checked_time": 1796179500,
+      "last_checked_time": 1796180400,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6703,7 +6703,7 @@
       "entry": 3576.5008550000002,
       "entry_fee": 2.6,
       "entry_time": 1796172300,
-      "last_checked_time": 1796179500,
+      "last_checked_time": 1796180400,
       "pair": "PAXGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6725,16 +6725,14 @@
       "strength": "VALID",
       "target": 3556.879918044511,
       "volume_ratio": 2.0579540483193
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "MONUSD",
-      "base": "MON",
-      "change_pct": -3.3642691415313064,
-      "created_at": 1796180494,
       "direction": "SHORT",
-      "distance_pct": -3.0851005481676084,
+      "entry": 0.008345825,
+      "entry_fee": 2.6,
+      "entry_time": 1796180400,
+      "last_checked_time": 1796180400,
       "pair": "MONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6748,23 +6746,22 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 119820.38923653444,
       "quote_volume": 967850.7564769877,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 27.140269853798216,
-      "signal_close": 0.00835,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796179500,
       "stop": 0.008487128609665868,
       "strength": "VALID",
-      "target_reference": 0.008075742780668263,
+      "target": 0.008063217780668262,
       "volume_ratio": 2.4531664615599036
     },
     {
       "altname": "INJUSD",
-      "base": "INJ",
-      "change_pct": -1.2349744771941396,
-      "created_at": 1796180494,
       "direction": "SHORT",
-      "distance_pct": -0.8782104746393814,
+      "entry": 5.995001,
+      "entry_fee": 2.6,
+      "entry_time": 1796180400,
+      "last_checked_time": 1796180400,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -6777,17 +6774,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 166.8056435687,
       "quote_volume": 1007905.1351483755,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 36.277374836050775,
-      "signal_close": 5.989,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796179500,
       "stop": 6.031777677553261,
       "strength": "VALID",
-      "target_reference": 5.903444644893477,
+      "target": 5.921447644893478,
       "volume_ratio": 0.2652582425086674
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "AAVEUSD",
@@ -12885,6 +12882,8 @@
       "created_at": 1796180494,
       "direction": "SHORT",
       "distance_pct": -3.0851005481676084,
+      "entry": 0.008345825,
+      "entry_time": 1796180400,
       "pair": "MONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12903,7 +12902,7 @@
       "rsi": 27.140269853798216,
       "signal_close": 0.00835,
       "signal_time": 1796179500,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.008487128609665868,
       "strength": "VALID",
       "target_reference": 0.008075742780668263,
@@ -12916,6 +12915,8 @@
       "created_at": 1796180494,
       "direction": "SHORT",
       "distance_pct": -0.8782104746393814,
+      "entry": 5.995001,
+      "entry_time": 1796180400,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12933,7 +12934,7 @@
       "rsi": 36.277374836050775,
       "signal_close": 5.989,
       "signal_time": 1796179500,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 6.031777677553261,
       "strength": "VALID",
       "target_reference": 5.903444644893477,
