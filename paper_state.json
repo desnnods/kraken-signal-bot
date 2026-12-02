@@ -7810,9 +7810,43 @@
       "strength": "VALID",
       "target": 570.3777607595656,
       "volume_ratio": 0.21398328436569988
+    },
+    {
+      "altname": "ENAUSD",
+      "direction": "LONG",
+      "entry": 0.10615305,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796228100,
+      "exit": 0.10474312548094888,
+      "exit_reason": "STOP",
+      "exit_time": 1796247900,
+      "fees_est": 5.165466807128642,
+      "gross_pnl_est": -13.281997258214572,
+      "last_checked_time": 1796247000,
+      "net_pnl_est": -18.447464065343212,
+      "pair": "ENAUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quantity": 9420.360507776271,
+      "quote_volume": 1307526.9773479598,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796227200,
+      "stop": 0.10479552324257016,
+      "strength": "VALID",
+      "target": 0.10886810351485968,
+      "volume_ratio": 0.10389088938720797
     }
   ],
-  "last_scan_utc": "2026-12-02T21:47:07Z",
+  "last_scan_utc": "2026-12-02T22:01:30Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796212890,
@@ -7878,40 +7912,12 @@
   },
   "open": [
     {
-      "altname": "ENAUSD",
-      "direction": "LONG",
-      "entry": 0.10615305,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1796228100,
-      "last_checked_time": 1796247000,
-      "pair": "ENAUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quantity": 9420.360507776271,
-      "quote_volume": 1307526.9773479598,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796227200,
-      "stop": 0.10479552324257016,
-      "strength": "VALID",
-      "target": 0.10886810351485968,
-      "volume_ratio": 0.10389088938720797
-    },
-    {
       "altname": "FIGHTUSD",
       "direction": "LONG",
       "entry": 0.024242115,
       "entry_fee": 0.6873072758228608,
       "entry_time": 1796230800,
-      "last_checked_time": 1796247000,
+      "last_checked_time": 1796247900,
       "pair": "FIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7939,7 +7945,7 @@
       "entry": 0.7848074,
       "entry_fee": 2.6,
       "entry_time": 1796245200,
-      "last_checked_time": 1796247000,
+      "last_checked_time": 1796247900,
       "pair": "TRUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7967,7 +7973,7 @@
       "entry": 8.94846353,
       "entry_fee": 2.6,
       "entry_time": 1796246100,
-      "last_checked_time": 1796247000,
+      "last_checked_time": 1796247900,
       "pair": "LINKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7988,16 +7994,14 @@
       "strength": "VALID",
       "target": 8.857993653655049,
       "volume_ratio": 0.42380245268181127
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "INJUSD",
-      "base": "INJ",
-      "change_pct": -0.14819693726330074,
-      "created_at": 1796247953,
       "direction": "SHORT",
-      "distance_pct": -0.2628308895129641,
+      "entry": 6.090953000000001,
+      "entry_fee": 2.6,
+      "entry_time": 1796247900,
+      "last_checked_time": 1796247900,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8010,17 +8014,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 164.1779209263312,
       "quote_volume": 880769.6021260098,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 48.87763677606566,
-      "signal_close": 6.094,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796247000,
       "stop": 6.1551150642867345,
       "strength": "VALID",
-      "target_reference": 5.971769871426532,
+      "target": 5.962628871426533,
       "volume_ratio": 0.5288458847029421
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "MONUSD",
@@ -13024,6 +13028,10 @@
       "distance_pct": 0.3474731827625942,
       "entry": 0.10615305,
       "entry_time": 1796228100,
+      "exit": 0.10474312548094888,
+      "exit_reason": "STOP",
+      "exit_time": 1796247900,
+      "net_pnl_est": -18.447464065343212,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13041,7 +13049,7 @@
       "rsi": 52.11562144097015,
       "signal_close": 0.106,
       "signal_time": 1796227200,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.10479552324257016,
       "strength": "VALID",
       "target_reference": 0.10840895351485969,
@@ -14269,6 +14277,8 @@
       "created_at": 1796247953,
       "direction": "SHORT",
       "distance_pct": -0.2628308895129641,
+      "entry": 6.090953000000001,
+      "entry_time": 1796247900,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -14286,7 +14296,7 @@
       "rsi": 48.87763677606566,
       "signal_close": 6.094,
       "signal_time": 1796247000,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 6.1551150642867345,
       "strength": "VALID",
       "target_reference": 5.971769871426532,
