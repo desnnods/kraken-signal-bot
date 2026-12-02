@@ -3,20 +3,20 @@
     "cash": 10000.0,
     "diagnostics": {
       "below_liquidity_floor": 1,
-      "blocked_by_btc_regime": 8,
+      "blocked_by_btc_regime": 7,
       "btc_bull": false,
-      "btc_close": 59538.0,
-      "btc_ema200": 74241.40953006402,
-      "btc_ema50": 69732.7018438328,
+      "btc_close": 59636.3,
+      "btc_ema200": 74100.02424710887,
+      "btc_ema50": 69336.7645169581,
       "eligible_markets": 0,
       "insufficient_history": 0,
       "invalid_volatility": 0,
-      "latest_daily_bar_time": 1795996800,
+      "latest_daily_bar_time": 1796083200,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 11,
+      "no_donchian_trend": 12,
       "selected_markets": 0,
-      "strategy_qualified_markets": 8,
-      "target_exposure_pct": 0.0,
+      "strategy_qualified_markets": 7,
+      "target_exposure_pct": 0,
       "universe_markets": 20
     },
     "equity": 10000.0,
@@ -2216,9 +2216,15 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796168792
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796169697
       }
     ],
-    "last_signal_day": 1795996800,
+    "last_signal_day": 1796083200,
     "max_drawdown_pct": 0.0,
     "peak": 10000.0,
     "positions": {},
@@ -2362,7 +2368,7 @@
         "total_execution_cost": 0.23415485855811516
       }
     ],
-    "equity": 9937.233621308365,
+    "equity": 9937.98898338707,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -4055,6 +4061,12 @@
         "equity": 9937.23362131,
         "peak": 10022.32035394,
         "time": 1796168792
+      },
+      {
+        "drawdown_pct": 0.841436,
+        "equity": 9937.98898339,
+        "peak": 10022.32035394,
+        "time": 1796169697
       }
     ],
     "last_signal": {
@@ -4079,8 +4091,8 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796162400,
-        "last_price": 387.43,
+        "last_checked_time": 1796166000,
+        "last_price": 389.0,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
@@ -4096,8 +4108,8 @@
         "entry_time": 1796162400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.930102243499256,
-        "last_checked_time": 1796162400,
-        "last_price": 8.90425,
+        "last_checked_time": 1796166000,
+        "last_price": 8.87741,
         "pair": "LINKUSD",
         "qty": 58.39783588946419,
         "signal_time": 1796158800,
@@ -4109,6 +4121,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-01T23:46:32Z",
+  "updated_utc": "2026-12-02T00:01:37Z",
   "version": 1
 }
