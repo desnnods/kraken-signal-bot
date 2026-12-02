@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Coordinator for the Kraken specialist research team.
+
+Consumes independently-produced market context, candle-board readings and
+unrestricted strategy observations. It never places orders or changes the
+challenge account. Scores are descriptive agreement counts, not probabilities.
+"""
+from __future__ import annotations
+import json
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+RESEARCH = Path("live_research_state.json")
+CONTEXT = Path("market_context.json")
+OUT = Path("market_team_state.json")
+MAX_HISTORY = 500
+
+
+def read_json(path):
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"_read_error": f"{type(exc).__name__}: {exc}"}
+
+
+def classify_regime(readings):
+    adx = readings.get("adx_trend_strength", {}).get("bias", "UNKNOWN")
+    trend = readings.get("ema_trend", {}).get("bias", "NEUTRAL")
+    macd = readings.get("macd_momentum", {}).get("bias", "NEUTRAL")
+    if adx == "TRENDING" and trend in ("LONG", "SHORT"):
+        return "TRENDING_UP" if trend == "LONG" else "TRENDING_DOWN"
+    if adx == "RANGING":
+        return "RANGING"
+    if trend == "NEUTRAL" and macd == "NEUTRAL":
+        return "UNCLEAR"
+    return "TRANSITIONAL"
+
+
+def board_consensus(snapshot):
+    readings = snapshot.get("readings", {})
+    directional = {}
+    for name, row in readings.items():
+        bias = row.get("bias")
+        if bias in ("LONG", "SHORT"):
+            directional[name] = bias
+    longs = sum(x == "LONG" for x in directional.values())
+    shorts = sum(x == "SHORT" for x in directional.values())
+    total = longs + shorts
+    # Deliberately do not force a direction when the board is split or silent.
+    bias = "LONG" if longs > shorts else "SHORT" if shorts > longs else "MIXED/NEUTRAL"
+    return {"bias": bias, "long_readings": longs, "short_readings": shorts,
+            "directional_readings": total,
+            "agreement_ratio": round(max(longs, shorts) / total, 4) if total else None,
+            "readings": directional}
+
+
+def strategy_statistics(signals):
+    buckets = defaultdict(lambda: {"signals": 0, "completed_24h": 0,
+        "positive_24h": 0, "net_returns_24h": [], "tracking": 0})
+    for signal in signals:
+        key = f'{signal.get("strategy", "unknown")}:{signal.get("direction", "unknown")}'
+        row = buckets[key]
+        row["signals"] += 1
+        mark = signal.get("markouts", {}).get("24")
+        if mark is not None:
+            row["completed_24h"] += 1
+            value = float(mark.get("net_return_pct", 0.0))
+            row["net_returns_24h"].append(value)
+            row["positive_24h"] += value > 0
+        else:
+            row["tracking"] += 1
+    result = {}
+    for key, row in buckets.items():
+        values = row.pop("net_returns_24h")
+        n = len(values)
+        row["win_rate_24h_pct"] = round(100 * row["positive_24h"] / n, 2) if n else None
+        row["mean_net_24h_pct"] = round(sum(values) / n, 4) if n else None
+        row["positive_24h"] = int(row["positive_24h"])
+        result[key] = row
+    return result
+
+
+def news_context(context, base):
+    base = "BTC" if base.upper() in ("XBT", "XXBT") else base.upper()
+    articles = []
+    for item in context.get("articles", []):
+        assets = [str(x).upper() for x in item.get("assets", [])]
+        if base and base in assets:
+            articles.append({
+                "title": item.get("title", ""),
+                "source": item.get("source", ""),
+                "url": item.get("url", ""),
+                "age_hours": item.get("age_hours"),
+                "topics": item.get("topics", []),
+                "risk_flag": bool(item.get("risk_flag")),
+                "keyword_context": item.get("keyword_context", "MIXED/UNCLEAR"),
+            })
+    articles.sort(key=lambda x: (not x["risk_flag"],
+                                 x["age_hours"] is None,
+                                 x["age_hours"] if x["age_hours"] is not None else 99999))
+    return {"matching_articles": articles[:5],
+            "risk_headline_count": sum(x["risk_flag"] for x in articles),
+            "context_available": bool(context) and "_read_error" not in context}
+
+
+def coordinate(research, context):
+    boards = research.get("candle_board", {})
+    signals = research.get("signals", [])
+    by_pair = {}
+    for item in boards.values():
+        pair = item.get("pair")
+        if not pair:
+            continue
+        consensus = board_consensus(item)
+        by_pair[pair] = {
+            "pair": pair, "altname": item.get("altname", pair),
+            "candle_time": item.get("candle_time"),
+            "close": item.get("close"),
+            "regime": classify_regime(item.get("readings", {})),
+            "consensus": consensus,
+            "indicators": {
+                "rsi14": item.get("rsi14"), "adx14": item.get("adx14"),
+                "macd_histogram": (item.get("macd") or {}).get("histogram"),
+                "vwap24": item.get("rolling_vwap24"),
+            },
+        }
+    # Link the independent research discoveries to the latest candle-board view.
+    discoveries = []
+    for signal in signals:
+        pair = signal.get("pair")
+        board = by_pair.get(pair)
+        direction = signal.get("direction")
+        agreement = None
+        if board:
+            b = board["consensus"]["bias"]
+            agreement = (b == direction) if b in ("LONG", "SHORT") else None
+        discoveries.append({
+            "id": signal.get("id"), "strategy": signal.get("strategy"),
+            "pair": pair, "altname": signal.get("altname", pair),
+            "direction": direction, "signal_time": signal.get("signal_time"),
+            "status": signal.get("status"),
+            "board_agrees": agreement,
+            "regime": board.get("regime") if board else "NO_BOARD",
+            "news": news_context(context, signal.get("base", "")),
+        })
+    discoveries.sort(key=lambda x: (x.get("signal_time") or 0), reverse=True)
+    stats = strategy_statistics(signals)
+    regime_counts = defaultdict(int)
+    for board in by_pair.values():
+        regime_counts[board["regime"]] += 1
+    return {
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "mode": "paper_research_only",
+        "specialists": {
+            "market_intelligence": {"available": bool(context) and "_read_error" not in context,
+                "articles": len(context.get("articles", [])),
+                "fear_greed": context.get("fear_greed", {}),
+                "macro_events": context.get("macro_calendar", []),
+                "feed_errors": context.get("feed_errors", [])},
+            "candle_analyst": {"markets_with_board": len(by_pair),
+                "regime_counts": dict(regime_counts), "markets": by_pair},
+            "strategy_lab": {"signals": len(signals), "strategy_direction_stats": stats,
+                "recent_discoveries": discoveries[:100]},
+            "risk_manager": {"status": "OBSERVATION_ONLY",
+                "note": "Risk checks are not used to suppress discovery; challenge eligibility remains separate."},
+        },
+        "coordination": {
+            "linked_discoveries": len(discoveries),
+            "board_agreements": sum(x["board_agrees"] is True for x in discoveries),
+            "board_disagreements": sum(x["board_agrees"] is False for x in discoveries),
+            "unresolved": sum(x["board_agrees"] is None for x in discoveries),
+            "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        },
+    }
+
+
+def run():
+    research, context = read_json(RESEARCH), read_json(CONTEXT)
+    result = coordinate(research, context)
+    old = read_json(OUT)
+    history = old.get("history", []) if isinstance(old, dict) else []
+    history.append({"generated_utc": result["generated_utc"],
+                    "coordination": result["coordination"],
+                    "specialists": {
+                        "markets_with_board": result["specialists"]["candle_analyst"]["markets_with_board"],
+                        "regime_counts": result["specialists"]["candle_analyst"]["regime_counts"],
+                        "strategy_direction_stats": result["specialists"]["strategy_lab"]["strategy_direction_stats"],
+                        "news_available": result["specialists"]["market_intelligence"]["available"],
+                    }})
+    result["history"] = history[-MAX_HISTORY:]
+    tmp = OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(result, indent=2, sort_keys=True))
+    tmp.replace(OUT)
+    print("MARKET TEAM:", json.dumps({
+        "markets_with_board": result["specialists"]["candle_analyst"]["markets_with_board"],
+        "regimes": result["specialists"]["candle_analyst"]["regime_counts"],
+        "strategy_direction_stats": result["specialists"]["strategy_lab"]["strategy_direction_stats"],
+        "coordination": result["coordination"],
+        "news_available": result["specialists"]["market_intelligence"]["available"],
+    }, sort_keys=True))
+    return result
+
+
+if __name__ == "__main__":
+    run()
