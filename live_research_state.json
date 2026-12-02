@@ -715,6 +715,61 @@
       "rolling_vwap24": 0.09240185981539772,
       "rsi14": 49.99932099037422
     },
+    "CAPUSD:1796245200": {
+      "adx14": 28.536673034791338,
+      "altname": "CAPUSD",
+      "bollinger": {
+        "lower": 0.09029668044509243,
+        "middle": 0.09310385,
+        "stddev": 0.0014035847774537887,
+        "upper": 0.09591101955490758
+      },
+      "candle_time": 1796245200,
+      "close": 0.092686,
+      "macd": {
+        "histogram": -0.0001580061811441602,
+        "histogram_prev": -0.0001225948073571917,
+        "line": 0.00032741876002163883,
+        "signal": 0.00048542494116579903
+      },
+      "pair": "CAPUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.09235277607750957,
+      "rsi14": 49.473049351961215
+    },
     "CPOOLUSD:1796241600": {
       "adx14": 50.909534129966424,
       "altname": "CPOOLUSD",
@@ -4473,10 +4528,10 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 81,
+    "candle_board_snapshots": 82,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-02T22:16:37Z",
+    "last_run_utc": "2026-12-02T22:31:55Z",
     "markets_available": 40,
     "markets_observed": 40,
     "new_signals": 2,
@@ -4484,11 +4539,11 @@
       "donchian20_breakout_LONG": 5,
       "donchian20_breakout_SHORT": 12,
       "hourly_impulse_LONG": 26,
-      "hourly_impulse_SHORT": 43,
+      "hourly_impulse_SHORT": 44,
       "rsi_mean_reversion_LONG": 10,
       "rsi_mean_reversion_SHORT": 4,
       "trend_continuation_LONG": 26,
-      "trend_continuation_SHORT": 53
+      "trend_continuation_SHORT": 54
     }
   },
   "seen": {
@@ -4517,6 +4572,7 @@
     "hourly_impulse:BILLUSD:1796245200:LONG": true,
     "hourly_impulse:BLESSUSD:1796241600:SHORT": true,
     "hourly_impulse:BLESSUSD:1796245200:LONG": true,
+    "hourly_impulse:CAPUSD:1796245200:SHORT": true,
     "hourly_impulse:CPOOLUSD:1796241600:LONG": true,
     "hourly_impulse:DRVUSD:1796241600:SHORT": true,
     "hourly_impulse:DRVUSD:1796245200:SHORT": true,
@@ -4605,6 +4661,7 @@
     "trend_continuation:BLESSUSD:1796241600:SHORT": true,
     "trend_continuation:BLESSUSD:1796245200:SHORT": true,
     "trend_continuation:CAPUSD:1796241600:SHORT": true,
+    "trend_continuation:CAPUSD:1796245200:SHORT": true,
     "trend_continuation:CPOOLUSD:1796241600:SHORT": true,
     "trend_continuation:CPOOLUSD:1796245200:SHORT": true,
     "trend_continuation:DRVUSD:1796241600:SHORT": true,
@@ -7873,7 +7930,7 @@
     },
     {
       "altname": "CAPUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "CAP",
       "direction": "SHORT",
       "entry_price": 0.092717618,
@@ -7894,9 +7951,15 @@
         "rsi14": 49.99932099037422
       },
       "id": "trend_continuation:CAPUSD:1796241600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.128759,
+      "markouts": {
+        "1": {
+          "exit_time": 1796245200,
+          "gross_return_pct": 0.034101,
+          "net_return_pct": -0.535882
+        }
+      },
+      "mfe_pct": 0.162448,
       "pair": "CAPUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.092816,
@@ -11083,8 +11146,74 @@
       "signal_time": 1796245200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "CAPUSD",
+      "bars_observed": 0,
+      "base": "CAP",
+      "direction": "SHORT",
+      "entry_price": 0.09262666350000001,
+      "entry_reference": 0.092673,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.002159585997330287,
+        "atr_pct": 2.330002370725122,
+        "close": 0.092686,
+        "ema20": 0.0930125526338558,
+        "ema20_3bars_ago": 0.09309810146408201,
+        "ema50": 0.09224866616093072,
+        "prior20_high": 0.096389,
+        "prior20_low": 0.082901,
+        "relative_volume": 0.17708238815971544,
+        "return_24h_pct": -3.820770380209193,
+        "return_4h_pct": -2.0884611727919,
+        "rsi14": 49.473049351961215
+      },
+      "id": "trend_continuation:CAPUSD:1796245200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CAPUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.092686,
+      "signal_time": 1796245200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "CAPUSD",
+      "bars_observed": 0,
+      "base": "CAP",
+      "direction": "SHORT",
+      "entry_price": 0.09262666350000001,
+      "entry_reference": 0.092673,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.002159585997330287,
+        "atr_pct": 2.330002370725122,
+        "close": 0.092686,
+        "ema20": 0.0930125526338558,
+        "ema20_3bars_ago": 0.09309810146408201,
+        "ema50": 0.09224866616093072,
+        "prior20_high": 0.096389,
+        "prior20_low": 0.082901,
+        "relative_volume": 0.17708238815971544,
+        "return_24h_pct": -3.820770380209193,
+        "return_4h_pct": -2.0884611727919,
+        "rsi14": 49.473049351961215
+      },
+      "id": "hourly_impulse:CAPUSD:1796245200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CAPUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.092686,
+      "signal_time": 1796245200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-02T22:16:37Z",
+  "updated_utc": "2026-12-02T22:31:55Z",
   "version": 1
 }
