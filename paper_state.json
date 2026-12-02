@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "MONUSD:1796145300:SHORT",
-      "attempts": 1,
-      "created_at": 1796146281,
-      "delivered_at": "2026-12-01T17:31:22Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: MONUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.00922\nStop reference: 0.0093646778\nTarget reference: 0.0089306444\nRisk distance: 1.57%\n24h change: 0.99%\n24h quote volume: $1,034,463\nRSI: 49.0 | Relative volume: 0.16x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: MONUSD:1796145300:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "WLFIUSD:1796147100:SHORT",
       "attempts": 1,
       "created_at": 1796148095,
@@ -1598,6 +1590,14 @@
       "created_at": 1796247953,
       "delivered_at": "2026-12-02T21:45:53Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: INJUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 6.094\nStop reference: 6.1551151\nTarget reference: 5.9717699\nRisk distance: 1.00%\n24h change: -0.15%\n24h quote volume: $880,770\nRSI: 48.9 | Relative volume: 0.53x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: INJUSD:1796247000:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "PIEVERSEUSD:1796248800:SHORT",
+      "attempts": 1,
+      "created_at": 1796249764,
+      "delivered_at": "2026-12-02T22:16:04Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PIEVERSEUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 2.8935\nStop reference: 2.9525584\nTarget reference: 2.7753832\nRisk distance: 2.04%\n24h change: 1.94%\n24h quote volume: $1,611,309\nRSI: 47.7 | Relative volume: 0.30x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: PIEVERSEUSD:1796248800:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -7844,9 +7844,43 @@
       "strength": "VALID",
       "target": 0.10886810351485968,
       "volume_ratio": 0.10389088938720797
+    },
+    {
+      "altname": "INJUSD",
+      "direction": "SHORT",
+      "entry": 6.090953000000001,
+      "entry_fee": 2.6,
+      "entry_time": 1796247900,
+      "exit": 6.158192621818878,
+      "exit_reason": "STOP",
+      "exit_time": 1796248800,
+      "fees_est": 5.228702079416649,
+      "gross_pnl_est": -11.03926131409602,
+      "last_checked_time": 1796247900,
+      "net_pnl_est": -16.26796339351267,
+      "pair": "INJUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quantity": 164.1779209263312,
+      "quote_volume": 880769.6021260098,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796247000,
+      "stop": 6.1551150642867345,
+      "strength": "VALID",
+      "target": 5.962628871426533,
+      "volume_ratio": 0.5288458847029421
     }
   ],
-  "last_scan_utc": "2026-12-02T22:01:30Z",
+  "last_scan_utc": "2026-12-02T22:16:04Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796212890,
@@ -7881,7 +7915,7 @@
     "PAXGUSD": 1796172362,
     "PEARLUSD": 1796126501,
     "PEPEUSD": 1796245297,
-    "PIEVERSEUSD": 1796229972,
+    "PIEVERSEUSD": 1796249764,
     "PUMPUSD": 1796238973,
     "QNTUSD": 1796180494,
     "RIVERUSD": 1796161571,
@@ -7917,7 +7951,7 @@
       "entry": 0.024242115,
       "entry_fee": 0.6873072758228608,
       "entry_time": 1796230800,
-      "last_checked_time": 1796247900,
+      "last_checked_time": 1796248800,
       "pair": "FIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7945,7 +7979,7 @@
       "entry": 0.7848074,
       "entry_fee": 2.6,
       "entry_time": 1796245200,
-      "last_checked_time": 1796247900,
+      "last_checked_time": 1796248800,
       "pair": "TRUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7973,7 +8007,7 @@
       "entry": 8.94846353,
       "entry_fee": 2.6,
       "entry_time": 1796246100,
-      "last_checked_time": 1796247900,
+      "last_checked_time": 1796248800,
       "pair": "LINKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7994,46 +8028,17 @@
       "strength": "VALID",
       "target": 8.857993653655049,
       "volume_ratio": 0.42380245268181127
-    },
-    {
-      "altname": "INJUSD",
-      "direction": "SHORT",
-      "entry": 6.090953000000001,
-      "entry_fee": 2.6,
-      "entry_time": 1796247900,
-      "last_checked_time": 1796247900,
-      "pair": "INJUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quantity": 164.1779209263312,
-      "quote_volume": 880769.6021260098,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796247000,
-      "stop": 6.1551150642867345,
-      "strength": "VALID",
-      "target": 5.962628871426533,
-      "volume_ratio": 0.5288458847029421
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "MONUSD",
-      "base": "MON",
-      "change_pct": 0.9857612267250904,
-      "created_at": 1796146281,
+      "altname": "PIEVERSEUSD",
+      "base": "PIEVERSE",
+      "change_pct": 1.9448261283162571,
+      "created_at": 1796249764,
       "direction": "SHORT",
-      "distance_pct": -0.4180250121428579,
-      "pair": "MONUSD",
+      "distance_pct": -0.5589664667125906,
+      "pair": "PIEVERSEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
@@ -8045,17 +8050,18 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
-      "quote_volume": 1034463.1741666006,
+      "quote_volume": 1611309.4501113899,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 48.99619240210085,
-      "signal_close": 0.00922,
-      "signal_time": 1796145300,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.009364677795361124,
+      "rsi": 47.65741927290713,
+      "signal_close": 2.8935,
+      "signal_time": 1796248800,
+      "stop": 2.952558396777196,
       "strength": "VALID",
-      "target_reference": 0.008930644409277756,
-      "volume_ratio": 0.16107398593195713
-    },
+      "target_reference": 2.7753832064456088,
+      "volume_ratio": 0.3021887401751988
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "WLFIUSD",
       "base": "WLFI",
@@ -14279,6 +14285,10 @@
       "distance_pct": -0.2628308895129641,
       "entry": 6.090953000000001,
       "entry_time": 1796247900,
+      "exit": 6.158192621818878,
+      "exit_reason": "STOP",
+      "exit_time": 1796248800,
+      "net_pnl_est": -16.26796339351267,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -14296,11 +14306,41 @@
       "rsi": 48.87763677606566,
       "signal_close": 6.094,
       "signal_time": 1796247000,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 6.1551150642867345,
       "strength": "VALID",
       "target_reference": 5.971769871426532,
       "volume_ratio": 0.5288458847029421
+    },
+    {
+      "altname": "PIEVERSEUSD",
+      "base": "PIEVERSE",
+      "change_pct": 1.9448261283162571,
+      "created_at": 1796249764,
+      "direction": "SHORT",
+      "distance_pct": -0.5589664667125906,
+      "pair": "PIEVERSEUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 1611309.4501113899,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 47.65741927290713,
+      "signal_close": 2.8935,
+      "signal_time": 1796248800,
+      "status": "PENDING",
+      "stop": 2.952558396777196,
+      "strength": "VALID",
+      "target_reference": 2.7753832064456088,
+      "volume_ratio": 0.3021887401751988
     }
   ]
 }
