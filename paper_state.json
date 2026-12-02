@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "XXRPZUSD:1796139900:LONG",
-      "attempts": 1,
-      "created_at": 1796140893,
-      "delivered_at": "2026-12-01T16:01:35Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XRPUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.95595\nStop reference: 0.94987522\nTarget reference: 0.96809956\nRisk distance: 0.64%\n24h change: 1.51%\n24h quote volume: $22,623,590\nRSI: 54.9 | Relative volume: 0.73x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); Cointelegraph: XRP Ledger\u2019s tokenized fund market posts 10x annual growth, led by credit funds (21h old; https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound); CoinDesk: Ripple's lending system wins enough votes to bring interest payments to XRP Ledger (35h old; https://www.coindesk.com/tech/2026/11/30/ripple-s-lending-system-wins-enough-votes-to-bring-interest-payments-to-xrp-ledger)\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XXRPZUSD:1796139900:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "JUPUSD:1796139900:LONG",
       "attempts": 1,
       "created_at": 1796140893,
@@ -1598,6 +1590,14 @@
       "created_at": 1796242563,
       "delivered_at": "2026-12-02T20:16:04Z",
       "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XLMUSD\nDirection: SHORT\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 0.122424\nStop reference: 0.12303267\nTarget reference: 0.12120666\nRisk distance: 0.50%\n24h change: -0.83%\n24h quote volume: $3,808,217\nRSI: 46.4 | Relative volume: 2.28x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XXLMZUSD:1796241600:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "BNBUSD:1796243400:LONG",
+      "attempts": 1,
+      "created_at": 1796244363,
+      "delivered_at": "2026-12-02T20:46:03Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BNBUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 565.11\nStop reference: 563.18509\nTarget reference: 568.95981\nRisk distance: 0.34%\n24h change: -0.08%\n24h quote volume: $1,516,429\nRSI: 56.7 | Relative volume: 0.21x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: BNBUSD:1796243400:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -7674,9 +7674,77 @@
       "strength": "VALID",
       "target": 0.7604555933134856,
       "volume_ratio": 0.9732864125471027
+    },
+    {
+      "altname": "XMRUSD",
+      "direction": "SHORT",
+      "entry": 386.88646,
+      "entry_fee": 2.6,
+      "entry_time": 1796220000,
+      "exit": 391.2167656924333,
+      "exit_reason": "STOP",
+      "exit_time": 1796243400,
+      "fees_est": 5.229101030830406,
+      "gross_pnl_est": -11.192704165540674,
+      "last_checked_time": 1796242500,
+      "net_pnl_est": -16.42180519637108,
+      "pair": "XXMRZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 2.5847376514546414,
+      "quote_volume": 4577124.038749361,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796219100,
+      "stop": 391.02125506490086,
+      "strength": "VALID",
+      "target": 378.6168698701983,
+      "volume_ratio": 0.7545661399995512
+    },
+    {
+      "altname": "MONUSD",
+      "direction": "SHORT",
+      "entry": 0.008765615000000001,
+      "entry_fee": 1.8599956958176176,
+      "entry_time": 1796224500,
+      "exit": 0.009076476934720194,
+      "exit_reason": "STOP",
+      "exit_time": 1796243400,
+      "fees_est": 3.785953889483144,
+      "gross_pnl_est": -25.37019147996486,
+      "last_checked_time": 1796242500,
+      "net_pnl_est": -29.156145369448005,
+      "pair": "MONUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry extension acceptable"
+      ],
+      "quality_score": 8.5,
+      "quantity": 81612.40938939857,
+      "quote_volume": 2010819.454359523,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796223600,
+      "stop": 0.009071940964238075,
+      "strength": "STRONG",
+      "target": 0.008152963071523852,
+      "volume_ratio": 2.0885229519135433
     }
   ],
-  "last_scan_utc": "2026-12-02T20:31:22Z",
+  "last_scan_utc": "2026-12-02T20:46:03Z",
   "last_signal": {
     "AAVEUSD": 1796067082,
     "ADAUSD": 1796212890,
@@ -7687,7 +7755,7 @@
     "AVAXUSD": 1796236291,
     "BCHUSD": 1796227298,
     "BLESSUSD": 1796221888,
-    "BNBUSD": 1796230892,
+    "BNBUSD": 1796244363,
     "CCUSD": 1796054491,
     "CRVUSD": 1796139092,
     "DRVUSD": 1796241682,
@@ -7742,68 +7810,12 @@
   },
   "open": [
     {
-      "altname": "XMRUSD",
-      "direction": "SHORT",
-      "entry": 386.88646,
-      "entry_fee": 2.6,
-      "entry_time": 1796220000,
-      "last_checked_time": 1796242500,
-      "pair": "XXMRZUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 2.5847376514546414,
-      "quote_volume": 4577124.038749361,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796219100,
-      "stop": 391.02125506490086,
-      "strength": "VALID",
-      "target": 378.6168698701983,
-      "volume_ratio": 0.7545661399995512
-    },
-    {
-      "altname": "MONUSD",
-      "direction": "SHORT",
-      "entry": 0.008765615000000001,
-      "entry_fee": 1.8599956958176176,
-      "entry_time": 1796224500,
-      "last_checked_time": 1796242500,
-      "pair": "MONUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "strong market liquidity",
-        "entry extension acceptable"
-      ],
-      "quality_score": 8.5,
-      "quantity": 81612.40938939857,
-      "quote_volume": 2010819.454359523,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796223600,
-      "stop": 0.009071940964238075,
-      "strength": "STRONG",
-      "target": 0.008152963071523852,
-      "volume_ratio": 2.0885229519135433
-    },
-    {
       "altname": "ENAUSD",
       "direction": "LONG",
       "entry": 0.10615305,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796228100,
-      "last_checked_time": 1796242500,
+      "last_checked_time": 1796243400,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7831,7 +7843,7 @@
       "entry": 0.024242115,
       "entry_fee": 0.6873072758228608,
       "entry_time": 1796230800,
-      "last_checked_time": 1796242500,
+      "last_checked_time": 1796243400,
       "pair": "FIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7859,7 +7871,7 @@
       "entry": 0.403611705,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796241600,
-      "last_checked_time": 1796242500,
+      "last_checked_time": 1796243400,
       "pair": "DRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -7882,38 +7894,38 @@
       "volume_ratio": 0.07845688548002189
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "XRPUSD",
-      "base": "XRP",
-      "change_pct": 1.50973043561351,
-      "created_at": 1796140893,
+      "altname": "BNBUSD",
+      "base": "BNB",
+      "change_pct": -0.08133387555917526,
+      "created_at": 1796244363,
       "direction": "LONG",
-      "distance_pct": 0.3169633903334516,
-      "pair": "XXRPZUSD",
+      "distance_pct": 0.19404186728091627,
+      "pair": "BNBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong market liquidity",
+        "minimum liquidity filter passed",
         "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 22623589.917481583,
+      "quality_score": 7.5,
+      "quote_volume": 1516428.8833239,
       "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 54.92553976129415,
-      "signal_close": 0.95595,
-      "signal_time": 1796139900,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.9498752208325006,
+      "rsi": 56.70533051904199,
+      "signal_close": 565.11,
+      "signal_time": 1796243400,
+      "stop": 563.1850946202171,
       "strength": "VALID",
-      "target_reference": 0.9680995583349985,
-      "volume_ratio": 0.734757457762653
-    },
+      "target_reference": 568.9598107595658,
+      "volume_ratio": 0.21398328436569988
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "JUPUSD",
       "base": "JUP",
@@ -12549,6 +12561,10 @@
       "distance_pct": -0.18178393461850584,
       "entry": 386.88646,
       "entry_time": 1796220000,
+      "exit": 391.2167656924333,
+      "exit_reason": "STOP",
+      "exit_time": 1796243400,
+      "net_pnl_est": -16.42180519637108,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12566,7 +12582,7 @@
       "rsi": 47.69263637369129,
       "signal_close": 387.01,
       "signal_time": 1796219100,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 391.02125506490086,
       "strength": "VALID",
       "target_reference": 378.9874898701982,
@@ -12974,6 +12990,10 @@
       "distance_pct": -3.4488686936011446,
       "entry": 0.008765615000000001,
       "entry_time": 1796224500,
+      "exit": 0.009076476934720194,
+      "exit_reason": "STOP",
+      "exit_time": 1796243400,
+      "net_pnl_est": -29.156145369448005,
       "pair": "MONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12991,7 +13011,7 @@
       "rsi": 39.50997182921652,
       "signal_close": 0.00878,
       "signal_time": 1796223600,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.009071940964238075,
       "strength": "STRONG",
       "target_reference": 0.00819611807152385,
@@ -14146,6 +14166,36 @@
       "strength": "STRONG",
       "target_reference": 0.12120665746935191,
       "volume_ratio": 2.280364648691057
+    },
+    {
+      "altname": "BNBUSD",
+      "base": "BNB",
+      "change_pct": -0.08133387555917526,
+      "created_at": 1796244363,
+      "direction": "LONG",
+      "distance_pct": 0.19404186728091627,
+      "pair": "BNBUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 1516428.8833239,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 56.70533051904199,
+      "signal_close": 565.11,
+      "signal_time": 1796243400,
+      "status": "PENDING",
+      "stop": 563.1850946202171,
+      "strength": "VALID",
+      "target_reference": 568.9598107595658,
+      "volume_ratio": 0.21398328436569988
     }
   ]
 }
