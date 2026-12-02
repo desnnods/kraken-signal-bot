@@ -4,6 +4,7 @@ from __future__ import annotations
 import json, time
 from pathlib import Path
 import bot
+from candle_board import candle_board
 
 STATE_PATH = Path("live_research_state.json")
 MAX_MARKETS = 40
@@ -25,7 +26,7 @@ def fresh_state():
                        "fee_per_side": FEE_PER_SIDE, "slippage_per_side": SLIPPAGE_PER_SIDE,
                        "markout_horizons_hours": list(HORIZONS),
                        "mode": "unrestricted_discovery_no_strength_gate_no_capacity_no_cooldown"},
-            "signals": [], "seen": {}, "diagnostics": {}}
+            "signals": [], "seen": {}, "candle_board": {}, "diagnostics": {}}
 
 
 def load_state():
@@ -34,6 +35,7 @@ def load_state():
     state = json.loads(STATE_PATH.read_text())
     state.setdefault("signals", [])
     state.setdefault("seen", {})
+    state.setdefault("candle_board", {})
     state.setdefault("config", fresh_state()["config"])
     state.setdefault("diagnostics", {})
     return state
@@ -166,6 +168,13 @@ def run():
             f = calc_features(bars)
             if not f:
                 continue
+            # Independent established-strategy readings on the same closed candle.
+            board = candle_board(bars)
+            if board:
+                state["candle_board"][f"{pair}:{bars[-1]['time']}"] = {
+                    "pair": pair, "altname": candidate.get("altname", pair),
+                    **board
+                }
             for old in state["signals"]:
                 if old["pair"] == pair and old["status"] != "COMPLETE":
                     update_outcome(old, bars)
@@ -196,12 +205,16 @@ def run():
         done = [x for x in state["signals"] if x["status"] == "COMPLETE"]
         state["signals"] = done[-(25000-len(active)):] + active
         state["seen"] = {x["id"]: True for x in state["signals"]}
+    # Retain recent candle-board snapshots independently from the signal ledger.
+    if len(state["candle_board"]) > 12000:
+        ordered = sorted(state["candle_board"].items(), key=lambda item: item[1]["candle_time"])
+        state["candle_board"] = dict(ordered[-12000:])
     counts = {}
     for x in state["signals"]:
         key = f'{x["strategy"]}_{x["direction"]}'
         counts[key] = counts.get(key, 0) + 1
     state["diagnostics"] = {"last_run_utc": now_utc(), "markets_available": len(universe),
-        "markets_observed": observed, "new_signals": added, "signal_counts": counts,
+        "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
         "errors": errors[:20], "error_count": len(errors)}
     save_state(state)
     print("LIVE RESEARCH:", json.dumps(state["diagnostics"], sort_keys=True))
