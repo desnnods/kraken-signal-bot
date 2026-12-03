@@ -8250,6 +8250,61 @@
       "rolling_vwap24": 0.22226000195999238,
       "rsi14": 36.003152568358495
     },
+    "PROUSD:1796259600": {
+      "adx14": 41.41482426954668,
+      "altname": "PROUSD",
+      "bollinger": {
+        "lower": 0.20095324902515171,
+        "middle": 0.21220500000000003,
+        "stddev": 0.005625875487424158,
+        "upper": 0.22345675097484835
+      },
+      "candle_time": 1796259600,
+      "close": 0.2021,
+      "macd": {
+        "histogram": -0.0011493277697433046,
+        "histogram_prev": -0.0011174501706898462,
+        "line": -0.004132028904494572,
+        "signal": -0.002982701134751268
+      },
+      "pair": "PROUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.22131268673946144,
+      "rsi14": 30.53016206614528
+    },
     "QNTUSD:1796252400": {
       "adx14": 34.51145030283519,
       "altname": "QNTUSD",
@@ -14263,22 +14318,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 259,
+    "candle_board_snapshots": 260,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T02:01:59Z",
+    "last_run_utc": "2026-12-03T02:16:40Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 89,
+    "new_signals": 2,
     "signal_counts": {
       "donchian20_breakout_LONG": 9,
       "donchian20_breakout_SHORT": 35,
       "hourly_impulse_LONG": 96,
-      "hourly_impulse_SHORT": 134,
+      "hourly_impulse_SHORT": 135,
       "rsi_mean_reversion_LONG": 32,
       "rsi_mean_reversion_SHORT": 10,
       "trend_continuation_LONG": 73,
-      "trend_continuation_SHORT": 176
+      "trend_continuation_SHORT": 177
     }
   },
   "seen": {
@@ -14456,6 +14511,7 @@
     "hourly_impulse:PROUSD:1796245200:SHORT": true,
     "hourly_impulse:PROUSD:1796248800:SHORT": true,
     "hourly_impulse:PROUSD:1796256000:LONG": true,
+    "hourly_impulse:PROUSD:1796259600:SHORT": true,
     "hourly_impulse:QNTUSD:1796252400:SHORT": true,
     "hourly_impulse:QNTUSD:1796256000:LONG": true,
     "hourly_impulse:QNTUSD:1796259600:LONG": true,
@@ -14740,6 +14796,7 @@
     "trend_continuation:PROUSD:1796245200:SHORT": true,
     "trend_continuation:PROUSD:1796248800:SHORT": true,
     "trend_continuation:PROUSD:1796256000:SHORT": true,
+    "trend_continuation:PROUSD:1796259600:SHORT": true,
     "trend_continuation:QNTUSD:1796252400:SHORT": true,
     "trend_continuation:QNTUSD:1796256000:SHORT": true,
     "trend_continuation:QNTUSD:1796259600:SHORT": true,
@@ -17095,7 +17152,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.2108945,
@@ -17129,7 +17186,7 @@
           "net_return_pct": 1.467344
         }
       },
-      "mfe_pct": 5.023602,
+      "mfe_pct": 5.118436,
       "pair": "PROUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.2112,
@@ -17139,7 +17196,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.2108945,
@@ -17173,7 +17230,7 @@
           "net_return_pct": 1.467344
         }
       },
-      "mfe_pct": 5.023602,
+      "mfe_pct": 5.118436,
       "pair": "PROUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.2112,
@@ -17183,7 +17240,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.2108945,
@@ -17217,7 +17274,7 @@
           "net_return_pct": 1.467344
         }
       },
-      "mfe_pct": 5.023602,
+      "mfe_pct": 5.118436,
       "pair": "PROUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.2112,
@@ -20159,7 +20216,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.203898,
@@ -20186,9 +20243,14 @@
           "exit_time": 1796248800,
           "gross_return_pct": 0.538505,
           "net_return_pct": -0.031226
+        },
+        "4": {
+          "exit_time": 1796259600,
+          "gross_return_pct": 0.881813,
+          "net_return_pct": 0.312254
         }
       },
-      "mfe_pct": 1.764608,
+      "mfe_pct": 1.862696,
       "pair": "PROUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.2048,
@@ -20198,7 +20260,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.203898,
@@ -20225,9 +20287,14 @@
           "exit_time": 1796248800,
           "gross_return_pct": 0.538505,
           "net_return_pct": -0.031226
+        },
+        "4": {
+          "exit_time": 1796259600,
+          "gross_return_pct": 0.881813,
+          "net_return_pct": 0.312254
         }
       },
-      "mfe_pct": 1.764608,
+      "mfe_pct": 1.862696,
       "pair": "PROUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.2048,
@@ -20237,7 +20304,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "PRO",
       "direction": "LONG",
       "entry_price": 0.20410199999999998,
@@ -20258,12 +20325,17 @@
         "rsi14": 24.927852724669535
       },
       "id": "rsi_mean_reversion:PROUSD:1796245200:LONG",
-      "mae_pct": -1.862794,
+      "mae_pct": -1.960784,
       "markouts": {
         "1": {
           "exit_time": 1796248800,
           "gross_return_pct": -0.637916,
           "net_return_pct": -1.207597
+        },
+        "4": {
+          "exit_time": 1796259600,
+          "gross_return_pct": -0.980882,
+          "net_return_pct": -1.550392
         }
       },
       "mfe_pct": 1.762844,
@@ -20276,7 +20348,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.203898,
@@ -20303,9 +20375,14 @@
           "exit_time": 1796248800,
           "gross_return_pct": 0.538505,
           "net_return_pct": -0.031226
+        },
+        "4": {
+          "exit_time": 1796259600,
+          "gross_return_pct": 0.881813,
+          "net_return_pct": 0.312254
         }
       },
-      "mfe_pct": 1.764608,
+      "mfe_pct": 1.862696,
       "pair": "PROUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.2048,
@@ -23781,7 +23858,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.20259865,
@@ -23810,7 +23887,7 @@
           "net_return_pct": -0.126217
         }
       },
-      "mfe_pct": 1.134583,
+      "mfe_pct": 1.2333,
       "pair": "PROUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.2028,
@@ -23820,7 +23897,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.20259865,
@@ -23849,7 +23926,7 @@
           "net_return_pct": -0.126217
         }
       },
-      "mfe_pct": 1.134583,
+      "mfe_pct": 1.2333,
       "pair": "PROUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.2028,
@@ -23859,7 +23936,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "PRO",
       "direction": "LONG",
       "entry_price": 0.20280135,
@@ -23880,7 +23957,7 @@
         "rsi14": 22.891676874061417
       },
       "id": "rsi_mean_reversion:PROUSD:1796248800:LONG",
-      "mae_pct": -1.233399,
+      "mae_pct": -1.332018,
       "markouts": {
         "1": {
           "exit_time": 1796252400,
@@ -23898,7 +23975,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.20259865,
@@ -23927,7 +24004,7 @@
           "net_return_pct": -0.126217
         }
       },
-      "mfe_pct": 1.134583,
+      "mfe_pct": 1.2333,
       "pair": "PROUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.2028,
@@ -32877,7 +32954,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "PRO",
       "direction": "SHORT",
       "entry_price": 0.205897,
@@ -32898,9 +32975,15 @@
         "rsi14": 36.003152568358495
       },
       "id": "trend_continuation:PROUSD:1796256000:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.147161,
+      "markouts": {
+        "1": {
+          "exit_time": 1796259600,
+          "gross_return_pct": 1.844126,
+          "net_return_pct": 1.275048
+        }
+      },
+      "mfe_pct": 2.815485,
       "pair": "PROUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.2066,
@@ -32910,7 +32993,7 @@
     },
     {
       "altname": "PROUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "PRO",
       "direction": "LONG",
       "entry_price": 0.20610299999999998,
@@ -32931,9 +33014,15 @@
         "rsi14": 36.003152568358495
       },
       "id": "hourly_impulse:PROUSD:1796256000:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -2.912621,
+      "markouts": {
+        "1": {
+          "exit_time": 1796259600,
+          "gross_return_pct": -1.942233,
+          "net_return_pct": -2.511262
+        }
+      },
+      "mfe_pct": 0.047064,
       "pair": "PROUSD",
       "reason": "positive candle and higher close",
       "signal_close": 0.2066,
@@ -36897,8 +36986,74 @@
       "signal_time": 1796259600,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "PROUSD",
+      "bars_observed": 0,
+      "base": "PRO",
+      "direction": "SHORT",
+      "entry_price": 0.20239875000000002,
+      "entry_reference": 0.2025,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.003610973278330715,
+        "atr_pct": 1.786726015997385,
+        "close": 0.2021,
+        "ema20": 0.2112363543171864,
+        "ema20_3bars_ago": 0.21395443611772313,
+        "ema50": 0.21564544602099003,
+        "prior20_high": 0.2339,
+        "prior20_low": 0.2003,
+        "relative_volume": 1.6858257866881248,
+        "return_24h_pct": -9.412819363514114,
+        "return_4h_pct": -1.318359375,
+        "rsi14": 30.53016206614528
+      },
+      "id": "trend_continuation:PROUSD:1796259600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PROUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.2021,
+      "signal_time": 1796259600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "PROUSD",
+      "bars_observed": 0,
+      "base": "PRO",
+      "direction": "SHORT",
+      "entry_price": 0.20239875000000002,
+      "entry_reference": 0.2025,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.003610973278330715,
+        "atr_pct": 1.786726015997385,
+        "close": 0.2021,
+        "ema20": 0.2112363543171864,
+        "ema20_3bars_ago": 0.21395443611772313,
+        "ema50": 0.21564544602099003,
+        "prior20_high": 0.2339,
+        "prior20_low": 0.2003,
+        "relative_volume": 1.6858257866881248,
+        "return_24h_pct": -9.412819363514114,
+        "return_4h_pct": -1.318359375,
+        "rsi14": 30.53016206614528
+      },
+      "id": "hourly_impulse:PROUSD:1796259600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PROUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.2021,
+      "signal_time": 1796259600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T02:01:59Z",
+  "updated_utc": "2026-12-03T02:16:40Z",
   "version": 1
 }
