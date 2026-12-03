@@ -61,7 +61,7 @@ class MarketTeamTests(unittest.TestCase):
     def test_future_news_is_not_attached_to_historical_signal(self):
         from datetime import datetime, timezone
         signal_time = 1796300000
-        context = {"generated_utc": datetime.fromtimestamp(signal_time + 1800, timezone.utc).isoformat(),
+        context = {"generated_utc": datetime.fromtimestamp(signal_time + 300, timezone.utc).isoformat(),
                    "articles": [
                        {"assets": ["BTC"], "title": "After signal", "risk_flag": True,
                         "published_epoch": signal_time + 1200},
@@ -70,7 +70,7 @@ class MarketTeamTests(unittest.TestCase):
                    ]}
         result = coordinate({"signals": [{"id": "lookahead", "strategy": "trend",
             "pair": "XXBTZUSD", "base": "BTC", "direction": "LONG",
-            "signal_time": signal_time, "status": "TRACKING"}]}, context)
+            "signal_time": signal_time, "detected_utc": datetime.fromtimestamp(signal_time + 600, timezone.utc).isoformat(), "status": "TRACKING"}]}, context)
         news = result["specialists"]["strategy_lab"]["recent_discoveries"][0]["news"]
         self.assertEqual([x["title"] for x in news["matching_articles"]], ["Before signal"])
 
