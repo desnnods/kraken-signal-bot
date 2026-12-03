@@ -24805,6 +24805,61 @@
       "rolling_vwap24": 0.0021054665487632578,
       "rsi14": 19.931956007993918
     },
+    "TELUSD:1796288400": {
+      "adx14": 28.387787241127562,
+      "altname": "TELUSD",
+      "bollinger": {
+        "lower": 0.001782443523677125,
+        "middle": 0.0021096,
+        "stddev": 0.00016357823816143762,
+        "upper": 0.0024367564763228752
+      },
+      "candle_time": 1796288400,
+      "close": 0.0018,
+      "macd": {
+        "histogram": -3.575137730042863e-05,
+        "histogram_prev": -3.535927694013364e-05,
+        "line": -0.00011455414493449691,
+        "signal": -7.880276763406828e-05
+      },
+      "pair": "TELUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.0020712528478808554,
+      "rsi14": 18.00582424706498
+    },
     "TONUSD:1796241600": {
       "adx14": 23.71742966419941,
       "altname": "TONUSD",
@@ -34503,22 +34558,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 627,
+    "candle_board_snapshots": 628,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T10:02:15Z",
+    "last_run_utc": "2026-12-03T10:16:49Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 133,
+    "new_signals": 3,
     "signal_counts": {
       "donchian20_breakout_LONG": 15,
       "donchian20_breakout_SHORT": 164,
       "hourly_impulse_LONG": 209,
-      "hourly_impulse_SHORT": 371,
-      "rsi_mean_reversion_LONG": 183,
+      "hourly_impulse_SHORT": 372,
+      "rsi_mean_reversion_LONG": 184,
       "rsi_mean_reversion_SHORT": 23,
       "trend_continuation_LONG": 125,
-      "trend_continuation_SHORT": 473
+      "trend_continuation_SHORT": 474
     }
   },
   "seen": {
@@ -35117,6 +35172,7 @@
     "hourly_impulse:TELUSD:1796277600:SHORT": true,
     "hourly_impulse:TELUSD:1796281200:SHORT": true,
     "hourly_impulse:TELUSD:1796284800:LONG": true,
+    "hourly_impulse:TELUSD:1796288400:SHORT": true,
     "hourly_impulse:TONUSD:1796241600:LONG": true,
     "hourly_impulse:TONUSD:1796245200:SHORT": true,
     "hourly_impulse:TONUSD:1796252400:SHORT": true,
@@ -35434,6 +35490,7 @@
     "rsi_mean_reversion:TELUSD:1796277600:LONG": true,
     "rsi_mean_reversion:TELUSD:1796281200:LONG": true,
     "rsi_mean_reversion:TELUSD:1796284800:LONG": true,
+    "rsi_mean_reversion:TELUSD:1796288400:LONG": true,
     "rsi_mean_reversion:UNIUSD:1796274000:LONG": true,
     "rsi_mean_reversion:UNIUSD:1796277600:LONG": true,
     "rsi_mean_reversion:UNIUSD:1796281200:LONG": true,
@@ -35912,6 +35969,7 @@
     "trend_continuation:TELUSD:1796277600:SHORT": true,
     "trend_continuation:TELUSD:1796281200:SHORT": true,
     "trend_continuation:TELUSD:1796284800:SHORT": true,
+    "trend_continuation:TELUSD:1796288400:SHORT": true,
     "trend_continuation:TONUSD:1796241600:SHORT": true,
     "trend_continuation:TONUSD:1796245200:SHORT": true,
     "trend_continuation:TONUSD:1796248800:SHORT": true,
@@ -68150,7 +68208,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.002122938,
@@ -68184,7 +68242,7 @@
           "net_return_pct": 12.999966
         }
       },
-      "mfe_pct": 15.211843,
+      "mfe_pct": 15.682889,
       "pair": "TELUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.002124,
@@ -70868,7 +70926,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0019800095,
@@ -70902,7 +70960,7 @@
           "net_return_pct": 6.049918
         }
       },
-      "mfe_pct": 9.091345,
+      "mfe_pct": 9.596393,
       "pair": "TELUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.001981,
@@ -70912,7 +70970,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0019800095,
@@ -70946,7 +71004,7 @@
           "net_return_pct": 6.049918
         }
       },
-      "mfe_pct": 9.091345,
+      "mfe_pct": 9.596393,
       "pair": "TELUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.001981,
@@ -70956,7 +71014,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "TEL",
       "direction": "LONG",
       "entry_price": 0.0019819905,
@@ -70977,7 +71035,7 @@
         "rsi14": 24.04089269563073
       },
       "id": "rsi_mean_reversion:TELUSD:1796270400:LONG",
-      "mae_pct": -9.182208,
+      "mae_pct": -9.686752,
       "markouts": {
         "1": {
           "exit_time": 1796274000,
@@ -71000,7 +71058,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0019800095,
@@ -71034,7 +71092,7 @@
           "net_return_pct": 6.049918
         }
       },
-      "mfe_pct": 9.091345,
+      "mfe_pct": 9.596393,
       "pair": "TELUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.001981,
@@ -78193,7 +78251,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0019640175000000004,
@@ -78220,9 +78278,14 @@
           "exit_time": 1796277600,
           "gross_return_pct": 3.819594,
           "net_return_pct": 3.251504
+        },
+        "4": {
+          "exit_time": 1796288400,
+          "gross_return_pct": 8.351122,
+          "net_return_pct": 7.785298
         }
       },
-      "mfe_pct": 8.351122,
+      "mfe_pct": 8.860283,
       "pair": "TELUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.001966,
@@ -78232,7 +78295,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0019640175000000004,
@@ -78259,9 +78322,14 @@
           "exit_time": 1796277600,
           "gross_return_pct": 3.819594,
           "net_return_pct": 3.251504
+        },
+        "4": {
+          "exit_time": 1796288400,
+          "gross_return_pct": 8.351122,
+          "net_return_pct": 7.785298
         }
       },
-      "mfe_pct": 8.351122,
+      "mfe_pct": 8.860283,
       "pair": "TELUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.001966,
@@ -78271,7 +78339,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "TEL",
       "direction": "LONG",
       "entry_price": 0.0019659825,
@@ -78292,12 +78360,17 @@
         "rsi14": 23.244976122958477
       },
       "id": "rsi_mean_reversion:TELUSD:1796274000:LONG",
-      "mae_pct": -8.442725,
+      "mae_pct": -8.951377,
       "markouts": {
         "1": {
           "exit_time": 1796277600,
           "gross_return_pct": -3.915727,
           "net_return_pct": -4.483769
+        },
+        "4": {
+          "exit_time": 1796288400,
+          "gross_return_pct": -8.442725,
+          "net_return_pct": -9.008504
         }
       },
       "mfe_pct": 0.0,
@@ -78310,7 +78383,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0019640175000000004,
@@ -78337,9 +78410,14 @@
           "exit_time": 1796277600,
           "gross_return_pct": 3.819594,
           "net_return_pct": 3.251504
+        },
+        "4": {
+          "exit_time": 1796288400,
+          "gross_return_pct": 8.351122,
+          "net_return_pct": 7.785298
         }
       },
-      "mfe_pct": 8.351122,
+      "mfe_pct": 8.860283,
       "pair": "TELUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.001966,
@@ -82875,7 +82953,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0018880555000000002,
@@ -82904,7 +82982,7 @@
           "net_return_pct": 2.241465
         }
       },
-      "mfe_pct": 4.451961,
+      "mfe_pct": 5.193465,
       "pair": "TELUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.001889,
@@ -82914,7 +82992,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0018880555000000002,
@@ -82943,7 +83021,7 @@
           "net_return_pct": 2.241465
         }
       },
-      "mfe_pct": 4.451961,
+      "mfe_pct": 5.193465,
       "pair": "TELUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.001889,
@@ -82953,7 +83031,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "TEL",
       "direction": "LONG",
       "entry_price": 0.0018899445,
@@ -82974,7 +83052,7 @@
         "rsi14": 19.648824436514005
       },
       "id": "rsi_mean_reversion:TELUSD:1796277600:LONG",
-      "mae_pct": -4.547462,
+      "mae_pct": -5.288224,
       "markouts": {
         "1": {
           "exit_time": 1796281200,
@@ -82992,7 +83070,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0018880555000000002,
@@ -83021,7 +83099,7 @@
           "net_return_pct": 2.241465
         }
       },
-      "mfe_pct": 4.451961,
+      "mfe_pct": 5.193465,
       "pair": "TELUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.001889,
@@ -88116,7 +88194,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0018340825,
@@ -88145,7 +88223,7 @@
           "net_return_pct": -1.383756
         }
       },
-      "mfe_pct": 1.640193,
+      "mfe_pct": 2.403518,
       "pair": "TELUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.001835,
@@ -88155,7 +88233,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "TEL",
       "direction": "LONG",
       "entry_price": 0.0018359175,
@@ -88176,7 +88254,7 @@
         "rsi14": 17.59321022712973
       },
       "id": "rsi_mean_reversion:TELUSD:1796281200:LONG",
-      "mae_pct": -1.738504,
+      "mae_pct": -2.501066,
       "markouts": {
         "1": {
           "exit_time": 1796284800,
@@ -88194,7 +88272,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0018340825,
@@ -88223,7 +88301,7 @@
           "net_return_pct": -1.383756
         }
       },
-      "mfe_pct": 1.640193,
+      "mfe_pct": 2.403518,
       "pair": "TELUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.001835,
@@ -93462,7 +93540,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "TEL",
       "direction": "SHORT",
       "entry_price": 0.0018480755,
@@ -93483,9 +93561,15 @@
         "rsi14": 19.931956007993918
       },
       "id": "trend_continuation:TELUSD:1796284800:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.915791,
+      "markouts": {
+        "1": {
+          "exit_time": 1796288400,
+          "gross_return_pct": 2.601382,
+          "net_return_pct": 2.032683
+        }
+      },
+      "mfe_pct": 3.142485,
       "pair": "TELUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.001849,
@@ -93495,7 +93579,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "TEL",
       "direction": "LONG",
       "entry_price": 0.0018499245,
@@ -93516,9 +93600,15 @@
         "rsi14": 19.931956007993918
       },
       "id": "rsi_mean_reversion:TELUSD:1796284800:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -3.239294,
+      "markouts": {
+        "1": {
+          "exit_time": 1796288400,
+          "gross_return_pct": -2.698732,
+          "net_return_pct": -3.267382
+        }
+      },
+      "mfe_pct": 0.814925,
       "pair": "TELUSD",
       "reason": "RSI14 <= 30",
       "signal_close": 0.001849,
@@ -93528,7 +93618,7 @@
     },
     {
       "altname": "TELUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "TEL",
       "direction": "LONG",
       "entry_price": 0.0018499245,
@@ -93549,9 +93639,15 @@
         "rsi14": 19.931956007993918
       },
       "id": "hourly_impulse:TELUSD:1796284800:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -3.239294,
+      "markouts": {
+        "1": {
+          "exit_time": 1796288400,
+          "gross_return_pct": -2.698732,
+          "net_return_pct": -3.267382
+        }
+      },
+      "mfe_pct": 0.814925,
       "pair": "TELUSD",
       "reason": "positive candle and higher close",
       "signal_close": 0.001849,
@@ -99972,8 +100068,107 @@
       "signal_time": 1796288400,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "TELUSD",
+      "bars_observed": 0,
+      "base": "TEL",
+      "direction": "SHORT",
+      "entry_price": 0.0017991,
+      "entry_reference": 0.0018,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 9.371981973427291e-05,
+        "atr_pct": 5.2066566519040505,
+        "close": 0.0018,
+        "ema20": 0.0020586561567116856,
+        "ema20_3bars_ago": 0.002139851679152489,
+        "ema50": 0.0021671842698579667,
+        "prior20_high": 0.002725,
+        "prior20_low": 0.0018,
+        "relative_volume": 2.506463788195229,
+        "return_24h_pct": -21.942758022549867,
+        "return_4h_pct": -8.443540183112919,
+        "rsi14": 18.00582424706498
+      },
+      "id": "trend_continuation:TELUSD:1796288400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TELUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.0018,
+      "signal_time": 1796288400,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "TELUSD",
+      "bars_observed": 0,
+      "base": "TEL",
+      "direction": "LONG",
+      "entry_price": 0.0018008999999999998,
+      "entry_reference": 0.0018,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 9.371981973427291e-05,
+        "atr_pct": 5.2066566519040505,
+        "close": 0.0018,
+        "ema20": 0.0020586561567116856,
+        "ema20_3bars_ago": 0.002139851679152489,
+        "ema50": 0.0021671842698579667,
+        "prior20_high": 0.002725,
+        "prior20_low": 0.0018,
+        "relative_volume": 2.506463788195229,
+        "return_24h_pct": -21.942758022549867,
+        "return_4h_pct": -8.443540183112919,
+        "rsi14": 18.00582424706498
+      },
+      "id": "rsi_mean_reversion:TELUSD:1796288400:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TELUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 0.0018,
+      "signal_time": 1796288400,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "TELUSD",
+      "bars_observed": 0,
+      "base": "TEL",
+      "direction": "SHORT",
+      "entry_price": 0.0017991,
+      "entry_reference": 0.0018,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 9.371981973427291e-05,
+        "atr_pct": 5.2066566519040505,
+        "close": 0.0018,
+        "ema20": 0.0020586561567116856,
+        "ema20_3bars_ago": 0.002139851679152489,
+        "ema50": 0.0021671842698579667,
+        "prior20_high": 0.002725,
+        "prior20_low": 0.0018,
+        "relative_volume": 2.506463788195229,
+        "return_24h_pct": -21.942758022549867,
+        "return_4h_pct": -8.443540183112919,
+        "rsi14": 18.00582424706498
+      },
+      "id": "hourly_impulse:TELUSD:1796288400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TELUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.0018,
+      "signal_time": 1796288400,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T10:02:15Z",
+  "updated_utc": "2026-12-03T10:16:49Z",
   "version": 1
 }
