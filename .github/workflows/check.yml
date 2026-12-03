@@ -1,20 +1,6 @@
 name: Check trading bot code
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/**'
-      - 'bot.py'
-      - 'challenge_paper.py'
-      - 'market_intelligence.py'
-      - 'live_research.py'
-      - 'candle_board.py'
-      - 'market_team.py'
-      - 'research_backtest.py'
-      - 'signal_quality.py'
-      - 'test_*.py'
   pull_request:
     branches:
       - main
