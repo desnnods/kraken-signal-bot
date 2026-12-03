@@ -2805,6 +2805,61 @@
       "rolling_vwap24": 0.00035472872325428633,
       "rsi14": 47.27590422026521
     },
+    "ENAUSD:1796256000": {
+      "adx14": 26.065265564376727,
+      "altname": "ENAUSD",
+      "bollinger": {
+        "lower": 0.10457590609456788,
+        "middle": 0.105955,
+        "stddev": 0.0006895469527160585,
+        "upper": 0.10733409390543211
+      },
+      "candle_time": 1796256000,
+      "close": 0.1062,
+      "macd": {
+        "histogram": -6.88497892926157e-05,
+        "histogram_prev": -0.00011228252122174078,
+        "line": -8.224043834798023e-06,
+        "signal": 6.0625745457817684e-05
+      },
+      "pair": "ENAUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "LONG",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.10595068533160883,
+      "rsi14": 51.166676988908634
+    },
     "EULUSD:1796241600": {
       "adx14": 20.819209692021357,
       "altname": "EULUSD",
@@ -5994,6 +6049,61 @@
       },
       "rolling_vwap24": 1.5908265566831818,
       "rsi14": 29.968324685281118
+    },
+    "PEPEUSD:1796256000": {
+      "adx14": 39.28950335762685,
+      "altname": "PEPEUSD",
+      "bollinger": {
+        "lower": 3.3678752884279953e-06,
+        "middle": 3.4382999999999998e-06,
+        "stddev": 3.521235578600215e-08,
+        "upper": 3.5087247115720042e-06
+      },
+      "candle_time": 1796256000,
+      "close": 3.38e-06,
+      "macd": {
+        "histogram": -5.998966317829842e-09,
+        "histogram_prev": -6.5267664950514345e-09,
+        "line": -3.1890582933010176e-08,
+        "signal": -2.5891616615180334e-08
+      },
+      "pair": "PEPEUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 3.424680813641674e-06,
+      "rsi14": 35.931955416675734
     },
     "PIEVERSEUSD:1796241600": {
       "adx14": 18.819650859493304,
@@ -11953,22 +12063,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 217,
+    "candle_board_snapshots": 219,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T01:32:03Z",
+    "last_run_utc": "2026-12-03T01:46:22Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 2,
+    "new_signals": 3,
     "signal_counts": {
       "donchian20_breakout_LONG": 8,
       "donchian20_breakout_SHORT": 30,
-      "hourly_impulse_LONG": 77,
+      "hourly_impulse_LONG": 79,
       "hourly_impulse_SHORT": 113,
       "rsi_mean_reversion_LONG": 28,
       "rsi_mean_reversion_SHORT": 8,
       "trend_continuation_LONG": 62,
-      "trend_continuation_SHORT": 147
+      "trend_continuation_SHORT": 148
     }
   },
   "seen": {
@@ -12048,6 +12158,7 @@
     "hourly_impulse:ELIZAOSUSD:1796248800:LONG": true,
     "hourly_impulse:ELIZAOSUSD:1796252400:LONG": true,
     "hourly_impulse:ELIZAOSUSD:1796256000:SHORT": true,
+    "hourly_impulse:ENAUSD:1796256000:LONG": true,
     "hourly_impulse:EULUSD:1796241600:SHORT": true,
     "hourly_impulse:EULUSD:1796245200:LONG": true,
     "hourly_impulse:EULUSD:1796248800:LONG": true,
@@ -12101,6 +12212,7 @@
     "hourly_impulse:PEARLUSD:1796248800:SHORT": true,
     "hourly_impulse:PEARLUSD:1796252400:SHORT": true,
     "hourly_impulse:PEARLUSD:1796256000:LONG": true,
+    "hourly_impulse:PEPEUSD:1796256000:LONG": true,
     "hourly_impulse:PIEVERSEUSD:1796241600:SHORT": true,
     "hourly_impulse:PIEVERSEUSD:1796245200:SHORT": true,
     "hourly_impulse:PIEVERSEUSD:1796248800:SHORT": true,
@@ -12339,6 +12451,7 @@
     "trend_continuation:PEARLUSD:1796248800:SHORT": true,
     "trend_continuation:PEARLUSD:1796252400:SHORT": true,
     "trend_continuation:PEARLUSD:1796256000:SHORT": true,
+    "trend_continuation:PEPEUSD:1796256000:SHORT": true,
     "trend_continuation:PIEVERSEUSD:1796241600:SHORT": true,
     "trend_continuation:PIEVERSEUSD:1796245200:SHORT": true,
     "trend_continuation:PIEVERSEUSD:1796248800:SHORT": true,
@@ -30606,8 +30719,107 @@
       "signal_time": 1796256000,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ENAUSD",
+      "bars_observed": 0,
+      "base": "ENA",
+      "direction": "LONG",
+      "entry_price": 0.10635315,
+      "entry_reference": 0.1063,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.001734585582970407,
+        "atr_pct": 1.6333197579759013,
+        "close": 0.1062,
+        "ema20": 0.10598879088927349,
+        "ema20_3bars_ago": 0.10609986768123073,
+        "ema50": 0.10541317089217124,
+        "prior20_high": 0.1084,
+        "prior20_low": 0.1035,
+        "relative_volume": 1.4543348933736175,
+        "return_24h_pct": 1.3358778625954137,
+        "return_4h_pct": -0.37523452157598447,
+        "rsi14": 51.166676988908634
+      },
+      "id": "hourly_impulse:ENAUSD:1796256000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ENAUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.1062,
+      "signal_time": 1796256000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "PEPEUSD",
+      "bars_observed": 0,
+      "base": "PEPE",
+      "direction": "SHORT",
+      "entry_price": 3.3793095e-06,
+      "entry_reference": 3.381e-06,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 4.217709909312216e-08,
+        "atr_pct": 1.247843168435567,
+        "close": 3.38e-06,
+        "ema20": 3.434356530433977e-06,
+        "ema20_3bars_ago": 3.456306142054099e-06,
+        "ema50": 3.474770155629948e-06,
+        "prior20_high": 3.504e-06,
+        "prior20_low": 3.328e-06,
+        "relative_volume": 1.5817743040671548,
+        "return_24h_pct": -1.8583042973286945,
+        "return_4h_pct": -1.2273524254821755,
+        "rsi14": 35.931955416675734
+      },
+      "id": "trend_continuation:PEPEUSD:1796256000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PEPEUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 3.38e-06,
+      "signal_time": 1796256000,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "PEPEUSD",
+      "bars_observed": 0,
+      "base": "PEPE",
+      "direction": "LONG",
+      "entry_price": 3.3826904999999997e-06,
+      "entry_reference": 3.381e-06,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 4.217709909312216e-08,
+        "atr_pct": 1.247843168435567,
+        "close": 3.38e-06,
+        "ema20": 3.434356530433977e-06,
+        "ema20_3bars_ago": 3.456306142054099e-06,
+        "ema50": 3.474770155629948e-06,
+        "prior20_high": 3.504e-06,
+        "prior20_low": 3.328e-06,
+        "relative_volume": 1.5817743040671548,
+        "return_24h_pct": -1.8583042973286945,
+        "return_4h_pct": -1.2273524254821755,
+        "rsi14": 35.931955416675734
+      },
+      "id": "hourly_impulse:PEPEUSD:1796256000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PEPEUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 3.38e-06,
+      "signal_time": 1796256000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T01:32:03Z",
+  "updated_utc": "2026-12-03T01:46:22Z",
   "version": 1
 }
