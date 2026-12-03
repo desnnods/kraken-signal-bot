@@ -376,7 +376,8 @@ def upcoming_bls_events(days=10):
     except Exception as exc:
         errors.append(f"iCalendar: {type(exc).__name__}: {str(exc)[:160]}")
 
-    year = datetime.now(timezone.utc).year
+    now = datetime.now(timezone.utc)
+    year = now.year
     for target_year in (year, year + 1):
         url = f"https://www.bls.gov/schedule/{target_year}/"
         try:
@@ -386,6 +387,23 @@ def upcoming_bls_events(days=10):
                 return events
         except Exception as exc:
             errors.append(f"HTML {target_year}: {type(exc).__name__}: {str(exc)[:160]}")
+
+    # BLS also publishes the same official monthly schedules on blsmon1.bls.gov.
+    # This mirror can remain reachable when the primary www host blocks CI runners.
+    mirror_events = []
+    for offset in (0, 1):
+        month_index = now.month - 1 + offset
+        target_year = now.year + month_index // 12
+        target_month = month_index % 12 + 1
+        url = f"https://blsmon1.bls.gov/schedule/{target_year}/{target_month:02d}_sched_list.htm"
+        try:
+            raw = fetch(url)
+            mirror_events.extend(parse_bls_schedule_html(raw, days=days, source_url=url))
+        except Exception as exc:
+            errors.append(f"Mirror {target_year}-{target_month:02d}: {type(exc).__name__}: {str(exc)[:160]}")
+    if mirror_events:
+        unique = { (event["date"], event["title"]): event for event in mirror_events }
+        return sorted(unique.values(), key=lambda event: event["date"])[:20]
     if not errors:
         errors.append("No upcoming BLS events found in the official calendars.")
     return [{"unavailable": "; ".join(errors)}]
