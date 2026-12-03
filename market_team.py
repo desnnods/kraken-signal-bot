@@ -83,8 +83,21 @@ def strategy_statistics(signals):
     return result
 
 
-def news_context(context, base):
+def news_context(context, base, signal_time=None):
     base = "BTC" if base.upper() in ("XBT", "XXBT") else base.upper()
+    available = bool(context) and "_read_error" not in context
+    generated = context.get("generated_utc") if available else None
+    if signal_time is not None and generated:
+        try:
+            context_time = datetime.fromisoformat(generated.replace("Z", "+00:00")).timestamp()
+            if abs(float(signal_time) - context_time) > 36 * 3600:
+                return {"matching_articles": [], "risk_headline_count": 0,
+                        "context_available": True, "context_applies_to_signal": False,
+                        "note": "Current news snapshot is not historical evidence for this signal."}
+        except (TypeError, ValueError, OverflowError):
+            return {"matching_articles": [], "risk_headline_count": 0,
+                    "context_available": available, "context_applies_to_signal": False,
+                    "note": "News snapshot timestamp is invalid; no historical linkage made."}
     articles = []
     for item in context.get("articles", []):
         assets = [str(x).upper() for x in item.get("assets", [])]
@@ -103,21 +116,25 @@ def news_context(context, base):
                                  x["age_hours"] if x["age_hours"] is not None else 99999))
     return {"matching_articles": articles[:5],
             "risk_headline_count": sum(x["risk_flag"] for x in articles),
-            "context_available": bool(context) and "_read_error" not in context}
+            "context_available": available,
+            "context_applies_to_signal": True if signal_time is not None else None,
+            "context_as_of_utc": generated}
 
 
 def coordinate(research, context):
     boards = research.get("candle_board", {})
     signals = research.get("signals", [])
     by_pair = {}
+    by_pair_time = {}
     for item in boards.values():
         pair = item.get("pair")
-        if not pair:
+        candle_time = item.get("candle_time")
+        if not pair or candle_time is None:
             continue
         consensus = board_consensus(item)
-        by_pair[pair] = {
+        view = {
             "pair": pair, "altname": item.get("altname", pair),
-            "candle_time": item.get("candle_time"),
+            "candle_time": candle_time,
             "close": item.get("close"),
             "regime": classify_regime(item.get("readings", {})),
             "consensus": consensus,
@@ -127,11 +144,18 @@ def coordinate(research, context):
                 "vwap24": item.get("rolling_vwap24"),
             },
         }
+        by_pair_time[(pair, int(candle_time))] = view
+        current = by_pair.get(pair)
+        if current is None or int(candle_time) > int(current["candle_time"]):
+            by_pair[pair] = view
     # Link the independent research discoveries to the latest candle-board view.
     discoveries = []
     for signal in signals:
         pair = signal.get("pair")
-        board = by_pair.get(pair)
+        signal_time = signal.get("signal_time")
+        # Compare a discovery only with the board snapshot from the same candle.
+        # A newer board must never be used to grade an older signal.
+        board = by_pair_time.get((pair, int(signal_time))) if pair and signal_time is not None else None
         direction = signal.get("direction")
         agreement = None
         if board:
@@ -144,7 +168,7 @@ def coordinate(research, context):
             "status": signal.get("status"),
             "board_agrees": agreement,
             "regime": board.get("regime") if board else "NO_BOARD",
-            "news": news_context(context, signal.get("base", "")),
+            "news": news_context(context, signal.get("base", ""), signal_time),
         })
     discoveries.sort(key=lambda x: (x.get("signal_time") or 0), reverse=True)
     stats = strategy_statistics(signals)
