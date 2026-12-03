@@ -72,6 +72,8 @@ def load_state():
                     "entry_mid_price": signal.get("entry_mid_price"),
                     "entry_time": signal.get("entry_time"),
                     "entry_status": signal.get("entry_status"),
+                    "entry_reference_source": signal.get("entry_reference_source"),
+                    "entry_spread_pct": signal.get("entry_spread_pct"),
                     "markouts": signal.get("markouts", {}),
                     "execution_model_version": signal.get("execution_model_version", version),
                 }
