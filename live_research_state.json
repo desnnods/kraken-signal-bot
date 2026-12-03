@@ -6710,6 +6710,61 @@
       "rolling_vwap24": 0.026689698948166002,
       "rsi14": 21.16684463197359
     },
+    "SUIUSD:1796252400": {
+      "adx14": 23.772023283098086,
+      "altname": "SUIUSD",
+      "bollinger": {
+        "lower": 0.6623601837514339,
+        "middle": 0.669775,
+        "stddev": 0.0037074081242830705,
+        "upper": 0.6771898162485661
+      },
+      "candle_time": 1796252400,
+      "close": 0.6577,
+      "macd": {
+        "histogram": -0.0010119504736190725,
+        "histogram_prev": -0.0003212293319438541,
+        "line": -0.001490883884777916,
+        "signal": -0.0004789334111588436
+      },
+      "pair": "SUIUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.6688614583448953,
+      "rsi14": 35.010376770614414
+    },
     "TONUSD:1796241600": {
       "adx14": 23.71742966419941,
       "altname": "TONUSD",
@@ -9368,22 +9423,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 170,
+    "candle_board_snapshots": 171,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T00:16:25Z",
+    "last_run_utc": "2026-12-03T00:31:39Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 13,
+    "new_signals": 3,
     "signal_counts": {
       "donchian20_breakout_LONG": 7,
-      "donchian20_breakout_SHORT": 27,
+      "donchian20_breakout_SHORT": 28,
       "hourly_impulse_LONG": 50,
-      "hourly_impulse_SHORT": 96,
+      "hourly_impulse_SHORT": 97,
       "rsi_mean_reversion_LONG": 23,
       "rsi_mean_reversion_SHORT": 6,
       "trend_continuation_LONG": 51,
-      "trend_continuation_SHORT": 114
+      "trend_continuation_SHORT": 115
     }
   },
   "seen": {
@@ -9413,6 +9468,7 @@
     "donchian20_breakout:SOLUSD:1796245200:SHORT": true,
     "donchian20_breakout:SOLUSD:1796252400:SHORT": true,
     "donchian20_breakout:STRKUSD:1796245200:SHORT": true,
+    "donchian20_breakout:SUIUSD:1796252400:SHORT": true,
     "donchian20_breakout:VELOUSD:1796252400:SHORT": true,
     "donchian20_breakout:VVVUSD:1796241600:SHORT": true,
     "donchian20_breakout:VVVUSD:1796245200:SHORT": true,
@@ -9523,6 +9579,7 @@
     "hourly_impulse:STRKUSD:1796241600:LONG": true,
     "hourly_impulse:STRKUSD:1796245200:SHORT": true,
     "hourly_impulse:STRKUSD:1796248800:SHORT": true,
+    "hourly_impulse:SUIUSD:1796252400:SHORT": true,
     "hourly_impulse:TONUSD:1796241600:LONG": true,
     "hourly_impulse:TONUSD:1796245200:SHORT": true,
     "hourly_impulse:TONUSD:1796252400:SHORT": true,
@@ -9714,6 +9771,7 @@
     "trend_continuation:STRKUSD:1796241600:SHORT": true,
     "trend_continuation:STRKUSD:1796245200:SHORT": true,
     "trend_continuation:STRKUSD:1796248800:SHORT": true,
+    "trend_continuation:SUIUSD:1796252400:SHORT": true,
     "trend_continuation:TONUSD:1796241600:SHORT": true,
     "trend_continuation:TONUSD:1796245200:SHORT": true,
     "trend_continuation:TONUSD:1796248800:SHORT": true,
@@ -23664,8 +23722,107 @@
       "signal_time": 1796252400,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "SUIUSD",
+      "bars_observed": 0,
+      "base": "SUI",
+      "direction": "SHORT",
+      "entry_price": 0.6578709,
+      "entry_reference": 0.6582,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.006886047479490933,
+        "atr_pct": 1.0469891256638184,
+        "close": 0.6577,
+        "ema20": 0.6692702782576143,
+        "ema20_3bars_ago": 0.6711371113783009,
+        "ema50": 0.6690619396003192,
+        "prior20_high": 0.6808,
+        "prior20_low": 0.6598,
+        "relative_volume": 2.44884930732656,
+        "return_24h_pct": -1.4534012586155276,
+        "return_4h_pct": -1.8797553334327977,
+        "rsi14": 35.010376770614414
+      },
+      "id": "trend_continuation:SUIUSD:1796252400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SUIUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.6577,
+      "signal_time": 1796252400,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "SUIUSD",
+      "bars_observed": 0,
+      "base": "SUI",
+      "direction": "SHORT",
+      "entry_price": 0.6578709,
+      "entry_reference": 0.6582,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.006886047479490933,
+        "atr_pct": 1.0469891256638184,
+        "close": 0.6577,
+        "ema20": 0.6692702782576143,
+        "ema20_3bars_ago": 0.6711371113783009,
+        "ema50": 0.6690619396003192,
+        "prior20_high": 0.6808,
+        "prior20_low": 0.6598,
+        "relative_volume": 2.44884930732656,
+        "return_24h_pct": -1.4534012586155276,
+        "return_4h_pct": -1.8797553334327977,
+        "rsi14": 35.010376770614414
+      },
+      "id": "donchian20_breakout:SUIUSD:1796252400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SUIUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.6577,
+      "signal_time": 1796252400,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "SUIUSD",
+      "bars_observed": 0,
+      "base": "SUI",
+      "direction": "SHORT",
+      "entry_price": 0.6578709,
+      "entry_reference": 0.6582,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.006886047479490933,
+        "atr_pct": 1.0469891256638184,
+        "close": 0.6577,
+        "ema20": 0.6692702782576143,
+        "ema20_3bars_ago": 0.6711371113783009,
+        "ema50": 0.6690619396003192,
+        "prior20_high": 0.6808,
+        "prior20_low": 0.6598,
+        "relative_volume": 2.44884930732656,
+        "return_24h_pct": -1.4534012586155276,
+        "return_4h_pct": -1.8797553334327977,
+        "rsi14": 35.010376770614414
+      },
+      "id": "hourly_impulse:SUIUSD:1796252400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SUIUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.6577,
+      "signal_time": 1796252400,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T00:16:25Z",
+  "updated_utc": "2026-12-03T00:31:39Z",
   "version": 1
 }
