@@ -65,7 +65,7 @@ class LiveResearchTests(unittest.TestCase):
 
     def test_excursions_are_capped_at_longest_markout_horizon(self):
         signal = {"signal_time": 0, "direction": "LONG", "entry_price": 100,
-                  "markouts": {}, "status": "TRACKING"}
+                  "entry_time": 0, "markouts": {}, "status": "TRACKING"}
         bars = [{"time": i * 3600, "open": 100, "high": 101, "low": 99,
                  "close": 100} for i in range(1, 170)]
         bars[-1]["high"] = 500
@@ -79,7 +79,7 @@ class LiveResearchTests(unittest.TestCase):
 
     def test_markout_is_direction_adjusted_and_net_of_costs(self):
         signal = {"signal_time": 0, "direction": "LONG", "entry_price": 100,
-                  "markouts": {}, "status": "TRACKING"}
+                  "entry_time": 0, "markouts": {}, "status": "TRACKING"}
         bars = [{"time": i*3600, "open": 100, "high": 102, "low": 99,
                  "close": 101} for i in range(1, 170)]
         lr.update_outcome(signal, bars)
