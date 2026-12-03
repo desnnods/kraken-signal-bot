@@ -26,7 +26,20 @@ class CandleBoardTests(unittest.TestCase):
             "adx_trend_strength","candlestick_pattern"}
         self.assertEqual(set(board["readings"]),expected)
         self.assertIn(board["readings"]["ema_trend"]["bias"],("LONG","SHORT","NEUTRAL"))
-        self.assertIn(board["readings"]["adx_trend_strength"]["bias"],("TRENDING","RANGING"))
+        self.assertIn(board["readings"]["adx_trend_strength"]["bias"],("TRENDING","RANGING","UNKNOWN"))
+
+    def test_flat_price_rsi_is_neutral(self):
+        self.assertEqual(rsi([100.0] * 40), 50.0)
+
+    def test_missing_adx_is_not_mislabeled_as_ranging(self):
+        bars = self.make_bars()
+        for bar in bars:
+            bar["high"] = bar["close"]
+            bar["low"] = bar["close"]
+            bar["open"] = bar["close"]
+        board = candle_board(bars)
+        self.assertIsNone(board["adx14"])
+        self.assertEqual(board["readings"]["adx_trend_strength"]["bias"], "UNKNOWN")
 
     def test_insufficient_candles_returns_none(self):
         self.assertIsNone(candle_board(self.make_bars(20)))
