@@ -84,6 +84,8 @@ class MarketTeamTests(unittest.TestCase):
         )
         self.assertEqual(result["coordination"]["linked_discoveries"], 1)
         self.assertEqual(result["specialists"]["strategy_lab"]["recent_discoveries"][0]["regime"], "NO_BOARD")
+        empty = coordinate([], [])
+        self.assertEqual(empty["coordination"]["linked_discoveries"], 0)
 
     def test_coordinator_links_specialists(self):
         research = {"candle_board": {"x": {"pair": "XXBTZUSD", "altname": "XBTUSD",
