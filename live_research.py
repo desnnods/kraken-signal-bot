@@ -320,7 +320,7 @@ def run():
         "errors": errors[:20], "error_count": len(errors),
         "execution_model_version": EXECUTION_MODEL_VERSION,
         "awaiting_entry_count": sum(x.get("entry_price") is None for x in state["signals"] if x.get("status") != "COMPLETE"),
-        "quote_entry_count": sum(x.get("entry_reference_source", "").startswith("kraken_ticker_") for x in state["signals"]),
+        "quote_entry_count": sum((x.get("entry_reference_source") or "").startswith("kraken_ticker_") for x in state["signals"]),
         "legacy_completed_count": sum(x.get("execution_model_version") == 1 for x in state["signals"])}
     save_state(state)
     print("LIVE RESEARCH:", json.dumps(state["diagnostics"], sort_keys=True))
