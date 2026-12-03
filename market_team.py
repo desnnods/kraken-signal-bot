@@ -158,6 +158,7 @@ def news_context(context, base, signal_time=None):
 
 
 def coordinate(research, context):
+    research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
     signals = research.get("signals", [])
     boards = boards if isinstance(boards, dict) else {}
