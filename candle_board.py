@@ -30,6 +30,8 @@ def rsi(values, period=14):
     for i in range(period, len(changes)):
         ag = (ag*(period-1)+gains[i])/period
         al = (al*(period-1)+losses[i])/period
+    if al == 0 and ag == 0:
+        return 50.0
     if al == 0:
         return 100.0
     if ag == 0:
@@ -150,7 +152,7 @@ def candle_board(bars):
         "detail":"Close relative to rolling 24-candle VWAP"}
     readings["rsi_extremes"]={"bias":"LONG" if r is not None and r<30 else "SHORT" if r is not None and r>70 else "NEUTRAL",
         "detail":"RSI14 extreme; contrarian interpretation"}
-    readings["adx_trend_strength"]={"bias":"TRENDING" if strength is not None and strength>=25 else "RANGING",
+    readings["adx_trend_strength"]={"bias":"UNKNOWN" if strength is None else "TRENDING" if strength>=25 else "RANGING",
         "detail":"ADX14 regime reading; direction supplied by EMA trend"}
     readings["candlestick_pattern"]={"bias":"LONG" if candle_pattern(prev,last) in ("bullish_engulfing","bullish_pin_bar") else "SHORT" if candle_pattern(prev,last) in ("bearish_engulfing","bearish_pin_bar") else "NEUTRAL",
         "detail":candle_pattern(prev,last)}
