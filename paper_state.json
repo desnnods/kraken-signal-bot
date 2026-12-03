@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "BNBUSD:1796243400:LONG",
-      "attempts": 1,
-      "created_at": 1796244363,
-      "delivered_at": "2026-12-02T20:46:03Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BNBUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 565.11\nStop reference: 563.18509\nTarget reference: 568.95981\nRisk distance: 0.34%\n24h change: -0.08%\n24h quote volume: $1,516,429\nRSI: 56.7 | Relative volume: 0.21x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: BNBUSD:1796243400:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "TRUMPUSD:1796244300:SHORT",
       "attempts": 1,
       "created_at": 1796245297,
@@ -1598,6 +1590,14 @@
       "created_at": 1796328099,
       "delivered_at": "2026-12-03T20:01:44Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: RENDERUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 1.198\nStop reference: 1.2190825\nTarget reference: 1.1558349\nRisk distance: 1.76%\n24h change: -4.99%\n24h quote volume: $2,059,049\nRSI: 34.8 | Relative volume: 0.92x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: RENDERUSD:1796327100:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "PENGUUSD:1796328900:SHORT",
+      "attempts": 1,
+      "created_at": 1796329883,
+      "delivered_at": "2026-12-03T20:31:23Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PENGUUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.003956\nStop reference: 0.0040340515\nTarget reference: 0.003799897\nRisk distance: 1.97%\n24h change: -10.04%\n24h quote volume: $829,691\nRSI: 39.4 | Relative volume: 1.20x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: PENGUUSD:1796328900:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -9574,7 +9574,7 @@
       "volume_ratio": 0.09352935027823203
     }
   ],
-  "last_scan_utc": "2026-12-03T20:16:17Z",
+  "last_scan_utc": "2026-12-03T20:31:23Z",
   "last_signal": {
     "AAVEUSD": 1796321772,
     "ADAUSD": 1796318176,
@@ -9619,7 +9619,7 @@
     "ONDOUSD": 1796321772,
     "PAXGUSD": 1796270489,
     "PEARLUSD": 1796324504,
-    "PENGUUSD": 1796318176,
+    "PENGUUSD": 1796329883,
     "PEPEUSD": 1796322694,
     "PIEVERSEUSD": 1796296567,
     "PUMPUSD": 1796313697,
@@ -9661,7 +9661,7 @@
       "entry": 0.101380665,
       "entry_fee": 1.0780020064386235,
       "entry_time": 1796307300,
-      "last_checked_time": 1796328000,
+      "last_checked_time": 1796328900,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9689,7 +9689,7 @@
       "entry": 0.012103945,
       "entry_fee": 1.4068945844319323,
       "entry_time": 1796312700,
-      "last_checked_time": 1796328000,
+      "last_checked_time": 1796328900,
       "pair": "BLESSUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9718,7 +9718,7 @@
       "entry": 0.877561,
       "entry_fee": 2.6,
       "entry_time": 1796317200,
-      "last_checked_time": 1796328000,
+      "last_checked_time": 1796328900,
       "pair": "TONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9746,7 +9746,7 @@
       "entry": 0.26240873000000003,
       "entry_fee": 2.6,
       "entry_time": 1796321700,
-      "last_checked_time": 1796328000,
+      "last_checked_time": 1796328900,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9769,39 +9769,39 @@
       "volume_ratio": 0.29794056724318513
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "PEPEUSD",
-      "base": "PEPE",
-      "change_pct": -1.041666666666674,
-      "created_at": 1796245297,
+      "altname": "PENGUUSD",
+      "base": "PENGU",
+      "change_pct": -10.043270325666121,
+      "created_at": 1796329883,
       "direction": "SHORT",
-      "distance_pct": -0.6234393943434942,
-      "pair": "PEPEUSD",
+      "distance_pct": -1.8601805798407947,
+      "pair": "PENGUUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong relative volume",
+        "volume at or above recent average",
         "minimum liquidity filter passed",
         "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.5,
-      "quote_volume": 1383808.2869844271,
+      "quality_score": 8.0,
+      "quote_volume": 829690.748973472,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 39.765380337254896,
-      "signal_close": 3.422e-06,
-      "signal_time": 1796244300,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 3.449753284693459e-06,
+      "rsi": 39.38788075647518,
+      "signal_close": 0.003956,
+      "signal_time": 1796328900,
+      "stop": 0.004034051478826738,
       "strength": "VALID",
-      "target_reference": 3.366493430613082e-06,
-      "volume_ratio": 3.4510035732371236
-    },
+      "target_reference": 0.0037998970423465243,
+      "volume_ratio": 1.2002401529007638
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "TRXUSD",
       "base": "TRX",
@@ -16060,6 +16060,37 @@
       "strength": "VALID",
       "target_reference": 1.1558349243445172,
       "volume_ratio": 0.9151163451376529
+    },
+    {
+      "altname": "PENGUUSD",
+      "base": "PENGU",
+      "change_pct": -10.043270325666121,
+      "created_at": 1796329883,
+      "direction": "SHORT",
+      "distance_pct": -1.8601805798407947,
+      "pair": "PENGUUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 829690.748973472,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 39.38788075647518,
+      "signal_close": 0.003956,
+      "signal_time": 1796328900,
+      "status": "PENDING",
+      "stop": 0.004034051478826738,
+      "strength": "VALID",
+      "target_reference": 0.0037998970423465243,
+      "volume_ratio": 1.2002401529007638
     }
   ]
 }
