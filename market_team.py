@@ -83,10 +83,14 @@ def strategy_statistics(signals):
         markouts = signal.get("markouts") or {}
         mark = markouts.get("24") if isinstance(markouts, dict) else None
         if isinstance(mark, dict) and mark.get("net_return_pct") is not None:
-            row["completed_24h"] += 1
-            value = float(mark["net_return_pct"])
-            row["net_returns_24h"].append(value)
-            row["positive_24h"] += value > 0
+            try:
+                value = float(mark["net_return_pct"])
+            except (TypeError, ValueError, OverflowError):
+                value = None
+            if value is not None:
+                row["completed_24h"] += 1
+                row["net_returns_24h"].append(value)
+                row["positive_24h"] += value > 0
         if signal.get("status") != "COMPLETE":
             row["tracking"] += 1
     result = {}
@@ -147,9 +151,14 @@ def news_context(context, base, signal_time=None):
                 "risk_flag": bool(item.get("risk_flag")),
                 "keyword_context": item.get("keyword_context", "MIXED/UNCLEAR"),
             })
-    articles.sort(key=lambda x: (not x["risk_flag"],
-                                 x["age_hours"] is None,
-                                 x["age_hours"] if x["age_hours"] is not None else 99999))
+    def article_sort_key(item):
+        age = item.get("age_hours")
+        try:
+            age = float(age) if age is not None else 99999.0
+        except (TypeError, ValueError, OverflowError):
+            age = 99999.0
+        return (not item["risk_flag"], age)
+    articles.sort(key=article_sort_key)
     return {"matching_articles": articles[:5],
             "risk_headline_count": sum(x["risk_flag"] for x in articles),
             "context_available": available,
@@ -234,7 +243,12 @@ def coordinate(research, context):
             "regime": board.get("regime") if board else "NO_BOARD",
             "news": news_context(context, signal.get("base", ""), detected_time),
         })
-    discoveries.sort(key=lambda x: (x.get("signal_time") or 0), reverse=True)
+    def discovery_sort_time(item):
+        try:
+            return float(item.get("signal_time") or 0)
+        except (TypeError, ValueError, OverflowError):
+            return 0.0
+    discoveries.sort(key=discovery_sort_time, reverse=True)
     stats = strategy_statistics(signals)
     regime_counts = defaultdict(int)
     for board in by_pair.values():
