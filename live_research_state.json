@@ -22495,6 +22495,61 @@
       "rolling_vwap24": 0.6554431397182208,
       "rsi14": 27.90480277272252
     },
+    "SUIUSD:1796284800": {
+      "adx14": 36.92006792855235,
+      "altname": "SUIUSD",
+      "bollinger": {
+        "lower": 0.6314439726859006,
+        "middle": 0.66044,
+        "stddev": 0.014498013657049712,
+        "upper": 0.6894360273140995
+      },
+      "candle_time": 1796284800,
+      "close": 0.6356,
+      "macd": {
+        "histogram": -0.0037491562534139157,
+        "histogram_prev": -0.003988418269452808,
+        "line": -0.008847303483286661,
+        "signal": -0.005098147229872746
+      },
+      "pair": "SUIUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "LONG",
+          "detail": "bullish_engulfing"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.6519173728219653,
+      "rsi14": 31.61670872612821
+    },
     "TAOUSD:1796252400": {
       "adx14": 39.9478407898509,
       "altname": "TAOUSD",
@@ -24694,6 +24749,61 @@
       },
       "rolling_vwap24": 4.708748871606925,
       "rsi14": 25.182139340083367
+    },
+    "UNIUSD:1796284800": {
+      "adx14": 46.95616569612138,
+      "altname": "UNIUSD",
+      "bollinger": {
+        "lower": 4.4916178431457325,
+        "middle": 4.766,
+        "stddev": 0.13719107842713385,
+        "upper": 5.0403821568542675
+      },
+      "candle_time": 1796284800,
+      "close": 4.5033,
+      "macd": {
+        "histogram": -0.037676769372897906,
+        "histogram_prev": -0.03772271965790351,
+        "line": -0.08128193145203699,
+        "signal": -0.04360516207913909
+      },
+      "pair": "UNIUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 4.696191816108091,
+      "rsi14": 28.150817203010334
     },
     "USELESSUSD:1796241600": {
       "adx14": 37.55023202723646,
@@ -32193,22 +32303,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 585,
+    "candle_board_snapshots": 587,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T09:32:10Z",
+    "last_run_utc": "2026-12-03T09:46:33Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 3,
+    "new_signals": 5,
     "signal_counts": {
       "donchian20_breakout_LONG": 15,
       "donchian20_breakout_SHORT": 138,
-      "hourly_impulse_LONG": 206,
+      "hourly_impulse_LONG": 208,
       "hourly_impulse_SHORT": 333,
-      "rsi_mean_reversion_LONG": 154,
+      "rsi_mean_reversion_LONG": 155,
       "rsi_mean_reversion_SHORT": 21,
       "trend_continuation_LONG": 122,
-      "trend_continuation_SHORT": 436
+      "trend_continuation_SHORT": 438
     }
   },
   "seen": {
@@ -32741,6 +32851,7 @@
     "hourly_impulse:SUIUSD:1796270400:SHORT": true,
     "hourly_impulse:SUIUSD:1796274000:SHORT": true,
     "hourly_impulse:SUIUSD:1796277600:LONG": true,
+    "hourly_impulse:SUIUSD:1796284800:LONG": true,
     "hourly_impulse:TAOUSD:1796252400:SHORT": true,
     "hourly_impulse:TAOUSD:1796270400:SHORT": true,
     "hourly_impulse:TAOUSD:1796274000:SHORT": true,
@@ -32775,6 +32886,7 @@
     "hourly_impulse:UNIUSD:1796274000:SHORT": true,
     "hourly_impulse:UNIUSD:1796277600:SHORT": true,
     "hourly_impulse:UNIUSD:1796281200:SHORT": true,
+    "hourly_impulse:UNIUSD:1796284800:LONG": true,
     "hourly_impulse:USELESSUSD:1796245200:SHORT": true,
     "hourly_impulse:USELESSUSD:1796248800:SHORT": true,
     "hourly_impulse:USELESSUSD:1796252400:SHORT": true,
@@ -33039,6 +33151,7 @@
     "rsi_mean_reversion:UNIUSD:1796274000:LONG": true,
     "rsi_mean_reversion:UNIUSD:1796277600:LONG": true,
     "rsi_mean_reversion:UNIUSD:1796281200:LONG": true,
+    "rsi_mean_reversion:UNIUSD:1796284800:LONG": true,
     "rsi_mean_reversion:USELESSUSD:1796241600:SHORT": true,
     "rsi_mean_reversion:VVVUSD:1796245200:LONG": true,
     "rsi_mean_reversion:VVVUSD:1796248800:LONG": true,
@@ -33464,6 +33577,7 @@
     "trend_continuation:SUIUSD:1796270400:SHORT": true,
     "trend_continuation:SUIUSD:1796274000:SHORT": true,
     "trend_continuation:SUIUSD:1796277600:SHORT": true,
+    "trend_continuation:SUIUSD:1796284800:SHORT": true,
     "trend_continuation:TAOUSD:1796252400:SHORT": true,
     "trend_continuation:TAOUSD:1796270400:SHORT": true,
     "trend_continuation:TAOUSD:1796274000:SHORT": true,
@@ -33504,6 +33618,7 @@
     "trend_continuation:UNIUSD:1796274000:SHORT": true,
     "trend_continuation:UNIUSD:1796277600:SHORT": true,
     "trend_continuation:UNIUSD:1796281200:SHORT": true,
+    "trend_continuation:UNIUSD:1796284800:SHORT": true,
     "trend_continuation:USELESSUSD:1796241600:LONG": true,
     "trend_continuation:USELESSUSD:1796245200:LONG": true,
     "trend_continuation:USELESSUSD:1796248800:LONG": true,
@@ -49923,7 +50038,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 7,
+      "bars_observed": 9,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6578709,
@@ -49957,7 +50072,7 @@
           "net_return_pct": -1.669412
         }
       },
-      "mfe_pct": 4.996558,
+      "mfe_pct": 5.072561,
       "pair": "SUIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.6577,
@@ -49967,7 +50082,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 7,
+      "bars_observed": 9,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6578709,
@@ -50001,7 +50116,7 @@
           "net_return_pct": -1.669412
         }
       },
-      "mfe_pct": 4.996558,
+      "mfe_pct": 5.072561,
       "pair": "SUIUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.6577,
@@ -50011,7 +50126,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 7,
+      "bars_observed": 9,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6578709,
@@ -50045,7 +50160,7 @@
           "net_return_pct": -1.669412
         }
       },
-      "mfe_pct": 4.996558,
+      "mfe_pct": 5.072561,
       "pair": "SUIUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.6577,
@@ -53538,7 +53653,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 6,
+      "bars_observed": 8,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.66136915,
@@ -53572,7 +53687,7 @@
           "net_return_pct": -0.105708
         }
       },
-      "mfe_pct": 5.49907,
+      "mfe_pct": 5.57467,
       "pair": "SUIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.6615,
@@ -53582,7 +53697,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 6,
+      "bars_observed": 8,
       "base": "SUI",
       "direction": "LONG",
       "entry_price": 0.66203085,
@@ -53603,7 +53718,7 @@
         "rsi14": 40.662362888892986
       },
       "id": "hourly_impulse:SUIUSD:1796256000:LONG",
-      "mae_pct": -5.593523,
+      "mae_pct": -5.669049,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
@@ -57956,7 +58071,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 5,
+      "bars_observed": 7,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6644675999999999,
@@ -57990,7 +58105,7 @@
           "net_return_pct": 4.469273
         }
       },
-      "mfe_pct": 5.939733,
+      "mfe_pct": 6.014981,
       "pair": "SUIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.665,
@@ -58000,7 +58115,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 5,
+      "bars_observed": 7,
       "base": "SUI",
       "direction": "LONG",
       "entry_price": 0.6651324,
@@ -58021,7 +58136,7 @@
         "rsi14": 45.37453949642133
       },
       "id": "hourly_impulse:SUIUSD:1796259600:LONG",
-      "mae_pct": -6.033746,
+      "mae_pct": -6.108919,
       "markouts": {
         "1": {
           "exit_time": 1796263200,
@@ -61879,7 +61994,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 4,
+      "bars_observed": 6,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6628684,
@@ -61913,7 +62028,7 @@
           "net_return_pct": 3.711783
         }
       },
-      "mfe_pct": 5.712808,
+      "mfe_pct": 5.788238,
       "pair": "SUIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.6628,
@@ -61923,7 +62038,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 4,
+      "bars_observed": 6,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6628684,
@@ -61957,7 +62072,7 @@
           "net_return_pct": 3.711783
         }
       },
-      "mfe_pct": 5.712808,
+      "mfe_pct": 5.788238,
       "pair": "SUIUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.6628,
@@ -65323,7 +65438,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 3,
+      "bars_observed": 5,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6654671,
@@ -65350,9 +65465,14 @@
           "exit_time": 1796270400,
           "gross_return_pct": 1.077003,
           "net_return_pct": 0.507541
+        },
+        "4": {
+          "exit_time": 1796281200,
+          "gross_return_pct": 5.209439,
+          "net_return_pct": 4.642043
         }
       },
-      "mfe_pct": 6.081007,
+      "mfe_pct": 6.156142,
       "pair": "SUIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.6651,
@@ -65362,7 +65482,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 3,
+      "bars_observed": 5,
       "base": "SUI",
       "direction": "LONG",
       "entry_price": 0.6661328999999999,
@@ -65383,12 +65503,17 @@
         "rsi14": 46.15254822030404
       },
       "id": "hourly_impulse:SUIUSD:1796266800:LONG",
-      "mae_pct": -6.174879,
+      "mae_pct": -6.249939,
       "markouts": {
         "1": {
           "exit_time": 1796270400,
           "gross_return_pct": -1.175876,
           "net_return_pct": -1.745289
+        },
+        "4": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -5.304182,
+          "net_return_pct": -5.87153
         }
       },
       "mfe_pct": 0.160193,
@@ -70876,7 +71001,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 2,
+      "bars_observed": 4,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6580708000000001,
@@ -70903,9 +71028,14 @@
           "exit_time": 1796274000,
           "gross_return_pct": 4.113661,
           "net_return_pct": 3.545718
+        },
+        "4": {
+          "exit_time": 1796284800,
+          "gross_return_pct": 3.414648,
+          "net_return_pct": 2.846355
         }
       },
-      "mfe_pct": 5.025417,
+      "mfe_pct": 5.101396,
       "pair": "SUIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.6583,
@@ -70915,7 +71045,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 2,
+      "bars_observed": 4,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6580708000000001,
@@ -70942,9 +71072,14 @@
           "exit_time": 1796274000,
           "gross_return_pct": 4.113661,
           "net_return_pct": 3.545718
+        },
+        "4": {
+          "exit_time": 1796284800,
+          "gross_return_pct": 3.414648,
+          "net_return_pct": 2.846355
         }
       },
-      "mfe_pct": 5.025417,
+      "mfe_pct": 5.101396,
       "pair": "SUIUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.6583,
@@ -75040,7 +75175,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 1,
+      "bars_observed": 3,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6308844,
@@ -75069,7 +75204,7 @@
           "net_return_pct": -1.143387
         }
       },
-      "mfe_pct": 0.932722,
+      "mfe_pct": 1.011976,
       "pair": "SUIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.631,
@@ -75079,7 +75214,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 1,
+      "bars_observed": 3,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6308844,
@@ -75108,7 +75243,7 @@
           "net_return_pct": -1.143387
         }
       },
-      "mfe_pct": 0.932722,
+      "mfe_pct": 1.011976,
       "pair": "SUIUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.631,
@@ -75118,7 +75253,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 1,
+      "bars_observed": 3,
       "base": "SUI",
       "direction": "LONG",
       "entry_price": 0.6315156,
@@ -75139,7 +75274,7 @@
         "rsi14": 24.02972952925448
       },
       "id": "rsi_mean_reversion:SUIUSD:1796274000:LONG",
-      "mae_pct": -1.03174,
+      "mae_pct": -1.110915,
       "markouts": {
         "1": {
           "exit_time": 1796277600,
@@ -75157,7 +75292,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 1,
+      "bars_observed": 3,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6308844,
@@ -75186,7 +75321,7 @@
           "net_return_pct": -1.143387
         }
       },
-      "mfe_pct": 0.932722,
+      "mfe_pct": 1.011976,
       "pair": "SUIUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.631,
@@ -76108,7 +76243,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "UNI",
       "direction": "SHORT",
       "entry_price": 4.5375301,
@@ -76147,7 +76282,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "UNI",
       "direction": "SHORT",
       "entry_price": 4.5375301,
@@ -76186,7 +76321,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "UNI",
       "direction": "LONG",
       "entry_price": 4.5420698999999995,
@@ -76225,7 +76360,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "UNI",
       "direction": "SHORT",
       "entry_price": 4.5375301,
@@ -80914,7 +81049,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "SUI",
       "direction": "SHORT",
       "entry_price": 0.6338829,
@@ -80935,9 +81070,15 @@
         "rsi14": 27.90480277272252
       },
       "id": "trend_continuation:SUIUSD:1796277600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.728384,
+      "markouts": {
+        "1": {
+          "exit_time": 1796281200,
+          "gross_return_pct": 0.486352,
+          "net_return_pct": -0.083405
+        }
+      },
+      "mfe_pct": 1.480226,
       "pair": "SUIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.6345,
@@ -80947,7 +81088,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "SUI",
       "direction": "LONG",
       "entry_price": 0.6345171,
@@ -80968,9 +81109,15 @@
         "rsi14": 27.90480277272252
       },
       "id": "rsi_mean_reversion:SUIUSD:1796277600:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.578697,
+      "markouts": {
+        "1": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -0.585816,
+          "net_return_pct": -1.155523
+        }
+      },
+      "mfe_pct": 0.627706,
       "pair": "SUIUSD",
       "reason": "RSI14 <= 30",
       "signal_close": 0.6345,
@@ -80980,7 +81127,7 @@
     },
     {
       "altname": "SUIUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "SUI",
       "direction": "LONG",
       "entry_price": 0.6345171,
@@ -81001,9 +81148,15 @@
         "rsi14": 27.90480277272252
       },
       "id": "hourly_impulse:SUIUSD:1796277600:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.578697,
+      "markouts": {
+        "1": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -0.585816,
+          "net_return_pct": -1.155523
+        }
+      },
+      "mfe_pct": 0.627706,
       "pair": "SUIUSD",
       "reason": "positive candle and higher close",
       "signal_close": 0.6345,
@@ -81013,7 +81166,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "UNI",
       "direction": "SHORT",
       "entry_price": 4.530333700000001,
@@ -81052,7 +81205,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "UNI",
       "direction": "SHORT",
       "entry_price": 4.530333700000001,
@@ -81091,7 +81244,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "UNI",
       "direction": "LONG",
       "entry_price": 4.5348663,
@@ -81130,7 +81283,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "UNI",
       "direction": "SHORT",
       "entry_price": 4.530333700000001,
@@ -86566,7 +86719,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "UNI",
       "direction": "SHORT",
       "entry_price": 4.481258250000001,
@@ -86587,9 +86740,15 @@
         "rsi14": 25.182139340083367
       },
       "id": "trend_continuation:UNIUSD:1796281200:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.766342,
+      "markouts": {
+        "1": {
+          "exit_time": 1796284800,
+          "gross_return_pct": -0.491865,
+          "net_return_pct": -1.062111
+        }
+      },
+      "mfe_pct": 0.298092,
       "pair": "UNIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.4798,
@@ -86599,7 +86758,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "UNI",
       "direction": "LONG",
       "entry_price": 4.48574175,
@@ -86620,9 +86779,15 @@
         "rsi14": 25.182139340083367
       },
       "id": "rsi_mean_reversion:UNIUSD:1796281200:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.397744,
+      "markouts": {
+        "1": {
+          "exit_time": 1796284800,
+          "gross_return_pct": 0.391424,
+          "net_return_pct": -0.178772
+        }
+      },
+      "mfe_pct": 0.665626,
       "pair": "UNIUSD",
       "reason": "RSI14 <= 30",
       "signal_close": 4.4798,
@@ -86632,7 +86797,7 @@
     },
     {
       "altname": "UNIUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "UNI",
       "direction": "SHORT",
       "entry_price": 4.481258250000001,
@@ -86653,9 +86818,15 @@
         "rsi14": 25.182139340083367
       },
       "id": "hourly_impulse:UNIUSD:1796281200:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.766342,
+      "markouts": {
+        "1": {
+          "exit_time": 1796284800,
+          "gross_return_pct": -0.491865,
+          "net_return_pct": -1.062111
+        }
+      },
+      "mfe_pct": 0.298092,
       "pair": "UNIUSD",
       "reason": "negative candle and lower close",
       "signal_close": 4.4798,
@@ -91624,8 +91795,173 @@
       "signal_time": 1796284800,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "UNIUSD",
+      "bars_observed": 0,
+      "base": "UNI",
+      "direction": "SHORT",
+      "entry_price": 4.5001488,
+      "entry_reference": 4.5024,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.07657590649605714,
+        "atr_pct": 1.7004398218208232,
+        "close": 4.5033,
+        "ema20": 4.716107736608516,
+        "ema20_3bars_ago": 4.79135587530711,
+        "ema50": 4.775962121187913,
+        "prior20_high": 4.9427,
+        "prior20_low": 4.4411,
+        "relative_volume": 1.0595785947439775,
+        "return_24h_pct": -7.064140663694896,
+        "return_4h_pct": -4.971617886007296,
+        "rsi14": 28.150817203010334
+      },
+      "id": "trend_continuation:UNIUSD:1796284800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "UNIUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 4.5033,
+      "signal_time": 1796284800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "UNIUSD",
+      "bars_observed": 0,
+      "base": "UNI",
+      "direction": "LONG",
+      "entry_price": 4.5046512,
+      "entry_reference": 4.5024,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.07657590649605714,
+        "atr_pct": 1.7004398218208232,
+        "close": 4.5033,
+        "ema20": 4.716107736608516,
+        "ema20_3bars_ago": 4.79135587530711,
+        "ema50": 4.775962121187913,
+        "prior20_high": 4.9427,
+        "prior20_low": 4.4411,
+        "relative_volume": 1.0595785947439775,
+        "return_24h_pct": -7.064140663694896,
+        "return_4h_pct": -4.971617886007296,
+        "rsi14": 28.150817203010334
+      },
+      "id": "rsi_mean_reversion:UNIUSD:1796284800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "UNIUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 4.5033,
+      "signal_time": 1796284800,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "UNIUSD",
+      "bars_observed": 0,
+      "base": "UNI",
+      "direction": "LONG",
+      "entry_price": 4.5046512,
+      "entry_reference": 4.5024,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.07657590649605714,
+        "atr_pct": 1.7004398218208232,
+        "close": 4.5033,
+        "ema20": 4.716107736608516,
+        "ema20_3bars_ago": 4.79135587530711,
+        "ema50": 4.775962121187913,
+        "prior20_high": 4.9427,
+        "prior20_low": 4.4411,
+        "relative_volume": 1.0595785947439775,
+        "return_24h_pct": -7.064140663694896,
+        "return_4h_pct": -4.971617886007296,
+        "rsi14": 28.150817203010334
+      },
+      "id": "hourly_impulse:UNIUSD:1796284800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "UNIUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 4.5033,
+      "signal_time": 1796284800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "SUIUSD",
+      "bars_observed": 0,
+      "base": "SUI",
+      "direction": "SHORT",
+      "entry_price": 0.63498235,
+      "entry_reference": 0.6353,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.00893423429564756,
+        "atr_pct": 1.4056378690446127,
+        "close": 0.6356,
+        "ema20": 0.6555254437418945,
+        "ema20_3bars_ago": 0.6631775090382978,
+        "ema50": 0.6627108410355532,
+        "prior20_high": 0.6771,
+        "prior20_low": 0.6245,
+        "relative_volume": 0.43218540979879644,
+        "return_24h_pct": -5.669338082517051,
+        "return_4h_pct": -3.4482758620689613,
+        "rsi14": 31.61670872612821
+      },
+      "id": "trend_continuation:SUIUSD:1796284800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SUIUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.6356,
+      "signal_time": 1796284800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "SUIUSD",
+      "bars_observed": 0,
+      "base": "SUI",
+      "direction": "LONG",
+      "entry_price": 0.6356176499999999,
+      "entry_reference": 0.6353,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.00893423429564756,
+        "atr_pct": 1.4056378690446127,
+        "close": 0.6356,
+        "ema20": 0.6555254437418945,
+        "ema20_3bars_ago": 0.6631775090382978,
+        "ema50": 0.6627108410355532,
+        "prior20_high": 0.6771,
+        "prior20_low": 0.6245,
+        "relative_volume": 0.43218540979879644,
+        "return_24h_pct": -5.669338082517051,
+        "return_4h_pct": -3.4482758620689613,
+        "rsi14": 31.61670872612821
+      },
+      "id": "hourly_impulse:SUIUSD:1796284800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SUIUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.6356,
+      "signal_time": 1796284800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T09:32:10Z",
+  "updated_utc": "2026-12-03T09:46:33Z",
   "version": 1
 }
