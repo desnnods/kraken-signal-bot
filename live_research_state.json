@@ -27665,6 +27665,61 @@
       "rolling_vwap24": 0.3265609568442345,
       "rsi14": 40.0926043203673
     },
+    "HONEYUSD:1796328000": {
+      "adx14": 28.404727852126424,
+      "altname": "HONEYUSD",
+      "bollinger": {
+        "lower": 0.00011073117651792732,
+        "middle": 0.00012535,
+        "stddev": 7.309411741036344e-06,
+        "upper": 0.0001399688234820727
+      },
+      "candle_time": 1796328000,
+      "close": 0.000106,
+      "macd": {
+        "histogram": -1.165036094949234e-07,
+        "histogram_prev": 1.2429518413321749e-06,
+        "line": -4.160524058139428e-06,
+        "signal": -4.044020448644504e-06
+      },
+      "pair": "HONEYUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "SHORT",
+          "detail": "bearish_engulfing"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.0001254819307309569,
+      "rsi14": 38.83167335177734
+    },
     "HYPEUSD:1796241600": {
       "adx14": 32.269744140041794,
       "altname": "HYPEUSD",
@@ -82136,27 +82191,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 1493,
+    "candle_board_snapshots": 1494,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-03T21:02:43Z",
+    "last_run_utc": "2026-12-03T21:17:15Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 87,
-    "markets_observed": 87,
-    "new_signals": 160,
-    "pending_pairs_added": 47,
-    "quote_entry_count": 3430,
+    "markets_included": 88,
+    "markets_observed": 88,
+    "new_signals": 3,
+    "pending_pairs_added": 48,
+    "quote_entry_count": 3433,
     "signal_counts": {
       "donchian20_breakout_LONG": 34,
-      "donchian20_breakout_SHORT": 226,
+      "donchian20_breakout_SHORT": 227,
       "hourly_impulse_LONG": 612,
-      "hourly_impulse_SHORT": 780,
+      "hourly_impulse_SHORT": 781,
       "rsi_mean_reversion_LONG": 358,
       "rsi_mean_reversion_SHORT": 53,
       "trend_continuation_LONG": 263,
-      "trend_continuation_SHORT": 1104
+      "trend_continuation_SHORT": 1105
     }
   },
   "seen": {
@@ -82246,6 +82301,7 @@
     "donchian20_breakout:GRASSUSD:1796281200:SHORT": true,
     "donchian20_breakout:GRASSUSD:1796288400:SHORT": true,
     "donchian20_breakout:GRASSUSD:1796299200:SHORT": true,
+    "donchian20_breakout:HONEYUSD:1796328000:SHORT": true,
     "donchian20_breakout:HYPEUSD:1796252400:SHORT": true,
     "donchian20_breakout:HYPEUSD:1796256000:SHORT": true,
     "donchian20_breakout:HYPEUSD:1796274000:SHORT": true,
@@ -82874,6 +82930,7 @@
     "hourly_impulse:GRASSUSD:1796320800:SHORT": true,
     "hourly_impulse:GRASSUSD:1796324400:SHORT": true,
     "hourly_impulse:GRASSUSD:1796328000:LONG": true,
+    "hourly_impulse:HONEYUSD:1796328000:SHORT": true,
     "hourly_impulse:HYPEUSD:1796241600:SHORT": true,
     "hourly_impulse:HYPEUSD:1796245200:SHORT": true,
     "hourly_impulse:HYPEUSD:1796248800:SHORT": true,
@@ -84688,6 +84745,7 @@
     "trend_continuation:GRASSUSD:1796320800:SHORT": true,
     "trend_continuation:GRASSUSD:1796324400:SHORT": true,
     "trend_continuation:GRASSUSD:1796328000:SHORT": true,
+    "trend_continuation:HONEYUSD:1796328000:SHORT": true,
     "trend_continuation:HYPEUSD:1796241600:SHORT": true,
     "trend_continuation:HYPEUSD:1796245200:SHORT": true,
     "trend_continuation:HYPEUSD:1796248800:SHORT": true,
@@ -325506,8 +325564,128 @@
       "signal_time": 1796328000,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "HONEYUSD",
+      "bars_observed": 0,
+      "base": "HONEY",
+      "detected_utc": "2026-12-03T21:16:42Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.0001035,
+      "entry_price": 0.00010194900000000001,
+      "entry_reference": 0.000102,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 2.941176,
+      "entry_status": "ENTERED",
+      "entry_time": 1796332602.2575147,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 1.476275652043136e-05,
+        "atr_pct": 13.927128792859772,
+        "close": 0.000106,
+        "ema20": 0.00012531368883977054,
+        "ema20_3bars_ago": 0.0001265426552478663,
+        "ema50": 0.00013284078288729515,
+        "prior20_high": 0.000164,
+        "prior20_low": 0.000111,
+        "relative_volume": 7.344411616406324,
+        "return_24h_pct": -20.300751879699252,
+        "return_4h_pct": -11.66666666666667,
+        "rsi14": 38.83167335177734
+      },
+      "id": "trend_continuation:HONEYUSD:1796328000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "HONEYUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.000106,
+      "signal_time": 1796328000,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "HONEYUSD",
+      "bars_observed": 0,
+      "base": "HONEY",
+      "detected_utc": "2026-12-03T21:16:42Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.0001035,
+      "entry_price": 0.00010194900000000001,
+      "entry_reference": 0.000102,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 2.941176,
+      "entry_status": "ENTERED",
+      "entry_time": 1796332602.2575147,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 1.476275652043136e-05,
+        "atr_pct": 13.927128792859772,
+        "close": 0.000106,
+        "ema20": 0.00012531368883977054,
+        "ema20_3bars_ago": 0.0001265426552478663,
+        "ema50": 0.00013284078288729515,
+        "prior20_high": 0.000164,
+        "prior20_low": 0.000111,
+        "relative_volume": 7.344411616406324,
+        "return_24h_pct": -20.300751879699252,
+        "return_4h_pct": -11.66666666666667,
+        "rsi14": 38.83167335177734
+      },
+      "id": "donchian20_breakout:HONEYUSD:1796328000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "HONEYUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.000106,
+      "signal_time": 1796328000,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "HONEYUSD",
+      "bars_observed": 0,
+      "base": "HONEY",
+      "detected_utc": "2026-12-03T21:16:42Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.0001035,
+      "entry_price": 0.00010194900000000001,
+      "entry_reference": 0.000102,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 2.941176,
+      "entry_status": "ENTERED",
+      "entry_time": 1796332602.2575147,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 1.476275652043136e-05,
+        "atr_pct": 13.927128792859772,
+        "close": 0.000106,
+        "ema20": 0.00012531368883977054,
+        "ema20_3bars_ago": 0.0001265426552478663,
+        "ema50": 0.00013284078288729515,
+        "prior20_high": 0.000164,
+        "prior20_low": 0.000111,
+        "relative_volume": 7.344411616406324,
+        "return_24h_pct": -20.300751879699252,
+        "return_4h_pct": -11.66666666666667,
+        "rsi14": 38.83167335177734
+      },
+      "id": "hourly_impulse:HONEYUSD:1796328000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "HONEYUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.000106,
+      "signal_time": 1796328000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T21:02:43Z",
+  "updated_utc": "2026-12-03T21:17:15Z",
   "version": 4
 }
