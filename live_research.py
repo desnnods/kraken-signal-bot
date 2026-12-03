@@ -265,14 +265,38 @@ def update_outcome(signal, bars):
     signal["status"] = "COMPLETE" if max(HORIZONS) in horizon_bars else "TRACKING"
 
 
+def extend_universe_with_active_pairs(universe, signals):
+    """Keep unfinished research observations alive even after a pair leaves the top-volume universe."""
+    candidates = list(universe)
+    included = {str(item.get("pair")) for item in candidates if isinstance(item, dict) and item.get("pair")}
+    extras = {}
+    for signal in signals:
+        if not isinstance(signal, dict) or signal.get("status") == "COMPLETE":
+            continue
+        pair = signal.get("pair")
+        if not pair:
+            continue
+        pair = str(pair)
+        if pair not in included:
+            extras.setdefault(pair, {
+                "pair": pair,
+                "altname": signal.get("altname") or pair,
+                "base": signal.get("base") or "",
+                "pending_research_pair": True,
+            })
+    candidates.extend(extras.values())
+    return candidates, len(extras)
+
+
 def run():
     state = load_state()
     old_limit, old_floor = bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD
     bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD = MAX_MARKETS, MIN_QUOTE_VOLUME
     try:
-        universe = bot.get_universe()
+        base_universe = bot.get_universe()
     finally:
         bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD = old_limit, old_floor
+    universe, pending_pairs_added = extend_universe_with_active_pairs(base_universe, state["signals"])
 
     observed, added, errors = 0, 0, []
     for candidate in universe:
@@ -350,7 +374,8 @@ def run():
     for x in state["signals"]:
         key = f'{x["strategy"]}_{x["direction"]}'
         counts[key] = counts.get(key, 0) + 1
-    state["diagnostics"] = {"last_run_utc": now_utc(), "markets_available": len(universe),
+    state["diagnostics"] = {"last_run_utc": now_utc(), "markets_available": len(base_universe), "markets_included": len(universe),
+        "pending_pairs_added": pending_pairs_added,
         "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
         "errors": errors[:20], "error_count": len(errors),
         "execution_model_version": EXECUTION_MODEL_VERSION,
