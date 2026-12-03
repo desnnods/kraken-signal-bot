@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "XAUTUSD:1796164200:SHORT",
-      "attempts": 1,
-      "created_at": 1796165169,
-      "delivered_at": "2026-12-01T22:46:09Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XAUTUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 3597.2\nStop reference: 3603.1543\nTarget reference: 3585.2914\nRisk distance: 0.17%\n24h change: -0.42%\n24h quote volume: $877,505\nRSI: 37.6 | Relative volume: 0.39x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.41%; Fear & Greed 19/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: XAUTUSD:1796164200:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "MONUSD:1796167800:SHORT",
       "attempts": 1,
       "created_at": 1796168774,
@@ -1598,6 +1590,14 @@
       "created_at": 1796265958,
       "delivered_at": "2026-12-03T02:45:58Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TONUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.929\nStop reference: 0.93650703\nTarget reference: 0.91398595\nRisk distance: 0.81%\n24h change: -0.11%\n24h quote volume: $871,238\nRSI: 42.7 | Relative volume: 0.15x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TONUSD:1796265000:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "NEARUSD:1796266800:LONG",
+      "attempts": 1,
+      "created_at": 1796267759,
+      "delivered_at": "2026-12-03T03:15:59Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: NEARUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 3.1835\nStop reference: 3.1433706\nTarget reference: 3.2637588\nRisk distance: 1.26%\n24h change: 1.39%\n24h quote volume: $8,038,819\nRSI: 53.5 | Relative volume: 0.56x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: NEARUSD:1796266800:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -8049,9 +8049,44 @@
       "strength": "VALID",
       "target": 0.9127945958875674,
       "volume_ratio": 1.5032705417843923
+    },
+    {
+      "altname": "TRUMPUSD",
+      "direction": "SHORT",
+      "entry": 0.7688154,
+      "entry_fee": 2.6,
+      "entry_time": 1796256900,
+      "exit": 0.777459241933862,
+      "exit_reason": "STOP",
+      "exit_time": 1796266800,
+      "fees_est": 5.229231970415839,
+      "gross_pnl_est": -11.243065544553241,
+      "last_checked_time": 1796265900,
+      "net_pnl_est": -16.47229751496908,
+      "pair": "TRUMPUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.5,
+      "quantity": 1300.7023532567116,
+      "quote_volume": 1599531.326710296,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796256000,
+      "stop": 0.7770707065805718,
+      "strength": "VALID",
+      "target": 0.7523047868388566,
+      "volume_ratio": 2.197535659802265
     }
   ],
-  "last_scan_utc": "2026-12-03T03:01:24Z",
+  "last_scan_utc": "2026-12-03T03:15:59Z",
   "last_signal": {
     "AAVEUSD": 1796256959,
     "ADAUSD": 1796212890,
@@ -8082,7 +8117,7 @@
     "KNTQUSD": 1796076962,
     "LINKUSD": 1796258773,
     "MONUSD": 1796256959,
-    "NEARUSD": 1796241682,
+    "NEARUSD": 1796267759,
     "NIGHTUSD": 1796179563,
     "ONDOUSD": 1795984272,
     "PAXGUSD": 1796172362,
@@ -8124,7 +8159,7 @@
       "entry": 0.024242115,
       "entry_fee": 0.6873072758228608,
       "entry_time": 1796230800,
-      "last_checked_time": 1796265900,
+      "last_checked_time": 1796266800,
       "pair": "FIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8152,7 +8187,7 @@
       "entry": 0.05827085,
       "entry_fee": 1.8101043419771057,
       "entry_time": 1796252400,
-      "last_checked_time": 1796265900,
+      "last_checked_time": 1796266800,
       "pair": "APEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8175,41 +8210,12 @@
       "volume_ratio": 0.19532667475739954
     },
     {
-      "altname": "TRUMPUSD",
-      "direction": "SHORT",
-      "entry": 0.7688154,
-      "entry_fee": 2.6,
-      "entry_time": 1796256900,
-      "last_checked_time": 1796265900,
-      "pair": "TRUMPUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.5,
-      "quantity": 1300.7023532567116,
-      "quote_volume": 1599531.326710296,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796256000,
-      "stop": 0.7770707065805718,
-      "strength": "VALID",
-      "target": 0.7523047868388566,
-      "volume_ratio": 2.197535659802265
-    },
-    {
       "altname": "ZROUSD",
       "direction": "SHORT",
       "entry": 1.0444775,
       "entry_fee": 2.6,
       "entry_time": 1796260500,
-      "last_checked_time": 1796265900,
+      "last_checked_time": 1796266800,
       "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8238,7 +8244,7 @@
       "entry": 0.0028584285,
       "entry_fee": 2.6,
       "entry_time": 1796264100,
-      "last_checked_time": 1796265900,
+      "last_checked_time": 1796266800,
       "pair": "PUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8261,44 +8267,38 @@
       "volume_ratio": 0.4156161654215098
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "XAUTUSD",
-      "base": "XAUT",
-      "change_pct": -0.41800465064776304,
-      "created_at": 1796165169,
-      "direction": "SHORT",
-      "distance_pct": -0.1782971427943303,
-      "entry": 3595.5013500000005,
-      "entry_time": 1796165100,
-      "exit": 3581.985510580035,
-      "exit_reason": "TARGET",
-      "exit_time": 1796171400,
-      "net_pnl_est": -1.431129046174008,
-      "pair": "XAUTUSD",
+      "altname": "NEARUSD",
+      "base": "NEAR",
+      "change_pct": 1.3878720356517382,
+      "created_at": 1796267759,
+      "direction": "LONG",
+      "distance_pct": 0.44265964383091455,
+      "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
+        "strong market liquidity",
         "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 7.5,
-      "quote_volume": 877504.857174162,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 37.649611141182646,
-      "signal_close": 3597.2,
-      "signal_time": 1796164200,
-      "status": "CLOSED",
-      "stop": 3603.1543185632013,
+      "quality_score": 8.0,
+      "quote_volume": 8038819.231514055,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 53.54821675508726,
+      "signal_close": 3.1835,
+      "signal_time": 1796266800,
+      "stop": 3.1433706008564535,
       "strength": "VALID",
-      "target_reference": 3585.2913628735973,
-      "volume_ratio": 0.38653785401974583
-    },
+      "target_reference": 3.2637587982870926,
+      "volume_ratio": 0.5579990506572772
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "MONUSD",
       "base": "MON",
@@ -13986,6 +13986,10 @@
       "distance_pct": -1.4318037079145454,
       "entry": 0.7688154,
       "entry_time": 1796256900,
+      "exit": 0.777459241933862,
+      "exit_reason": "STOP",
+      "exit_time": 1796266800,
+      "net_pnl_est": -16.47229751496908,
       "pair": "TRUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -14004,7 +14008,7 @@
       "rsi": 33.19417750931382,
       "signal_close": 0.7687,
       "signal_time": 1796256000,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.7770707065805718,
       "strength": "VALID",
       "target_reference": 0.7519585868388565,
@@ -14546,6 +14550,36 @@
       "strength": "VALID",
       "target_reference": 0.9139859476383263,
       "volume_ratio": 0.1511893883935535
+    },
+    {
+      "altname": "NEARUSD",
+      "base": "NEAR",
+      "change_pct": 1.3878720356517382,
+      "created_at": 1796267759,
+      "direction": "LONG",
+      "distance_pct": 0.44265964383091455,
+      "pair": "NEARUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 8038819.231514055,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 53.54821675508726,
+      "signal_close": 3.1835,
+      "signal_time": 1796266800,
+      "status": "PENDING",
+      "stop": 3.1433706008564535,
+      "strength": "VALID",
+      "target_reference": 3.2637587982870926,
+      "volume_ratio": 0.5579990506572772
     }
   ]
 }
