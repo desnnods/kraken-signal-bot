@@ -235,14 +235,16 @@ def momentum_signal(h1, h4):
     if e50[-1] is None or e200[-1] is None:
         return None
     a, d = atr(h1), adx(h1)
-    if not a or d is None or d < 18:
+    # Exploratory mode: do not suppress otherwise valid breakouts with an ADX gate.
+    if not a or d is None:
         return None
     latest = h1[-1]
     previous = h1[-21:-1]
     hi = max(x["high"] for x in previous)
     lo = min(x["low"] for x in previous)
     avgvol = statistics.mean(x["volume"] for x in h1[-21:-1])
-    if avgvol <= 0 or latest["volume"] < 1.05*avgvol:
+    # Keep data-integrity validation, but do not require a relative-volume threshold.
+    if avgvol <= 0:
         return None
     up = h4[-1]["close"] > e200[-1] and e50[-1] > e200[-1]
     down = h4[-1]["close"] < e200[-1] and e50[-1] < e200[-1]
@@ -529,20 +531,18 @@ def update_daily_rs(account, universe, daily):
             diagnostics["below_liquidity_floor"] += 1
             continue
         diagnostics["strategy_qualified_markets"] += 1
-        if btc_bull:
-            features.append((x,f))
-        else:
-            diagnostics["blocked_by_btc_regime"] += 1
+        # Exploratory mode: BTC regime is recorded as context, not used as an entry veto.
+        features.append((x,f))
     diagnostics["eligible_markets"] = len(features)
     # Persist rejection counts even when no trade is made; diagnostics never alter signals.
     day=max((bars[-1]["time"] for bars in daily.values() if bars),default=None)
     diagnostics["latest_daily_bar_time"] = day
     if day is None or day==account["last_signal_day"]:
-        diagnostics["selected_markets"] = min(len(features), MAX_POSITIONS) if btc_bull else 0
+        diagnostics["selected_markets"] = min(len(features), MAX_POSITIONS)
         account["diagnostics"] = diagnostics
         return False
     features.sort(key=lambda z:(z[1]["momentum"],z[0]["quote_volume"]),reverse=True)
-    chosen=features[:MAX_POSITIONS] if btc_bull else []
+    chosen=features[:MAX_POSITIONS]
     diagnostics["selected_markets"] = len(chosen)
     weights={}
     for x,f in chosen:
