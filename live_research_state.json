@@ -6710,6 +6710,61 @@
       "rolling_vwap24": 0.28999626225784486,
       "rsi14": 25.95341456593013
     },
+    "INJUSD:1796266800": {
+      "adx14": 40.88683236194661,
+      "altname": "INJUSD",
+      "bollinger": {
+        "lower": 5.980523681971019,
+        "middle": 6.0903,
+        "stddev": 0.05488815901449057,
+        "upper": 6.200076318028981
+      },
+      "candle_time": 1796266800,
+      "close": 6.152,
+      "macd": {
+        "histogram": 0.0062930787552385944,
+        "histogram_prev": 0.005119136957968652,
+        "line": 0.01606638540605143,
+        "signal": 0.009773306650812837
+      },
+      "pair": "INJUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "LONG",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 6.070010092148291,
+      "rsi14": 55.684846539946136
+    },
     "KNTQUSD:1796248800": {
       "adx14": 40.011934544246,
       "altname": "KNTQUSD",
@@ -19158,21 +19213,21 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 348,
+    "candle_board_snapshots": 349,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T04:16:40Z",
+    "last_run_utc": "2026-12-03T04:31:52Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 4,
+    "new_signals": 2,
     "signal_counts": {
       "donchian20_breakout_LONG": 9,
       "donchian20_breakout_SHORT": 40,
-      "hourly_impulse_LONG": 140,
+      "hourly_impulse_LONG": 141,
       "hourly_impulse_SHORT": 171,
       "rsi_mean_reversion_LONG": 39,
       "rsi_mean_reversion_SHORT": 14,
-      "trend_continuation_LONG": 92,
+      "trend_continuation_LONG": 93,
       "trend_continuation_SHORT": 238
     }
   },
@@ -19326,6 +19381,7 @@
     "hourly_impulse:ICNTUSD:1796259600:SHORT": true,
     "hourly_impulse:ICNTUSD:1796263200:SHORT": true,
     "hourly_impulse:ICNTUSD:1796266800:LONG": true,
+    "hourly_impulse:INJUSD:1796266800:LONG": true,
     "hourly_impulse:KNTQUSD:1796248800:SHORT": true,
     "hourly_impulse:KNTQUSD:1796252400:SHORT": true,
     "hourly_impulse:KNTQUSD:1796256000:LONG": true,
@@ -19704,6 +19760,7 @@
     "trend_continuation:ICNTUSD:1796259600:SHORT": true,
     "trend_continuation:ICNTUSD:1796263200:SHORT": true,
     "trend_continuation:ICNTUSD:1796266800:SHORT": true,
+    "trend_continuation:INJUSD:1796266800:LONG": true,
     "trend_continuation:KNTQUSD:1796252400:SHORT": true,
     "trend_continuation:KNTQUSD:1796256000:SHORT": true,
     "trend_continuation:KNTQUSD:1796259600:SHORT": true,
@@ -49805,8 +49862,74 @@
       "signal_time": 1796266800,
       "status": "TRACKING",
       "strategy": "trend_continuation"
+    },
+    {
+      "altname": "INJUSD",
+      "bars_observed": 0,
+      "base": "INJ",
+      "direction": "LONG",
+      "entry_price": 6.165081,
+      "entry_reference": 6.162,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.08970632894639799,
+        "atr_pct": 1.4581652949674575,
+        "close": 6.152,
+        "ema20": 6.101005896664692,
+        "ema20_3bars_ago": 6.08774072153546,
+        "ema50": 6.089378690964603,
+        "prior20_high": 6.244,
+        "prior20_low": 5.934,
+        "relative_volume": 1.943356138320007,
+        "return_24h_pct": 2.6188490408673992,
+        "return_4h_pct": 2.243643011467511,
+        "rsi14": 55.684846539946136
+      },
+      "id": "trend_continuation:INJUSD:1796266800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "INJUSD",
+      "reason": "close above rising EMA20",
+      "signal_close": 6.152,
+      "signal_time": 1796266800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "INJUSD",
+      "bars_observed": 0,
+      "base": "INJ",
+      "direction": "LONG",
+      "entry_price": 6.165081,
+      "entry_reference": 6.162,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.08970632894639799,
+        "atr_pct": 1.4581652949674575,
+        "close": 6.152,
+        "ema20": 6.101005896664692,
+        "ema20_3bars_ago": 6.08774072153546,
+        "ema50": 6.089378690964603,
+        "prior20_high": 6.244,
+        "prior20_low": 5.934,
+        "relative_volume": 1.943356138320007,
+        "return_24h_pct": 2.6188490408673992,
+        "return_4h_pct": 2.243643011467511,
+        "rsi14": 55.684846539946136
+      },
+      "id": "hourly_impulse:INJUSD:1796266800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "INJUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 6.152,
+      "signal_time": 1796266800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T04:16:40Z",
+  "updated_utc": "2026-12-03T04:31:52Z",
   "version": 1
 }
