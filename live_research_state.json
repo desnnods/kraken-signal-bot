@@ -2750,6 +2750,61 @@
       "rolling_vwap24": 0.1404472168554636,
       "rsi14": 55.996900662110875
     },
+    "DGAIUSD:1796259600": {
+      "adx14": 16.876940603776806,
+      "altname": "DGAIUSD",
+      "bollinger": {
+        "lower": 0.864247707744754,
+        "middle": 0.880316,
+        "stddev": 0.00803414612762301,
+        "upper": 0.896384292255246
+      },
+      "candle_time": 1796259600,
+      "close": 0.86099,
+      "macd": {
+        "histogram": -0.002163555204670617,
+        "histogram_prev": -0.0012813904513584683,
+        "line": -0.0015303867940401616,
+        "signal": 0.0006331684106304553
+      },
+      "pair": "DGAIUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.877301298921511,
+      "rsi14": 38.42594146840859
+    },
     "DRVUSD:1796241600": {
       "adx14": 28.049190754141758,
       "altname": "DRVUSD",
@@ -14318,22 +14373,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 260,
+    "candle_board_snapshots": 261,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T02:31:51Z",
+    "last_run_utc": "2026-12-03T02:46:22Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 0,
+    "new_signals": 3,
     "signal_counts": {
       "donchian20_breakout_LONG": 9,
-      "donchian20_breakout_SHORT": 35,
+      "donchian20_breakout_SHORT": 36,
       "hourly_impulse_LONG": 96,
-      "hourly_impulse_SHORT": 135,
+      "hourly_impulse_SHORT": 136,
       "rsi_mean_reversion_LONG": 32,
       "rsi_mean_reversion_SHORT": 10,
       "trend_continuation_LONG": 73,
-      "trend_continuation_SHORT": 177
+      "trend_continuation_SHORT": 178
     }
   },
   "seen": {
@@ -14346,6 +14401,7 @@
     "donchian20_breakout:BILLUSD:1796248800:LONG": true,
     "donchian20_breakout:BLESSUSD:1796252400:SHORT": true,
     "donchian20_breakout:BLESSUSD:1796256000:SHORT": true,
+    "donchian20_breakout:DGAIUSD:1796259600:SHORT": true,
     "donchian20_breakout:DRVUSD:1796245200:SHORT": true,
     "donchian20_breakout:DRVUSD:1796248800:SHORT": true,
     "donchian20_breakout:HYPEUSD:1796252400:SHORT": true,
@@ -14417,6 +14473,7 @@
     "hourly_impulse:CPOOLUSD:1796252400:LONG": true,
     "hourly_impulse:CTUSD:1796256000:LONG": true,
     "hourly_impulse:CTUSD:1796259600:LONG": true,
+    "hourly_impulse:DGAIUSD:1796259600:SHORT": true,
     "hourly_impulse:DRVUSD:1796241600:SHORT": true,
     "hourly_impulse:DRVUSD:1796245200:SHORT": true,
     "hourly_impulse:DRVUSD:1796248800:SHORT": true,
@@ -14702,6 +14759,7 @@
     "trend_continuation:CPOOLUSD:1796252400:SHORT": true,
     "trend_continuation:CTUSD:1796256000:SHORT": true,
     "trend_continuation:CTUSD:1796259600:LONG": true,
+    "trend_continuation:DGAIUSD:1796259600:SHORT": true,
     "trend_continuation:DRVUSD:1796241600:SHORT": true,
     "trend_continuation:DRVUSD:1796245200:SHORT": true,
     "trend_continuation:DRVUSD:1796248800:SHORT": true,
@@ -37052,8 +37110,107 @@
       "signal_time": 1796259600,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "DGAIUSD",
+      "bars_observed": 0,
+      "base": "DGAI",
+      "direction": "SHORT",
+      "entry_price": 0.861259155,
+      "entry_reference": 0.86169,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.010987624317503896,
+        "atr_pct": 1.2761616647700782,
+        "close": 0.86099,
+        "ema20": 0.8777610646281016,
+        "ema20_3bars_ago": 0.8804284763844362,
+        "ema50": 0.8748499115845542,
+        "prior20_high": 0.9018,
+        "prior20_low": 0.86449,
+        "relative_volume": 1.7794643287343928,
+        "return_24h_pct": -3.0383909366307416,
+        "return_4h_pct": -2.5378929375940995,
+        "rsi14": 38.42594146840859
+      },
+      "id": "trend_continuation:DGAIUSD:1796259600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "DGAIUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.86099,
+      "signal_time": 1796259600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "DGAIUSD",
+      "bars_observed": 0,
+      "base": "DGAI",
+      "direction": "SHORT",
+      "entry_price": 0.861259155,
+      "entry_reference": 0.86169,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.010987624317503896,
+        "atr_pct": 1.2761616647700782,
+        "close": 0.86099,
+        "ema20": 0.8777610646281016,
+        "ema20_3bars_ago": 0.8804284763844362,
+        "ema50": 0.8748499115845542,
+        "prior20_high": 0.9018,
+        "prior20_low": 0.86449,
+        "relative_volume": 1.7794643287343928,
+        "return_24h_pct": -3.0383909366307416,
+        "return_4h_pct": -2.5378929375940995,
+        "rsi14": 38.42594146840859
+      },
+      "id": "donchian20_breakout:DGAIUSD:1796259600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "DGAIUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.86099,
+      "signal_time": 1796259600,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "DGAIUSD",
+      "bars_observed": 0,
+      "base": "DGAI",
+      "direction": "SHORT",
+      "entry_price": 0.861259155,
+      "entry_reference": 0.86169,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.010987624317503896,
+        "atr_pct": 1.2761616647700782,
+        "close": 0.86099,
+        "ema20": 0.8777610646281016,
+        "ema20_3bars_ago": 0.8804284763844362,
+        "ema50": 0.8748499115845542,
+        "prior20_high": 0.9018,
+        "prior20_low": 0.86449,
+        "relative_volume": 1.7794643287343928,
+        "return_24h_pct": -3.0383909366307416,
+        "return_4h_pct": -2.5378929375940995,
+        "rsi14": 38.42594146840859
+      },
+      "id": "hourly_impulse:DGAIUSD:1796259600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "DGAIUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.86099,
+      "signal_time": 1796259600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T02:31:51Z",
+  "updated_utc": "2026-12-03T02:46:22Z",
   "version": 1
 }
