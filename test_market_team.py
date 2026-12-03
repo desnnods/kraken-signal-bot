@@ -3,6 +3,10 @@ from market_team import board_consensus, classify_regime, coordinate, strategy_s
 
 
 class MarketTeamTests(unittest.TestCase):
+    def test_missing_adx_is_unclear_not_ranging(self):
+        self.assertEqual(classify_regime({"adx_trend_strength": {"bias": "UNKNOWN"},
+                                          "ema_trend": {"bias": "SHORT"}}), "UNCLEAR")
+
     def test_board_consensus_does_not_force_tie(self):
         snap = {"readings": {"a": {"bias": "LONG"}, "b": {"bias": "SHORT"}}}
         self.assertEqual(board_consensus(snap)["bias"], "MIXED/NEUTRAL")
@@ -30,7 +34,7 @@ class MarketTeamTests(unittest.TestCase):
         research = {
             "candle_board": {
                 "old": {"pair": "XBTUSD", "candle_time": 100, "close": 10,
-                        "readings": {"ema_trend": {"bias": "LONG"}}},
+                        "readings": {"ema_trend": {"bias": "LONG"}, "adx_trend_strength": {"bias": "TRENDING"}}},
                 "new": {"pair": "XBTUSD", "candle_time": 200, "close": 8,
                         "readings": {"ema_trend": {"bias": "SHORT"}}},
             },
@@ -40,7 +44,7 @@ class MarketTeamTests(unittest.TestCase):
         result = coordinate(research, {})
         discovery = result["specialists"]["strategy_lab"]["recent_discoveries"][0]
         self.assertTrue(discovery["board_agrees"])
-        self.assertEqual(discovery["regime"], "TRANSITIONAL")
+        self.assertEqual(discovery["regime"], "TRENDING_UP")
 
     def test_stale_news_is_not_attached_to_old_signal(self):
         from datetime import datetime, timezone
