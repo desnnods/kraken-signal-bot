@@ -67,7 +67,7 @@ class LiveResearchTests(unittest.TestCase):
         signal = {"signal_time": 0, "direction": "LONG", "entry_price": 100,
                   "entry_time": 0, "markouts": {}, "status": "TRACKING"}
         bars = [{"time": i * 3600, "open": 100, "high": 101, "low": 99,
-                 "close": 100} for i in range(1, 170)]
+                 "close": 100} for i in range(0, 170)]
         bars[-1]["high"] = 500
         lr.update_outcome(signal, bars)
         self.assertEqual(signal["bars_observed"], max(lr.HORIZONS))
