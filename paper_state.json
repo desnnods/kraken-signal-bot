@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "PEPEUSD:1796220900:SHORT",
-      "attempts": 1,
-      "created_at": 1796221888,
-      "delivered_at": "2026-12-02T14:31:29Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PEPEUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 3.455e-06\nStop reference: 3.4815345e-06\nTarget reference: 3.401931e-06\nRisk distance: 0.77%\n24h change: 0.55%\n24h quote volume: $1,697,067\nRSI: 48.1 | Relative volume: 0.34x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: PEPEUSD:1796220900:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "UNIUSD:1796222700:LONG",
       "attempts": 1,
       "created_at": 1796223699,
@@ -1598,6 +1590,14 @@
       "created_at": 1796307367,
       "delivered_at": "2026-12-03T14:16:07Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ALGOUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.10121\nStop reference: 0.095267742\nTarget reference: 0.11309452\nRisk distance: 5.87%\n24h change: 27.84%\n24h quote volume: $10,078,175\nRSI: 57.8 | Relative volume: 0.77x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); Decrypt: Algorand Rallies Double-Digits as Fears of AI Threat to Encryption Rattle Crypto (3h old; https://decrypt.co/384463/algorand-rallies-double-digits-as-fears-of-ai-threat-to-encryption-rattle-crypto)\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ALGOUSD:1796306400:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "ASTERUSD:1796307300:SHORT",
+      "attempts": 1,
+      "created_at": 1796308297,
+      "delivered_at": "2026-12-03T14:31:37Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ASTERUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.3937\nStop reference: 0.40329625\nTarget reference: 0.37450751\nRisk distance: 2.44%\n24h change: -15.75%\n24h quote volume: $2,045,543\nRSI: 40.8 | Relative volume: 0.33x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ASTERUSD:1796307300:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -9272,7 +9272,7 @@
       "volume_ratio": 0.019634460212100444
     }
   ],
-  "last_scan_utc": "2026-12-03T14:16:07Z",
+  "last_scan_utc": "2026-12-03T14:31:37Z",
   "last_signal": {
     "AAVEUSD": 1796302901,
     "ADAUSD": 1796300170,
@@ -9281,7 +9281,7 @@
     "ALGOUSD": 1796307367,
     "APEUSD": 1796302901,
     "ARBUSD": 1796229083,
-    "ASTERUSD": 1796294776,
+    "ASTERUSD": 1796308297,
     "ATOMUSD": 1796240760,
     "AVAXUSD": 1796302901,
     "BCHUSD": 1796261489,
@@ -9354,7 +9354,7 @@
       "entry": 337.65109,
       "entry_fee": 2.6,
       "entry_time": 1796304600,
-      "last_checked_time": 1796306400,
+      "last_checked_time": 1796307300,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9373,16 +9373,14 @@
       "strength": "VALID",
       "target": 323.8885101273259,
       "volume_ratio": 0.34292908876351913
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "ALGOUSD",
-      "base": "ALGO",
-      "change_pct": 27.839335180055393,
-      "created_at": 1796307367,
       "direction": "LONG",
-      "distance_pct": 2.3633930843823348,
+      "entry": 0.101380665,
+      "entry_fee": 1.0780020064386235,
+      "entry_time": 1796307300,
+      "last_checked_time": 1796307300,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9395,48 +9393,48 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 4089.6965542941307,
       "quote_volume": 10078174.659551593,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 57.80834833361556,
-      "signal_close": 0.10121,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796306400,
       "stop": 0.09526774203172982,
       "strength": "VALID",
-      "target_reference": 0.11309451593654037,
+      "target": 0.11360651093654035,
       "volume_ratio": 0.7675459158565839
     }
   ],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "PEPEUSD",
-      "base": "PEPE",
-      "change_pct": 0.5497685185185341,
-      "created_at": 1796221888,
+      "altname": "ASTERUSD",
+      "base": "ASTER",
+      "change_pct": -15.745532766809367,
+      "created_at": 1796308297,
       "direction": "SHORT",
-      "distance_pct": -0.21433952069379344,
-      "pair": "PEPEUSD",
+      "distance_pct": -0.8491046155273,
+      "pair": "ASTERUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
+        "strong market liquidity",
         "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 7.5,
-      "quote_volume": 1697066.8206785547,
+      "quality_score": 8.0,
+      "quote_volume": 2045543.046990724,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 48.06044666624202,
-      "signal_close": 3.455e-06,
-      "signal_time": 1796220900,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 3.481534507277426e-06,
+      "rsi": 40.783169412688274,
+      "signal_close": 0.3937,
+      "signal_time": 1796307300,
+      "stop": 0.40329624675031306,
       "strength": "VALID",
-      "target_reference": 3.401930985445148e-06,
-      "volume_ratio": 0.34378435779121
-    },
+      "target_reference": 0.3745075064993739,
+      "volume_ratio": 0.3303547876229212
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "UNIUSD",
       "base": "UNI",
@@ -15673,6 +15671,8 @@
       "created_at": 1796307367,
       "direction": "LONG",
       "distance_pct": 2.3633930843823348,
+      "entry": 0.101380665,
+      "entry_time": 1796307300,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -15690,11 +15690,41 @@
       "rsi": 57.80834833361556,
       "signal_close": 0.10121,
       "signal_time": 1796306400,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.09526774203172982,
       "strength": "VALID",
       "target_reference": 0.11309451593654037,
       "volume_ratio": 0.7675459158565839
+    },
+    {
+      "altname": "ASTERUSD",
+      "base": "ASTER",
+      "change_pct": -15.745532766809367,
+      "created_at": 1796308297,
+      "direction": "SHORT",
+      "distance_pct": -0.8491046155273,
+      "pair": "ASTERUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 2045543.046990724,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 40.783169412688274,
+      "signal_close": 0.3937,
+      "signal_time": 1796307300,
+      "status": "PENDING",
+      "stop": 0.40329624675031306,
+      "strength": "VALID",
+      "target_reference": 0.3745075064993739,
+      "volume_ratio": 0.3303547876229212
     }
   ]
 }

@@ -3,7 +3,7 @@
     "cash": 10000.0,
     "diagnostics": {
       "below_liquidity_floor": 1,
-      "blocked_by_btc_regime": 4,
+      "blocked_by_btc_regime": 5,
       "btc_bull": false,
       "btc_close": 58865.8,
       "btc_ema200": 73954.91762787715,
@@ -13,9 +13,9 @@
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1796169600,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 15,
+      "no_donchian_trend": 14,
       "selected_markets": 0,
-      "strategy_qualified_markets": 4,
+      "strategy_qualified_markets": 5,
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
@@ -3230,6 +3230,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796307376
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796308314
       }
     ],
     "last_signal_day": 1796169600,
@@ -3520,7 +3526,7 @@
         "total_execution_cost": 0.3502018417532042
       }
     ],
-    "equity": 10004.501135130766,
+    "equity": 10004.647532922874,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -6227,6 +6233,12 @@
         "equity": 10004.50113513,
         "peak": 10051.34613809,
         "time": 1796307376
+      },
+      {
+        "drawdown_pct": 0.464601,
+        "equity": 10004.64753292,
+        "peak": 10051.34613809,
+        "time": 1796308314
       }
     ],
     "last_signal": {
@@ -6255,7 +6267,7 @@
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.021813981547261,
         "last_checked_time": 1796302800,
-        "last_price": 53262.3,
+        "last_price": 53237.5,
         "pair": "XXBTZUSD",
         "qty": 0.005899597020375936,
         "signal_time": 1796288400,
@@ -6267,6 +6279,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T14:16:16Z",
+  "updated_utc": "2026-12-03T14:31:54Z",
   "version": 1
 }
