@@ -12,7 +12,7 @@ MIN_QUOTE_VOLUME = 100_000.0
 FEE_PER_SIDE = 0.0026
 SLIPPAGE_PER_SIDE = 0.0005
 HORIZONS = (1, 4, 24, 72, 168)
-EXECUTION_MODEL_VERSION = 2
+EXECUTION_MODEL_VERSION = 3
 STRATEGIES = ("trend_continuation", "donchian20_breakout", "rsi_mean_reversion", "hourly_impulse")
 
 
@@ -21,14 +21,14 @@ def now_utc():
 
 
 def fresh_state():
-    return {"version": 2, "created_utc": now_utc(), "updated_utc": None,
+    return {"version": 3, "created_utc": now_utc(), "updated_utc": None,
             "config": {"timeframe": "1h", "market_limit": MAX_MARKETS,
                        "minimum_quote_volume_usd": MIN_QUOTE_VOLUME,
                        "fee_per_side": FEE_PER_SIDE, "slippage_per_side": SLIPPAGE_PER_SIDE,
                        "markout_horizons_hours": list(HORIZONS),
                        "mode": "unrestricted_discovery_no_strength_gate_no_capacity_no_cooldown",
                        "execution_model_version": EXECUTION_MODEL_VERSION,
-                       "entry_rule": "next_hourly_candle_open_after_closed_signal"},
+                       "entry_rule": "first_observed_executable_kraken_ticker_quote_after_detection"},
             "signals": [], "seen": {}, "candle_board": {}, "diagnostics": {}}
 
 
@@ -43,8 +43,9 @@ def load_state():
     state.setdefault("diagnostics", {})
     version = int(state.get("version", 1) or 1)
     if version < EXECUTION_MODEL_VERSION:
-        # Preserve old simulated fills and markouts for audit, but do not use
-        # their stale in-progress entries in the corrected performance sample.
+        # Preserve every old fill and markout for audit, but restart unfinished
+        # observations under the executable-quote model. Never blend old fills
+        # into the corrected sample.
         for signal in state["signals"]:
             if signal.get("status") != "COMPLETE":
                 legacy = {
@@ -53,13 +54,14 @@ def load_state():
                     "entry_time": signal.get("entry_time"),
                     "entry_status": signal.get("entry_status"),
                     "markouts": signal.get("markouts", {}),
+                    "execution_model_version": signal.get("execution_model_version", version),
                 }
                 if any(value not in (None, {}, "") for value in legacy.values()):
-                    signal["legacy_execution_v1"] = legacy
+                    signal.setdefault("legacy_execution_history", []).append(legacy)
                 signal["entry_reference"] = None
                 signal["entry_price"] = None
                 signal["entry_time"] = None
-                signal["entry_status"] = "AWAITING_NEXT_HOURLY_CANDLE_OPEN"
+                signal["entry_status"] = "AWAITING_EXECUTABLE_QUOTE"
                 signal["entry_reference_source"] = None
                 signal["markouts"] = {}
                 signal["mfe_pct"] = 0.0
@@ -67,12 +69,12 @@ def load_state():
                 signal["bars_observed"] = 0
                 signal["execution_model_version"] = EXECUTION_MODEL_VERSION
             else:
-                # Completed legacy records remain immutable and visibly tagged.
-                signal.setdefault("execution_model_version", 1)
+                # Completed historical records remain immutable and visibly tagged.
+                signal.setdefault("execution_model_version", version)
         state["version"] = EXECUTION_MODEL_VERSION
     state["config"].update({
         "execution_model_version": EXECUTION_MODEL_VERSION,
-        "entry_rule": "next_hourly_candle_open_after_closed_signal",
+        "entry_rule": "first_observed_executable_kraken_ticker_quote_after_detection",
     })
     return state
 
@@ -151,23 +153,71 @@ def fill_price(price, direction, side):
     return price * (1 + SLIPPAGE_PER_SIDE if adverse else 1 - SLIPPAGE_PER_SIDE)
 
 
+def ticker_quote(pair):
+    """Return Kraken's executable top-of-book bid/ask; never substitute an old candle open."""
+    result = bot.kraken("Ticker", {"pair": pair})
+    key = next((name for name in result if name != "last"), None)
+    if not key:
+        raise ValueError(f"No Kraken ticker result for {pair}")
+    row = result[key]
+    bid, ask = float(row["b"][0]), float(row["a"][0])
+    if bid <= 0 or ask <= 0 or ask < bid:
+        raise ValueError(f"Invalid Kraken bid/ask for {pair}: {bid}/{ask}")
+    return {"bid": bid, "ask": ask, "last": float(row["c"][0])}
+
+
+def enter_at_quote(signal, quote, observed_epoch=None):
+    """Paper-enter at the first observed executable quote after the signal was detected."""
+    if signal.get("entry_price") is not None:
+        return False
+    if not quote:
+        return False
+    observed_epoch = float(observed_epoch if observed_epoch is not None else time.time())
+    direction = signal["direction"]
+    reference = quote["ask"] if direction == "LONG" else quote["bid"]
+    signal["entry_reference"] = reference
+    signal["entry_price"] = fill_price(reference, direction, "entry")
+    signal["entry_time"] = observed_epoch
+    signal["entry_status"] = "ENTERED"
+    signal["entry_reference_source"] = "kraken_ticker_ask" if direction == "LONG" else "kraken_ticker_bid"
+    signal["entry_spread_pct"] = round((quote["ask"] / quote["bid"] - 1) * 100, 6)
+    signal["execution_model_version"] = EXECUTION_MODEL_VERSION
+    return True
+
+
 def update_outcome(signal, bars):
-    # A signal is known only after its candle closes. Simulate entry at the
-    # following hourly candle's open, never at the already elapsed signal-hour open.
-    future = [b for b in bars if b["time"] > signal["signal_time"]]
-    future = future[:max(HORIZONS)]
-    if signal.get("entry_price") is None and future:
-        signal["entry_reference"] = future[0]["open"]
-        signal["entry_price"] = fill_price(future[0]["open"], signal["direction"], "entry")
-        signal["entry_time"] = future[0]["time"]
-        signal["entry_status"] = "ENTERED"
-        signal["entry_reference_source"] = "next_hourly_candle_open_after_closed_signal"
-        signal["execution_model_version"] = EXECUTION_MODEL_VERSION
-    if signal.get("entry_price") is None or not future:
+    # Exclude the candle already in progress at entry: its high/low may predate
+    # the simulated fill. Measure markouts against completed candles after entry.
+    if signal.get("entry_price") is None or signal.get("entry_time") is None:
         return
-    entry = signal["entry_price"]
+    entry = float(signal["entry_price"])
+    entry_time = float(signal["entry_time"])
+    first_full_hour = (int(entry_time) // 3600 + 1) * 3600
+    future = [b for b in bars if b["time"] >= first_full_hour]
+    future.sort(key=lambda b: b["time"])
+    if not future:
+        return
+    horizon_bars = {}
+    for h in HORIZONS:
+        target_close = entry_time + h * 3600
+        bar = next((b for b in future if b["time"] + 3600 >= target_close), None)
+        if bar is not None:
+            horizon_bars[h] = bar
+            if str(h) not in signal.setdefault("markouts", {}):
+                exit_fill = fill_price(bar["close"], signal["direction"], "exit")
+                gross = signed_return(entry, bar["close"], signal["direction"])
+                net = signed_return(entry, exit_fill, signal["direction"]) - 2 * FEE_PER_SIDE
+                signal["markouts"][str(h)] = {
+                    "exit_time": bar["time"] + 3600,
+                    "target_horizon_hours": h,
+                    "actual_elapsed_hours": round((bar["time"] + 3600 - entry_time) / 3600, 4),
+                    "gross_return_pct": round(gross * 100, 6),
+                    "net_return_pct": round(net * 100, 6),
+                }
+    longest_bar = horizon_bars.get(max(HORIZONS))
+    measured = [b for b in future if b["time"] <= longest_bar["time"]] if longest_bar else future
     fav, adv = [], []
-    for b in future:
+    for b in measured:
         if signal["direction"] == "LONG":
             fav.append(signed_return(entry, b["high"], "LONG") * 100)
             adv.append(signed_return(entry, b["low"], "LONG") * 100)
@@ -176,17 +226,8 @@ def update_outcome(signal, bars):
             adv.append(signed_return(entry, b["high"], "SHORT") * 100)
     signal["mfe_pct"] = round(max([0.0] + fav), 6)
     signal["mae_pct"] = round(min([0.0] + adv), 6)
-    signal["bars_observed"] = len(future)
-    for h in HORIZONS:
-        if len(future) >= h and str(h) not in signal["markouts"]:
-            bar = future[h - 1]
-            exit_fill = fill_price(bar["close"], signal["direction"], "exit")
-            gross = signed_return(entry, bar["close"], signal["direction"])
-            net = signed_return(entry, exit_fill, signal["direction"]) - 2 * FEE_PER_SIDE
-            signal["markouts"][str(h)] = {"exit_time": bar["time"],
-                "gross_return_pct": round(gross * 100, 6),
-                "net_return_pct": round(net * 100, 6)}
-    signal["status"] = "COMPLETE" if len(future) >= max(HORIZONS) else "TRACKING"
+    signal["bars_observed"] = len(measured)
+    signal["status"] = "COMPLETE" if max(HORIZONS) in horizon_bars else "TRACKING"
 
 
 def run():
@@ -216,25 +257,35 @@ def run():
                     "pair": pair, "altname": candidate.get("altname", pair),
                     **board
                 }
+            hits = discover(bars, f)
+            pending = [old for old in state["signals"]
+                       if old.get("pair") == pair and old.get("status") != "COMPLETE"
+                       and old.get("entry_price") is None]
+            quote = ticker_quote(pair) if pending or hits else None
+            observed_epoch = time.time()
             for old in state["signals"]:
-                if old["pair"] == pair and old["status"] != "COMPLETE":
+                if old.get("pair") == pair and old.get("status") != "COMPLETE":
+                    if old.get("entry_price") is None and quote:
+                        enter_at_quote(old, quote, observed_epoch)
                     update_outcome(old, bars)
-            for strategy, direction, reason in discover(bars, f):
+            for strategy, direction, reason in hits:
                 sid = f"{strategy}:{pair}:{bars[-1]['time']}:{direction}"
                 if sid in state["seen"]:
                     continue
                 signal = {"id": sid, "strategy": strategy, "pair": pair,
                     "altname": candidate.get("altname", pair), "base": candidate.get("base", ""),
                     "direction": direction, "signal_time": bars[-1]["time"],
-                    "detected_utc": now_utc(),
+                    "detected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(observed_epoch)),
                     "signal_close": bars[-1]["close"], "reason": reason,
                     "features": f, "entry_reference": None, "entry_price": None,
-                    "entry_time": None,
-                    "entry_status": "AWAITING_NEXT_HOURLY_CANDLE_OPEN",
+                    "entry_time": None, "entry_status": "AWAITING_EXECUTABLE_QUOTE",
                     "entry_reference_source": None,
                     "execution_model_version": EXECUTION_MODEL_VERSION,
                     "markouts": {}, "mfe_pct": 0.0, "mae_pct": 0.0,
                     "bars_observed": 0, "status": "TRACKING"}
+                if quote:
+                    enter_at_quote(signal, quote, observed_epoch)
+                    update_outcome(signal, bars)
                 state["signals"].append(signal)
                 state["seen"][sid] = True
                 added += 1
@@ -260,7 +311,7 @@ def run():
         "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
         "errors": errors[:20], "error_count": len(errors),
         "execution_model_version": EXECUTION_MODEL_VERSION,
-        "awaiting_entry_count": sum(x.get("entry_price") is None for x in state["signals"] if x.get("status") != "COMPLETE"),
+        "awaiting_entry_count": sum(x.get("entry_price") is None for x in state["signals"] if x.get("status") != "COMPLETE"),\n        "quote_entry_count": sum(x.get("entry_reference_source", "").startswith("kraken_ticker_") for x in state["signals"]),
         "legacy_completed_count": sum(x.get("execution_model_version") == 1 for x in state["signals"])}
     save_state(state)
     print("LIVE RESEARCH:", json.dumps(state["diagnostics"], sort_keys=True))
