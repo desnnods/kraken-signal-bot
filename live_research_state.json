@@ -16335,6 +16335,61 @@
       "rolling_vwap24": 0.3482925259336816,
       "rsi14": 44.40448386434496
     },
+    "EIGENUSD:1796317200": {
+      "adx14": 42.25437407330275,
+      "altname": "EIGENUSD",
+      "bollinger": {
+        "lower": 0.0887401746945476,
+        "middle": 0.09933,
+        "stddev": 0.005294912652726198,
+        "upper": 0.1099198253054524
+      },
+      "candle_time": 1796317200,
+      "close": 0.0933,
+      "macd": {
+        "histogram": -0.00027333593745513304,
+        "histogram_prev": -0.0002591004679626122,
+        "line": -0.0030044718028518352,
+        "signal": -0.002731135865396702
+      },
+      "pair": "EIGENUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.09759878601595313,
+      "rsi14": 35.31924510145487
+    },
     "ELIZAOSUSD:1796241600": {
       "adx14": 54.30304871616102,
       "altname": "ELIZAOSUSD",
@@ -67781,27 +67836,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 1232,
+    "candle_board_snapshots": 1233,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-03T18:17:13Z",
+    "last_run_utc": "2026-12-03T18:32:42Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 85,
-    "markets_observed": 85,
-    "new_signals": 0,
-    "pending_pairs_added": 45,
-    "quote_entry_count": 2924,
+    "markets_included": 86,
+    "markets_observed": 86,
+    "new_signals": 2,
+    "pending_pairs_added": 46,
+    "quote_entry_count": 2926,
     "signal_counts": {
       "donchian20_breakout_LONG": 33,
       "donchian20_breakout_SHORT": 217,
       "hourly_impulse_LONG": 510,
-      "hourly_impulse_SHORT": 639,
+      "hourly_impulse_SHORT": 640,
       "rsi_mean_reversion_LONG": 347,
       "rsi_mean_reversion_SHORT": 47,
       "trend_continuation_LONG": 223,
-      "trend_continuation_SHORT": 908
+      "trend_continuation_SHORT": 909
     }
   },
   "seen": {
@@ -68318,6 +68373,7 @@
     "hourly_impulse:DRVUSD:1796310000:LONG": true,
     "hourly_impulse:DRVUSD:1796313600:SHORT": true,
     "hourly_impulse:DRVUSD:1796317200:SHORT": true,
+    "hourly_impulse:EIGENUSD:1796317200:SHORT": true,
     "hourly_impulse:ELIZAOSUSD:1796241600:SHORT": true,
     "hourly_impulse:ELIZAOSUSD:1796245200:SHORT": true,
     "hourly_impulse:ELIZAOSUSD:1796248800:LONG": true,
@@ -69876,6 +69932,7 @@
     "trend_continuation:DRVUSD:1796310000:SHORT": true,
     "trend_continuation:DRVUSD:1796313600:SHORT": true,
     "trend_continuation:DRVUSD:1796317200:SHORT": true,
+    "trend_continuation:EIGENUSD:1796317200:SHORT": true,
     "trend_continuation:ELIZAOSUSD:1796241600:SHORT": true,
     "trend_continuation:ELIZAOSUSD:1796245200:SHORT": true,
     "trend_continuation:ELIZAOSUSD:1796248800:SHORT": true,
@@ -282762,8 +282819,88 @@
       "signal_time": 1796317200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "EIGENUSD",
+      "bars_observed": 0,
+      "base": "EIGEN",
+      "detected_utc": "2026-12-03T18:32:14Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.09040000000000001,
+      "entry_price": 0.09025485000000001,
+      "entry_reference": 0.0903,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.221484,
+      "entry_status": "ENTERED",
+      "entry_time": 1796322734.6589298,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.00304028245419632,
+        "atr_pct": 3.258609275665938,
+        "close": 0.0933,
+        "ema20": 0.09839153941679486,
+        "ema20_3bars_ago": 0.09940006510262972,
+        "ema50": 0.10175616734875591,
+        "prior20_high": 0.1078,
+        "prior20_low": 0.0891,
+        "relative_volume": 3.275440203062266,
+        "return_24h_pct": -14.949863263445772,
+        "return_4h_pct": 0.21482277121374072,
+        "rsi14": 35.31924510145487
+      },
+      "id": "trend_continuation:EIGENUSD:1796317200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "EIGENUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.0933,
+      "signal_time": 1796317200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "EIGENUSD",
+      "bars_observed": 0,
+      "base": "EIGEN",
+      "detected_utc": "2026-12-03T18:32:14Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.09040000000000001,
+      "entry_price": 0.09025485000000001,
+      "entry_reference": 0.0903,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.221484,
+      "entry_status": "ENTERED",
+      "entry_time": 1796322734.6589298,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.00304028245419632,
+        "atr_pct": 3.258609275665938,
+        "close": 0.0933,
+        "ema20": 0.09839153941679486,
+        "ema20_3bars_ago": 0.09940006510262972,
+        "ema50": 0.10175616734875591,
+        "prior20_high": 0.1078,
+        "prior20_low": 0.0891,
+        "relative_volume": 3.275440203062266,
+        "return_24h_pct": -14.949863263445772,
+        "return_4h_pct": 0.21482277121374072,
+        "rsi14": 35.31924510145487
+      },
+      "id": "hourly_impulse:EIGENUSD:1796317200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "EIGENUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.0933,
+      "signal_time": 1796317200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T18:17:13Z",
+  "updated_utc": "2026-12-03T18:32:42Z",
   "version": 4
 }
