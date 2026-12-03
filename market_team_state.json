@@ -1,12 +1,12 @@
 {
   "coordination": {
-    "board_agreements": 400,
+    "board_agreements": 403,
     "board_disagreements": 150,
     "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
-    "linked_discoveries": 567,
+    "linked_discoveries": 570,
     "unresolved": 17
   },
-  "generated_utc": "2026-12-03T02:31:52.966665+00:00",
+  "generated_utc": "2026-12-03T02:46:24.120631+00:00",
   "history": [
     {
       "coordination": {
@@ -1834,6 +1834,93 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 403,
+        "board_disagreements": 150,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 570,
+        "unresolved": 17
+      },
+      "generated_utc": "2026-12-03T02:46:24.120631+00:00",
+      "specialists": {
+        "markets_with_board": 56,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 9,
+          "TRANSITIONAL": 7,
+          "TRENDING_DOWN": 26,
+          "TRENDING_UP": 8,
+          "UNCLEAR": 6
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 9,
+            "tracking": 9,
+            "win_rate_24h_pct": null
+          },
+          "donchian20_breakout:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 36,
+            "tracking": 36,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 96,
+            "tracking": 96,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 136,
+            "tracking": 136,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 32,
+            "tracking": 32,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 10,
+            "tracking": 10,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 73,
+            "tracking": 73,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 178,
+            "tracking": 178,
+            "win_rate_24h_pct": null
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -2106,6 +2193,32 @@
           },
           "pair": "CTUSD",
           "regime": "TRENDING_UP"
+        },
+        "DGAIUSD": {
+          "altname": "DGAIUSD",
+          "candle_time": 1796259600,
+          "close": 0.86099,
+          "consensus": {
+            "agreement_ratio": 0.75,
+            "bias": "SHORT",
+            "directional_readings": 4,
+            "long_readings": 1,
+            "readings": {
+              "bollinger_reversion": "LONG",
+              "donchian_breakout": "SHORT",
+              "macd_momentum": "SHORT",
+              "vwap_location": "SHORT"
+            },
+            "short_readings": 3
+          },
+          "indicators": {
+            "adx14": 16.876940603776806,
+            "macd_histogram": -0.002163555204670617,
+            "rsi14": 38.42594146840859,
+            "vwap24": 0.877301298921511
+          },
+          "pair": "DGAIUSD",
+          "regime": "RANGING"
         },
         "DRVUSD": {
           "altname": "DRVUSD",
@@ -3203,9 +3316,9 @@
           "regime": "TRENDING_DOWN"
         }
       },
-      "markets_with_board": 55,
+      "markets_with_board": 56,
       "regime_counts": {
-        "RANGING": 8,
+        "RANGING": 9,
         "TRANSITIONAL": 7,
         "TRENDING_DOWN": 26,
         "TRENDING_UP": 8,
@@ -4973,6 +5086,54 @@
           "strategy": "hourly_impulse"
         },
         {
+          "altname": "DGAIUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:DGAIUSD:1796259600:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "DGAIUSD",
+          "regime": "RANGING",
+          "signal_time": 1796259600,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "DGAIUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "donchian20_breakout:DGAIUSD:1796259600:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "DGAIUSD",
+          "regime": "RANGING",
+          "signal_time": 1796259600,
+          "status": "TRACKING",
+          "strategy": "donchian20_breakout"
+        },
+        {
+          "altname": "DGAIUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:DGAIUSD:1796259600:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "DGAIUSD",
+          "regime": "RANGING",
+          "signal_time": 1796259600,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
           "altname": "EVAAUSD",
           "board_agrees": true,
           "direction": "SHORT",
@@ -5067,103 +5228,9 @@
           "signal_time": 1796256000,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "FIGHTUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "trend_continuation:FIGHTUSD:1796256000:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "FIGHTUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796256000,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "FIGHTUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:FIGHTUSD:1796256000:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "FIGHTUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796256000,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "ETHUSD",
-          "board_agrees": null,
-          "direction": "SHORT",
-          "id": "trend_continuation:XETHZUSD:1796256000:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [
-              {
-                "age_hours": 15.6,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "CoinDesk",
-                "title": "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes",
-                "topics": [],
-                "url": "https://www.coindesk.com/tech/2026/12/01/ethereum-researcher-says-anthropic-s-ai-finding-vindicates-bitcoin-s-bet-on-hashes"
-              },
-              {
-                "age_hours": 15.7,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Cointelegraph",
-                "title": "Russia\u2019s biggest bank rolls out wallets with BTC, ETH and USDT support",
-                "topics": [],
-                "url": "https://cointelegraph.com/news/russia-sberbank-crypto-wallets-btc-eth-usdt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-              },
-              {
-                "age_hours": 31.9,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "CoinDesk",
-                "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-                "topics": [],
-                "url": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe"
-              },
-              {
-                "age_hours": 34.8,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Decrypt",
-                "title": "Tom Lee\u2019s Bitmine Adds $12.5M in Ethereum, Citing Fears Encryption May Be Cracked",
-                "topics": [],
-                "url": "https://decrypt.co/384260/tom-lee-bitmine-ethereum-fears-encryption-may-be-cracked"
-              },
-              {
-                "age_hours": 35.9,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Decrypt",
-                "title": "Anthropic\u2019s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says",
-                "topics": [],
-                "url": "https://decrypt.co/384254/anthropic-crypto-breakthrough-real-bitcoin-safe-cryptography"
-              }
-            ],
-            "risk_headline_count": 0
-          },
-          "pair": "XETHZUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796256000,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
         }
       ],
-      "signals": 567,
+      "signals": 570,
       "strategy_direction_stats": {
         "donchian20_breakout:LONG": {
           "completed_24h": 0,
@@ -5177,8 +5244,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 35,
-          "tracking": 35,
+          "signals": 36,
+          "tracking": 36,
           "win_rate_24h_pct": null
         },
         "hourly_impulse:LONG": {
@@ -5193,8 +5260,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 135,
-          "tracking": 135,
+          "signals": 136,
+          "tracking": 136,
           "win_rate_24h_pct": null
         },
         "rsi_mean_reversion:LONG": {
@@ -5225,8 +5292,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 177,
-          "tracking": 177,
+          "signals": 178,
+          "tracking": 178,
           "win_rate_24h_pct": null
         }
       }
