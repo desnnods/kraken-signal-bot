@@ -78,7 +78,7 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertIsNone(cp.momentum_signal(make_bars(60, step=3600),
                                              make_bars(100, step=14400)))
 
-    def test_bearish_btc_regime_does_not_force_liquidation(self):
+    def test_bearish_btc_regime_liquidates_daily_positions_when_no_setup_exists(self):
         btc_bars = make_bars(400, rising=False)
         account = {"cash": 9000.0, "positions": {
             "XXBTZUSD": {"qty": 1.0, "last_price": 1000.0}},
@@ -86,9 +86,9 @@ class ChallengePaperTests(unittest.TestCase):
             "equity": 10000.0, "peak": 10000.0}
         universe = [{"pair":"XXBTZUSD","base":"XBT","price":1000.0,"quote_volume":5e8}]
         changed = cp.update_daily_rs(account, universe, {"XXBTZUSD":btc_bars})
-        self.assertFalse(changed)
-        self.assertIn("XXBTZUSD", account["positions"])
-        self.assertEqual(account["cash"], 9000.0)
+        self.assertTrue(changed)
+        self.assertEqual(account["positions"], {})
+        self.assertGreater(account["cash"], 9990.0)
 
     def test_held_market_remains_in_universe_below_liquidity_floor(self):
         pairs = {
@@ -155,9 +155,9 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertFalse(diag["btc_bull"])
         self.assertEqual(diag["strategy_qualified_markets"], 1)
         self.assertEqual(diag["blocked_by_btc_regime"], 0)
-        self.assertEqual(diag["eligible_markets"], 1)
-        self.assertEqual(diag["selected_markets"], 1)
-        self.assertTrue(account.get("transactions", []))
+        self.assertEqual(diag["eligible_markets"], 0)
+        self.assertEqual(diag["selected_markets"], 0)
+        self.assertFalse(account.get("transactions", []))
 
     def test_daily_rs_refreshes_diagnostics_without_rebalancing_same_day(self):
         bars = make_bars(400)
