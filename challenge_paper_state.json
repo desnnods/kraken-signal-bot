@@ -3218,6 +3218,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796305590
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796306503
       }
     ],
     "last_signal_day": 1796169600,
@@ -3228,7 +3234,7 @@
     "transactions": []
   },
   "momentum": {
-    "balance": 10026.797334446394,
+    "balance": 10016.660168719498,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -3458,9 +3464,33 @@
         "stop": 1616.0746903874124,
         "target": 1490.7627120314687,
         "total_execution_cost": 0.5140658060950322
+      },
+      {
+        "altname": "ZECUSD",
+        "direction": "SHORT",
+        "entry": 726.293962,
+        "entry_execution_cost": 0.13818654676258715,
+        "entry_reference_price": 726.73,
+        "entry_time": 1796281200,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 758.2810806651668,
+        "exit_execution_cost": 0.144099474585881,
+        "exit_reason": "STOP",
+        "exit_reference_price": 757.8263848342663,
+        "exit_time": 1796302800,
+        "initial_stop_risk_usd": 9.993066252309383,
+        "last_checked_time": 1796299200,
+        "last_price": 778.5,
+        "net_pnl": -10.137165726895265,
+        "pair": "XZECZUSD",
+        "qty": 0.3169140000701092,
+        "signal_time": 1796277600,
+        "stop": 757.8263848342663,
+        "target": 647.4629049143343,
+        "total_execution_cost": 0.28228602134846814
       }
     ],
-    "equity": 10022.67589095496,
+    "equity": 10007.081438283656,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -6155,6 +6185,12 @@
         "equity": 10022.67589095,
         "peak": 10051.34613809,
         "time": 1796305590
+      },
+      {
+        "drawdown_pct": 0.440386,
+        "equity": 10007.08143828,
+        "peak": 10051.34613809,
+        "time": 1796306503
       }
     ],
     "last_signal": {
@@ -6174,23 +6210,6 @@
     "max_drawdown_pct": 0.9666272935661873,
     "open": [
       {
-        "altname": "ZECUSD",
-        "direction": "SHORT",
-        "entry": 726.293962,
-        "entry_execution_cost": 0.13818654676258715,
-        "entry_reference_price": 726.73,
-        "entry_time": 1796281200,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 9.993066252309383,
-        "last_checked_time": 1796299200,
-        "last_price": 755.35,
-        "pair": "XZECZUSD",
-        "qty": 0.3169140000701092,
-        "signal_time": 1796277600,
-        "stop": 757.8263848342663,
-        "target": 647.4629049143343
-      },
-      {
         "altname": "XBTUSD",
         "direction": "SHORT",
         "entry": 52961.7039,
@@ -6199,30 +6218,36 @@
         "entry_time": 1796292000,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.021813981547261,
-        "last_checked_time": 1796299200,
-        "last_price": 52043.9,
+        "last_checked_time": 1796302800,
+        "last_price": 52525.6,
         "pair": "XXBTZUSD",
         "qty": 0.005899597020375936,
         "signal_time": 1796288400,
         "stop": 54660.43246517726,
         "target": 48714.88248705684
+      },
+      {
+        "altname": "SOLUSD",
+        "direction": "SHORT",
+        "entry": 63.202056,
+        "entry_execution_cost": 0.1721468508084542,
+        "entry_reference_price": 63.24,
+        "entry_time": 1796302800,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 10.019047078064574,
+        "last_checked_time": 1796302799,
+        "last_price": 65.8,
+        "pair": "SOLUSD",
+        "qty": 4.536866192505803,
+        "signal_time": 1796299200,
+        "stop": 65.4104189212196,
+        "target": 57.681148696951
       }
     ],
     "peak": 10051.34613808653,
-    "pending": [
-      {
-        "adx": 41.24820221964766,
-        "altname": "SOLUSD",
-        "direction": "SHORT",
-        "pair": "SOLUSD",
-        "signal_close": 63.25,
-        "signal_time": 1796299200,
-        "stop_distance": 2.2083629212196003,
-        "target_distance": 5.520907303049
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T13:46:30Z",
+  "updated_utc": "2026-12-03T14:01:43Z",
   "version": 1
 }
