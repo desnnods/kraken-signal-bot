@@ -1,4 +1,7 @@
 import unittest
+import json
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 import live_research as lr
 
@@ -33,6 +36,7 @@ class LiveResearchTests(unittest.TestCase):
         entered = lr.enter_at_quote(signal, {"bid": 99.0, "ask": 101.0, "last": 100.0}, 12345)
         self.assertTrue(entered)
         self.assertEqual(signal["entry_reference"], 101.0)
+        self.assertEqual(signal["entry_mid_price"], 100.0)
         self.assertGreater(signal["entry_price"], 101.0)
         self.assertEqual(signal["entry_time"], 12345)
         self.assertEqual(signal["entry_reference_source"], "kraken_ticker_ask")
@@ -72,6 +76,32 @@ class LiveResearchTests(unittest.TestCase):
         lr.update_outcome(signal, bars)
         self.assertEqual(signal["bars_observed"], max(lr.HORIZONS))
         self.assertLess(signal["mfe_pct"], 10)
+
+    def test_execution_model_migration_preserves_legacy_history(self):
+        old_state = {
+            "version": 3,
+            "signals": [
+                {"id": "active", "status": "TRACKING", "entry_reference": 100.0,
+                 "entry_price": 101.0, "entry_mid_price": 99.5, "entry_time": 123,
+                 "entry_status": "ENTERED", "markouts": {"1": {"net_return_pct": -1.0}}},
+                {"id": "done", "status": "COMPLETE", "execution_model_version": 3,
+                 "markouts": {"24": {"net_return_pct": 2.0}}},
+            ],
+            "seen": {}, "candle_board": {}, "config": {}, "diagnostics": {},
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            path.write_text(json.dumps(old_state))
+            with patch.object(lr, "STATE_PATH", path):
+                migrated = lr.load_state()
+        active, done = migrated["signals"]
+        self.assertEqual(migrated["version"], lr.EXECUTION_MODEL_VERSION)
+        self.assertIsNone(active["entry_price"])
+        self.assertEqual(active["entry_status"], "AWAITING_EXECUTABLE_QUOTE")
+        self.assertEqual(active["legacy_execution_history"][0]["entry_price"], 101.0)
+        self.assertEqual(active["legacy_execution_history"][0]["markouts"]["1"]["net_return_pct"], -1.0)
+        self.assertEqual(done["markouts"]["24"]["net_return_pct"], 2.0)
+        self.assertEqual(done["execution_model_version"], 3)
 
     def test_short_entry_and_exit_costs_are_adverse(self):
         self.assertLess(lr.fill_price(100, "SHORT", "entry"), 100)
