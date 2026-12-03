@@ -6,7 +6,7 @@
     "linked_discoveries": 2081,
     "unresolved": 92
   },
-  "generated_utc": "2026-12-03T13:39:47.924147+00:00",
+  "generated_utc": "2026-12-03T13:41:55.211400+00:00",
   "history": [
     {
       "coordination": {
@@ -6097,6 +6097,93 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 1445,
+        "board_disagreements": 544,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 2081,
+        "unresolved": 92
+      },
+      "generated_utc": "2026-12-03T13:41:55.211400+00:00",
+      "specialists": {
+        "markets_with_board": 83,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 2,
+          "TRANSITIONAL": 8,
+          "TRENDING_DOWN": 63,
+          "TRENDING_UP": 4,
+          "UNCLEAR": 6
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 19,
+            "tracking": 19,
+            "win_rate_24h_pct": null
+          },
+          "donchian20_breakout:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 210,
+            "tracking": 210,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 266,
+            "tracking": 266,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 482,
+            "tracking": 482,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 305,
+            "tracking": 305,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 29,
+            "tracking": 29,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 137,
+            "tracking": 137,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 633,
+            "tracking": 633,
+            "win_rate_24h_pct": null
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -8267,12 +8354,35 @@
         "timestamp": "1796256000",
         "value": 13
       },
-      "feed_errors": [
-        "BLS Macro: HTTPError: HTTP Error 403: Forbidden"
-      ],
+      "feed_errors": [],
       "macro_events": [
         {
-          "unavailable": "iCalendar: HTTPError: HTTP Error 403: Forbidden; HTML 2026: HTTPError: HTTP Error 403: Forbidden; HTML 2027: HTTPError: HTTP Error 403: Forbidden"
+          "date": "2026-12-04T08:30:00",
+          "source": "Bureau of Labor Statistics official annual schedule",
+          "timezone_note": "BLS published release time (US Eastern)",
+          "title": "Employment Situation for November 2026",
+          "url": "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
+        },
+        {
+          "date": "2026-12-08T08:30:00",
+          "source": "Bureau of Labor Statistics official annual schedule",
+          "timezone_note": "BLS published release time (US Eastern)",
+          "title": "Productivity and Costs (R) for Third Quarter 2026",
+          "url": "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
+        },
+        {
+          "date": "2026-12-10T08:30:00",
+          "source": "Bureau of Labor Statistics official annual schedule",
+          "timezone_note": "BLS published release time (US Eastern)",
+          "title": "Consumer Price Index for November 2026",
+          "url": "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
+        },
+        {
+          "date": "2026-12-10T08:30:00",
+          "source": "Bureau of Labor Statistics official annual schedule",
+          "timezone_note": "BLS published release time (US Eastern)",
+          "title": "Real Earnings for November 2026",
+          "url": "https://blsmon1.bls.gov/schedule/2026/12_sched_list.htm"
         },
         {
           "date": "2026-12-08",
