@@ -77,6 +77,19 @@ class LiveResearchTests(unittest.TestCase):
         self.assertEqual(signal["bars_observed"], max(lr.HORIZONS))
         self.assertLess(signal["mfe_pct"], 10)
 
+    def test_exit_uses_observed_spread_as_adverse_proxy(self):
+        bars = [{"time": 0, "open": 100, "high": 101, "low": 99, "close": 100}]
+        with_spread = {"direction": "LONG", "entry_price": 101.05,
+            "entry_reference": 101.0, "entry_mid_price": 100.0,
+            "entry_spread_pct": (101/99-1)*100, "entry_time": 0, "markouts": {}}
+        no_spread = {"direction": "LONG", "entry_price": 100.05,
+            "entry_reference": 100.0, "entry_mid_price": 100.0,
+            "entry_spread_pct": 0.0, "entry_time": 0, "markouts": {}}
+        lr.update_outcome(with_spread, bars)
+        lr.update_outcome(no_spread, bars)
+        self.assertLess(with_spread["markouts"]["1"]["net_return_pct"],
+                        no_spread["markouts"]["1"]["net_return_pct"])
+
     def test_execution_model_migration_preserves_legacy_history(self):
         old_state = {
             "version": 3,
