@@ -100,10 +100,13 @@ def news_context(context, base, signal_time=None):
     if signal_time is not None and generated:
         try:
             context_time = datetime.fromisoformat(generated.replace("Z", "+00:00")).timestamp()
-            if abs(float(signal_time) - context_time) > 36 * 3600:
+            signal_time = float(signal_time)
+            # A context snapshot more than one candle after the signal is
+            # look-ahead data. Also reject snapshots older than the 36h window.
+            if context_time > signal_time + 3600 or context_time < signal_time - 36 * 3600:
                 return {"matching_articles": [], "risk_headline_count": 0,
                         "context_available": True, "context_applies_to_signal": False,
-                        "note": "Current news snapshot is not historical evidence for this signal."}
+                        "note": "News snapshot falls outside the signal-time evidence window."}
         except (TypeError, ValueError, OverflowError):
             return {"matching_articles": [], "risk_headline_count": 0,
                     "context_available": available, "context_applies_to_signal": False,
@@ -111,12 +114,24 @@ def news_context(context, base, signal_time=None):
     articles = []
     for item in (context.get("articles") or []):
         assets = [str(x).upper() for x in item.get("assets", [])]
+        published = item.get("published_epoch")
+        if signal_time is not None:
+            # Never attach undated or post-signal headlines to a historical setup.
+            if published is None:
+                continue
+            try:
+                published = float(published)
+            except (TypeError, ValueError, OverflowError):
+                continue
+            if published > float(signal_time) + 3600 or published < float(signal_time) - 36 * 3600:
+                continue
         if base and base in assets:
             articles.append({
                 "title": item.get("title", ""),
                 "source": item.get("source", ""),
                 "url": item.get("url", ""),
                 "age_hours": item.get("age_hours"),
+                "published_epoch": published,
                 "topics": item.get("topics", []),
                 "risk_flag": bool(item.get("risk_flag")),
                 "keyword_context": item.get("keyword_context", "MIXED/UNCLEAR"),
