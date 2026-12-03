@@ -1,12 +1,12 @@
 {
   "coordination": {
-    "board_agreements": 1395,
-    "board_disagreements": 525,
+    "board_agreements": 1396,
+    "board_disagreements": 526,
     "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
-    "linked_discoveries": 1999,
+    "linked_discoveries": 2001,
     "unresolved": 79
   },
-  "generated_utc": "2026-12-03T13:36:17.568364+00:00",
+  "generated_utc": "2026-12-03T13:38:06.070311+00:00",
   "history": [
     {
       "coordination": {
@@ -5923,6 +5923,93 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 1396,
+        "board_disagreements": 526,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 2001,
+        "unresolved": 79
+      },
+      "generated_utc": "2026-12-03T13:38:06.070311+00:00",
+      "specialists": {
+        "markets_with_board": 83,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 4,
+          "TRANSITIONAL": 7,
+          "TRENDING_DOWN": 57,
+          "TRENDING_UP": 9,
+          "UNCLEAR": 6
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 19,
+            "tracking": 19,
+            "win_rate_24h_pct": null
+          },
+          "donchian20_breakout:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 206,
+            "tracking": 206,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 255,
+            "tracking": 255,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 462,
+            "tracking": 462,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 290,
+            "tracking": 290,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 29,
+            "tracking": 29,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 136,
+            "tracking": 136,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 604,
+            "tracking": 604,
+            "win_rate_24h_pct": null
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -7512,25 +7599,24 @@
         },
         "TELUSD": {
           "altname": "TELUSD",
-          "candle_time": 1796295600,
-          "close": 0.001802,
+          "candle_time": 1796299200,
+          "close": 0.001869,
           "consensus": {
-            "agreement_ratio": 0.6667,
+            "agreement_ratio": 1.0,
             "bias": "SHORT",
-            "directional_readings": 3,
-            "long_readings": 1,
+            "directional_readings": 2,
+            "long_readings": 0,
             "readings": {
               "ema_trend": "SHORT",
-              "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
             "short_readings": 2
           },
           "indicators": {
-            "adx14": 29.652840664380665,
-            "macd_histogram": -2.8931721979454938e-05,
-            "rsi14": 19.241432601410978,
-            "vwap24": 0.002025599087682487
+            "adx14": 29.33446919906293,
+            "macd_histogram": -1.983659954418511e-05,
+            "rsi14": 30.346450208265082,
+            "vwap24": 0.0020082987415363986
           },
           "pair": "TELUSD",
           "regime": "TRENDING_DOWN"
@@ -9930,7 +10016,7 @@
           "strategy": "donchian20_breakout"
         }
       ],
-      "signals": 1999,
+      "signals": 2001,
       "strategy_direction_stats": {
         "donchian20_breakout:LONG:exec_v4": {
           "completed_24h": 0,
@@ -9952,8 +10038,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 254,
-          "tracking": 254,
+          "signals": 255,
+          "tracking": 255,
           "win_rate_24h_pct": null
         },
         "hourly_impulse:SHORT:exec_v4": {
@@ -9992,8 +10078,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 603,
-          "tracking": 603,
+          "signals": 604,
+          "tracking": 604,
           "win_rate_24h_pct": null
         }
       }
