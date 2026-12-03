@@ -1,12 +1,12 @@
 {
   "coordination": {
-    "board_agreements": 483,
-    "board_disagreements": 194,
+    "board_agreements": 486,
+    "board_disagreements": 195,
     "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
-    "linked_discoveries": 739,
+    "linked_discoveries": 743,
     "unresolved": 62
   },
-  "generated_utc": "2026-12-03T04:02:05.268633+00:00",
+  "generated_utc": "2026-12-03T04:16:41.983433+00:00",
   "history": [
     {
       "coordination": {
@@ -2356,6 +2356,93 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 486,
+        "board_disagreements": 195,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 743,
+        "unresolved": 62
+      },
+      "generated_utc": "2026-12-03T04:16:41.983433+00:00",
+      "specialists": {
+        "markets_with_board": 58,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 5,
+          "TRANSITIONAL": 7,
+          "TRENDING_DOWN": 32,
+          "TRENDING_UP": 10,
+          "UNCLEAR": 4
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 9,
+            "tracking": 9,
+            "win_rate_24h_pct": null
+          },
+          "donchian20_breakout:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 40,
+            "tracking": 40,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 140,
+            "tracking": 140,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 171,
+            "tracking": 171,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 39,
+            "tracking": 39,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 14,
+            "tracking": 14,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 92,
+            "tracking": 92,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 238,
+            "tracking": 238,
+            "win_rate_24h_pct": null
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -3039,24 +3126,25 @@
         },
         "PEPEUSD": {
           "altname": "PEPEUSD",
-          "candle_time": 1796256000,
-          "close": 3.38e-06,
+          "candle_time": 1796266800,
+          "close": 3.394e-06,
           "consensus": {
-            "agreement_ratio": 1.0,
+            "agreement_ratio": 0.6667,
             "bias": "SHORT",
-            "directional_readings": 2,
-            "long_readings": 0,
+            "directional_readings": 3,
+            "long_readings": 1,
             "readings": {
+              "candlestick_pattern": "LONG",
               "ema_trend": "SHORT",
               "vwap_location": "SHORT"
             },
             "short_readings": 2
           },
           "indicators": {
-            "adx14": 39.28950335762685,
-            "macd_histogram": -5.998966317829842e-09,
-            "rsi14": 35.931955416675734,
-            "vwap24": 3.424680813641674e-06
+            "adx14": 40.68099106902933,
+            "macd_histogram": -1.736913679831224e-09,
+            "rsi14": 40.48923163343043,
+            "vwap24": 3.4221025465650607e-06
           },
           "pair": "PEPEUSD",
           "regime": "TRENDING_DOWN"
@@ -3233,6 +3321,31 @@
           "pair": "RIVERUSD",
           "regime": "TRENDING_UP"
         },
+        "SCRTUSD": {
+          "altname": "SCRTUSD",
+          "candle_time": 1796266800,
+          "close": 0.00326,
+          "consensus": {
+            "agreement_ratio": 0.6667,
+            "bias": "LONG",
+            "directional_readings": 3,
+            "long_readings": 2,
+            "readings": {
+              "candlestick_pattern": "LONG",
+              "macd_momentum": "LONG",
+              "vwap_location": "SHORT"
+            },
+            "short_readings": 1
+          },
+          "indicators": {
+            "adx14": 46.683109344875795,
+            "macd_histogram": 3.952320769214717e-06,
+            "rsi14": 50.581583364830344,
+            "vwap24": 0.003316921765755732
+          },
+          "pair": "SCRTUSD",
+          "regime": "TRANSITIONAL"
+        },
         "SOLUSD": {
           "altname": "SOLUSD",
           "candle_time": 1796266800,
@@ -3354,6 +3467,30 @@
             "vwap24": 182.61354391022618
           },
           "pair": "TAOUSD",
+          "regime": "TRENDING_DOWN"
+        },
+        "TELUSD": {
+          "altname": "TELUSD",
+          "candle_time": 1796266800,
+          "close": 0.002124,
+          "consensus": {
+            "agreement_ratio": 1.0,
+            "bias": "SHORT",
+            "directional_readings": 2,
+            "long_readings": 0,
+            "readings": {
+              "ema_trend": "SHORT",
+              "vwap_location": "SHORT"
+            },
+            "short_readings": 2
+          },
+          "indicators": {
+            "adx14": 34.41124777955818,
+            "macd_histogram": -1.5887239215541715e-05,
+            "rsi14": 34.49735121643387,
+            "vwap24": 0.0022451316597345366
+          },
+          "pair": "TELUSD",
           "regime": "TRENDING_DOWN"
         },
         "TONUSD": {
@@ -3755,11 +3892,11 @@
           "regime": "TRENDING_DOWN"
         }
       },
-      "markets_with_board": 56,
+      "markets_with_board": 58,
       "regime_counts": {
         "RANGING": 5,
-        "TRANSITIONAL": 6,
-        "TRENDING_DOWN": 31,
+        "TRANSITIONAL": 7,
+        "TRENDING_DOWN": 32,
         "TRENDING_UP": 10,
         "UNCLEAR": 4
       }
@@ -5349,6 +5486,70 @@
           "strategy": "hourly_impulse"
         },
         {
+          "altname": "SCRTUSD",
+          "board_agrees": true,
+          "direction": "LONG",
+          "id": "hourly_impulse:SCRTUSD:1796266800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "SCRTUSD",
+          "regime": "TRANSITIONAL",
+          "signal_time": 1796266800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "PEPEUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:PEPEUSD:1796266800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "PEPEUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796266800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "PEPEUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "hourly_impulse:PEPEUSD:1796266800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "PEPEUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796266800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "TELUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:TELUSD:1796266800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "TELUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796266800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
           "altname": "EVAAUSD",
           "board_agrees": true,
           "direction": "SHORT",
@@ -5635,165 +5836,9 @@
           "signal_time": 1796263200,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "FIGHTUSD",
-          "board_agrees": false,
-          "direction": "SHORT",
-          "id": "trend_continuation:FIGHTUSD:1796263200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "FIGHTUSD",
-          "regime": "TRENDING_UP",
-          "signal_time": 1796263200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "FIGHTUSD",
-          "board_agrees": true,
-          "direction": "LONG",
-          "id": "hourly_impulse:FIGHTUSD:1796263200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "FIGHTUSD",
-          "regime": "TRENDING_UP",
-          "signal_time": 1796263200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "ETHUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:XETHZUSD:1796263200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [
-              {
-                "age_hours": 15.6,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "CoinDesk",
-                "title": "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes",
-                "topics": [],
-                "url": "https://www.coindesk.com/tech/2026/12/01/ethereum-researcher-says-anthropic-s-ai-finding-vindicates-bitcoin-s-bet-on-hashes"
-              },
-              {
-                "age_hours": 15.7,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Cointelegraph",
-                "title": "Russia\u2019s biggest bank rolls out wallets with BTC, ETH and USDT support",
-                "topics": [],
-                "url": "https://cointelegraph.com/news/russia-sberbank-crypto-wallets-btc-eth-usdt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-              },
-              {
-                "age_hours": 31.9,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "CoinDesk",
-                "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-                "topics": [],
-                "url": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe"
-              },
-              {
-                "age_hours": 34.8,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Decrypt",
-                "title": "Tom Lee\u2019s Bitmine Adds $12.5M in Ethereum, Citing Fears Encryption May Be Cracked",
-                "topics": [],
-                "url": "https://decrypt.co/384260/tom-lee-bitmine-ethereum-fears-encryption-may-be-cracked"
-              },
-              {
-                "age_hours": 35.9,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Decrypt",
-                "title": "Anthropic\u2019s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says",
-                "topics": [],
-                "url": "https://decrypt.co/384254/anthropic-crypto-breakthrough-real-bitcoin-safe-cryptography"
-              }
-            ],
-            "risk_headline_count": 0
-          },
-          "pair": "XETHZUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796263200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "ETHUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:XETHZUSD:1796263200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [
-              {
-                "age_hours": 15.6,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "CoinDesk",
-                "title": "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes",
-                "topics": [],
-                "url": "https://www.coindesk.com/tech/2026/12/01/ethereum-researcher-says-anthropic-s-ai-finding-vindicates-bitcoin-s-bet-on-hashes"
-              },
-              {
-                "age_hours": 15.7,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Cointelegraph",
-                "title": "Russia\u2019s biggest bank rolls out wallets with BTC, ETH and USDT support",
-                "topics": [],
-                "url": "https://cointelegraph.com/news/russia-sberbank-crypto-wallets-btc-eth-usdt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-              },
-              {
-                "age_hours": 31.9,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "CoinDesk",
-                "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-                "topics": [],
-                "url": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe"
-              },
-              {
-                "age_hours": 34.8,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Decrypt",
-                "title": "Tom Lee\u2019s Bitmine Adds $12.5M in Ethereum, Citing Fears Encryption May Be Cracked",
-                "topics": [],
-                "url": "https://decrypt.co/384260/tom-lee-bitmine-ethereum-fears-encryption-may-be-cracked"
-              },
-              {
-                "age_hours": 35.9,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Decrypt",
-                "title": "Anthropic\u2019s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says",
-                "topics": [],
-                "url": "https://decrypt.co/384254/anthropic-crypto-breakthrough-real-bitcoin-safe-cryptography"
-              }
-            ],
-            "risk_headline_count": 0
-          },
-          "pair": "XETHZUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796263200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
         }
       ],
-      "signals": 739,
+      "signals": 743,
       "strategy_direction_stats": {
         "donchian20_breakout:LONG": {
           "completed_24h": 0,
@@ -5815,8 +5860,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 138,
-          "tracking": 138,
+          "signals": 140,
+          "tracking": 140,
           "win_rate_24h_pct": null
         },
         "hourly_impulse:SHORT": {
@@ -5855,8 +5900,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 236,
-          "tracking": 236,
+          "signals": 238,
+          "tracking": 238,
           "win_rate_24h_pct": null
         }
       }
