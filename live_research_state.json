@@ -55,6 +55,61 @@
       "rolling_vwap24": 91.87059983062788,
       "rsi14": 19.86031982188581
     },
+    "AAVEUSD:1796295600": {
+      "adx14": 46.67184330427322,
+      "altname": "AAVEUSD",
+      "bollinger": {
+        "lower": 87.17075932152862,
+        "middle": 93.584,
+        "stddev": 3.2066203392356885,
+        "upper": 99.99724067847139
+      },
+      "candle_time": 1796295600,
+      "close": 87.33,
+      "macd": {
+        "histogram": -0.8294827193935614,
+        "histogram_prev": -0.8304127191039927,
+        "line": -2.1883871462222118,
+        "signal": -1.3589044268286503
+      },
+      "pair": "AAVEUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "SHORT",
+          "detail": "bearish_pin_bar"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 90.76531075877723,
+      "rsi14": 20.990711030460872
+    },
     "ADAUSD:1796252400": {
       "adx14": 28.499899717754655,
       "altname": "ADAUSD",
@@ -5554,6 +5609,61 @@
       },
       "rolling_vwap24": 0.015454340653419541,
       "rsi14": 29.434748423746115
+    },
+    "BNBUSD:1796295600": {
+      "adx14": 44.66940946296666,
+      "altname": "BNBUSD",
+      "bollinger": {
+        "lower": 512.8739116012869,
+        "middle": 549.7905,
+        "stddev": 18.45829419935657,
+        "upper": 586.707088398713
+      },
+      "candle_time": 1796295600,
+      "close": 510.27,
+      "macd": {
+        "histogram": -5.326590703632885,
+        "histogram_prev": -5.103506676572696,
+        "line": -11.976426588914705,
+        "signal": -6.649835885281821
+      },
+      "pair": "BNBUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 543.074325200955,
+      "rsi14": 13.587406732368862
     },
     "CAPUSD:1796241600": {
       "adx14": 26.19031240634457,
@@ -39508,22 +39618,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 718,
+    "candle_board_snapshots": 720,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T12:16:40Z",
+    "last_run_utc": "2026-12-03T12:31:57Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 9,
+    "new_signals": 6,
     "signal_counts": {
       "donchian20_breakout_LONG": 17,
       "donchian20_breakout_SHORT": 184,
-      "hourly_impulse_LONG": 242,
-      "hourly_impulse_SHORT": 425,
-      "rsi_mean_reversion_LONG": 253,
+      "hourly_impulse_LONG": 243,
+      "hourly_impulse_SHORT": 426,
+      "rsi_mean_reversion_LONG": 255,
       "rsi_mean_reversion_SHORT": 27,
       "trend_continuation_LONG": 133,
-      "trend_continuation_SHORT": 555
+      "trend_continuation_SHORT": 557
     }
   },
   "seen": {
@@ -39729,6 +39839,7 @@
     "donchian20_breakout:ZROUSD:1796281200:SHORT": true,
     "donchian20_breakout:ZROUSD:1796288400:SHORT": true,
     "hourly_impulse:AAVEUSD:1796288400:SHORT": true,
+    "hourly_impulse:AAVEUSD:1796295600:LONG": true,
     "hourly_impulse:ADAUSD:1796252400:SHORT": true,
     "hourly_impulse:ADAUSD:1796256000:SHORT": true,
     "hourly_impulse:ADAUSD:1796259600:LONG": true,
@@ -39814,6 +39925,7 @@
     "hourly_impulse:BLESSUSD:1796288400:SHORT": true,
     "hourly_impulse:BLESSUSD:1796292000:SHORT": true,
     "hourly_impulse:BLESSUSD:1796295600:SHORT": true,
+    "hourly_impulse:BNBUSD:1796295600:SHORT": true,
     "hourly_impulse:CAPUSD:1796245200:SHORT": true,
     "hourly_impulse:CAPUSD:1796248800:LONG": true,
     "hourly_impulse:CAPUSD:1796252400:SHORT": true,
@@ -40396,6 +40508,7 @@
     "hourly_impulse:ZROUSD:1796292000:LONG": true,
     "hourly_impulse:ZROUSD:1796295600:SHORT": true,
     "rsi_mean_reversion:AAVEUSD:1796288400:LONG": true,
+    "rsi_mean_reversion:AAVEUSD:1796295600:LONG": true,
     "rsi_mean_reversion:ADAUSD:1796252400:LONG": true,
     "rsi_mean_reversion:ADAUSD:1796256000:LONG": true,
     "rsi_mean_reversion:AEROUSD:1796274000:LONG": true,
@@ -40444,6 +40557,7 @@
     "rsi_mean_reversion:BILLUSD:1796263200:SHORT": true,
     "rsi_mean_reversion:BILLUSD:1796266800:SHORT": true,
     "rsi_mean_reversion:BLESSUSD:1796295600:LONG": true,
+    "rsi_mean_reversion:BNBUSD:1796295600:LONG": true,
     "rsi_mean_reversion:CCDUSD:1796292000:LONG": true,
     "rsi_mean_reversion:CLOUDUSD:1796274000:SHORT": true,
     "rsi_mean_reversion:CLOUDUSD:1796277600:SHORT": true,
@@ -40676,6 +40790,7 @@
     "rsi_mean_reversion:ZROUSD:1796292000:LONG": true,
     "rsi_mean_reversion:ZROUSD:1796295600:LONG": true,
     "trend_continuation:AAVEUSD:1796288400:SHORT": true,
+    "trend_continuation:AAVEUSD:1796295600:SHORT": true,
     "trend_continuation:ADAUSD:1796252400:SHORT": true,
     "trend_continuation:ADAUSD:1796256000:SHORT": true,
     "trend_continuation:ADAUSD:1796259600:SHORT": true,
@@ -40771,6 +40886,7 @@
     "trend_continuation:BLESSUSD:1796288400:SHORT": true,
     "trend_continuation:BLESSUSD:1796292000:SHORT": true,
     "trend_continuation:BLESSUSD:1796295600:SHORT": true,
+    "trend_continuation:BNBUSD:1796295600:SHORT": true,
     "trend_continuation:CAPUSD:1796241600:SHORT": true,
     "trend_continuation:CAPUSD:1796245200:SHORT": true,
     "trend_continuation:CAPUSD:1796248800:SHORT": true,
@@ -107819,7 +107935,7 @@
     },
     {
       "altname": "AAVEUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "AAVE",
       "direction": "SHORT",
       "entry_price": 87.38628500000002,
@@ -107840,9 +107956,15 @@
         "rsi14": 19.86031982188581
       },
       "id": "trend_continuation:AAVEUSD:1796288400:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.434682,
+      "markouts": {
+        "1": {
+          "exit_time": 1796292000,
+          "gross_return_pct": 0.281835,
+          "net_return_pct": -0.288024
+        }
+      },
+      "mfe_pct": 0.510704,
       "pair": "AAVEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 87.28,
@@ -107852,7 +107974,7 @@
     },
     {
       "altname": "AAVEUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "AAVE",
       "direction": "SHORT",
       "entry_price": 87.38628500000002,
@@ -107873,9 +107995,15 @@
         "rsi14": 19.86031982188581
       },
       "id": "donchian20_breakout:AAVEUSD:1796288400:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.434682,
+      "markouts": {
+        "1": {
+          "exit_time": 1796292000,
+          "gross_return_pct": 0.281835,
+          "net_return_pct": -0.288024
+        }
+      },
+      "mfe_pct": 0.510704,
       "pair": "AAVEUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 87.28,
@@ -107885,7 +108013,7 @@
     },
     {
       "altname": "AAVEUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "AAVE",
       "direction": "LONG",
       "entry_price": 87.473715,
@@ -107906,9 +108034,15 @@
         "rsi14": 19.86031982188581
       },
       "id": "rsi_mean_reversion:AAVEUSD:1796288400:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.610143,
+      "markouts": {
+        "1": {
+          "exit_time": 1796292000,
+          "gross_return_pct": -0.381503,
+          "net_return_pct": -0.951312
+        }
+      },
+      "mfe_pct": 1.333298,
       "pair": "AAVEUSD",
       "reason": "RSI14 <= 30",
       "signal_close": 87.28,
@@ -107918,7 +108052,7 @@
     },
     {
       "altname": "AAVEUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "AAVE",
       "direction": "SHORT",
       "entry_price": 87.38628500000002,
@@ -107939,9 +108073,15 @@
         "rsi14": 19.86031982188581
       },
       "id": "hourly_impulse:AAVEUSD:1796288400:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.434682,
+      "markouts": {
+        "1": {
+          "exit_time": 1796292000,
+          "gross_return_pct": 0.281835,
+          "net_return_pct": -0.288024
+        }
+      },
+      "mfe_pct": 0.510704,
       "pair": "AAVEUSD",
       "reason": "negative candle and lower close",
       "signal_close": 87.28,
@@ -116981,8 +117121,206 @@
       "signal_time": 1796295600,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "BNBUSD",
+      "bars_observed": 0,
+      "base": "BNB",
+      "direction": "SHORT",
+      "entry_price": 509.76499,
+      "entry_reference": 510.02,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 6.540524768085097,
+        "atr_pct": 1.2817772489241182,
+        "close": 510.27,
+        "ema20": 543.2817746768437,
+        "ema20_3bars_ago": 554.1584597291514,
+        "ema50": 553.084499776777,
+        "prior20_high": 566.26,
+        "prior20_low": 509.54,
+        "relative_volume": 1.3636094166621995,
+        "return_24h_pct": -9.693119071216195,
+        "return_4h_pct": -4.642036216852619,
+        "rsi14": 13.587406732368862
+      },
+      "id": "trend_continuation:BNBUSD:1796295600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "BNBUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 510.27,
+      "signal_time": 1796295600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "BNBUSD",
+      "bars_observed": 0,
+      "base": "BNB",
+      "direction": "LONG",
+      "entry_price": 510.27500999999995,
+      "entry_reference": 510.02,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 6.540524768085097,
+        "atr_pct": 1.2817772489241182,
+        "close": 510.27,
+        "ema20": 543.2817746768437,
+        "ema20_3bars_ago": 554.1584597291514,
+        "ema50": 553.084499776777,
+        "prior20_high": 566.26,
+        "prior20_low": 509.54,
+        "relative_volume": 1.3636094166621995,
+        "return_24h_pct": -9.693119071216195,
+        "return_4h_pct": -4.642036216852619,
+        "rsi14": 13.587406732368862
+      },
+      "id": "rsi_mean_reversion:BNBUSD:1796295600:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "BNBUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 510.27,
+      "signal_time": 1796295600,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "BNBUSD",
+      "bars_observed": 0,
+      "base": "BNB",
+      "direction": "SHORT",
+      "entry_price": 509.76499,
+      "entry_reference": 510.02,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 6.540524768085097,
+        "atr_pct": 1.2817772489241182,
+        "close": 510.27,
+        "ema20": 543.2817746768437,
+        "ema20_3bars_ago": 554.1584597291514,
+        "ema50": 553.084499776777,
+        "prior20_high": 566.26,
+        "prior20_low": 509.54,
+        "relative_volume": 1.3636094166621995,
+        "return_24h_pct": -9.693119071216195,
+        "return_4h_pct": -4.642036216852619,
+        "rsi14": 13.587406732368862
+      },
+      "id": "hourly_impulse:BNBUSD:1796295600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "BNBUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 510.27,
+      "signal_time": 1796295600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "AAVEUSD",
+      "bars_observed": 0,
+      "base": "AAVE",
+      "direction": "SHORT",
+      "entry_price": 87.24635500000001,
+      "entry_reference": 87.29,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 1.4883930871326585,
+        "atr_pct": 1.704331944500926,
+        "close": 87.33,
+        "ema20": 92.5747093078239,
+        "ema20_3bars_ago": 94.43875825918605,
+        "ema50": 94.40690405356149,
+        "prior20_high": 97.52,
+        "prior20_low": 86.34,
+        "relative_volume": 2.455876203497464,
+        "return_24h_pct": -10.145076653976748,
+        "return_4h_pct": -4.106731085977811,
+        "rsi14": 20.990711030460872
+      },
+      "id": "trend_continuation:AAVEUSD:1796295600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "AAVEUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 87.33,
+      "signal_time": 1796295600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "AAVEUSD",
+      "bars_observed": 0,
+      "base": "AAVE",
+      "direction": "LONG",
+      "entry_price": 87.333645,
+      "entry_reference": 87.29,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 1.4883930871326585,
+        "atr_pct": 1.704331944500926,
+        "close": 87.33,
+        "ema20": 92.5747093078239,
+        "ema20_3bars_ago": 94.43875825918605,
+        "ema50": 94.40690405356149,
+        "prior20_high": 97.52,
+        "prior20_low": 86.34,
+        "relative_volume": 2.455876203497464,
+        "return_24h_pct": -10.145076653976748,
+        "return_4h_pct": -4.106731085977811,
+        "rsi14": 20.990711030460872
+      },
+      "id": "rsi_mean_reversion:AAVEUSD:1796295600:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "AAVEUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 87.33,
+      "signal_time": 1796295600,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "AAVEUSD",
+      "bars_observed": 0,
+      "base": "AAVE",
+      "direction": "LONG",
+      "entry_price": 87.333645,
+      "entry_reference": 87.29,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 1.4883930871326585,
+        "atr_pct": 1.704331944500926,
+        "close": 87.33,
+        "ema20": 92.5747093078239,
+        "ema20_3bars_ago": 94.43875825918605,
+        "ema50": 94.40690405356149,
+        "prior20_high": 97.52,
+        "prior20_low": 86.34,
+        "relative_volume": 2.455876203497464,
+        "return_24h_pct": -10.145076653976748,
+        "return_4h_pct": -4.106731085977811,
+        "rsi14": 20.990711030460872
+      },
+      "id": "hourly_impulse:AAVEUSD:1796295600:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "AAVEUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 87.33,
+      "signal_time": 1796295600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T12:16:40Z",
+  "updated_utc": "2026-12-03T12:31:57Z",
   "version": 1
 }
