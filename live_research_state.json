@@ -4125,6 +4125,61 @@
       "rolling_vwap24": 0.09223112452360027,
       "rsi14": 50.222106438802
     },
+    "CCDUSD:1796277600": {
+      "adx14": 30.8365928069397,
+      "altname": "CCDUSD",
+      "bollinger": {
+        "lower": 0.0024572478398751903,
+        "middle": 0.0026308499999999997,
+        "stddev": 8.68010800624047e-05,
+        "upper": 0.002804452160124809
+      },
+      "candle_time": 1796277600,
+      "close": 0.002477,
+      "macd": {
+        "histogram": -4.691427402179129e-06,
+        "histogram_prev": 1.3843715479701293e-05,
+        "line": 2.0173529695037898e-05,
+        "signal": 2.4864957097217026e-05
+      },
+      "pair": "CCDUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.002599127708290968,
+      "rsi14": 38.81080295662091
+    },
     "CHIPUSD:1796248800": {
       "adx14": 26.877492442540863,
       "altname": "CHIPUSD",
@@ -26968,22 +27023,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 490,
+    "candle_board_snapshots": 491,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T07:02:14Z",
+    "last_run_utc": "2026-12-03T07:16:47Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 122,
+    "new_signals": 2,
     "signal_counts": {
       "donchian20_breakout_LONG": 11,
       "donchian20_breakout_SHORT": 106,
       "hourly_impulse_LONG": 175,
-      "hourly_impulse_SHORT": 274,
+      "hourly_impulse_SHORT": 275,
       "rsi_mean_reversion_LONG": 100,
       "rsi_mean_reversion_SHORT": 18,
       "trend_continuation_LONG": 112,
-      "trend_continuation_SHORT": 352
+      "trend_continuation_SHORT": 353
     }
   },
   "seen": {
@@ -27163,6 +27218,7 @@
     "hourly_impulse:CAPUSD:1796259600:SHORT": true,
     "hourly_impulse:CAPUSD:1796263200:LONG": true,
     "hourly_impulse:CAPUSD:1796270400:LONG": true,
+    "hourly_impulse:CCDUSD:1796277600:SHORT": true,
     "hourly_impulse:CLOUDUSD:1796270400:SHORT": true,
     "hourly_impulse:CLOUDUSD:1796274000:LONG": true,
     "hourly_impulse:CLOUDUSD:1796277600:LONG": true,
@@ -27741,6 +27797,7 @@
     "trend_continuation:CAPUSD:1796259600:SHORT": true,
     "trend_continuation:CAPUSD:1796266800:SHORT": true,
     "trend_continuation:CAPUSD:1796270400:SHORT": true,
+    "trend_continuation:CCDUSD:1796277600:SHORT": true,
     "trend_continuation:CHIPUSD:1796248800:SHORT": true,
     "trend_continuation:CLOUDUSD:1796270400:LONG": true,
     "trend_continuation:CLOUDUSD:1796274000:LONG": true,
@@ -74614,8 +74671,74 @@
       "signal_time": 1796277600,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "CCDUSD",
+      "bars_observed": 0,
+      "base": "CCD",
+      "direction": "SHORT",
+      "entry_price": 0.0024777605,
+      "entry_reference": 0.002479,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 8.262833326428025e-05,
+        "atr_pct": 3.3358229012628278,
+        "close": 0.002477,
+        "ema20": 0.0026431184033619552,
+        "ema20_3bars_ago": 0.0026436914322109737,
+        "ema50": 0.002606935614343055,
+        "prior20_high": 0.00285,
+        "prior20_low": 0.002466,
+        "relative_volume": 8.673508099127297,
+        "return_24h_pct": -5.31345565749235,
+        "return_4h_pct": -8.394970414201175,
+        "rsi14": 38.81080295662091
+      },
+      "id": "trend_continuation:CCDUSD:1796277600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CCDUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.002477,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "CCDUSD",
+      "bars_observed": 0,
+      "base": "CCD",
+      "direction": "SHORT",
+      "entry_price": 0.0024777605,
+      "entry_reference": 0.002479,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 8.262833326428025e-05,
+        "atr_pct": 3.3358229012628278,
+        "close": 0.002477,
+        "ema20": 0.0026431184033619552,
+        "ema20_3bars_ago": 0.0026436914322109737,
+        "ema50": 0.002606935614343055,
+        "prior20_high": 0.00285,
+        "prior20_low": 0.002466,
+        "relative_volume": 8.673508099127297,
+        "return_24h_pct": -5.31345565749235,
+        "return_4h_pct": -8.394970414201175,
+        "rsi14": 38.81080295662091
+      },
+      "id": "hourly_impulse:CCDUSD:1796277600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CCDUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.002477,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T07:02:14Z",
+  "updated_utc": "2026-12-03T07:16:47Z",
   "version": 1
 }
