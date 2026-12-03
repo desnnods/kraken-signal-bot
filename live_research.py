@@ -37,11 +37,28 @@ def load_state():
     if not STATE_PATH.exists():
         return fresh_state()
     state = json.loads(STATE_PATH.read_text())
-    state.setdefault("signals", [])
-    state.setdefault("seen", {})
-    state.setdefault("candle_board", {})
-    state.setdefault("config", fresh_state()["config"])
-    state.setdefault("diagnostics", {})
+    if not isinstance(state, dict):
+        raise ValueError("Live research state root must be a JSON object; original file left untouched.")
+    if not isinstance(state.get("signals"), list):
+        state["invalid_signals_payload"] = state.get("signals")
+        state["signals"] = []
+    malformed_signals = [item for item in state["signals"] if not isinstance(item, dict)]
+    if malformed_signals:
+        invalid = state.get("invalid_signal_records")
+        if not isinstance(invalid, list):
+            invalid = []
+        invalid.extend(malformed_signals)
+        state["invalid_signal_records"] = invalid[-1000:]
+        state["signals"] = [item for item in state["signals"] if isinstance(item, dict)]
+    if not isinstance(state.get("seen"), dict):
+        state["seen"] = {}
+    if not isinstance(state.get("candle_board"), dict):
+        state["invalid_candle_board_payload"] = state.get("candle_board")
+        state["candle_board"] = {}
+    if not isinstance(state.get("config"), dict):
+        state["config"] = fresh_state()["config"]
+    if not isinstance(state.get("diagnostics"), dict):
+        state["diagnostics"] = {}
     version = int(state.get("version", 1) or 1)
     if version < EXECUTION_MODEL_VERSION:
         # Preserve every old fill and markout for audit, but restart unfinished
@@ -59,7 +76,11 @@ def load_state():
                     "execution_model_version": signal.get("execution_model_version", version),
                 }
                 if any(value not in (None, {}, "") for value in legacy.values()):
-                    signal.setdefault("legacy_execution_history", []).append(legacy)
+                    history = signal.get("legacy_execution_history")
+                    if not isinstance(history, list):
+                        history = []
+                    history.append(legacy)
+                    signal["legacy_execution_history"] = history
                 signal["entry_reference"] = None
                 signal["entry_mid_price"] = None
                 signal["entry_price"] = None
