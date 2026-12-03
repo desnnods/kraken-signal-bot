@@ -16554,6 +16554,61 @@
       },
       "rolling_vwap24": 1.0746399167286405,
       "rsi14": 35.92046563100514
+    },
+    "ZROUSD:1796263200": {
+      "adx14": 27.379889851015438,
+      "altname": "ZROUSD",
+      "bollinger": {
+        "lower": 1.0450645739773425,
+        "middle": 1.0671,
+        "stddev": 0.011017713011328655,
+        "upper": 1.0891354260226573
+      },
+      "candle_time": 1796263200,
+      "close": 1.045,
+      "macd": {
+        "histogram": -0.00010459696362747489,
+        "histogram_prev": 0.00048561433118133115,
+        "line": -0.013077023500119855,
+        "signal": -0.01297242653649238
+      },
+      "pair": "ZROUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 1.0689744700004382,
+      "rsi14": 35.92046321253278
     }
   },
   "config": {
@@ -16573,13 +16628,13 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 301,
+    "candle_board_snapshots": 302,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T03:01:47Z",
+    "last_run_utc": "2026-12-03T03:16:24Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 83,
+    "new_signals": 1,
     "signal_counts": {
       "donchian20_breakout_LONG": 9,
       "donchian20_breakout_SHORT": 39,
@@ -16588,7 +16643,7 @@
       "rsi_mean_reversion_LONG": 36,
       "rsi_mean_reversion_SHORT": 12,
       "trend_continuation_LONG": 80,
-      "trend_continuation_SHORT": 206
+      "trend_continuation_SHORT": 207
     }
   },
   "seen": {
@@ -17244,7 +17299,8 @@
     "trend_continuation:ZEUSUSD:1796263200:SHORT": true,
     "trend_continuation:ZROUSD:1796241600:SHORT": true,
     "trend_continuation:ZROUSD:1796256000:SHORT": true,
-    "trend_continuation:ZROUSD:1796259600:SHORT": true
+    "trend_continuation:ZROUSD:1796259600:SHORT": true,
+    "trend_continuation:ZROUSD:1796263200:SHORT": true
   },
   "signals": [
     {
@@ -20861,7 +20917,7 @@
     },
     {
       "altname": "ZROUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "ZRO",
       "direction": "SHORT",
       "entry_price": 1.0594700000000001,
@@ -20905,7 +20961,7 @@
     },
     {
       "altname": "ZROUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "ZRO",
       "direction": "SHORT",
       "entry_price": 1.0594700000000001,
@@ -36397,7 +36453,7 @@
     },
     {
       "altname": "ZROUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "ZRO",
       "direction": "SHORT",
       "entry_price": 1.067466,
@@ -36436,7 +36492,7 @@
     },
     {
       "altname": "ZROUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "ZRO",
       "direction": "LONG",
       "entry_price": 1.068534,
@@ -39898,7 +39954,7 @@
     },
     {
       "altname": "ZROUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ZRO",
       "direction": "SHORT",
       "entry_price": 1.0444775,
@@ -39919,9 +39975,15 @@
         "rsi14": 35.92046563100514
       },
       "id": "trend_continuation:ZROUSD:1796259600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.528733,
+      "markouts": {
+        "1": {
+          "exit_time": 1796263200,
+          "gross_return_pct": -0.050025,
+          "net_return_pct": -0.62005
+        }
+      },
+      "mfe_pct": 0.524425,
       "pair": "ZROUSD",
       "reason": "close below falling EMA20",
       "signal_close": 1.045,
@@ -39931,7 +39993,7 @@
     },
     {
       "altname": "ZROUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ZRO",
       "direction": "SHORT",
       "entry_price": 1.0444775,
@@ -39952,9 +40014,15 @@
         "rsi14": 35.92046563100514
       },
       "id": "donchian20_breakout:ZROUSD:1796259600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.528733,
+      "markouts": {
+        "1": {
+          "exit_time": 1796263200,
+          "gross_return_pct": -0.050025,
+          "net_return_pct": -0.62005
+        }
+      },
+      "mfe_pct": 0.524425,
       "pair": "ZROUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 1.045,
@@ -39964,7 +40032,7 @@
     },
     {
       "altname": "ZROUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ZRO",
       "direction": "SHORT",
       "entry_price": 1.0444775,
@@ -39985,9 +40053,15 @@
         "rsi14": 35.92046563100514
       },
       "id": "hourly_impulse:ZROUSD:1796259600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.528733,
+      "markouts": {
+        "1": {
+          "exit_time": 1796263200,
+          "gross_return_pct": -0.050025,
+          "net_return_pct": -0.62005
+        }
+      },
+      "mfe_pct": 0.524425,
       "pair": "ZROUSD",
       "reason": "negative candle and lower close",
       "signal_close": 1.045,
@@ -43150,8 +43224,41 @@
       "signal_time": 1796263200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ZROUSD",
+      "bars_observed": 0,
+      "base": "ZRO",
+      "direction": "SHORT",
+      "entry_price": 1.0404795,
+      "entry_reference": 1.041,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.018053343692697312,
+        "atr_pct": 1.7275926978657719,
+        "close": 1.045,
+        "ema20": 1.0690380671988224,
+        "ema20_3bars_ago": 1.0751403324578357,
+        "ema50": 1.0878037280955972,
+        "prior20_high": 1.093,
+        "prior20_low": 1.039,
+        "relative_volume": 0.1722226048651251,
+        "return_24h_pct": -4.826958105646639,
+        "return_4h_pct": -2.0618556701030966,
+        "rsi14": 35.92046321253278
+      },
+      "id": "trend_continuation:ZROUSD:1796263200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ZROUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 1.045,
+      "signal_time": 1796263200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
     }
   ],
-  "updated_utc": "2026-12-03T03:01:47Z",
+  "updated_utc": "2026-12-03T03:16:24Z",
   "version": 1
 }
