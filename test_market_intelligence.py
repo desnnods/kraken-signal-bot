@@ -53,6 +53,10 @@ class MarketIntelligenceTests(unittest.TestCase):
         self.assertEqual(rows[-1]["date"], "2026-12-08")
         self.assertEqual(rows[-1]["end_date"], "2026-12-09")
 
+    def test_bls_news_feed_uses_official_mirror_host(self):
+        feed = next(url for source, url in mi.FEEDS if source == "BLS Macro")
+        self.assertEqual(feed, "https://blsmon1.bls.gov/feed/bls_latest.rss")
+
     def test_bls_html_schedule_parser_extracts_upcoming_release(self):
         from datetime import datetime, timedelta, timezone
         release_day = datetime.now(timezone.utc).date() + timedelta(days=1)
