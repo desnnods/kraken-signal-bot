@@ -14355,6 +14355,61 @@
       "rolling_vwap24": 0.048345205978008496,
       "rsi14": 48.78195918330793
     },
+    "NIGHTUSD:1796281200": {
+      "adx14": 35.933238350665434,
+      "altname": "NIGHTUSD",
+      "bollinger": {
+        "lower": 0.04665154212691584,
+        "middle": 0.047604,
+        "stddev": 0.0004762289365420799,
+        "upper": 0.04855645787308416
+      },
+      "candle_time": 1796281200,
+      "close": 0.04647,
+      "macd": {
+        "histogram": 8.470592927585486e-05,
+        "histogram_prev": 0.00017170687546467676,
+        "line": -0.0006473095860529687,
+        "signal": -0.0007320155153288236
+      },
+      "pair": "NIGHTUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "SHORT",
+          "detail": "bearish_engulfing"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.04787384266936162,
+      "rsi14": 32.49967287256001
+    },
     "PEARLUSD:1796241600": {
       "adx14": 24.881911618778194,
       "altname": "PEARLUSD",
@@ -17489,6 +17544,61 @@
       },
       "rolling_vwap24": 144.63491295828123,
       "rsi14": 29.12270053166756
+    },
+    "QNTUSD:1796281200": {
+      "adx14": 47.442309447576406,
+      "altname": "QNTUSD",
+      "bollinger": {
+        "lower": 136.432404161539,
+        "middle": 144.06900000000002,
+        "stddev": 3.8182979192305067,
+        "upper": 151.70559583846102
+      },
+      "candle_time": 1796281200,
+      "close": 136.76,
+      "macd": {
+        "histogram": -0.951426221562671,
+        "histogram_prev": -0.8944927922370217,
+        "line": -1.9487983407789216,
+        "signal": -0.9973721192162506
+      },
+      "pair": "QNTUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "SHORT",
+          "detail": "bearish_engulfing"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 144.0154180059232,
+      "rsi14": 26.93119546111035
     },
     "RAREUSD:1796241600": {
       "adx14": 40.64738496701066,
@@ -29498,22 +29608,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 536,
+    "candle_board_snapshots": 538,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T08:16:54Z",
+    "last_run_utc": "2026-12-03T08:32:05Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 2,
+    "new_signals": 5,
     "signal_counts": {
       "donchian20_breakout_LONG": 13,
       "donchian20_breakout_SHORT": 125,
       "hourly_impulse_LONG": 186,
-      "hourly_impulse_SHORT": 308,
-      "rsi_mean_reversion_LONG": 127,
+      "hourly_impulse_SHORT": 310,
+      "rsi_mean_reversion_LONG": 128,
       "rsi_mean_reversion_SHORT": 19,
       "trend_continuation_LONG": 117,
-      "trend_continuation_SHORT": 392
+      "trend_continuation_SHORT": 394
     }
   },
   "seen": {
@@ -29890,6 +30000,7 @@
     "hourly_impulse:NIGHTUSD:1796263200:SHORT": true,
     "hourly_impulse:NIGHTUSD:1796266800:LONG": true,
     "hourly_impulse:NIGHTUSD:1796270400:LONG": true,
+    "hourly_impulse:NIGHTUSD:1796281200:SHORT": true,
     "hourly_impulse:PEARLUSD:1796245200:SHORT": true,
     "hourly_impulse:PEARLUSD:1796248800:SHORT": true,
     "hourly_impulse:PEARLUSD:1796252400:SHORT": true,
@@ -29946,6 +30057,7 @@
     "hourly_impulse:QNTUSD:1796270400:SHORT": true,
     "hourly_impulse:QNTUSD:1796274000:SHORT": true,
     "hourly_impulse:QNTUSD:1796277600:LONG": true,
+    "hourly_impulse:QNTUSD:1796281200:SHORT": true,
     "hourly_impulse:RAREUSD:1796241600:LONG": true,
     "hourly_impulse:RAREUSD:1796248800:LONG": true,
     "hourly_impulse:RAREUSD:1796256000:SHORT": true,
@@ -30240,6 +30352,7 @@
     "rsi_mean_reversion:PUMPUSD:1796281200:LONG": true,
     "rsi_mean_reversion:QNTUSD:1796274000:LONG": true,
     "rsi_mean_reversion:QNTUSD:1796277600:LONG": true,
+    "rsi_mean_reversion:QNTUSD:1796281200:LONG": true,
     "rsi_mean_reversion:RIVERUSD:1796256000:SHORT": true,
     "rsi_mean_reversion:RIVERUSD:1796259600:SHORT": true,
     "rsi_mean_reversion:RIVERUSD:1796263200:SHORT": true,
@@ -30535,6 +30648,7 @@
     "trend_continuation:NIGHTUSD:1796259600:SHORT": true,
     "trend_continuation:NIGHTUSD:1796263200:SHORT": true,
     "trend_continuation:NIGHTUSD:1796266800:SHORT": true,
+    "trend_continuation:NIGHTUSD:1796281200:SHORT": true,
     "trend_continuation:PEARLUSD:1796241600:SHORT": true,
     "trend_continuation:PEARLUSD:1796245200:SHORT": true,
     "trend_continuation:PEARLUSD:1796248800:SHORT": true,
@@ -30591,6 +30705,7 @@
     "trend_continuation:QNTUSD:1796270400:SHORT": true,
     "trend_continuation:QNTUSD:1796274000:SHORT": true,
     "trend_continuation:QNTUSD:1796277600:SHORT": true,
+    "trend_continuation:QNTUSD:1796281200:SHORT": true,
     "trend_continuation:RAREUSD:1796241600:LONG": true,
     "trend_continuation:RAREUSD:1796245200:LONG": true,
     "trend_continuation:RAREUSD:1796248800:LONG": true,
@@ -31424,7 +31539,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 8,
+      "bars_observed": 11,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.04721638,
@@ -31458,7 +31573,7 @@
           "net_return_pct": -2.166897
         }
       },
-      "mfe_pct": 0.585348,
+      "mfe_pct": 1.601944,
       "pair": "NIGHTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.04723,
@@ -31468,7 +31583,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 8,
+      "bars_observed": 11,
       "base": "NIGHT",
       "direction": "LONG",
       "entry_price": 0.04726361999999999,
@@ -31489,7 +31604,7 @@
         "rsi14": 26.15021714372159
       },
       "id": "rsi_mean_reversion:NIGHTUSD:1796241600:LONG",
-      "mae_pct": -0.684713,
+      "mae_pct": -1.700293,
       "markouts": {
         "1": {
           "exit_time": 1796245200,
@@ -31512,7 +31627,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 8,
+      "bars_observed": 11,
       "base": "NIGHT",
       "direction": "LONG",
       "entry_price": 0.04726361999999999,
@@ -31533,7 +31648,7 @@
         "rsi14": 26.15021714372159
       },
       "id": "hourly_impulse:NIGHTUSD:1796241600:LONG",
-      "mae_pct": -0.684713,
+      "mae_pct": -1.700293,
       "markouts": {
         "1": {
           "exit_time": 1796245200,
@@ -35237,7 +35352,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 7,
+      "bars_observed": 10,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.047086445000000005,
@@ -35271,7 +35386,7 @@
           "net_return_pct": -1.979932
         }
       },
-      "mfe_pct": 0.141113,
+      "mfe_pct": 1.330415,
       "pair": "NIGHTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.04713,
@@ -35281,7 +35396,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 7,
+      "bars_observed": 10,
       "base": "NIGHT",
       "direction": "LONG",
       "entry_price": 0.047133554999999994,
@@ -35302,7 +35417,7 @@
         "rsi14": 25.534667350651873
       },
       "id": "rsi_mean_reversion:NIGHTUSD:1796245200:LONG",
-      "mae_pct": -0.240922,
+      "mae_pct": -1.429035,
       "markouts": {
         "1": {
           "exit_time": 1796248800,
@@ -35325,7 +35440,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 7,
+      "bars_observed": 10,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.047086445000000005,
@@ -35359,7 +35474,7 @@
           "net_return_pct": -1.979932
         }
       },
-      "mfe_pct": 0.141113,
+      "mfe_pct": 1.330415,
       "pair": "NIGHTUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.04713,
@@ -39426,7 +39541,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 6,
+      "bars_observed": 9,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.04771613,
@@ -39460,7 +39575,7 @@
           "net_return_pct": -0.452308
         }
       },
-      "mfe_pct": 0.411035,
+      "mfe_pct": 2.632506,
       "pair": "NIGHTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.04774,
@@ -39470,7 +39585,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 6,
+      "bars_observed": 9,
       "base": "NIGHT",
       "direction": "LONG",
       "entry_price": 0.04776386999999999,
@@ -39491,7 +39606,7 @@
         "rsi14": 35.50737556001232
       },
       "id": "hourly_impulse:NIGHTUSD:1796248800:LONG",
-      "mae_pct": -0.510574,
+      "mae_pct": -2.729825,
       "markouts": {
         "1": {
           "exit_time": 1796252400,
@@ -44571,7 +44686,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 5,
+      "bars_observed": 8,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.04765616,
@@ -44605,7 +44720,7 @@
           "net_return_pct": -1.711745
         }
       },
-      "mfe_pct": 0.285713,
+      "mfe_pct": 2.50998,
       "pair": "NIGHTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.04767,
@@ -44615,7 +44730,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 5,
+      "bars_observed": 8,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.04765616,
@@ -44649,7 +44764,7 @@
           "net_return_pct": -1.711745
         }
       },
-      "mfe_pct": 0.285713,
+      "mfe_pct": 2.50998,
       "pair": "NIGHTUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.04767,
@@ -46156,7 +46271,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 7,
+      "bars_observed": 8,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 141.819055,
@@ -46190,7 +46305,7 @@
           "net_return_pct": -1.339636
         }
       },
-      "mfe_pct": 4.131359,
+      "mfe_pct": 4.660202,
       "pair": "QNTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 141.95,
@@ -46200,7 +46315,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 7,
+      "bars_observed": 8,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 141.819055,
@@ -46234,7 +46349,7 @@
           "net_return_pct": -1.339636
         }
       },
-      "mfe_pct": 4.131359,
+      "mfe_pct": 4.660202,
       "pair": "QNTUSD",
       "reason": "negative candle and lower close",
       "signal_close": 141.95,
@@ -48928,7 +49043,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 4,
+      "bars_observed": 7,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.047976000000000005,
@@ -48962,7 +49077,7 @@
           "net_return_pct": -1.704467
         }
       },
-      "mfe_pct": 0.929631,
+      "mfe_pct": 3.159913,
       "pair": "NIGHTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.04797,
@@ -48972,7 +49087,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 4,
+      "bars_observed": 7,
       "base": "NIGHT",
       "direction": "LONG",
       "entry_price": 0.048024,
@@ -48993,7 +49108,7 @@
         "rsi14": 39.477170703794776
       },
       "id": "hourly_impulse:NIGHTUSD:1796256000:LONG",
-      "mae_pct": -1.028652,
+      "mae_pct": -3.256705,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
@@ -50160,7 +50275,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 6,
+      "bars_observed": 7,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 142.498715,
@@ -50194,7 +50309,7 @@
           "net_return_pct": 0.57354
         }
       },
-      "mfe_pct": 4.588613,
+      "mfe_pct": 5.114934,
       "pair": "QNTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 142.58,
@@ -50204,7 +50319,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 6,
+      "bars_observed": 7,
       "base": "QNT",
       "direction": "LONG",
       "entry_price": 142.64128499999998,
@@ -50225,7 +50340,7 @@
         "rsi14": 39.212098126063424
       },
       "id": "hourly_impulse:QNTUSD:1796256000:LONG",
-      "mae_pct": -4.683977,
+      "mae_pct": -5.209771,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
@@ -53315,7 +53430,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 3,
+      "bars_observed": 6,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.04769614,
@@ -53342,9 +53457,14 @@
           "exit_time": 1796263200,
           "gross_return_pct": 0.075771,
           "net_return_pct": -0.494191
+        },
+        "4": {
+          "exit_time": 1796274000,
+          "gross_return_pct": 0.599923,
+          "net_return_pct": 0.030223
         }
       },
-      "mfe_pct": 0.34833,
+      "mfe_pct": 2.591698,
       "pair": "NIGHTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.04775,
@@ -53354,7 +53474,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 3,
+      "bars_observed": 6,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.04769614,
@@ -53381,9 +53501,14 @@
           "exit_time": 1796263200,
           "gross_return_pct": 0.075771,
           "net_return_pct": -0.494191
+        },
+        "4": {
+          "exit_time": 1796274000,
+          "gross_return_pct": 0.599923,
+          "net_return_pct": 0.030223
         }
       },
-      "mfe_pct": 0.34833,
+      "mfe_pct": 2.591698,
       "pair": "NIGHTUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.04775,
@@ -54473,7 +54598,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 143.24834,
@@ -54507,7 +54632,7 @@
           "net_return_pct": 3.270246
         }
       },
-      "mfe_pct": 5.087905,
+      "mfe_pct": 5.611472,
       "pair": "QNTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 143.41,
@@ -54517,7 +54642,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "QNT",
       "direction": "LONG",
       "entry_price": 143.39165999999997,
@@ -54538,7 +54663,7 @@
         "rsi14": 42.857398270608996
       },
       "id": "hourly_impulse:QNTUSD:1796259600:LONG",
-      "mae_pct": -5.18277,
+      "mae_pct": -5.705813,
       "markouts": {
         "1": {
           "exit_time": 1796263200,
@@ -57517,7 +57642,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 2,
+      "bars_observed": 5,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.047596190000000003,
@@ -57544,9 +57669,14 @@
           "exit_time": 1796266800,
           "gross_return_pct": -1.26861,
           "net_return_pct": -1.839244
+        },
+        "4": {
+          "exit_time": 1796277600,
+          "gross_return_pct": -0.029015,
+          "net_return_pct": -0.599029
         }
       },
-      "mfe_pct": 0.0,
+      "mfe_pct": 2.387145,
       "pair": "NIGHTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.04766,
@@ -57556,7 +57686,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 2,
+      "bars_observed": 5,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.047596190000000003,
@@ -57583,9 +57713,14 @@
           "exit_time": 1796266800,
           "gross_return_pct": -1.26861,
           "net_return_pct": -1.839244
+        },
+        "4": {
+          "exit_time": 1796277600,
+          "gross_return_pct": -0.029015,
+          "net_return_pct": -0.599029
         }
       },
-      "mfe_pct": 0.0,
+      "mfe_pct": 2.387145,
       "pair": "NIGHTUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.04766,
@@ -58250,7 +58385,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 142.558685,
@@ -58284,7 +58419,7 @@
           "net_return_pct": 2.706559
         }
       },
-      "mfe_pct": 4.62875,
+      "mfe_pct": 5.154849,
       "pair": "QNTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 142.76,
@@ -58294,7 +58429,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 142.558685,
@@ -58328,7 +58463,7 @@
           "net_return_pct": 2.706559
         }
       },
-      "mfe_pct": 4.62875,
+      "mfe_pct": 5.154849,
       "pair": "QNTUSD",
       "reason": "negative candle and lower close",
       "signal_close": 142.76,
@@ -60857,7 +60992,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 1,
+      "bars_observed": 4,
       "base": "NIGHT",
       "direction": "SHORT",
       "entry_price": 0.048205885000000004,
@@ -60884,9 +61019,14 @@
           "exit_time": 1796270400,
           "gross_return_pct": -0.651611,
           "net_return_pct": -1.221937
+        },
+        "4": {
+          "exit_time": 1796281200,
+          "gross_return_pct": 3.600981,
+          "net_return_pct": 3.032782
         }
       },
-      "mfe_pct": 0.032952,
+      "mfe_pct": 3.621726,
       "pair": "NIGHTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.0482,
@@ -60896,7 +61036,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 1,
+      "bars_observed": 4,
       "base": "NIGHT",
       "direction": "LONG",
       "entry_price": 0.048254115,
@@ -60917,12 +61057,17 @@
         "rsi14": 44.628869884679524
       },
       "id": "hourly_impulse:NIGHTUSD:1796266800:LONG",
-      "mae_pct": -0.132869,
+      "mae_pct": -3.718056,
       "markouts": {
         "1": {
           "exit_time": 1796270400,
           "gross_return_pct": 0.55101,
           "net_return_pct": -0.019266
+        },
+        "4": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -3.697332,
+          "net_return_pct": -4.265484
         }
       },
       "mfe_pct": 1.421402,
@@ -62158,7 +62303,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 142.838545,
@@ -62185,9 +62330,14 @@
           "exit_time": 1796270400,
           "gross_return_pct": 1.378161,
           "net_return_pct": 0.80885
+        },
+        "4": {
+          "exit_time": 1796281200,
+          "gross_return_pct": 4.255536,
+          "net_return_pct": 3.687663
         }
       },
-      "mfe_pct": 4.815608,
+      "mfe_pct": 5.340677,
       "pair": "QNTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 142.91,
@@ -62197,7 +62347,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "QNT",
       "direction": "LONG",
       "entry_price": 142.98145499999998,
@@ -62218,12 +62368,17 @@
         "rsi14": 41.49418498912928
       },
       "id": "hourly_impulse:QNTUSD:1796266800:LONG",
-      "mae_pct": -4.910745,
+      "mae_pct": -5.435289,
       "markouts": {
         "1": {
           "exit_time": 1796270400,
           "gross_return_pct": -1.476733,
           "net_return_pct": -2.045995
+        },
+        "4": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -4.351232,
+          "net_return_pct": -4.919057
         }
       },
       "mfe_pct": 0.180824,
@@ -65114,7 +65269,7 @@
     },
     {
       "altname": "NIGHTUSD",
-      "bars_observed": 0,
+      "bars_observed": 3,
       "base": "NIGHT",
       "direction": "LONG",
       "entry_price": 0.04854426,
@@ -65135,9 +65290,15 @@
         "rsi14": 48.78195918330793
       },
       "id": "hourly_impulse:NIGHTUSD:1796270400:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -4.293525,
+      "markouts": {
+        "1": {
+          "exit_time": 1796274000,
+          "gross_return_pct": -2.336548,
+          "net_return_pct": -2.90538
+        }
+      },
+      "mfe_pct": 0.238422,
       "pair": "NIGHTUSD",
       "reason": "positive candle and higher close",
       "signal_close": 0.04852,
@@ -66008,7 +66169,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 140.83954500000002,
@@ -66037,7 +66198,7 @@
           "net_return_pct": 1.62476
         }
       },
-      "mfe_pct": 3.464613,
+      "mfe_pct": 3.997134,
       "pair": "QNTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 140.87,
@@ -66047,7 +66208,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 140.83954500000002,
@@ -66076,7 +66237,7 @@
           "net_return_pct": 1.62476
         }
       },
-      "mfe_pct": 3.464613,
+      "mfe_pct": 3.997134,
       "pair": "QNTUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 140.87,
@@ -66086,7 +66247,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 140.83954500000002,
@@ -66115,7 +66276,7 @@
           "net_return_pct": 1.62476
         }
       },
-      "mfe_pct": 3.464613,
+      "mfe_pct": 3.997134,
       "pair": "QNTUSD",
       "reason": "negative candle and lower close",
       "signal_close": 140.87,
@@ -72485,7 +72646,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 137.59117,
@@ -72514,7 +72675,7 @@
           "net_return_pct": -0.787295
         }
       },
-      "mfe_pct": 1.185519,
+      "mfe_pct": 1.730613,
       "pair": "QNTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 137.75,
@@ -72524,7 +72685,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 137.59117,
@@ -72553,7 +72714,7 @@
           "net_return_pct": -0.787295
         }
       },
-      "mfe_pct": 1.185519,
+      "mfe_pct": 1.730613,
       "pair": "QNTUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 137.75,
@@ -72563,7 +72724,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "QNT",
       "direction": "LONG",
       "entry_price": 137.72883,
@@ -72584,7 +72745,7 @@
         "rsi14": 28.45290310617912
       },
       "id": "rsi_mean_reversion:QNTUSD:1796274000:LONG",
-      "mae_pct": -1.284284,
+      "mae_pct": -1.828833,
       "markouts": {
         "1": {
           "exit_time": 1796277600,
@@ -72602,7 +72763,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 137.59117,
@@ -72631,7 +72792,7 @@
           "net_return_pct": -0.787295
         }
       },
-      "mfe_pct": 1.185519,
+      "mfe_pct": 1.730613,
       "pair": "QNTUSD",
       "reason": "negative candle and lower close",
       "signal_close": 137.75,
@@ -78083,7 +78244,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "QNT",
       "direction": "SHORT",
       "entry_price": 138.11091000000002,
@@ -78104,9 +78265,15 @@
         "rsi14": 29.12270053166756
       },
       "id": "trend_continuation:QNTUSD:1796277600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.050025,
+      "markouts": {
+        "1": {
+          "exit_time": 1796281200,
+          "gross_return_pct": 0.978134,
+          "net_return_pct": 0.408623
+        }
+      },
+      "mfe_pct": 2.100421,
       "pair": "QNTUSD",
       "reason": "close below falling EMA20",
       "signal_close": 137.89,
@@ -78116,7 +78283,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "QNT",
       "direction": "LONG",
       "entry_price": 138.24909,
@@ -78137,8 +78304,14 @@
         "rsi14": 29.12270053166756
       },
       "id": "rsi_mean_reversion:QNTUSD:1796277600:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
+      "mae_pct": -2.198271,
+      "markouts": {
+        "1": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -1.077107,
+          "net_return_pct": -1.646568
+        }
+      },
       "mfe_pct": 0.0,
       "pair": "QNTUSD",
       "reason": "RSI14 <= 30",
@@ -78149,7 +78322,7 @@
     },
     {
       "altname": "QNTUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "QNT",
       "direction": "LONG",
       "entry_price": 138.24909,
@@ -78170,8 +78343,14 @@
         "rsi14": 29.12270053166756
       },
       "id": "hourly_impulse:QNTUSD:1796277600:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
+      "mae_pct": -2.198271,
+      "markouts": {
+        "1": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -1.077107,
+          "net_return_pct": -1.646568
+        }
+      },
       "mfe_pct": 0.0,
       "pair": "QNTUSD",
       "reason": "positive candle and higher close",
@@ -82937,8 +83116,173 @@
       "signal_time": 1796281200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "NIGHTUSD",
+      "bars_observed": 0,
+      "base": "NIGHT",
+      "direction": "SHORT",
+      "entry_price": 0.046466755,
+      "entry_reference": 0.04649,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0007771617528862085,
+        "atr_pct": 1.6723945618381937,
+        "close": 0.04647,
+        "ema20": 0.0479732388490312,
+        "ema20_3bars_ago": 0.048268089368840646,
+        "ema50": 0.049295627854904385,
+        "prior20_high": 0.04894,
+        "prior20_low": 0.04643,
+        "relative_volume": 1.7038788289310896,
+        "return_24h_pct": -5.874012558233743,
+        "return_4h_pct": -3.589211618257271,
+        "rsi14": 32.49967287256001
+      },
+      "id": "trend_continuation:NIGHTUSD:1796281200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "NIGHTUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.04647,
+      "signal_time": 1796281200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "NIGHTUSD",
+      "bars_observed": 0,
+      "base": "NIGHT",
+      "direction": "SHORT",
+      "entry_price": 0.046466755,
+      "entry_reference": 0.04649,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0007771617528862085,
+        "atr_pct": 1.6723945618381937,
+        "close": 0.04647,
+        "ema20": 0.0479732388490312,
+        "ema20_3bars_ago": 0.048268089368840646,
+        "ema50": 0.049295627854904385,
+        "prior20_high": 0.04894,
+        "prior20_low": 0.04643,
+        "relative_volume": 1.7038788289310896,
+        "return_24h_pct": -5.874012558233743,
+        "return_4h_pct": -3.589211618257271,
+        "rsi14": 32.49967287256001
+      },
+      "id": "hourly_impulse:NIGHTUSD:1796281200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "NIGHTUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.04647,
+      "signal_time": 1796281200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "QNTUSD",
+      "bars_observed": 0,
+      "base": "QNT",
+      "direction": "SHORT",
+      "entry_price": 136.801565,
+      "entry_reference": 136.87,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 2.1868974174105524,
+        "atr_pct": 1.5990767895660667,
+        "close": 136.76,
+        "ema20": 142.60823962127967,
+        "ema20_3bars_ago": 144.42059587879737,
+        "ema50": 143.46928550654653,
+        "prior20_high": 151.27,
+        "prior20_low": 135.96,
+        "relative_volume": 1.7184745776195294,
+        "return_24h_pct": -8.251710720515238,
+        "return_4h_pct": -4.303407739136523,
+        "rsi14": 26.93119546111035
+      },
+      "id": "trend_continuation:QNTUSD:1796281200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "QNTUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 136.76,
+      "signal_time": 1796281200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "QNTUSD",
+      "bars_observed": 0,
+      "base": "QNT",
+      "direction": "LONG",
+      "entry_price": 136.938435,
+      "entry_reference": 136.87,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 2.1868974174105524,
+        "atr_pct": 1.5990767895660667,
+        "close": 136.76,
+        "ema20": 142.60823962127967,
+        "ema20_3bars_ago": 144.42059587879737,
+        "ema50": 143.46928550654653,
+        "prior20_high": 151.27,
+        "prior20_low": 135.96,
+        "relative_volume": 1.7184745776195294,
+        "return_24h_pct": -8.251710720515238,
+        "return_4h_pct": -4.303407739136523,
+        "rsi14": 26.93119546111035
+      },
+      "id": "rsi_mean_reversion:QNTUSD:1796281200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "QNTUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 136.76,
+      "signal_time": 1796281200,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "QNTUSD",
+      "bars_observed": 0,
+      "base": "QNT",
+      "direction": "SHORT",
+      "entry_price": 136.801565,
+      "entry_reference": 136.87,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 2.1868974174105524,
+        "atr_pct": 1.5990767895660667,
+        "close": 136.76,
+        "ema20": 142.60823962127967,
+        "ema20_3bars_ago": 144.42059587879737,
+        "ema50": 143.46928550654653,
+        "prior20_high": 151.27,
+        "prior20_low": 135.96,
+        "relative_volume": 1.7184745776195294,
+        "return_24h_pct": -8.251710720515238,
+        "return_4h_pct": -4.303407739136523,
+        "rsi14": 26.93119546111035
+      },
+      "id": "hourly_impulse:QNTUSD:1796281200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "QNTUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 136.76,
+      "signal_time": 1796281200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T08:16:54Z",
+  "updated_utc": "2026-12-03T08:32:05Z",
   "version": 1
 }
