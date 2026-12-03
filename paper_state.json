@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "JUPUSD:1796222700:LONG",
-      "attempts": 1,
-      "created_at": 1796223699,
-      "delivered_at": "2026-12-02T15:01:40Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: JUPUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.24257\nStop reference: 0.24083977\nTarget reference: 0.24603046\nRisk distance: 0.71%\n24h change: 1.50%\n24h quote volume: $977,230\nRSI: 57.8 | Relative volume: 0.71x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: JUPUSD:1796222700:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "NEARUSD:1796222700:LONG",
       "attempts": 1,
       "created_at": 1796223699,
@@ -1598,6 +1590,14 @@
       "created_at": 1796309178,
       "delivered_at": "2026-12-03T14:46:19Z",
       "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: USELESSUSD\nDirection: LONG\nStrength: STRONG (8.0/9; quality score, not win probability)\nEntry reference: 0.09391\nStop reference: 0.089912118\nTarget reference: 0.10190576\nRisk distance: 4.26%\n24h change: -3.23%\n24h quote volume: $2,040,890\nRSI: 54.0 | Relative volume: 1.27x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, strong market liquidity, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: USELESSUSD:1796308200:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "BLESSUSD:1796311800:SHORT",
+      "attempts": 1,
+      "created_at": 1796312768,
+      "delivered_at": "2026-12-03T15:46:08Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BLESSUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.011996\nStop reference: 0.01266316\nTarget reference: 0.01066168\nRisk distance: 5.56%\n24h change: -17.82%\n24h quote volume: $824,228\nRSI: 37.2 | Relative volume: 4.20x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: BLESSUSD:1796311800:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -9338,7 +9338,7 @@
       "volume_ratio": 0.3303547876229212
     }
   ],
-  "last_scan_utc": "2026-12-03T15:31:34Z",
+  "last_scan_utc": "2026-12-03T15:46:08Z",
   "last_signal": {
     "AAVEUSD": 1796302901,
     "ADAUSD": 1796300170,
@@ -9352,7 +9352,7 @@
     "AVAXUSD": 1796302901,
     "BCHUSD": 1796261489,
     "BILLUSD": 1796262358,
-    "BLESSUSD": 1796221888,
+    "BLESSUSD": 1796312768,
     "BNBUSD": 1796301972,
     "CCUSD": 1796294776,
     "CRVUSD": 1796302901,
@@ -9420,7 +9420,7 @@
       "entry": 0.101380665,
       "entry_fee": 1.0780020064386235,
       "entry_time": 1796307300,
-      "last_checked_time": 1796310900,
+      "last_checked_time": 1796311800,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9448,7 +9448,7 @@
       "entry": 0.094337145,
       "entry_fee": 1.385734914309335,
       "entry_time": 1796309100,
-      "last_checked_time": 1796310900,
+      "last_checked_time": 1796311800,
       "pair": "USELESSUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9471,44 +9471,39 @@
       "volume_ratio": 1.2711409730338648
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "JUPUSD",
-      "base": "JUP",
-      "change_pct": 1.501614865148282,
-      "created_at": 1796223699,
-      "direction": "LONG",
-      "distance_pct": 0.6564557208050212,
-      "entry": 0.242110995,
-      "entry_time": 1796223600,
-      "exit": 0.24071934770618308,
-      "exit_reason": "STOP",
-      "exit_time": 1796223600,
-      "net_pnl_est": -10.933027576269254,
-      "pair": "JUPUSD",
+      "altname": "BLESSUSD",
+      "base": "BLESS",
+      "change_pct": -17.818729876001925,
+      "created_at": 1796312768,
+      "direction": "SHORT",
+      "distance_pct": -2.7709535819980387,
+      "pair": "BLESSUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
+        "strong relative volume",
         "minimum liquidity filter passed",
-        "entry not excessively extended",
+        "entry extension acceptable",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 7.5,
-      "quote_volume": 977229.8074308771,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 57.84555051357569,
-      "signal_close": 0.24257,
-      "signal_time": 1796222700,
-      "status": "CLOSED",
-      "stop": 0.24083976758997805,
+      "quality_score": 8.0,
+      "quote_volume": 824228.3643688505,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 37.249557322157905,
+      "signal_close": 0.011996,
+      "signal_time": 1796311800,
+      "stop": 0.01266315990757438,
       "strength": "VALID",
-      "target_reference": 0.24603046482004393,
-      "volume_ratio": 0.7148426948617969
-    },
+      "target_reference": 0.010661680184851237,
+      "volume_ratio": 4.199745862967121
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "NEARUSD",
       "base": "NEAR",
@@ -15768,6 +15763,37 @@
       "strength": "STRONG",
       "target_reference": 0.10190576402069443,
       "volume_ratio": 1.2711409730338648
+    },
+    {
+      "altname": "BLESSUSD",
+      "base": "BLESS",
+      "change_pct": -17.818729876001925,
+      "created_at": 1796312768,
+      "direction": "SHORT",
+      "distance_pct": -2.7709535819980387,
+      "pair": "BLESSUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 824228.3643688505,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 37.249557322157905,
+      "signal_close": 0.011996,
+      "signal_time": 1796311800,
+      "status": "PENDING",
+      "stop": 0.01266315990757438,
+      "strength": "VALID",
+      "target_reference": 0.010661680184851237,
+      "volume_ratio": 4.199745862967121
     }
   ]
 }
