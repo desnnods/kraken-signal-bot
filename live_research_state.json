@@ -990,6 +990,61 @@
       "rolling_vwap24": 0.0008422538018580667,
       "rsi14": 24.538358165933175
     },
+    "ALGOUSD:1796277600": {
+      "adx14": 21.200027858526898,
+      "altname": "ALGOUSD",
+      "bollinger": {
+        "lower": 0.07900364304117245,
+        "middle": 0.0802235,
+        "stddev": 0.0006099284794137763,
+        "upper": 0.08144335695882755
+      },
+      "candle_time": 1796277600,
+      "close": 0.08101,
+      "macd": {
+        "histogram": -6.776566277594238e-06,
+        "histogram_prev": -0.00011577547017962289,
+        "line": -0.00010791259343219395,
+        "signal": -0.00010113602715459971
+      },
+      "pair": "ALGOUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "LONG",
+          "detail": "bullish_engulfing"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "LONG",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.0801751927093262,
+      "rsi14": 55.852969639207984
+    },
     "APEUSD:1796241600": {
       "adx14": 36.526298523589155,
       "altname": "APEUSD",
@@ -18590,6 +18645,61 @@
       "rolling_vwap24": 0.026689698948166002,
       "rsi14": 21.16684463197359
     },
+    "STRKUSD:1796277600": {
+      "adx14": 42.19951528562304,
+      "altname": "STRKUSD",
+      "bollinger": {
+        "lower": 0.024344084059615637,
+        "middle": 0.025611000000000002,
+        "stddev": 0.0006334579701921828,
+        "upper": 0.026877915940384366
+      },
+      "candle_time": 1796277600,
+      "close": 0.02516,
+      "macd": {
+        "histogram": 2.1259151628372002e-05,
+        "histogram_prev": -1.7936385728768234e-05,
+        "line": -0.0006373734315601974,
+        "signal": -0.0006586325831885694
+      },
+      "pair": "STRKUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "LONG",
+          "detail": "bullish_engulfing"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.02551821683721112,
+      "rsi14": 35.87296232809564
+    },
     "SUIUSD:1796252400": {
       "adx14": 23.772023283098086,
       "altname": "SUIUSD",
@@ -27133,22 +27243,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 493,
+    "candle_board_snapshots": 495,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T07:32:01Z",
+    "last_run_utc": "2026-12-03T07:46:31Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 7,
+    "new_signals": 3,
     "signal_counts": {
       "donchian20_breakout_LONG": 11,
       "donchian20_breakout_SHORT": 108,
-      "hourly_impulse_LONG": 175,
+      "hourly_impulse_LONG": 177,
       "hourly_impulse_SHORT": 276,
       "rsi_mean_reversion_LONG": 102,
       "rsi_mean_reversion_SHORT": 18,
       "trend_continuation_LONG": 112,
-      "trend_continuation_SHORT": 355
+      "trend_continuation_SHORT": 356
     }
   },
   "seen": {
@@ -27289,6 +27399,7 @@
     "hourly_impulse:AKEUSD:1796270400:SHORT": true,
     "hourly_impulse:AKEUSD:1796274000:SHORT": true,
     "hourly_impulse:AKEUSD:1796277600:SHORT": true,
+    "hourly_impulse:ALGOUSD:1796277600:LONG": true,
     "hourly_impulse:APEUSD:1796241600:LONG": true,
     "hourly_impulse:APEUSD:1796252400:SHORT": true,
     "hourly_impulse:APEUSD:1796256000:LONG": true,
@@ -27578,6 +27689,7 @@
     "hourly_impulse:STRKUSD:1796241600:LONG": true,
     "hourly_impulse:STRKUSD:1796245200:SHORT": true,
     "hourly_impulse:STRKUSD:1796248800:SHORT": true,
+    "hourly_impulse:STRKUSD:1796277600:LONG": true,
     "hourly_impulse:SUIUSD:1796252400:SHORT": true,
     "hourly_impulse:SUIUSD:1796256000:LONG": true,
     "hourly_impulse:SUIUSD:1796259600:LONG": true,
@@ -28157,6 +28269,7 @@
     "trend_continuation:STRKUSD:1796241600:SHORT": true,
     "trend_continuation:STRKUSD:1796245200:SHORT": true,
     "trend_continuation:STRKUSD:1796248800:SHORT": true,
+    "trend_continuation:STRKUSD:1796277600:SHORT": true,
     "trend_continuation:SUIUSD:1796252400:SHORT": true,
     "trend_continuation:SUIUSD:1796256000:SHORT": true,
     "trend_continuation:SUIUSD:1796259600:SHORT": true,
@@ -30821,7 +30934,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 2,
+      "bars_observed": 10,
       "base": "STRK",
       "direction": "SHORT",
       "entry_price": 0.02572713,
@@ -30848,9 +30961,14 @@
           "exit_time": 1796245200,
           "gross_return_pct": 0.921712,
           "net_return_pct": 0.352173
+        },
+        "4": {
+          "exit_time": 1796256000,
+          "gross_return_pct": 2.631969,
+          "net_return_pct": 2.063285
         }
       },
-      "mfe_pct": 1.465884,
+      "mfe_pct": 4.886398,
       "pair": "STRKUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.02579,
@@ -30860,7 +30978,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 2,
+      "bars_observed": 10,
       "base": "STRK",
       "direction": "LONG",
       "entry_price": 0.025752869999999997,
@@ -30881,12 +30999,17 @@
         "rsi14": 25.179142648613805
       },
       "id": "rsi_mean_reversion:STRKUSD:1796241600:LONG",
-      "mae_pct": -1.564369,
+      "mae_pct": -4.981464,
       "markouts": {
         "1": {
           "exit_time": 1796245200,
           "gross_return_pct": -1.020741,
           "net_return_pct": -1.59023
+        },
+        "4": {
+          "exit_time": 1796256000,
+          "gross_return_pct": -2.729288,
+          "net_return_pct": -3.297923
         }
       },
       "mfe_pct": 0.027686,
@@ -30899,7 +31022,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 2,
+      "bars_observed": 10,
       "base": "STRK",
       "direction": "LONG",
       "entry_price": 0.025752869999999997,
@@ -30920,12 +31043,17 @@
         "rsi14": 25.179142648613805
       },
       "id": "hourly_impulse:STRKUSD:1796241600:LONG",
-      "mae_pct": -1.564369,
+      "mae_pct": -4.981464,
       "markouts": {
         "1": {
           "exit_time": 1796245200,
           "gross_return_pct": -1.020741,
           "net_return_pct": -1.59023
+        },
+        "4": {
+          "exit_time": 1796256000,
+          "gross_return_pct": -2.729288,
+          "net_return_pct": -3.297923
         }
       },
       "mfe_pct": 0.027686,
@@ -34917,7 +35045,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 1,
+      "bars_observed": 9,
       "base": "STRK",
       "direction": "SHORT",
       "entry_price": 0.025537225,
@@ -34944,9 +35072,14 @@
           "exit_time": 1796248800,
           "gross_return_pct": 0.61567,
           "net_return_pct": 0.045978
+        },
+        "4": {
+          "exit_time": 1796259600,
+          "gross_return_pct": 1.986218,
+          "net_return_pct": 1.417211
         }
       },
-      "mfe_pct": 0.61567,
+      "mfe_pct": 4.179095,
       "pair": "STRKUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.02549,
@@ -34956,7 +35089,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 1,
+      "bars_observed": 9,
       "base": "STRK",
       "direction": "SHORT",
       "entry_price": 0.025537225,
@@ -34983,9 +35116,14 @@
           "exit_time": 1796248800,
           "gross_return_pct": 0.61567,
           "net_return_pct": 0.045978
+        },
+        "4": {
+          "exit_time": 1796259600,
+          "gross_return_pct": 1.986218,
+          "net_return_pct": 1.417211
         }
       },
-      "mfe_pct": 0.61567,
+      "mfe_pct": 4.179095,
       "pair": "STRKUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.02549,
@@ -34995,7 +35133,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 1,
+      "bars_observed": 9,
       "base": "STRK",
       "direction": "LONG",
       "entry_price": 0.025562775,
@@ -35016,12 +35154,17 @@
         "rsi14": 22.166790653340698
       },
       "id": "rsi_mean_reversion:STRKUSD:1796245200:LONG",
-      "mae_pct": -0.715005,
+      "mae_pct": -4.274868,
       "markouts": {
         "1": {
           "exit_time": 1796248800,
           "gross_return_pct": -0.715005,
           "net_return_pct": -1.284647
+        },
+        "4": {
+          "exit_time": 1796259600,
+          "gross_return_pct": -2.084183,
+          "net_return_pct": -2.653141
         }
       },
       "mfe_pct": 0.302099,
@@ -35034,7 +35177,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 1,
+      "bars_observed": 9,
       "base": "STRK",
       "direction": "SHORT",
       "entry_price": 0.025537225,
@@ -35061,9 +35204,14 @@
           "exit_time": 1796248800,
           "gross_return_pct": 0.61567,
           "net_return_pct": 0.045978
+        },
+        "4": {
+          "exit_time": 1796259600,
+          "gross_return_pct": 1.986218,
+          "net_return_pct": 1.417211
         }
       },
-      "mfe_pct": 0.61567,
+      "mfe_pct": 4.179095,
       "pair": "STRKUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.02549,
@@ -39438,7 +39586,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 0,
+      "bars_observed": 8,
       "base": "STRK",
       "direction": "SHORT",
       "entry_price": 0.025257365000000004,
@@ -39459,9 +39607,20 @@
         "rsi14": 21.16684463197359
       },
       "id": "trend_continuation:STRKUSD:1796248800:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.881466,
+      "markouts": {
+        "1": {
+          "exit_time": 1796252400,
+          "gross_return_pct": 1.494079,
+          "net_return_pct": 0.924826
+        },
+        "4": {
+          "exit_time": 1796263200,
+          "gross_return_pct": 1.731634,
+          "net_return_pct": 1.162499
+        }
+      },
+      "mfe_pct": 3.117368,
       "pair": "STRKUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.02538,
@@ -39471,7 +39630,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 0,
+      "bars_observed": 8,
       "base": "STRK",
       "direction": "LONG",
       "entry_price": 0.025282634999999998,
@@ -39492,9 +39651,20 @@
         "rsi14": 21.16684463197359
       },
       "id": "rsi_mean_reversion:STRKUSD:1796248800:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -3.214202,
+      "markouts": {
+        "1": {
+          "exit_time": 1796252400,
+          "gross_return_pct": -1.592536,
+          "net_return_pct": -2.161739
+        },
+        "4": {
+          "exit_time": 1796263200,
+          "gross_return_pct": -1.829853,
+          "net_return_pct": -2.398938
+        }
+      },
+      "mfe_pct": 0.780635,
       "pair": "STRKUSD",
       "reason": "RSI14 <= 30",
       "signal_close": 0.02538,
@@ -39504,7 +39674,7 @@
     },
     {
       "altname": "STRKUSD",
-      "bars_observed": 0,
+      "bars_observed": 8,
       "base": "STRK",
       "direction": "SHORT",
       "entry_price": 0.025257365000000004,
@@ -39525,9 +39695,20 @@
         "rsi14": 21.16684463197359
       },
       "id": "hourly_impulse:STRKUSD:1796248800:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.881466,
+      "markouts": {
+        "1": {
+          "exit_time": 1796252400,
+          "gross_return_pct": 1.494079,
+          "net_return_pct": 0.924826
+        },
+        "4": {
+          "exit_time": 1796263200,
+          "gross_return_pct": 1.731634,
+          "net_return_pct": 1.162499
+        }
+      },
+      "mfe_pct": 3.117368,
       "pair": "STRKUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.02538,
@@ -75109,8 +75290,107 @@
       "signal_time": 1796277600,
       "status": "TRACKING",
       "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "ALGOUSD",
+      "bars_observed": 0,
+      "base": "ALGO",
+      "direction": "LONG",
+      "entry_price": 0.081110535,
+      "entry_reference": 0.08107,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0010448782788556475,
+        "atr_pct": 1.2898139474825918,
+        "close": 0.08101,
+        "ema20": 0.08011927831340357,
+        "ema20_3bars_ago": 0.08019743351223654,
+        "ema50": 0.08005757389643177,
+        "prior20_high": 0.08164,
+        "prior20_low": 0.07847,
+        "relative_volume": 6.236599623234714,
+        "return_24h_pct": 0.4712886022572249,
+        "return_4h_pct": 1.2245407972010458,
+        "rsi14": 55.852969639207984
+      },
+      "id": "hourly_impulse:ALGOUSD:1796277600:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ALGOUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.08101,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "STRKUSD",
+      "bars_observed": 0,
+      "base": "STRK",
+      "direction": "SHORT",
+      "entry_price": 0.02516741,
+      "entry_reference": 0.02518,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0004253914806540261,
+        "atr_pct": 1.6907451536328542,
+        "close": 0.02516,
+        "ema20": 0.025593104033621233,
+        "ema20_3bars_ago": 0.025825163501292648,
+        "ema50": 0.02672787652170202,
+        "prior20_high": 0.02669,
+        "prior20_low": 0.02456,
+        "relative_volume": 5.968690149526701,
+        "return_24h_pct": -6.468401486988851,
+        "return_4h_pct": 1.3698630136986356,
+        "rsi14": 35.87296232809564
+      },
+      "id": "trend_continuation:STRKUSD:1796277600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "STRKUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.02516,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "STRKUSD",
+      "bars_observed": 0,
+      "base": "STRK",
+      "direction": "LONG",
+      "entry_price": 0.02519259,
+      "entry_reference": 0.02518,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0004253914806540261,
+        "atr_pct": 1.6907451536328542,
+        "close": 0.02516,
+        "ema20": 0.025593104033621233,
+        "ema20_3bars_ago": 0.025825163501292648,
+        "ema50": 0.02672787652170202,
+        "prior20_high": 0.02669,
+        "prior20_low": 0.02456,
+        "relative_volume": 5.968690149526701,
+        "return_24h_pct": -6.468401486988851,
+        "return_4h_pct": 1.3698630136986356,
+        "rsi14": 35.87296232809564
+      },
+      "id": "hourly_impulse:STRKUSD:1796277600:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "STRKUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.02516,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T07:32:01Z",
+  "updated_utc": "2026-12-03T07:46:31Z",
   "version": 1
 }
