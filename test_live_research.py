@@ -17,7 +17,7 @@ class LiveResearchTests(unittest.TestCase):
         self.assertIn(("donchian20_breakout", "LONG", "close above prior 20-bar high"), hits)
         self.assertIn(("rsi_mean_reversion", "SHORT", "RSI14 >= 70"), hits)
 
-    def test_entry_waits_for_next_hourly_open_not_signal_hour_open(self):
+    def test_update_outcome_never_invents_an_entry_from_a_candle_open(self):
         signal = {"signal_time": 3600, "direction": "LONG", "entry_price": None,
                   "markouts": {}, "status": "TRACKING"}
         bars = [
@@ -25,11 +25,43 @@ class LiveResearchTests(unittest.TestCase):
             {"time": 7200, "open": 110, "high": 112, "low": 109, "close": 111},
         ]
         lr.update_outcome(signal, bars)
-        self.assertEqual(signal["entry_reference"], 110)
-        self.assertEqual(signal["entry_time"], 7200)
-        self.assertEqual(signal["entry_reference_source"],
-                         "next_hourly_candle_open_after_closed_signal")
-        self.assertGreater(signal["entry_price"], 110)
+        self.assertIsNone(signal["entry_price"])
+        self.assertIsNone(signal.get("entry_reference"))
+
+    def test_long_enters_at_executable_ask_plus_slippage(self):
+        signal = {"direction": "LONG", "entry_price": None}
+        entered = lr.enter_at_quote(signal, {"bid": 99.0, "ask": 101.0, "last": 100.0}, 12345)
+        self.assertTrue(entered)
+        self.assertEqual(signal["entry_reference"], 101.0)
+        self.assertGreater(signal["entry_price"], 101.0)
+        self.assertEqual(signal["entry_time"], 12345)
+        self.assertEqual(signal["entry_reference_source"], "kraken_ticker_ask")
+        self.assertAlmostEqual(signal["entry_spread_pct"], (101/99-1)*100, places=5)
+
+    def test_short_enters_at_executable_bid_minus_slippage(self):
+        signal = {"direction": "SHORT", "entry_price": None}
+        lr.enter_at_quote(signal, {"bid": 99.0, "ask": 101.0, "last": 100.0}, 12345)
+        self.assertEqual(signal["entry_reference"], 99.0)
+        self.assertLess(signal["entry_price"], 99.0)
+        self.assertEqual(signal["entry_reference_source"], "kraken_ticker_bid")
+
+    def test_ticker_quote_parses_kraken_top_of_book(self):
+        with patch.object(lr.bot, "kraken", return_value={
+            "XXBTZUSD": {"b": ["99.0"], "a": ["101.0"], "c": ["100.0"]}
+        }):
+            quote = lr.ticker_quote("XXBTZUSD")
+        self.assertEqual(quote, {"bid": 99.0, "ask": 101.0, "last": 100.0})
+
+    def test_update_outcome_excludes_entry_candle_from_excursions(self):
+        signal = {"direction": "LONG", "entry_price": 100.0, "entry_time": 4500,
+                  "markouts": {}, "status": "TRACKING"}
+        bars = [
+            {"time": 3600, "open": 100, "high": 500, "low": 1, "close": 100},
+            {"time": 7200, "open": 100, "high": 102, "low": 99, "close": 101},
+        ]
+        lr.update_outcome(signal, bars)
+        self.assertLess(signal["mfe_pct"], 10)
+        self.assertGreater(signal["mae_pct"], -10)
 
     def test_excursions_are_capped_at_longest_markout_horizon(self):
         signal = {"signal_time": 0, "direction": "LONG", "entry_price": 100,
