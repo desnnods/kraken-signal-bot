@@ -21,7 +21,10 @@ def read_json(path):
     if not path.exists():
         return {}
     try:
-        return json.loads(path.read_text())
+        data = json.loads(path.read_text())
+        if not isinstance(data, dict):
+            return {"_read_error": "Expected a JSON object at the file root"}
+        return data
     except (OSError, json.JSONDecodeError) as exc:
         return {"_read_error": f"{type(exc).__name__}: {exc}"}
 
@@ -31,6 +34,9 @@ def classify_regime(readings):
     adx_row = readings.get("adx_trend_strength") or {}
     trend_row = readings.get("ema_trend") or {}
     macd_row = readings.get("macd_momentum") or {}
+    adx_row = adx_row if isinstance(adx_row, dict) else {}
+    trend_row = trend_row if isinstance(trend_row, dict) else {}
+    macd_row = macd_row if isinstance(macd_row, dict) else {}
     adx = adx_row.get("bias", "UNKNOWN")
     trend = trend_row.get("bias", "NEUTRAL")
     macd = macd_row.get("bias", "NEUTRAL")
@@ -69,6 +75,8 @@ def strategy_statistics(signals):
     buckets = defaultdict(lambda: {"signals": 0, "completed_24h": 0,
         "positive_24h": 0, "net_returns_24h": [], "tracking": 0})
     for signal in signals:
+        if not isinstance(signal, dict):
+            continue
         key = "{}:{}:exec_v{}".format(signal.get("strategy", "unknown"), signal.get("direction", "unknown"), signal.get("execution_model_version", "legacy"))
         row = buckets[key]
         row["signals"] += 1
@@ -95,6 +103,7 @@ def strategy_statistics(signals):
 def news_context(context, base, signal_time=None):
     base = (base or "").upper()
     base = "BTC" if base in ("XBT", "XXBT") else base
+    context = context if isinstance(context, dict) else {"_read_error": "Invalid context root"}
     available = bool(context) and "_read_error" not in context
     generated = context.get("generated_utc") if available else None
     if signal_time is not None and generated:
@@ -113,7 +122,9 @@ def news_context(context, base, signal_time=None):
                     "note": "News snapshot timestamp is invalid; no historical linkage made."}
     articles = []
     for item in (context.get("articles") or []):
-        assets = [str(x).upper() for x in item.get("assets", [])]
+        if not isinstance(item, dict):
+            continue
+        assets = [str(x).upper() for x in (item.get("assets") or [])]
         published = item.get("published_epoch")
         if signal_time is not None:
             # Never attach undated or post-signal headlines to a historical setup.
@@ -151,6 +162,7 @@ def coordinate(research, context):
     signals = research.get("signals", [])
     boards = boards if isinstance(boards, dict) else {}
     signals = signals if isinstance(signals, list) else []
+    context = context if isinstance(context, dict) else {"_read_error": "Invalid context root"}
     by_pair = {}
     by_pair_time = {}
     for item in boards.values():
@@ -173,9 +185,13 @@ def coordinate(research, context):
                 "vwap24": item.get("rolling_vwap24"),
             },
         }
-        by_pair_time[(pair, int(candle_time))] = view
+        try:
+            candle_epoch = int(candle_time)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        by_pair_time[(pair, candle_epoch)] = view
         current = by_pair.get(pair)
-        if current is None or int(candle_time) > int(current["candle_time"]):
+        if current is None or candle_epoch > int(current["candle_time"]):
             by_pair[pair] = view
     # Link the independent research discoveries to the latest candle-board view.
     discoveries = []
@@ -194,7 +210,10 @@ def coordinate(research, context):
             detected_time = float(signal_time) + 3600
         # Compare a discovery only with the board snapshot from the same candle.
         # A newer board must never be used to grade an older signal.
-        board = by_pair_time.get((pair, int(signal_time))) if pair and signal_time is not None else None
+        try:
+            board = by_pair_time.get((pair, int(signal_time))) if pair and signal_time is not None else None
+        except (TypeError, ValueError, OverflowError):
+            board = None
         direction = signal.get("direction")
         agreement = None
         if board:
