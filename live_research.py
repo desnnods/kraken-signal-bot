@@ -28,7 +28,8 @@ def fresh_state():
                        "markout_horizons_hours": list(HORIZONS),
                        "mode": "unrestricted_discovery_no_strength_gate_no_capacity_no_cooldown",
                        "execution_model_version": EXECUTION_MODEL_VERSION,
-                       "entry_rule": "first_observed_executable_kraken_ticker_quote_after_detection"},
+                       "entry_rule": "first_observed_executable_kraken_ticker_quote_after_detection",
+                       "exit_spread_model": "half_entry_spread_adverse_adjustment_to_ohlc_close"},
             "signals": [], "seen": {}, "candle_board": {}, "diagnostics": {}}
 
 
@@ -176,6 +177,7 @@ def enter_at_quote(signal, quote, observed_epoch=None):
     direction = signal["direction"]
     reference = quote["ask"] if direction == "LONG" else quote["bid"]
     signal["entry_reference"] = reference
+    signal["entry_mid_price"] = (quote["bid"] + quote["ask"]) / 2.0
     signal["entry_price"] = fill_price(reference, direction, "entry")
     signal["entry_time"] = observed_epoch
     signal["entry_status"] = "ENTERED"
@@ -204,8 +206,16 @@ def update_outcome(signal, bars):
         if bar is not None:
             horizon_bars[h] = bar
             if str(h) not in signal.setdefault("markouts", {}):
-                exit_fill = fill_price(bar["close"], signal["direction"], "exit")
-                gross = signed_return(entry, bar["close"], signal["direction"])
+                spread_fraction = max(0.0, float(signal.get("entry_spread_pct", 0.0))) / 100.0
+                half_spread = spread_fraction / 2.0
+                # OHLC close is not a historical bid/ask quote. Apply the observed
+                # entry half-spread adversely as an explicit conservative exit proxy.
+                exit_reference = bar["close"] * (
+                    1.0 - half_spread if signal["direction"] == "LONG" else 1.0 + half_spread
+                )
+                exit_fill = fill_price(exit_reference, signal["direction"], "exit")
+                gross_reference = float(signal.get("entry_mid_price", signal.get("entry_reference", entry)))
+                gross = signed_return(gross_reference, bar["close"], signal["direction"])
                 net = signed_return(entry, exit_fill, signal["direction"]) - 2 * FEE_PER_SIDE
                 signal["markouts"][str(h)] = {
                     "exit_time": bar["time"] + 3600,
@@ -284,7 +294,7 @@ def run():
                     "direction": direction, "signal_time": bars[-1]["time"],
                     "detected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(observed_epoch)),
                     "signal_close": bars[-1]["close"], "reason": reason,
-                    "features": f, "entry_reference": None, "entry_price": None,
+                    "features": f, "entry_reference": None, "entry_mid_price": None, "entry_price": None,
                     "entry_time": None, "entry_status": "AWAITING_EXECUTABLE_QUOTE",
                     "entry_error": quote_error,
                     "entry_reference_source": None,
