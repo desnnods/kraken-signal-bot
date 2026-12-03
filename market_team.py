@@ -103,7 +103,7 @@ def news_context(context, base, signal_time=None):
             signal_time = float(signal_time)
             # A context snapshot more than one candle after the signal is
             # look-ahead data. Also reject snapshots older than the 36h window.
-            if context_time > signal_time + 3600 or context_time < signal_time - 36 * 3600:
+            if context_time > signal_time or context_time < signal_time - 36 * 3600:
                 return {"matching_articles": [], "risk_headline_count": 0,
                         "context_available": True, "context_applies_to_signal": False,
                         "note": "News snapshot falls outside the signal-time evidence window."}
@@ -123,7 +123,7 @@ def news_context(context, base, signal_time=None):
                 published = float(published)
             except (TypeError, ValueError, OverflowError):
                 continue
-            if published > float(signal_time) + 3600 or published < float(signal_time) - 36 * 3600:
+            if published > float(signal_time) or published < float(signal_time) - 36 * 3600:
                 continue
         if base and base in assets:
             articles.append({
@@ -182,6 +182,16 @@ def coordinate(research, context):
     for signal in signals:
         pair = signal.get("pair")
         signal_time = signal.get("signal_time")
+        detected_time = signal.get("detected_utc")
+        if detected_time:
+            try:
+                detected_time = datetime.fromisoformat(detected_time.replace("Z", "+00:00")).timestamp()
+            except (TypeError, ValueError, OverflowError):
+                detected_time = None
+        if detected_time is None and signal_time is not None:
+            # Legacy signals lack detection timestamps; approximate signal availability
+            # at the close of their one-hour candle, not its opening timestamp.
+            detected_time = float(signal_time) + 3600
         # Compare a discovery only with the board snapshot from the same candle.
         # A newer board must never be used to grade an older signal.
         board = by_pair_time.get((pair, int(signal_time))) if pair and signal_time is not None else None
@@ -197,7 +207,7 @@ def coordinate(research, context):
             "status": signal.get("status"),
             "board_agrees": agreement,
             "regime": board.get("regime") if board else "NO_BOARD",
-            "news": news_context(context, signal.get("base", ""), signal_time),
+            "news": news_context(context, signal.get("base", ""), detected_time),
         })
     discoveries.sort(key=lambda x: (x.get("signal_time") or 0), reverse=True)
     stats = strategy_statistics(signals)
