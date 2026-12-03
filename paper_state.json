@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "INJUSD:1796247000:SHORT",
-      "attempts": 1,
-      "created_at": 1796247953,
-      "delivered_at": "2026-12-02T21:45:53Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: INJUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 6.094\nStop reference: 6.1551151\nTarget reference: 5.9717699\nRisk distance: 1.00%\n24h change: -0.15%\n24h quote volume: $880,770\nRSI: 48.9 | Relative volume: 0.53x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: INJUSD:1796247000:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "PIEVERSEUSD:1796248800:SHORT",
       "attempts": 1,
       "created_at": 1796249764,
@@ -1598,6 +1590,14 @@
       "created_at": 1796330774,
       "delivered_at": "2026-12-03T20:46:18Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ADAUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.137847\nStop reference: 0.14011729\nTarget reference: 0.13330642\nRisk distance: 1.65%\n24h change: -3.93%\n24h quote volume: $7,559,943\nRSI: 47.3 | Relative volume: 0.16x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: ADAUSD:1796329800:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "BILLUSD:1796330700:LONG",
+      "attempts": 1,
+      "created_at": 1796331697,
+      "delivered_at": "2026-12-03T21:01:38Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: BILLUSD\nDirection: LONG\nStrength: VALID (8.5/9; quality score, not win probability)\nEntry reference: 0.004544\nStop reference: 0.0044350469\nTarget reference: 0.0047619062\nRisk distance: 2.40%\n24h change: -20.13%\n24h quote volume: $1,156,217\nRSI: 50.5 | Relative volume: 1.61x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: BILLUSD:1796330700:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -9607,9 +9607,44 @@
       "strength": "VALID",
       "target": 0.010985515184851238,
       "volume_ratio": 4.199745862967121
+    },
+    {
+      "altname": "PENGUUSD",
+      "direction": "SHORT",
+      "entry": 0.003948025000000001,
+      "entry_fee": 2.6,
+      "entry_time": 1796329800,
+      "exit": 0.004036068504566151,
+      "exit_reason": "STOP",
+      "exit_time": 1796330700,
+      "fees_est": 5.257981677388566,
+      "gross_pnl_est": -22.300645149448258,
+      "last_checked_time": 1796329800,
+      "net_pnl_est": -27.55862682683682,
+      "pair": "PENGUUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 253291.20256330693,
+      "quote_volume": 829690.748973472,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796328900,
+      "stop": 0.004034051478826738,
+      "strength": "VALID",
+      "target": 0.0037759720423465263,
+      "volume_ratio": 1.2002401529007638
     }
   ],
-  "last_scan_utc": "2026-12-03T20:46:14Z",
+  "last_scan_utc": "2026-12-03T21:01:37Z",
   "last_signal": {
     "AAVEUSD": 1796321772,
     "ADAUSD": 1796330774,
@@ -9622,7 +9657,7 @@
     "ATOMUSD": 1796240760,
     "AVAXUSD": 1796321772,
     "BCHUSD": 1796318176,
-    "BILLUSD": 1796262358,
+    "BILLUSD": 1796331697,
     "BLESSUSD": 1796312768,
     "BNBUSD": 1796330774,
     "CCUSD": 1796322694,
@@ -9696,7 +9731,7 @@
       "entry": 0.101380665,
       "entry_fee": 1.0780020064386235,
       "entry_time": 1796307300,
-      "last_checked_time": 1796329800,
+      "last_checked_time": 1796330700,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9724,7 +9759,7 @@
       "entry": 0.877561,
       "entry_fee": 2.6,
       "entry_time": 1796317200,
-      "last_checked_time": 1796329800,
+      "last_checked_time": 1796330700,
       "pair": "TONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9752,7 +9787,7 @@
       "entry": 0.26240873000000003,
       "entry_fee": 2.6,
       "entry_time": 1796321700,
-      "last_checked_time": 1796329800,
+      "last_checked_time": 1796330700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9775,43 +9810,12 @@
       "volume_ratio": 0.29794056724318513
     },
     {
-      "altname": "PENGUUSD",
-      "direction": "SHORT",
-      "entry": 0.003948025000000001,
-      "entry_fee": 2.6,
-      "entry_time": 1796329800,
-      "last_checked_time": 1796329800,
-      "pair": "PENGUUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 253291.20256330693,
-      "quote_volume": 829690.748973472,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796328900,
-      "stop": 0.004034051478826738,
-      "strength": "VALID",
-      "target": 0.0037759720423465263,
-      "volume_ratio": 1.2002401529007638
-    }
-  ],
-  "pending": [
-    {
       "altname": "ZECUSD",
-      "base": "ZEC",
-      "change_pct": 18.610782798436244,
-      "created_at": 1796330774,
       "direction": "LONG",
-      "distance_pct": 2.313929893719818,
+      "entry": 910.7251349999999,
+      "entry_fee": 1.5589399155130617,
+      "entry_time": 1796330700,
+      "last_checked_time": 1796330700,
       "pair": "XZECZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9824,54 +9828,49 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 0.6583679884901074,
       "quote_volume": 148871910.9689887,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 59.56589989473695,
-      "signal_close": 909.88,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796329800,
       "stop": 872.7524503660846,
       "strength": "VALID",
-      "target_reference": 984.1350992678308,
+      "target": 986.6705042678304,
       "volume_ratio": 0.6575010853714239
     }
   ],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "APEUSD",
-      "base": "APE",
-      "change_pct": -18.11797752808989,
-      "created_at": 1796252487,
-      "direction": "SHORT",
-      "distance_pct": -3.005755681738533,
-      "entry": 0.05827085,
-      "entry_time": 1796252400,
-      "exit": 0.05411293502713632,
-      "exit_reason": "TARGET",
-      "exit_time": 1796276700,
-      "net_pnl_est": 46.185854275033115,
-      "pair": "APEUSD",
+      "altname": "BILLUSD",
+      "base": "BILL",
+      "change_pct": -20.12656002812444,
+      "created_at": 1796331697,
+      "direction": "LONG",
+      "distance_pct": 1.1945657809339942,
+      "pair": "BILLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
+        "strong relative volume",
         "minimum liquidity filter passed",
-        "entry extension acceptable",
+        "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 7.0,
-      "quote_volume": 753213.0321929952,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 32.26122965805463,
-      "signal_close": 0.05817,
-      "signal_time": 1796251500,
-      "status": "CLOSED",
-      "stop": 0.06036332895945211,
+      "quality_score": 8.5,
+      "quote_volume": 1156217.3211324578,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 50.52531705120859,
+      "signal_close": 0.004544,
+      "signal_time": 1796330700,
+      "stop": 0.004435046922369597,
       "strength": "VALID",
-      "target_reference": 0.05378334208109578,
-      "volume_ratio": 0.19532667475739954
-    },
+      "target_reference": 0.004761906155260807,
+      "volume_ratio": 1.6126784026911904
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "WLFIUSD",
       "base": "WLFI",
@@ -15852,6 +15851,10 @@
       "distance_pct": -1.8601805798407947,
       "entry": 0.003948025000000001,
       "entry_time": 1796329800,
+      "exit": 0.004036068504566151,
+      "exit_reason": "STOP",
+      "exit_time": 1796330700,
+      "net_pnl_est": -27.55862682683682,
       "pair": "PENGUUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -15870,7 +15873,7 @@
       "rsi": 39.38788075647518,
       "signal_close": 0.003956,
       "signal_time": 1796328900,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.004034051478826738,
       "strength": "VALID",
       "target_reference": 0.0037998970423465243,
@@ -15883,6 +15886,8 @@
       "created_at": 1796330774,
       "direction": "LONG",
       "distance_pct": 2.313929893719818,
+      "entry": 910.7251349999999,
+      "entry_time": 1796330700,
       "pair": "XZECZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -15900,7 +15905,7 @@
       "rsi": 59.56589989473695,
       "signal_close": 909.88,
       "signal_time": 1796329800,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 872.7524503660846,
       "strength": "VALID",
       "target_reference": 984.1350992678308,
@@ -16113,6 +16118,37 @@
       "strength": "VALID",
       "target_reference": 0.13330642169731932,
       "volume_ratio": 0.157846552296412
+    },
+    {
+      "altname": "BILLUSD",
+      "base": "BILL",
+      "change_pct": -20.12656002812444,
+      "created_at": 1796331697,
+      "direction": "LONG",
+      "distance_pct": 1.1945657809339942,
+      "pair": "BILLUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.5,
+      "quote_volume": 1156217.3211324578,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 50.52531705120859,
+      "signal_close": 0.004544,
+      "signal_time": 1796330700,
+      "status": "PENDING",
+      "stop": 0.004435046922369597,
+      "strength": "VALID",
+      "target_reference": 0.004761906155260807,
+      "volume_ratio": 1.6126784026911904
     }
   ]
 }
