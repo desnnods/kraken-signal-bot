@@ -6,6 +6,11 @@ from unittest.mock import patch
 import bot
 
 
+class IndicatorEdgeCaseTests(unittest.TestCase):
+    def test_flat_price_rsi_is_neutral(self):
+        self.assertEqual(bot.rsi([100.0] * 40), 50.0)
+
+
 class DailyContextFreshnessTests(unittest.TestCase):
     def test_expired_coin_headlines_are_not_attached_to_a_recent_briefing(self):
         now = datetime.now(timezone.utc)
