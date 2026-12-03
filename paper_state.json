@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "USELESSUSD:1796241600:LONG",
-      "attempts": 1,
-      "created_at": 1796242563,
-      "delivered_at": "2026-12-02T20:16:03Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: USELESSUSD\nDirection: LONG\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.10211\nStop reference: 0.099775665\nTarget reference: 0.10677867\nRisk distance: 2.29%\n24h change: 10.43%\n24h quote volume: $1,111,995\nRSI: 73.3 | Relative volume: 0.08x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, minimum liquidity filter passed, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: USELESSUSD:1796241600:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "TONUSD:1796241600:SHORT",
       "attempts": 1,
       "created_at": 1796242563,
@@ -1598,6 +1590,14 @@
       "created_at": 1796324504,
       "delivered_at": "2026-12-03T19:01:44Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PEARLUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 1.4392\nStop reference: 1.4973395\nTarget reference: 1.3229211\nRisk distance: 4.04%\n24h change: -2.50%\n24h quote volume: $2,414,251\nRSI: 43.6 | Relative volume: 0.28x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: PEARLUSD:1796323500:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "WLDUSD:1796325300:SHORT",
+      "attempts": 1,
+      "created_at": 1796326296,
+      "delivered_at": "2026-12-03T19:31:37Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: WLDUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.2279\nStop reference: 0.23331704\nTarget reference: 0.21706593\nRisk distance: 2.38%\n24h change: -5.01%\n24h quote volume: $1,383,141\nRSI: 39.7 | Relative volume: 0.30x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: WLDUSD:1796325300:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -9506,7 +9506,7 @@
       "volume_ratio": 0.9062960105020766
     }
   ],
-  "last_scan_utc": "2026-12-03T19:16:19Z",
+  "last_scan_utc": "2026-12-03T19:31:36Z",
   "last_signal": {
     "AAVEUSD": 1796321772,
     "ADAUSD": 1796318176,
@@ -9571,6 +9571,7 @@
     "USELESSUSD": 1796309178,
     "VVVUSD": 1796321772,
     "WBTCUSD": 1796319970,
+    "WLDUSD": 1796326296,
     "WLFIUSD": 1796264167,
     "XAUTUSD": 1796165169,
     "XCNUSD": 1796094360,
@@ -9591,7 +9592,7 @@
       "entry": 0.101380665,
       "entry_fee": 1.0780020064386235,
       "entry_time": 1796307300,
-      "last_checked_time": 1796324400,
+      "last_checked_time": 1796325300,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9619,7 +9620,7 @@
       "entry": 0.012103945,
       "entry_fee": 1.4068945844319323,
       "entry_time": 1796312700,
-      "last_checked_time": 1796324400,
+      "last_checked_time": 1796325300,
       "pair": "BLESSUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9648,7 +9649,7 @@
       "entry": 0.877561,
       "entry_fee": 2.6,
       "entry_time": 1796317200,
-      "last_checked_time": 1796324400,
+      "last_checked_time": 1796325300,
       "pair": "TONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9676,7 +9677,7 @@
       "entry": 0.26240873000000003,
       "entry_fee": 2.6,
       "entry_time": 1796321700,
-      "last_checked_time": 1796324400,
+      "last_checked_time": 1796325300,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9704,7 +9705,7 @@
       "entry": 1.4359816500000002,
       "entry_fee": 1.5212210353690918,
       "entry_time": 1796324400,
-      "last_checked_time": 1796324400,
+      "last_checked_time": 1796325300,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9729,34 +9730,6 @@
   ],
   "pending": [],
   "recent_signals": [
-    {
-      "altname": "TONUSD",
-      "base": "TON",
-      "change_pct": -4.123711340206182,
-      "created_at": 1796242563,
-      "direction": "SHORT",
-      "distance_pct": -1.3683835658315655,
-      "pair": "TONUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "RSI acceptable, not ideal",
-        "minimum liquidity filter passed",
-        "entry not excessively extended"
-      ],
-      "quality_score": 6.0,
-      "quote_volume": 796051.1948682,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 31.722980860349352,
-      "signal_close": 0.931,
-      "signal_time": 1796241600,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.9408325015289604,
-      "strength": "VALID",
-      "target_reference": 0.9113349969420793,
-      "volume_ratio": 0.8682647735941726
-    },
     {
       "altname": "LTCUSD",
       "base": "LTC",
@@ -16018,6 +15991,36 @@
       "strength": "VALID",
       "target_reference": 1.3229210589723912,
       "volume_ratio": 0.28316834232741334
+    },
+    {
+      "altname": "WLDUSD",
+      "base": "WLD",
+      "change_pct": -5.012531328320802,
+      "created_at": 1796326296,
+      "direction": "SHORT",
+      "distance_pct": -1.9982654864139553,
+      "pair": "WLDUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 1383140.747021796,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 39.686066982035534,
+      "signal_close": 0.2279,
+      "signal_time": 1796325300,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.2333170350859492,
+      "strength": "VALID",
+      "target_reference": 0.21706592982810155,
+      "volume_ratio": 0.3045774033531348
     }
   ]
 }
