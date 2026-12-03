@@ -26,7 +26,7 @@ FEEDS = [
     ("Decrypt", "https://decrypt.co/feed"),
     ("Kraken Blog", "https://blog.kraken.com/feed"),
     ("Federal Reserve Macro", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
-    ("BLS Macro", "https://www.bls.gov/feed/bls_latest.rss"),
+    ("BLS Macro", "https://blsmon1.bls.gov/feed/bls_latest.rss"),
 ]
 BLS_CALENDAR_URL = "https://www.bls.gov/schedule/news_release/bls.ics"
 MACRO_RELEVANCE_TERMS = (
