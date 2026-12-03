@@ -26,6 +26,34 @@ class MarketTeamTests(unittest.TestCase):
         self.assertEqual(row["tracking"], 1)
         self.assertEqual(row["win_rate_24h_pct"], 50.0)
 
+    def test_historical_signal_uses_matching_candle_board_not_latest(self):
+        research = {
+            "candle_board": {
+                "old": {"pair": "XBTUSD", "candle_time": 100, "close": 10,
+                        "readings": {"ema_trend": {"bias": "LONG"}}},
+                "new": {"pair": "XBTUSD", "candle_time": 200, "close": 8,
+                        "readings": {"ema_trend": {"bias": "SHORT"}}},
+            },
+            "signals": [{"id": "old-signal", "strategy": "trend", "pair": "XBTUSD",
+                         "direction": "LONG", "signal_time": 100, "status": "TRACKING"}],
+        }
+        result = coordinate(research, {})
+        discovery = result["specialists"]["strategy_lab"]["recent_discoveries"][0]
+        self.assertTrue(discovery["board_agrees"])
+        self.assertEqual(discovery["regime"], "TRANSITIONAL")
+
+    def test_stale_news_is_not_attached_to_old_signal(self):
+        from datetime import datetime, timezone
+        context = {"generated_utc": datetime(2026, 12, 3, tzinfo=timezone.utc).isoformat(),
+                   "articles": [{"assets": ["BTC"], "title": "BTC exchange exploit",
+                                 "risk_flag": True}]}
+        result = coordinate({"signals": [{"id": "old", "strategy": "trend",
+            "pair": "XXBTZUSD", "base": "BTC", "direction": "LONG",
+            "signal_time": 1790000000, "status": "TRACKING"}]}, context)
+        news = result["specialists"]["strategy_lab"]["recent_discoveries"][0]["news"]
+        self.assertFalse(news["context_applies_to_signal"])
+        self.assertEqual(news["matching_articles"], [])
+
     def test_coordinator_links_specialists(self):
         research = {"candle_board": {"x": {"pair": "XXBTZUSD", "altname": "XBTUSD",
             "candle_time": 100, "close": 100,
