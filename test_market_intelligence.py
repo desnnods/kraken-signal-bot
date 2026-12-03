@@ -53,6 +53,28 @@ class MarketIntelligenceTests(unittest.TestCase):
         self.assertEqual(rows[-1]["date"], "2026-12-08")
         self.assertEqual(rows[-1]["end_date"], "2026-12-09")
 
+    def test_bls_html_schedule_parser_extracts_upcoming_release(self):
+        from datetime import datetime, timedelta, timezone
+        release_day = datetime.now(timezone.utc).date() + timedelta(days=1)
+        date_text = release_day.strftime("%B %d, %Y")
+        html = ("<table><tr><td>Tuesday, " + date_text +
+                "</td><td>08:30 AM</td><td>Employment Situation for November 2026</td></tr></table>")
+        rows = mi.parse_bls_schedule_html(html, days=2)
+        self.assertEqual(len(rows), 1)
+        self.assertIn("Employment Situation", rows[0]["title"])
+        self.assertEqual(rows[0]["date"][:10], release_day.isoformat())
+
+    def test_bls_calendar_falls_back_to_html_when_ical_is_blocked(self):
+        from datetime import datetime, timedelta, timezone
+        release_day = datetime.now(timezone.utc).date() + timedelta(days=1)
+        date_text = release_day.strftime("%B %d, %Y")
+        html = ("<table><tr><td>" + date_text +
+                "</td><td>10:00 AM</td><td>Job Openings and Labor Turnover Survey</td></tr></table>").encode()
+        with patch.object(mi, "fetch", side_effect=[OSError("403 Forbidden"), html]):
+            rows = mi.upcoming_bls_events(days=2)
+        self.assertEqual(len(rows), 1)
+        self.assertIn("Job Openings", rows[0]["title"])
+
     def test_sponsored_content_is_flagged(self):
         article = {"title": "Commissioned: project announces partnership", "summary": "", "source": "test", "url": "https://example.com", "published": ""}
         tagged = mi.classify(article)
