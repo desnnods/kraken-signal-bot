@@ -1595,6 +1595,61 @@
       "rolling_vwap24": 0.058121144468389424,
       "rsi14": 18.65341634050091
     },
+    "ASTERUSD:1796277600": {
+      "adx14": 39.03842122385257,
+      "altname": "ASTERUSD",
+      "bollinger": {
+        "lower": 0.4513564634430552,
+        "middle": 0.47186900000000004,
+        "stddev": 0.010256268278472432,
+        "upper": 0.4923815365569449
+      },
+      "candle_time": 1796277600,
+      "close": 0.44107,
+      "macd": {
+        "histogram": -0.003145961046295365,
+        "histogram_prev": -0.002113784299791672,
+        "line": -0.006669712600060551,
+        "signal": -0.003523751553765186
+      },
+      "pair": "ASTERUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.4631068705570541,
+      "rsi14": 18.424936041355352
+    },
     "BERAUSD:1796241600": {
       "adx14": 36.277001435905525,
       "altname": "BERAUSD",
@@ -25960,6 +26015,61 @@
       "rolling_vwap24": 0.05133307534173735,
       "rsi14": 19.44714453463068
     },
+    "ZAMAUSD:1796277600": {
+      "adx14": 59.20337358380574,
+      "altname": "ZAMAUSD",
+      "bollinger": {
+        "lower": 0.049430283770470596,
+        "middle": 0.052496,
+        "stddev": 0.001532858114764704,
+        "upper": 0.055561716229529406
+      },
+      "candle_time": 1796277600,
+      "close": 0.0492,
+      "macd": {
+        "histogram": -0.0003399602411180483,
+        "histogram_prev": -0.0002956892992794783,
+        "line": -0.0010468325572528525,
+        "signal": -0.0007068723161348042
+      },
+      "pair": "ZAMAUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "SHORT",
+          "detail": "bearish_pin_bar"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.050791878790638914,
+      "rsi14": 19.237870810386553
+    },
     "ZEUSUSD:1796241600": {
       "adx14": 54.06766797742235,
       "altname": "ZEUSUSD",
@@ -27023,22 +27133,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 491,
+    "candle_board_snapshots": 493,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T07:16:47Z",
+    "last_run_utc": "2026-12-03T07:32:01Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 2,
+    "new_signals": 7,
     "signal_counts": {
       "donchian20_breakout_LONG": 11,
-      "donchian20_breakout_SHORT": 106,
+      "donchian20_breakout_SHORT": 108,
       "hourly_impulse_LONG": 175,
-      "hourly_impulse_SHORT": 275,
-      "rsi_mean_reversion_LONG": 100,
+      "hourly_impulse_SHORT": 276,
+      "rsi_mean_reversion_LONG": 102,
       "rsi_mean_reversion_SHORT": 18,
       "trend_continuation_LONG": 112,
-      "trend_continuation_SHORT": 353
+      "trend_continuation_SHORT": 355
     }
   },
   "seen": {
@@ -27050,6 +27160,7 @@
     "donchian20_breakout:AKEUSD:1796274000:SHORT": true,
     "donchian20_breakout:AKEUSD:1796277600:SHORT": true,
     "donchian20_breakout:APEUSD:1796274000:SHORT": true,
+    "donchian20_breakout:ASTERUSD:1796277600:SHORT": true,
     "donchian20_breakout:BERAUSD:1796245200:SHORT": true,
     "donchian20_breakout:BERAUSD:1796252400:SHORT": true,
     "donchian20_breakout:BFIUSD:1796274000:SHORT": true,
@@ -27152,6 +27263,7 @@
     "donchian20_breakout:XZECZUSD:1796274000:SHORT": true,
     "donchian20_breakout:XZECZUSD:1796277600:SHORT": true,
     "donchian20_breakout:ZAMAUSD:1796274000:SHORT": true,
+    "donchian20_breakout:ZAMAUSD:1796277600:SHORT": true,
     "donchian20_breakout:ZEUSUSD:1796259600:SHORT": true,
     "donchian20_breakout:ZEUSUSD:1796263200:SHORT": true,
     "donchian20_breakout:ZEUSUSD:1796274000:SHORT": true,
@@ -27186,6 +27298,7 @@
     "hourly_impulse:APEUSD:1796270400:SHORT": true,
     "hourly_impulse:APEUSD:1796274000:SHORT": true,
     "hourly_impulse:APEUSD:1796277600:SHORT": true,
+    "hourly_impulse:ASTERUSD:1796277600:SHORT": true,
     "hourly_impulse:BERAUSD:1796245200:SHORT": true,
     "hourly_impulse:BERAUSD:1796252400:SHORT": true,
     "hourly_impulse:BFIUSD:1796274000:SHORT": true,
@@ -27625,6 +27738,7 @@
     "rsi_mean_reversion:APEUSD:1796270400:LONG": true,
     "rsi_mean_reversion:APEUSD:1796274000:LONG": true,
     "rsi_mean_reversion:APEUSD:1796277600:LONG": true,
+    "rsi_mean_reversion:ASTERUSD:1796277600:LONG": true,
     "rsi_mean_reversion:BFIUSD:1796277600:LONG": true,
     "rsi_mean_reversion:BILLUSD:1796241600:SHORT": true,
     "rsi_mean_reversion:BILLUSD:1796245200:SHORT": true,
@@ -27724,6 +27838,7 @@
     "rsi_mean_reversion:XZECZUSD:1796274000:LONG": true,
     "rsi_mean_reversion:XZECZUSD:1796277600:LONG": true,
     "rsi_mean_reversion:ZAMAUSD:1796274000:LONG": true,
+    "rsi_mean_reversion:ZAMAUSD:1796277600:LONG": true,
     "rsi_mean_reversion:ZROUSD:1796270400:LONG": true,
     "rsi_mean_reversion:ZROUSD:1796274000:LONG": true,
     "rsi_mean_reversion:ZROUSD:1796277600:LONG": true,
@@ -27753,6 +27868,7 @@
     "trend_continuation:APEUSD:1796270400:SHORT": true,
     "trend_continuation:APEUSD:1796274000:SHORT": true,
     "trend_continuation:APEUSD:1796277600:SHORT": true,
+    "trend_continuation:ASTERUSD:1796277600:SHORT": true,
     "trend_continuation:BERAUSD:1796241600:SHORT": true,
     "trend_continuation:BERAUSD:1796245200:SHORT": true,
     "trend_continuation:BERAUSD:1796248800:SHORT": true,
@@ -28174,6 +28290,7 @@
     "trend_continuation:XZECZUSD:1796274000:SHORT": true,
     "trend_continuation:XZECZUSD:1796277600:SHORT": true,
     "trend_continuation:ZAMAUSD:1796274000:SHORT": true,
+    "trend_continuation:ZAMAUSD:1796277600:SHORT": true,
     "trend_continuation:ZEUSUSD:1796245200:SHORT": true,
     "trend_continuation:ZEUSUSD:1796248800:SHORT": true,
     "trend_continuation:ZEUSUSD:1796252400:SHORT": true,
@@ -69238,7 +69355,7 @@
     },
     {
       "altname": "ZAMAUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ZAMA",
       "direction": "SHORT",
       "entry_price": 0.048865555000000005,
@@ -69259,9 +69376,15 @@
         "rsi14": 19.44714453463068
       },
       "id": "trend_continuation:ZAMAUSD:1796274000:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -2.035063,
+      "markouts": {
+        "1": {
+          "exit_time": 1796277600,
+          "gross_return_pct": -0.684419,
+          "net_return_pct": -1.254761
+        }
+      },
+      "mfe_pct": 0.011368,
       "pair": "ZAMAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.04926,
@@ -69271,7 +69394,7 @@
     },
     {
       "altname": "ZAMAUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ZAMA",
       "direction": "SHORT",
       "entry_price": 0.048865555000000005,
@@ -69292,9 +69415,15 @@
         "rsi14": 19.44714453463068
       },
       "id": "donchian20_breakout:ZAMAUSD:1796274000:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -2.035063,
+      "markouts": {
+        "1": {
+          "exit_time": 1796277600,
+          "gross_return_pct": -0.684419,
+          "net_return_pct": -1.254761
+        }
+      },
+      "mfe_pct": 0.011368,
       "pair": "ZAMAUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.04926,
@@ -69304,7 +69433,7 @@
     },
     {
       "altname": "ZAMAUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ZAMA",
       "direction": "LONG",
       "entry_price": 0.048914445,
@@ -69325,9 +69454,15 @@
         "rsi14": 19.44714453463068
       },
       "id": "rsi_mean_reversion:ZAMAUSD:1796274000:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.111307,
+      "markouts": {
+        "1": {
+          "exit_time": 1796277600,
+          "gross_return_pct": 0.583785,
+          "net_return_pct": 0.013493
+        }
+      },
+      "mfe_pct": 1.933079,
       "pair": "ZAMAUSD",
       "reason": "RSI14 <= 30",
       "signal_close": 0.04926,
@@ -69337,7 +69472,7 @@
     },
     {
       "altname": "ZAMAUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ZAMA",
       "direction": "SHORT",
       "entry_price": 0.048865555000000005,
@@ -69358,9 +69493,15 @@
         "rsi14": 19.44714453463068
       },
       "id": "hourly_impulse:ZAMAUSD:1796274000:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -2.035063,
+      "markouts": {
+        "1": {
+          "exit_time": 1796277600,
+          "gross_return_pct": -0.684419,
+          "net_return_pct": -1.254761
+        }
+      },
+      "mfe_pct": 0.011368,
       "pair": "ZAMAUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.04926,
@@ -74737,8 +74878,239 @@
       "signal_time": 1796277600,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ASTERUSD",
+      "bars_observed": 0,
+      "base": "ASTER",
+      "direction": "SHORT",
+      "entry_price": 0.440949415,
+      "entry_reference": 0.44117,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.005958352579867037,
+        "atr_pct": 1.3508859319080957,
+        "close": 0.44107,
+        "ema20": 0.46875994700118573,
+        "ema20_3bars_ago": 0.4751584850820792,
+        "ema50": 0.47548723622039885,
+        "prior20_high": 0.48325,
+        "prior20_low": 0.44539,
+        "relative_volume": 4.064416031007803,
+        "return_24h_pct": -8.586528497409319,
+        "return_4h_pct": -6.598479554454395,
+        "rsi14": 18.424936041355352
+      },
+      "id": "trend_continuation:ASTERUSD:1796277600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ASTERUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.44107,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "ASTERUSD",
+      "bars_observed": 0,
+      "base": "ASTER",
+      "direction": "SHORT",
+      "entry_price": 0.440949415,
+      "entry_reference": 0.44117,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.005958352579867037,
+        "atr_pct": 1.3508859319080957,
+        "close": 0.44107,
+        "ema20": 0.46875994700118573,
+        "ema20_3bars_ago": 0.4751584850820792,
+        "ema50": 0.47548723622039885,
+        "prior20_high": 0.48325,
+        "prior20_low": 0.44539,
+        "relative_volume": 4.064416031007803,
+        "return_24h_pct": -8.586528497409319,
+        "return_4h_pct": -6.598479554454395,
+        "rsi14": 18.424936041355352
+      },
+      "id": "donchian20_breakout:ASTERUSD:1796277600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ASTERUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.44107,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "ASTERUSD",
+      "bars_observed": 0,
+      "base": "ASTER",
+      "direction": "LONG",
+      "entry_price": 0.441390585,
+      "entry_reference": 0.44117,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.005958352579867037,
+        "atr_pct": 1.3508859319080957,
+        "close": 0.44107,
+        "ema20": 0.46875994700118573,
+        "ema20_3bars_ago": 0.4751584850820792,
+        "ema50": 0.47548723622039885,
+        "prior20_high": 0.48325,
+        "prior20_low": 0.44539,
+        "relative_volume": 4.064416031007803,
+        "return_24h_pct": -8.586528497409319,
+        "return_4h_pct": -6.598479554454395,
+        "rsi14": 18.424936041355352
+      },
+      "id": "rsi_mean_reversion:ASTERUSD:1796277600:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ASTERUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 0.44107,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "ASTERUSD",
+      "bars_observed": 0,
+      "base": "ASTER",
+      "direction": "SHORT",
+      "entry_price": 0.440949415,
+      "entry_reference": 0.44117,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.005958352579867037,
+        "atr_pct": 1.3508859319080957,
+        "close": 0.44107,
+        "ema20": 0.46875994700118573,
+        "ema20_3bars_ago": 0.4751584850820792,
+        "ema50": 0.47548723622039885,
+        "prior20_high": 0.48325,
+        "prior20_low": 0.44539,
+        "relative_volume": 4.064416031007803,
+        "return_24h_pct": -8.586528497409319,
+        "return_4h_pct": -6.598479554454395,
+        "rsi14": 18.424936041355352
+      },
+      "id": "hourly_impulse:ASTERUSD:1796277600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ASTERUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.44107,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ZAMAUSD",
+      "bars_observed": 0,
+      "base": "ZAMA",
+      "direction": "SHORT",
+      "entry_price": 0.049195390000000006,
+      "entry_reference": 0.04922,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0006661710529112494,
+        "atr_pct": 1.3540062051041655,
+        "close": 0.0492,
+        "ema20": 0.051995499335943954,
+        "ema20_3bars_ago": 0.05277065160375813,
+        "ema50": 0.05297863861359738,
+        "prior20_high": 0.05446,
+        "prior20_low": 0.04926,
+        "relative_volume": 2.044487639287112,
+        "return_24h_pct": -8.208955223880599,
+        "return_4h_pct": -4.632680752083729,
+        "rsi14": 19.237870810386553
+      },
+      "id": "trend_continuation:ZAMAUSD:1796277600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ZAMAUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.0492,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "ZAMAUSD",
+      "bars_observed": 0,
+      "base": "ZAMA",
+      "direction": "SHORT",
+      "entry_price": 0.049195390000000006,
+      "entry_reference": 0.04922,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0006661710529112494,
+        "atr_pct": 1.3540062051041655,
+        "close": 0.0492,
+        "ema20": 0.051995499335943954,
+        "ema20_3bars_ago": 0.05277065160375813,
+        "ema50": 0.05297863861359738,
+        "prior20_high": 0.05446,
+        "prior20_low": 0.04926,
+        "relative_volume": 2.044487639287112,
+        "return_24h_pct": -8.208955223880599,
+        "return_4h_pct": -4.632680752083729,
+        "rsi14": 19.237870810386553
+      },
+      "id": "donchian20_breakout:ZAMAUSD:1796277600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ZAMAUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.0492,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "ZAMAUSD",
+      "bars_observed": 0,
+      "base": "ZAMA",
+      "direction": "LONG",
+      "entry_price": 0.049244609999999994,
+      "entry_reference": 0.04922,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0006661710529112494,
+        "atr_pct": 1.3540062051041655,
+        "close": 0.0492,
+        "ema20": 0.051995499335943954,
+        "ema20_3bars_ago": 0.05277065160375813,
+        "ema50": 0.05297863861359738,
+        "prior20_high": 0.05446,
+        "prior20_low": 0.04926,
+        "relative_volume": 2.044487639287112,
+        "return_24h_pct": -8.208955223880599,
+        "return_4h_pct": -4.632680752083729,
+        "rsi14": 19.237870810386553
+      },
+      "id": "rsi_mean_reversion:ZAMAUSD:1796277600:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ZAMAUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 0.0492,
+      "signal_time": 1796277600,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
     }
   ],
-  "updated_utc": "2026-12-03T07:16:47Z",
+  "updated_utc": "2026-12-03T07:32:01Z",
   "version": 1
 }
