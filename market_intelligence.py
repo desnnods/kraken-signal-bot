@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 OUT = Path("market_context.json")
@@ -267,8 +268,82 @@ def upcoming_fomc_events():
         return [{"unavailable": f"Federal Reserve calendar: {type(exc).__name__}: {exc}"}]
 
 
+class BLSHTMLTableParser(HTMLParser):
+    """Extract table rows from the public BLS annual release schedule."""
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self._row = None
+        self._cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self._row = []
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell = []
+
+    def handle_data(self, data):
+        if self._cell is not None:
+            self._cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self._cell is not None:
+            self._row.append(" ".join(self._cell))
+            self._cell = None
+        elif tag == "tr" and self._row is not None:
+            if self._row:
+                self.rows.append(self._row)
+            self._row = None
+
+
+def parse_bls_schedule_html(raw, days=10, today=None, source_url="https://www.bls.gov/schedule/"):
+    """Parse dated release rows from the official BLS annual HTML schedule."""
+    today = today or datetime.now(timezone.utc).date()
+    parser = BLSHTMLTableParser()
+    parser.feed(raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw)
+    months = "January|February|March|April|May|June|July|August|September|October|November|December"
+    date_pattern = re.compile(
+        r"\b(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s*,?\s*)?"
+        r"(" + months + r")\s+(\d{1,2}),?\s+(20\d{2})\b", re.I
+    )
+    time_pattern = re.compile(r"\b(\d{1,2}:\d{2}\s*[AP]M)\b", re.I)
+    events = []
+    for cells in parser.rows:
+        row_text = clean_text(" ".join(cells))
+        date_match = date_pattern.search(row_text)
+        time_match = time_pattern.search(row_text)
+        if not date_match or not time_match:
+            continue
+        try:
+            release_date = datetime.strptime(
+                f"{date_match.group(1)} {date_match.group(2)} {date_match.group(3)}",
+                "%B %d %Y"
+            ).date()
+            release_time = datetime.strptime(time_match.group(1).upper().replace(" ", ""), "%I:%M%p").time()
+        except ValueError:
+            continue
+        days_ahead = (release_date - today).days
+        if not 0 <= days_ahead <= days:
+            continue
+        title = clean_text((row_text[:date_match.start()] + " " +
+                            row_text[date_match.end():time_match.start()] + " " +
+                            row_text[time_match.end():]).strip(" ,-|"))
+        if not title:
+            continue
+        events.append({
+            "date": datetime.combine(release_date, release_time).isoformat(),
+            "timezone_note": "BLS published release time (US Eastern)",
+            "title": title,
+            "url": source_url,
+            "source": "Bureau of Labor Statistics official annual schedule",
+        })
+    events.sort(key=lambda item: item["date"])
+    return events[:20]
+
+
 def upcoming_bls_events(days=10):
-    """Parse BLS public iCalendar schedule without third-party dependencies."""
+    """Use BLS iCalendar first, then its public annual HTML schedule if iCal is blocked."""
+    errors = []
     try:
         raw = fetch(BLS_CALENDAR_URL).decode("utf-8", errors="replace")
         raw = raw.replace("\r\n ", "").replace("\n ", "")
@@ -288,7 +363,7 @@ def upcoming_bls_events(days=10):
                     days_ahead = (dt.date() - datetime.now(timezone.utc).date()).days
                     if 0 <= days_ahead <= days:
                         events.append({"date": dt.isoformat(), "timezone_note": "BLS calendar local release time (normally US Eastern)",
-                                       "title": summary, "url": current.get("URL", "https://www.bls.gov/schedule/news_release/bls.ics")})
+                                       "title": summary, "url": current.get("URL", BLS_CALENDAR_URL)})
                 except ValueError:
                     pass
                 current = {}
@@ -296,9 +371,24 @@ def upcoming_bls_events(days=10):
                 key, value = line.split(":", 1)
                 current[key.split(";", 1)[0]] = value
         events.sort(key=lambda x: x["date"])
-        return events[:20]
+        if events:
+            return events[:20]
     except Exception as exc:
-        return [{"unavailable": f"{type(exc).__name__}: {exc}"}]
+        errors.append(f"iCalendar: {type(exc).__name__}: {str(exc)[:160]}")
+
+    year = datetime.now(timezone.utc).year
+    for target_year in (year, year + 1):
+        url = f"https://www.bls.gov/schedule/{target_year}/"
+        try:
+            raw = fetch(url)
+            events = parse_bls_schedule_html(raw, days=days, source_url=url)
+            if events:
+                return events
+        except Exception as exc:
+            errors.append(f"HTML {target_year}: {type(exc).__name__}: {str(exc)[:160]}")
+    if not errors:
+        errors.append("No upcoming BLS events found in the official calendars.")
+    return [{"unavailable": "; ".join(errors)}]
 
 
 def kraken_market():
