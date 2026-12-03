@@ -22110,6 +22110,61 @@
       "rolling_vwap24": 1.4511096083270798,
       "rsi14": 55.946487490104815
     },
+    "TREADUSD:1796281200": {
+      "adx14": 19.0231415429495,
+      "altname": "TREADUSD",
+      "bollinger": {
+        "lower": 1.384563480531523,
+        "middle": 1.4561600000000001,
+        "stddev": 0.0357982597342385,
+        "upper": 1.5277565194684772
+      },
+      "candle_time": 1796281200,
+      "close": 1.436,
+      "macd": {
+        "histogram": -0.003503350502286666,
+        "histogram_prev": -0.0010166205634529937,
+        "line": 0.005305068002717128,
+        "signal": 0.008808418505003794
+      },
+      "pair": "TREADUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 1.4302774201550121,
+      "rsi14": 44.814739660334745
+    },
     "TRUMPUSD:1796241600": {
       "adx14": 35.109893422828286,
       "altname": "TRUMPUSD",
@@ -29608,13 +29663,13 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 538,
+    "candle_board_snapshots": 539,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T08:32:05Z",
+    "last_run_utc": "2026-12-03T08:48:31Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 5,
+    "new_signals": 1,
     "signal_counts": {
       "donchian20_breakout_LONG": 13,
       "donchian20_breakout_SHORT": 125,
@@ -29623,7 +29678,7 @@
       "rsi_mean_reversion_LONG": 128,
       "rsi_mean_reversion_SHORT": 19,
       "trend_continuation_LONG": 117,
-      "trend_continuation_SHORT": 394
+      "trend_continuation_SHORT": 395
     }
   },
   "seen": {
@@ -30786,6 +30841,7 @@
     "trend_continuation:TREADUSD:1796252400:LONG": true,
     "trend_continuation:TREADUSD:1796256000:LONG": true,
     "trend_continuation:TREADUSD:1796263200:LONG": true,
+    "trend_continuation:TREADUSD:1796281200:SHORT": true,
     "trend_continuation:TRUMPUSD:1796241600:SHORT": true,
     "trend_continuation:TRUMPUSD:1796245200:SHORT": true,
     "trend_continuation:TRUMPUSD:1796248800:SHORT": true,
@@ -38573,7 +38629,7 @@
     },
     {
       "altname": "TREADUSD",
-      "bars_observed": 5,
+      "bars_observed": 10,
       "base": "TREAD",
       "direction": "LONG",
       "entry_price": 1.4785389,
@@ -38594,7 +38650,7 @@
         "rsi14": 56.9662663527435
       },
       "id": "trend_continuation:TREADUSD:1796245200:LONG",
-      "mae_pct": -2.532155,
+      "mae_pct": -4.365046,
       "markouts": {
         "1": {
           "exit_time": 1796248800,
@@ -38617,7 +38673,7 @@
     },
     {
       "altname": "TREADUSD",
-      "bars_observed": 5,
+      "bars_observed": 10,
       "base": "TREAD",
       "direction": "LONG",
       "entry_price": 1.4785389,
@@ -38638,7 +38694,7 @@
         "rsi14": 56.9662663527435
       },
       "id": "hourly_impulse:TREADUSD:1796245200:LONG",
-      "mae_pct": -2.532155,
+      "mae_pct": -4.365046,
       "markouts": {
         "1": {
           "exit_time": 1796248800,
@@ -42628,7 +42684,7 @@
     },
     {
       "altname": "TREADUSD",
-      "bars_observed": 4,
+      "bars_observed": 9,
       "base": "TREAD",
       "direction": "LONG",
       "entry_price": 1.47023475,
@@ -42649,7 +42705,7 @@
         "rsi14": 56.127638919507035
       },
       "id": "trend_continuation:TREADUSD:1796248800:LONG",
-      "mae_pct": -0.213214,
+      "mae_pct": -3.824882,
       "markouts": {
         "1": {
           "exit_time": 1796252400,
@@ -42672,7 +42728,7 @@
     },
     {
       "altname": "TREADUSD",
-      "bars_observed": 4,
+      "bars_observed": 9,
       "base": "TREAD",
       "direction": "SHORT",
       "entry_price": 1.4687652500000001,
@@ -42706,7 +42762,7 @@
           "net_return_pct": -1.539649
         }
       },
-      "mfe_pct": 0.113378,
+      "mfe_pct": 3.728659,
       "pair": "TREADUSD",
       "reason": "negative candle and lower close",
       "signal_close": 1.474,
@@ -43453,7 +43509,7 @@
     },
     {
       "altname": "TREADUSD",
-      "bars_observed": 3,
+      "bars_observed": 8,
       "base": "TREAD",
       "direction": "LONG",
       "entry_price": 1.506753,
@@ -43474,10 +43530,15 @@
         "rsi14": 61.29500407326211
       },
       "id": "trend_continuation:TREADUSD:1796252400:LONG",
-      "mae_pct": -1.576436,
+      "mae_pct": -6.15582,
       "markouts": {
         "1": {
           "exit_time": 1796256000,
+          "gross_return_pct": -1.111861,
+          "net_return_pct": -1.681305
+        },
+        "4": {
+          "exit_time": 1796266800,
           "gross_return_pct": -1.111861,
           "net_return_pct": -1.681305
         }
@@ -43492,7 +43553,7 @@
     },
     {
       "altname": "TREADUSD",
-      "bars_observed": 3,
+      "bars_observed": 8,
       "base": "TREAD",
       "direction": "LONG",
       "entry_price": 1.506753,
@@ -43513,10 +43574,15 @@
         "rsi14": 61.29500407326211
       },
       "id": "hourly_impulse:TREADUSD:1796252400:LONG",
-      "mae_pct": -1.576436,
+      "mae_pct": -6.15582,
       "markouts": {
         "1": {
           "exit_time": 1796256000,
+          "gross_return_pct": -1.111861,
+          "net_return_pct": -1.681305
+        },
+        "4": {
+          "exit_time": 1796266800,
           "gross_return_pct": -1.111861,
           "net_return_pct": -1.681305
         }
@@ -51338,7 +51404,7 @@
     },
     {
       "altname": "TREADUSD",
-      "bars_observed": 2,
+      "bars_observed": 7,
       "base": "TREAD",
       "direction": "LONG",
       "entry_price": 1.490745,
@@ -51359,15 +51425,20 @@
         "rsi14": 57.63945351894744
       },
       "id": "trend_continuation:TREADUSD:1796256000:LONG",
-      "mae_pct": -0.519539,
+      "mae_pct": -5.148097,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
           "gross_return_pct": -0.049975,
           "net_return_pct": -0.61995
+        },
+        "4": {
+          "exit_time": 1796270400,
+          "gross_return_pct": 0.801948,
+          "net_return_pct": 0.231547
         }
       },
-      "mfe_pct": 0.0,
+      "mfe_pct": 0.822072,
       "pair": "TREADUSD",
       "reason": "close above rising EMA20",
       "signal_close": 1.49,
@@ -51377,7 +51448,7 @@
     },
     {
       "altname": "TREADUSD",
-      "bars_observed": 2,
+      "bars_observed": 7,
       "base": "TREAD",
       "direction": "SHORT",
       "entry_price": 1.489255,
@@ -51398,15 +51469,20 @@
         "rsi14": 57.63945351894744
       },
       "id": "hourly_impulse:TREADUSD:1796256000:SHORT",
-      "mae_pct": -0.050025,
+      "mae_pct": -0.922945,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
           "gross_return_pct": -0.050025,
           "net_return_pct": -0.62005
+        },
+        "4": {
+          "exit_time": 1796270400,
+          "gross_return_pct": -0.9028,
+          "net_return_pct": -1.473252
         }
       },
-      "mfe_pct": 0.420009,
+      "mfe_pct": 5.053198,
       "pair": "TREADUSD",
       "reason": "negative candle and lower close",
       "signal_close": 1.49,
@@ -59273,7 +59349,7 @@
     },
     {
       "altname": "TREADUSD",
-      "bars_observed": 0,
+      "bars_observed": 5,
       "base": "TREAD",
       "direction": "LONG",
       "entry_price": 1.4841417,
@@ -59294,9 +59370,20 @@
         "rsi14": 55.946487490104815
       },
       "id": "trend_continuation:TREADUSD:1796263200:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -4.726078,
+      "markouts": {
+        "1": {
+          "exit_time": 1796266800,
+          "gross_return_pct": 0.394726,
+          "net_return_pct": -0.175471
+        },
+        "4": {
+          "exit_time": 1796277600,
+          "gross_return_pct": -3.088768,
+          "net_return_pct": -3.657224
+        }
+      },
+      "mfe_pct": 1.270654,
       "pair": "TREADUSD",
       "reason": "close above rising EMA20",
       "signal_close": 1.483,
@@ -83281,8 +83368,41 @@
       "signal_time": 1796281200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "TREADUSD",
+      "bars_observed": 0,
+      "base": "TREAD",
+      "direction": "SHORT",
+      "entry_price": 1.4446773000000002,
+      "entry_reference": 1.4454,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.03589523530522943,
+        "atr_pct": 2.499668196742997,
+        "close": 1.436,
+        "ema20": 1.462219044011209,
+        "ema20_3bars_ago": 1.4677648588114602,
+        "ema50": 1.4462982519170722,
+        "prior20_high": 1.5101,
+        "prior20_low": 1.357,
+        "relative_volume": 0.4147049487503402,
+        "return_24h_pct": -3.527040644944579,
+        "return_4h_pct": -3.624161073825505,
+        "rsi14": 44.814739660334745
+      },
+      "id": "trend_continuation:TREADUSD:1796281200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TREADUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 1.436,
+      "signal_time": 1796281200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
     }
   ],
-  "updated_utc": "2026-12-03T08:32:05Z",
+  "updated_utc": "2026-12-03T08:48:31Z",
   "version": 1
 }
