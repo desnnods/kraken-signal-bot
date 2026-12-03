@@ -58,6 +58,22 @@ class MarketTeamTests(unittest.TestCase):
         self.assertFalse(news["context_applies_to_signal"])
         self.assertEqual(news["matching_articles"], [])
 
+    def test_future_news_is_not_attached_to_historical_signal(self):
+        from datetime import datetime, timezone
+        signal_time = 1796300000
+        context = {"generated_utc": datetime.fromtimestamp(signal_time + 1800, timezone.utc).isoformat(),
+                   "articles": [
+                       {"assets": ["BTC"], "title": "After signal", "risk_flag": True,
+                        "published_epoch": signal_time + 1200},
+                       {"assets": ["BTC"], "title": "Before signal", "risk_flag": False,
+                        "published_epoch": signal_time - 1200},
+                   ]}
+        result = coordinate({"signals": [{"id": "lookahead", "strategy": "trend",
+            "pair": "XXBTZUSD", "base": "BTC", "direction": "LONG",
+            "signal_time": signal_time, "status": "TRACKING"}]}, context)
+        news = result["specialists"]["strategy_lab"]["recent_discoveries"][0]["news"]
+        self.assertEqual([x["title"] for x in news["matching_articles"]], ["Before signal"])
+
     def test_coordinator_links_specialists(self):
         research = {"candle_board": {"x": {"pair": "XXBTZUSD", "altname": "XBTUSD",
             "candle_time": 100, "close": 100,
