@@ -3960,6 +3960,61 @@
       "rolling_vwap24": 0.106013236047941,
       "rsi14": 56.37587920112048
     },
+    "ENAUSD:1796263200": {
+      "adx14": 22.90505542571845,
+      "altname": "ENAUSD",
+      "bollinger": {
+        "lower": 0.10476096322537212,
+        "middle": 0.10617499999999999,
+        "stddev": 0.000707018387313937,
+        "upper": 0.10758903677462786
+      },
+      "candle_time": 1796263200,
+      "close": 0.1069,
+      "macd": {
+        "histogram": 7.40989318588923e-05,
+        "histogram_prev": 4.439249383585398e-05,
+        "line": 0.00016434747012342155,
+        "signal": 9.024853826452924e-05
+      },
+      "pair": "ENAUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "LONG",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.10606994621912864,
+      "rsi14": 53.53728009049324
+    },
     "EULUSD:1796241600": {
       "adx14": 20.819209692021357,
       "altname": "EULUSD",
@@ -12210,6 +12265,61 @@
       "rolling_vwap24": 0.9604840052799444,
       "rsi14": 37.03698698457068
     },
+    "TONUSD:1796263200": {
+      "adx14": 23.941191973648586,
+      "altname": "TONUSD",
+      "bollinger": {
+        "lower": 0.9093734274718883,
+        "middle": 0.9521000000000001,
+        "stddev": 0.021363286264055877,
+        "upper": 0.9948265725281118
+      },
+      "candle_time": 1796263200,
+      "close": 0.929,
+      "macd": {
+        "histogram": -0.001593865970450128,
+        "histogram_prev": -0.002008292514951302,
+        "line": -0.0128581396599321,
+        "signal": -0.011264273689481972
+      },
+      "pair": "TONUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.9597713246533681,
+      "rsi14": 34.26894765991105
+    },
     "TREADUSD:1796245200": {
       "adx14": 20.465138230671435,
       "altname": "TREADUSD",
@@ -16683,22 +16793,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 303,
+    "candle_board_snapshots": 305,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T03:31:37Z",
+    "last_run_utc": "2026-12-03T03:46:43Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 1,
+    "new_signals": 4,
     "signal_counts": {
       "donchian20_breakout_LONG": 9,
       "donchian20_breakout_SHORT": 39,
       "hourly_impulse_LONG": 113,
-      "hourly_impulse_SHORT": 158,
+      "hourly_impulse_SHORT": 160,
       "rsi_mean_reversion_LONG": 36,
       "rsi_mean_reversion_SHORT": 12,
-      "trend_continuation_LONG": 81,
-      "trend_continuation_SHORT": 207
+      "trend_continuation_LONG": 82,
+      "trend_continuation_SHORT": 208
     }
   },
   "seen": {
@@ -16807,6 +16917,7 @@
     "hourly_impulse:ELIZAOSUSD:1796256000:SHORT": true,
     "hourly_impulse:ENAUSD:1796256000:LONG": true,
     "hourly_impulse:ENAUSD:1796259600:LONG": true,
+    "hourly_impulse:ENAUSD:1796263200:SHORT": true,
     "hourly_impulse:EULUSD:1796241600:SHORT": true,
     "hourly_impulse:EULUSD:1796245200:LONG": true,
     "hourly_impulse:EULUSD:1796248800:LONG": true,
@@ -16945,6 +17056,7 @@
     "hourly_impulse:TONUSD:1796245200:SHORT": true,
     "hourly_impulse:TONUSD:1796252400:SHORT": true,
     "hourly_impulse:TONUSD:1796259600:LONG": true,
+    "hourly_impulse:TONUSD:1796263200:SHORT": true,
     "hourly_impulse:TREADUSD:1796245200:LONG": true,
     "hourly_impulse:TREADUSD:1796248800:SHORT": true,
     "hourly_impulse:TREADUSD:1796252400:LONG": true,
@@ -17135,6 +17247,7 @@
     "trend_continuation:ELIZAOSUSD:1796252400:SHORT": true,
     "trend_continuation:ELIZAOSUSD:1796256000:SHORT": true,
     "trend_continuation:ENAUSD:1796259600:LONG": true,
+    "trend_continuation:ENAUSD:1796263200:LONG": true,
     "trend_continuation:EULUSD:1796241600:SHORT": true,
     "trend_continuation:EULUSD:1796245200:SHORT": true,
     "trend_continuation:EULUSD:1796248800:SHORT": true,
@@ -17277,6 +17390,7 @@
     "trend_continuation:TONUSD:1796252400:SHORT": true,
     "trend_continuation:TONUSD:1796256000:SHORT": true,
     "trend_continuation:TONUSD:1796259600:SHORT": true,
+    "trend_continuation:TONUSD:1796263200:SHORT": true,
     "trend_continuation:TREADUSD:1796245200:LONG": true,
     "trend_continuation:TREADUSD:1796248800:LONG": true,
     "trend_continuation:TREADUSD:1796252400:LONG": true,
@@ -20724,7 +20838,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "TON",
       "direction": "SHORT",
       "entry_price": 0.9325335000000001,
@@ -20768,7 +20882,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "TON",
       "direction": "LONG",
       "entry_price": 0.9334665,
@@ -24648,7 +24762,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "TON",
       "direction": "SHORT",
       "entry_price": 0.9335330000000001,
@@ -24692,7 +24806,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "TON",
       "direction": "SHORT",
       "entry_price": 0.9335330000000001,
@@ -28579,7 +28693,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "TON",
       "direction": "SHORT",
       "entry_price": 0.9335330000000001,
@@ -28600,12 +28714,17 @@
         "rsi14": 32.944825416676196
       },
       "id": "trend_continuation:TONUSD:1796248800:SHORT",
-      "mae_pct": -0.478505,
+      "mae_pct": -0.799865,
       "markouts": {
         "1": {
           "exit_time": 1796252400,
           "gross_return_pct": 0.592695,
           "net_return_pct": 0.022991
+        },
+        "4": {
+          "exit_time": 1796263200,
+          "gross_return_pct": 0.485575,
+          "net_return_pct": -0.084183
         }
       },
       "mfe_pct": 1.235414,
@@ -32455,7 +32574,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "TON",
       "direction": "SHORT",
       "entry_price": 0.9295350000000001,
@@ -32476,7 +32595,7 @@
         "rsi14": 30.999049467881036
       },
       "id": "trend_continuation:TONUSD:1796252400:SHORT",
-      "mae_pct": -0.587928,
+      "mae_pct": -1.233412,
       "markouts": {
         "1": {
           "exit_time": 1796256000,
@@ -32494,7 +32613,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "TON",
       "direction": "SHORT",
       "entry_price": 0.9295350000000001,
@@ -32515,7 +32634,7 @@
         "rsi14": 30.999049467881036
       },
       "id": "hourly_impulse:TONUSD:1796252400:SHORT",
-      "mae_pct": -0.587928,
+      "mae_pct": -1.233412,
       "markouts": {
         "1": {
           "exit_time": 1796256000,
@@ -36124,7 +36243,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "TON",
       "direction": "SHORT",
       "entry_price": 0.9275360000000001,
@@ -36145,7 +36264,7 @@
         "rsi14": 30.999050116299628
       },
       "id": "trend_continuation:TONUSD:1796256000:SHORT",
-      "mae_pct": -0.804713,
+      "mae_pct": -1.451588,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
@@ -36829,7 +36948,7 @@
     },
     {
       "altname": "ENAUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "ENA",
       "direction": "LONG",
       "entry_price": 0.10635315,
@@ -39898,7 +40017,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "TON",
       "direction": "SHORT",
       "entry_price": 0.9355320000000001,
@@ -39919,9 +40038,15 @@
         "rsi14": 37.03698698457068
       },
       "id": "trend_continuation:TONUSD:1796259600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.58448,
+      "markouts": {
+        "1": {
+          "exit_time": 1796263200,
+          "gross_return_pct": 0.698212,
+          "net_return_pct": 0.128561
+        }
+      },
+      "mfe_pct": 0.911994,
       "pair": "TONUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.935,
@@ -39931,7 +40056,7 @@
     },
     {
       "altname": "TONUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "TON",
       "direction": "LONG",
       "entry_price": 0.936468,
@@ -39952,9 +40077,15 @@
         "rsi14": 37.03698698457068
       },
       "id": "hourly_impulse:TONUSD:1796259600:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.011033,
+      "markouts": {
+        "1": {
+          "exit_time": 1796263200,
+          "gross_return_pct": -0.797465,
+          "net_return_pct": -1.367066
+        }
+      },
+      "mfe_pct": 0.483946,
       "pair": "TONUSD",
       "reason": "positive candle and higher close",
       "signal_close": 0.935,
@@ -40315,7 +40446,7 @@
     },
     {
       "altname": "ENAUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ENA",
       "direction": "LONG",
       "entry_price": 0.10755374999999999,
@@ -40336,9 +40467,15 @@
         "rsi14": 56.37587920112048
       },
       "id": "trend_continuation:ENAUSD:1796259600:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.072719,
+      "markouts": {
+        "1": {
+          "exit_time": 1796263200,
+          "gross_return_pct": -0.607836,
+          "net_return_pct": -1.177532
+        }
+      },
+      "mfe_pct": 0.228955,
       "pair": "ENAUSD",
       "reason": "close above rising EMA20",
       "signal_close": 0.1075,
@@ -40348,7 +40485,7 @@
     },
     {
       "altname": "ENAUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "ENA",
       "direction": "LONG",
       "entry_price": 0.10755374999999999,
@@ -40369,9 +40506,15 @@
         "rsi14": 56.37587920112048
       },
       "id": "hourly_impulse:ENAUSD:1796259600:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.072719,
+      "markouts": {
+        "1": {
+          "exit_time": 1796263200,
+          "gross_return_pct": -0.607836,
+          "net_return_pct": -1.177532
+        }
+      },
+      "mfe_pct": 0.228955,
       "pair": "ENAUSD",
       "reason": "positive candle and higher close",
       "signal_close": 0.1075,
@@ -43378,8 +43521,140 @@
       "signal_time": 1796263200,
       "status": "TRACKING",
       "strategy": "trend_continuation"
+    },
+    {
+      "altname": "TONUSD",
+      "bars_observed": 0,
+      "base": "TON",
+      "direction": "SHORT",
+      "entry_price": 0.9275360000000001,
+      "entry_reference": 0.928,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.01292694007130728,
+        "atr_pct": 1.391489781626187,
+        "close": 0.929,
+        "ema20": 0.9471886368452753,
+        "ema20_3bars_ago": 0.9529654418755059,
+        "ema50": 0.9613619028484813,
+        "prior20_high": 1.016,
+        "prior20_low": 0.922,
+        "relative_volume": 0.4251972866773374,
+        "return_24h_pct": -4.717948717948706,
+        "return_4h_pct": -0.4287245444801746,
+        "rsi14": 34.26894765991105
+      },
+      "id": "trend_continuation:TONUSD:1796263200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TONUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.929,
+      "signal_time": 1796263200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "TONUSD",
+      "bars_observed": 0,
+      "base": "TON",
+      "direction": "SHORT",
+      "entry_price": 0.9275360000000001,
+      "entry_reference": 0.928,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.01292694007130728,
+        "atr_pct": 1.391489781626187,
+        "close": 0.929,
+        "ema20": 0.9471886368452753,
+        "ema20_3bars_ago": 0.9529654418755059,
+        "ema50": 0.9613619028484813,
+        "prior20_high": 1.016,
+        "prior20_low": 0.922,
+        "relative_volume": 0.4251972866773374,
+        "return_24h_pct": -4.717948717948706,
+        "return_4h_pct": -0.4287245444801746,
+        "rsi14": 34.26894765991105
+      },
+      "id": "hourly_impulse:TONUSD:1796263200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TONUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.929,
+      "signal_time": 1796263200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ENAUSD",
+      "bars_observed": 0,
+      "base": "ENA",
+      "direction": "LONG",
+      "entry_price": 0.10675335,
+      "entry_reference": 0.1067,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.001701760014740421,
+        "atr_pct": 1.5919176938638178,
+        "close": 0.1069,
+        "ema20": 0.10620579027481822,
+        "ema20_3bars_ago": 0.10596655835181391,
+        "ema50": 0.10554990351119523,
+        "prior20_high": 0.1084,
+        "prior20_low": 0.1035,
+        "relative_volume": 0.5985682862912185,
+        "return_24h_pct": 2.101241642788909,
+        "return_4h_pct": 0.7540056550424001,
+        "rsi14": 53.53728009049324
+      },
+      "id": "trend_continuation:ENAUSD:1796263200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ENAUSD",
+      "reason": "close above rising EMA20",
+      "signal_close": 0.1069,
+      "signal_time": 1796263200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "ENAUSD",
+      "bars_observed": 0,
+      "base": "ENA",
+      "direction": "SHORT",
+      "entry_price": 0.10664665000000001,
+      "entry_reference": 0.1067,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.001701760014740421,
+        "atr_pct": 1.5919176938638178,
+        "close": 0.1069,
+        "ema20": 0.10620579027481822,
+        "ema20_3bars_ago": 0.10596655835181391,
+        "ema50": 0.10554990351119523,
+        "prior20_high": 0.1084,
+        "prior20_low": 0.1035,
+        "relative_volume": 0.5985682862912185,
+        "return_24h_pct": 2.101241642788909,
+        "return_4h_pct": 0.7540056550424001,
+        "rsi14": 53.53728009049324
+      },
+      "id": "hourly_impulse:ENAUSD:1796263200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ENAUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.1069,
+      "signal_time": 1796263200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T03:31:37Z",
+  "updated_utc": "2026-12-03T03:46:43Z",
   "version": 1
 }
