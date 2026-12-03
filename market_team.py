@@ -27,9 +27,13 @@ def read_json(path):
 
 
 def classify_regime(readings):
-    adx = readings.get("adx_trend_strength", {}).get("bias", "UNKNOWN")
-    trend = readings.get("ema_trend", {}).get("bias", "NEUTRAL")
-    macd = readings.get("macd_momentum", {}).get("bias", "NEUTRAL")
+    readings = readings if isinstance(readings, dict) else {}
+    adx_row = readings.get("adx_trend_strength") or {}
+    trend_row = readings.get("ema_trend") or {}
+    macd_row = readings.get("macd_momentum") or {}
+    adx = adx_row.get("bias", "UNKNOWN")
+    trend = trend_row.get("bias", "NEUTRAL")
+    macd = macd_row.get("bias", "NEUTRAL")
     if adx == "TRENDING" and trend in ("LONG", "SHORT"):
         return "TRENDING_UP" if trend == "LONG" else "TRENDING_DOWN"
     if adx == "RANGING":
@@ -42,7 +46,9 @@ def classify_regime(readings):
 def board_consensus(snapshot):
     readings = snapshot.get("readings", {})
     directional = {}
-    for name, row in readings.items():
+    for name, row in (readings.items() if isinstance(readings, dict) else []):
+        if not isinstance(row, dict):
+            continue
         bias = row.get("bias")
         if bias in ("LONG", "SHORT"):
             directional[name] = bias
@@ -64,13 +70,14 @@ def strategy_statistics(signals):
         key = f'{signal.get("strategy", "unknown")}:{signal.get("direction", "unknown")}'
         row = buckets[key]
         row["signals"] += 1
-        mark = signal.get("markouts", {}).get("24")
-        if mark is not None:
+        markouts = signal.get("markouts") or {}
+        mark = markouts.get("24") if isinstance(markouts, dict) else None
+        if isinstance(mark, dict) and mark.get("net_return_pct") is not None:
             row["completed_24h"] += 1
-            value = float(mark.get("net_return_pct", 0.0))
+            value = float(mark["net_return_pct"])
             row["net_returns_24h"].append(value)
             row["positive_24h"] += value > 0
-        else:
+        if signal.get("status") != "COMPLETE":
             row["tracking"] += 1
     result = {}
     for key, row in buckets.items():
@@ -84,7 +91,8 @@ def strategy_statistics(signals):
 
 
 def news_context(context, base, signal_time=None):
-    base = "BTC" if base.upper() in ("XBT", "XXBT") else base.upper()
+    base = (base or "").upper()
+    base = "BTC" if base in ("XBT", "XXBT") else base
     available = bool(context) and "_read_error" not in context
     generated = context.get("generated_utc") if available else None
     if signal_time is not None and generated:
@@ -99,7 +107,7 @@ def news_context(context, base, signal_time=None):
                     "context_available": available, "context_applies_to_signal": False,
                     "note": "News snapshot timestamp is invalid; no historical linkage made."}
     articles = []
-    for item in context.get("articles", []):
+    for item in (context.get("articles") or []):
         assets = [str(x).upper() for x in item.get("assets", [])]
         if base and base in assets:
             articles.append({
@@ -124,9 +132,13 @@ def news_context(context, base, signal_time=None):
 def coordinate(research, context):
     boards = research.get("candle_board", {})
     signals = research.get("signals", [])
+    boards = boards if isinstance(boards, dict) else {}
+    signals = signals if isinstance(signals, list) else []
     by_pair = {}
     by_pair_time = {}
     for item in boards.values():
+        if not isinstance(item, dict):
+            continue
         pair = item.get("pair")
         candle_time = item.get("candle_time")
         if not pair or candle_time is None:
@@ -206,6 +218,7 @@ def run():
     result = coordinate(research, context)
     old = read_json(OUT)
     history = old.get("history", []) if isinstance(old, dict) else []
+    history = history if isinstance(history, list) else []
     history.append({"generated_utc": result["generated_utc"],
                     "coordination": result["coordination"],
                     "specialists": {
