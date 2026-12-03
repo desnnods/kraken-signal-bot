@@ -2978,6 +2978,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796276771
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796277696
       }
     ],
     "last_signal_day": 1796169600,
@@ -2988,7 +2994,7 @@
     "transactions": []
   },
   "momentum": {
-    "balance": 9928.045400719528,
+    "balance": 9952.568551497478,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -3122,9 +3128,33 @@
         "stop": 24.797172554328313,
         "target": 29.331330314179226,
         "total_execution_cost": 0.23415485855811516
+      },
+      {
+        "altname": "LINKUSD",
+        "direction": "SHORT",
+        "entry": 9.047138458,
+        "entry_execution_cost": 0.3171902983427425,
+        "entry_reference_price": 9.05257,
+        "entry_time": 1796162400,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 8.627205931315839,
+        "exit_execution_cost": 0.3021048307984411,
+        "exit_reason": "TARGET",
+        "exit_reference_price": 8.622032711688826,
+        "exit_time": 1796274000,
+        "initial_stop_risk_usd": 9.930102243499256,
+        "last_checked_time": 1796270400,
+        "last_price": 8.6412,
+        "net_pnl": 24.523150777949645,
+        "pair": "LINKUSD",
+        "qty": 58.39783588946419,
+        "signal_time": 1796158800,
+        "stop": 9.217180756524469,
+        "target": 8.622032711688826,
+        "total_execution_cost": 0.6192951291411836
       }
     ],
-    "equity": 9971.1846573009,
+    "equity": 9980.078486758453,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -5579,6 +5609,12 @@
         "equity": 9971.1846573,
         "peak": 10022.32035394,
         "time": 1796276771
+      },
+      {
+        "drawdown_pct": 0.421478,
+        "equity": 9980.07848676,
+        "peak": 10022.32035394,
+        "time": 1796277696
       }
     ],
     "last_signal": {
@@ -5588,6 +5624,7 @@
       "NIGHTUSD": 1795917600,
       "TAOUSD": 1796065200,
       "VVVUSD": 1796094000,
+      "XETHZUSD": 1796274000,
       "XXBTZUSD": 1796061600,
       "XXLMZUSD": 1795924800,
       "XXMRZUSD": 1796025600,
@@ -5604,30 +5641,13 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796270400,
-        "last_price": 382.0,
+        "last_checked_time": 1796274000,
+        "last_price": 377.79,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
         "stop": 409.13921175422564,
         "target": 341.78769761443584
-      },
-      {
-        "altname": "LINKUSD",
-        "direction": "SHORT",
-        "entry": 9.047138458,
-        "entry_execution_cost": 0.3171902983427425,
-        "entry_reference_price": 9.05257,
-        "entry_time": 1796162400,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 9.930102243499256,
-        "last_checked_time": 1796270400,
-        "last_price": 8.69178,
-        "pair": "LINKUSD",
-        "qty": 58.39783588946419,
-        "signal_time": 1796158800,
-        "stop": 9.217180756524469,
-        "target": 8.622032711688826
       },
       {
         "altname": "ZECUSD",
@@ -5638,8 +5658,8 @@
         "entry_time": 1796173200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.935174581423533,
-        "last_checked_time": 1796270400,
-        "last_price": 743.69,
+        "last_checked_time": 1796274000,
+        "last_price": 733.68,
         "pair": "XZECZUSD",
         "qty": 0.2634059646595037,
         "signal_time": 1796169600,
@@ -5648,9 +5668,20 @@
       }
     ],
     "peak": 10022.320353936253,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 18.903923323487568,
+        "altname": "ETHUSD",
+        "direction": "SHORT",
+        "pair": "XETHZUSD",
+        "signal_close": 1581.01,
+        "signal_time": 1796274000,
+        "stop_distance": 35.80342238741251,
+        "target_distance": 89.50855596853128
+      }
+    ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T05:46:11Z",
+  "updated_utc": "2026-12-03T06:01:36Z",
   "version": 1
 }
