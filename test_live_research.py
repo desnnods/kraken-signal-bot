@@ -116,6 +116,22 @@ class LiveResearchTests(unittest.TestCase):
         self.assertEqual(done["markouts"]["24"]["net_return_pct"], 2.0)
         self.assertEqual(done["execution_model_version"], 3)
 
+    def test_state_loader_preserves_and_quarantines_malformed_signal_records(self):
+        old_state = {"version": lr.EXECUTION_MODEL_VERSION,
+                     "signals": [None, {"id": "valid", "status": "TRACKING"}],
+                     "seen": None, "candle_board": [], "config": None, "diagnostics": None}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            path.write_text(json.dumps(old_state))
+            with patch.object(lr, "STATE_PATH", path):
+                loaded = lr.load_state()
+        self.assertEqual(len(loaded["signals"]), 1)
+        self.assertEqual(loaded["signals"][0]["id"], "valid")
+        self.assertEqual(loaded["invalid_signal_records"], [None])
+        self.assertEqual(loaded["seen"], {})
+        self.assertEqual(loaded["candle_board"], {})
+        self.assertIsInstance(loaded["config"], dict)
+
     def test_short_entry_and_exit_costs_are_adverse(self):
         self.assertLess(lr.fill_price(100, "SHORT", "entry"), 100)
         self.assertGreater(lr.fill_price(100, "SHORT", "exit"), 100)
