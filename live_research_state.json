@@ -6765,6 +6765,61 @@
       "rolling_vwap24": 0.6688614583448953,
       "rsi14": 35.010376770614414
     },
+    "TAOUSD:1796252400": {
+      "adx14": 39.9478407898509,
+      "altname": "TAOUSD",
+      "bollinger": {
+        "lower": 180.02010310314685,
+        "middle": 182.66395,
+        "stddev": 1.321923448426573,
+        "upper": 185.30779689685315
+      },
+      "candle_time": 1796252400,
+      "close": 181.418,
+      "macd": {
+        "histogram": 0.07379773510409814,
+        "histogram_prev": 0.29106065859211755,
+        "line": 0.14262289175255205,
+        "signal": 0.06882515664845391
+      },
+      "pair": "TAOUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 182.61354391022618,
+      "rsi14": 43.10011985062628
+    },
     "TONUSD:1796241600": {
       "adx14": 23.71742966419941,
       "altname": "TONUSD",
@@ -9423,22 +9478,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 171,
+    "candle_board_snapshots": 172,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T00:31:39Z",
+    "last_run_utc": "2026-12-03T00:47:06Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 3,
+    "new_signals": 2,
     "signal_counts": {
       "donchian20_breakout_LONG": 7,
       "donchian20_breakout_SHORT": 28,
       "hourly_impulse_LONG": 50,
-      "hourly_impulse_SHORT": 97,
+      "hourly_impulse_SHORT": 98,
       "rsi_mean_reversion_LONG": 23,
       "rsi_mean_reversion_SHORT": 6,
       "trend_continuation_LONG": 51,
-      "trend_continuation_SHORT": 115
+      "trend_continuation_SHORT": 116
     }
   },
   "seen": {
@@ -9580,6 +9635,7 @@
     "hourly_impulse:STRKUSD:1796245200:SHORT": true,
     "hourly_impulse:STRKUSD:1796248800:SHORT": true,
     "hourly_impulse:SUIUSD:1796252400:SHORT": true,
+    "hourly_impulse:TAOUSD:1796252400:SHORT": true,
     "hourly_impulse:TONUSD:1796241600:LONG": true,
     "hourly_impulse:TONUSD:1796245200:SHORT": true,
     "hourly_impulse:TONUSD:1796252400:SHORT": true,
@@ -9772,6 +9828,7 @@
     "trend_continuation:STRKUSD:1796245200:SHORT": true,
     "trend_continuation:STRKUSD:1796248800:SHORT": true,
     "trend_continuation:SUIUSD:1796252400:SHORT": true,
+    "trend_continuation:TAOUSD:1796252400:SHORT": true,
     "trend_continuation:TONUSD:1796241600:SHORT": true,
     "trend_continuation:TONUSD:1796245200:SHORT": true,
     "trend_continuation:TONUSD:1796248800:SHORT": true,
@@ -23821,8 +23878,74 @@
       "signal_time": 1796252400,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "TAOUSD",
+      "bars_observed": 0,
+      "base": "TAO",
+      "direction": "SHORT",
+      "entry_price": 181.53848535,
+      "entry_reference": 181.6293,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 2.2077957859477064,
+        "atr_pct": 1.2169662249323145,
+        "close": 181.418,
+        "ema20": 183.13500403307143,
+        "ema20_3bars_ago": 183.1377166569871,
+        "ema50": 183.16274623397422,
+        "prior20_high": 186.1733,
+        "prior20_low": 179.8459,
+        "relative_volume": 0.9687222647121744,
+        "return_24h_pct": -0.08943696566369175,
+        "return_4h_pct": -1.7441126786804095,
+        "rsi14": 43.10011985062628
+      },
+      "id": "trend_continuation:TAOUSD:1796252400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TAOUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 181.418,
+      "signal_time": 1796252400,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "TAOUSD",
+      "bars_observed": 0,
+      "base": "TAO",
+      "direction": "SHORT",
+      "entry_price": 181.53848535,
+      "entry_reference": 181.6293,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 2.2077957859477064,
+        "atr_pct": 1.2169662249323145,
+        "close": 181.418,
+        "ema20": 183.13500403307143,
+        "ema20_3bars_ago": 183.1377166569871,
+        "ema50": 183.16274623397422,
+        "prior20_high": 186.1733,
+        "prior20_low": 179.8459,
+        "relative_volume": 0.9687222647121744,
+        "return_24h_pct": -0.08943696566369175,
+        "return_4h_pct": -1.7441126786804095,
+        "rsi14": 43.10011985062628
+      },
+      "id": "hourly_impulse:TAOUSD:1796252400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TAOUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 181.418,
+      "signal_time": 1796252400,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T00:31:39Z",
+  "updated_utc": "2026-12-03T00:47:06Z",
   "version": 1
 }
