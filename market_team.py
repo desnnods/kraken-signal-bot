@@ -34,6 +34,8 @@ def classify_regime(readings):
     adx = adx_row.get("bias", "UNKNOWN")
     trend = trend_row.get("bias", "NEUTRAL")
     macd = macd_row.get("bias", "NEUTRAL")
+    if adx == "UNKNOWN":
+        return "UNCLEAR"
     if adx == "TRENDING" and trend in ("LONG", "SHORT"):
         return "TRENDING_UP" if trend == "LONG" else "TRENDING_DOWN"
     if adx == "RANGING":
