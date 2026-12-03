@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 10000.0,
     "diagnostics": {
-      "below_liquidity_floor": 2,
+      "below_liquidity_floor": 3,
       "blocked_by_btc_regime": 5,
       "btc_bull": false,
       "btc_close": 58865.8,
@@ -13,7 +13,7 @@
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1796169600,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 13,
+      "no_donchian_trend": 12,
       "selected_markets": 0,
       "strategy_qualified_markets": 5,
       "target_exposure_pct": 0.0,
@@ -3032,6 +3032,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796284903
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796285796
       }
     ],
     "last_signal_day": 1796169600,
@@ -3226,7 +3232,7 @@
         "total_execution_cost": 0.24285534281012772
       }
     ],
-    "equity": 9994.825687849023,
+    "equity": 9997.434898009591,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -5735,6 +5741,12 @@
         "equity": 9994.82568785,
         "peak": 10022.32035394,
         "time": 1796284903
+      },
+      {
+        "drawdown_pct": 0.2483,
+        "equity": 9997.43489801,
+        "peak": 10022.32035394,
+        "time": 1796285796
       }
     ],
     "last_signal": {
@@ -5762,7 +5774,7 @@
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
         "last_checked_time": 1796281200,
-        "last_price": 360.97,
+        "last_price": 356.18,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
@@ -5779,7 +5791,7 @@
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.98557875909781,
         "last_checked_time": 1796281200,
-        "last_price": 1576.04,
+        "last_price": 1577.01,
         "pair": "XETHZUSD",
         "qty": 0.27890011885032784,
         "signal_time": 1796274000,
@@ -5795,8 +5807,8 @@
         "entry_time": 1796281200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.993066252309383,
-        "last_checked_time": 1796281199,
-        "last_price": 720.31,
+        "last_checked_time": 1796281200,
+        "last_price": 719.05,
         "pair": "XZECZUSD",
         "qty": 0.3169140000701092,
         "signal_time": 1796277600,
@@ -5808,6 +5820,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T08:01:43Z",
+  "updated_utc": "2026-12-03T08:16:36Z",
   "version": 1
 }
