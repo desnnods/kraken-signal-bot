@@ -30,6 +30,16 @@ class MarketTeamTests(unittest.TestCase):
         self.assertEqual(row["tracking"], 1)
         self.assertEqual(row["win_rate_24h_pct"], 50.0)
 
+    def test_invalid_markout_values_do_not_crash_statistics(self):
+        stats = strategy_statistics([
+            {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
+             "execution_model_version": 4,
+             "markouts": {"24": {"net_return_pct": "not-a-number"}}}
+        ])
+        row = stats["trend:LONG:exec_v4"]
+        self.assertEqual(row["completed_24h"], 0)
+        self.assertIsNone(row["mean_net_24h_pct"])
+
     def test_historical_signal_uses_matching_candle_board_not_latest(self):
         research = {
             "candle_board": {
