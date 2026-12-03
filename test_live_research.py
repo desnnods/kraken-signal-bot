@@ -90,6 +90,20 @@ class LiveResearchTests(unittest.TestCase):
         self.assertLess(with_spread["markouts"]["1"]["net_return_pct"],
                         no_spread["markouts"]["1"]["net_return_pct"])
 
+    def test_active_pairs_remain_monitored_outside_top_volume_universe(self):
+        universe = [{"pair": "XBTUSD", "altname": "XBT/USD", "base": "XBT"}]
+        signals = [
+            {"pair": "XBTUSD", "status": "TRACKING"},
+            {"pair": "OLDUSD", "altname": "OLD/USD", "base": "OLD", "status": "TRACKING"},
+            {"pair": "DELISTEDUSD", "status": "COMPLETE"},
+            None,
+            {"pair": "OLDUSD", "status": "TRACKING"},
+        ]
+        extended, added = lr.extend_universe_with_active_pairs(universe, signals)
+        self.assertEqual(added, 1)
+        self.assertEqual({x["pair"] for x in extended}, {"XBTUSD", "OLDUSD"})
+        self.assertTrue(next(x for x in extended if x["pair"] == "OLDUSD")["pending_research_pair"])
+
     def test_execution_model_migration_preserves_legacy_history(self):
         old_state = {
             "version": 3,
