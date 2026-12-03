@@ -15675,6 +15675,61 @@
       "rolling_vwap24": 3.0494667608189676,
       "rsi14": 41.2387602869586
     },
+    "PIEVERSEUSD:1796281200": {
+      "adx14": 19.855662495312895,
+      "altname": "PIEVERSEUSD",
+      "bollinger": {
+        "lower": 2.7112302472132552,
+        "middle": 2.870455,
+        "stddev": 0.07961237639337243,
+        "upper": 3.029679752786745
+      },
+      "candle_time": 1796281200,
+      "close": 2.8061,
+      "macd": {
+        "histogram": -0.00082596188856629,
+        "histogram_prev": 0.0007115773557627159,
+        "line": -0.05378564437381872,
+        "signal": -0.05295968248525243
+      },
+      "pair": "PIEVERSEUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 3.0046008532525703,
+      "rsi14": 42.2328799720239
+    },
     "PNUTUSD:1796241600": {
       "adx14": 33.79466459707592,
       "altname": "PNUTUSD",
@@ -29443,22 +29498,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 535,
+    "candle_board_snapshots": 536,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T08:01:57Z",
+    "last_run_utc": "2026-12-03T08:16:54Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 125,
+    "new_signals": 2,
     "signal_counts": {
       "donchian20_breakout_LONG": 13,
       "donchian20_breakout_SHORT": 125,
-      "hourly_impulse_LONG": 185,
+      "hourly_impulse_LONG": 186,
       "hourly_impulse_SHORT": 308,
       "rsi_mean_reversion_LONG": 127,
       "rsi_mean_reversion_SHORT": 19,
       "trend_continuation_LONG": 117,
-      "trend_continuation_SHORT": 391
+      "trend_continuation_SHORT": 392
     }
   },
   "seen": {
@@ -29858,6 +29913,7 @@
     "hourly_impulse:PIEVERSEUSD:1796270400:SHORT": true,
     "hourly_impulse:PIEVERSEUSD:1796274000:SHORT": true,
     "hourly_impulse:PIEVERSEUSD:1796277600:SHORT": true,
+    "hourly_impulse:PIEVERSEUSD:1796281200:LONG": true,
     "hourly_impulse:PNUTUSD:1796241600:LONG": true,
     "hourly_impulse:PNUTUSD:1796245200:LONG": true,
     "hourly_impulse:PNUTUSD:1796248800:LONG": true,
@@ -30502,6 +30558,7 @@
     "trend_continuation:PIEVERSEUSD:1796270400:SHORT": true,
     "trend_continuation:PIEVERSEUSD:1796274000:SHORT": true,
     "trend_continuation:PIEVERSEUSD:1796277600:SHORT": true,
+    "trend_continuation:PIEVERSEUSD:1796281200:SHORT": true,
     "trend_continuation:PNUTUSD:1796241600:LONG": true,
     "trend_continuation:PNUTUSD:1796245200:LONG": true,
     "trend_continuation:PNUTUSD:1796248800:LONG": true,
@@ -32511,7 +32568,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 10,
+      "bars_observed": 11,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.9135425,
@@ -32545,7 +32602,7 @@
           "net_return_pct": -1.560956
         }
       },
-      "mfe_pct": 4.789444,
+      "mfe_pct": 5.173856,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.9055,
@@ -32555,7 +32612,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 10,
+      "bars_observed": 11,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.9135425,
@@ -32589,7 +32646,7 @@
           "net_return_pct": -1.560956
         }
       },
-      "mfe_pct": 4.789444,
+      "mfe_pct": 5.173856,
       "pair": "PIEVERSEUSD",
       "reason": "negative candle and lower close",
       "signal_close": 2.9055,
@@ -36842,7 +36899,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 9,
+      "bars_observed": 10,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.9036474500000002,
@@ -36876,7 +36933,7 @@
           "net_return_pct": 0.589379
         }
       },
-      "mfe_pct": 4.464986,
+      "mfe_pct": 4.850708,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.903,
@@ -36886,7 +36943,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 9,
+      "bars_observed": 10,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.9036474500000002,
@@ -36920,7 +36977,7 @@
           "net_return_pct": 0.589379
         }
       },
-      "mfe_pct": 4.464986,
+      "mfe_pct": 4.850708,
       "pair": "PIEVERSEUSD",
       "reason": "negative candle and lower close",
       "signal_close": 2.903,
@@ -41305,7 +41362,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 8,
+      "bars_observed": 9,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.8963511000000004,
@@ -41339,7 +41396,7 @@
           "net_return_pct": 1.566551
         }
       },
-      "mfe_pct": 4.224319,
+      "mfe_pct": 4.611012,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.8978,
@@ -41349,7 +41406,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 8,
+      "bars_observed": 9,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.8963511000000004,
@@ -41383,7 +41440,7 @@
           "net_return_pct": 1.566551
         }
       },
-      "mfe_pct": 4.224319,
+      "mfe_pct": 4.611012,
       "pair": "PIEVERSEUSD",
       "reason": "negative candle and lower close",
       "signal_close": 2.8978,
@@ -43535,7 +43592,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 7,
+      "bars_observed": 8,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.9163411000000004,
@@ -43569,7 +43626,7 @@
           "net_return_pct": -2.187866
         }
       },
-      "mfe_pct": 4.880811,
+      "mfe_pct": 5.264854,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.9151,
@@ -43579,7 +43636,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 7,
+      "bars_observed": 8,
       "base": "PIEVERSE",
       "direction": "LONG",
       "entry_price": 2.9192589,
@@ -43600,7 +43657,7 @@
         "rsi14": 45.996111355554355
       },
       "id": "hourly_impulse:PIEVERSEUSD:1796252400:LONG",
-      "mae_pct": -4.975883,
+      "mae_pct": -5.359542,
       "markouts": {
         "1": {
           "exit_time": 1796256000,
@@ -48519,7 +48576,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 6,
+      "bars_observed": 7,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.9409288000000005,
@@ -48553,7 +48610,7 @@
           "net_return_pct": 1.911028
         }
       },
-      "mfe_pct": 5.676057,
+      "mfe_pct": 6.056889,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.9424,
@@ -48563,7 +48620,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 6,
+      "bars_observed": 7,
       "base": "PIEVERSE",
       "direction": "LONG",
       "entry_price": 2.9438712,
@@ -48584,7 +48641,7 @@
         "rsi14": 47.782129107181
       },
       "id": "hourly_impulse:PIEVERSEUSD:1796256000:LONG",
-      "mae_pct": -5.770334,
+      "mae_pct": -6.150785,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
@@ -52642,7 +52699,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.86086885,
@@ -52676,7 +52733,7 @@
           "net_return_pct": 0.789317
         }
       },
-      "mfe_pct": 3.03645,
+      "mfe_pct": 3.427939,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.87,
@@ -52686,7 +52743,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.86086885,
@@ -52720,7 +52777,7 @@
           "net_return_pct": 0.789317
         }
       },
-      "mfe_pct": 3.03645,
+      "mfe_pct": 3.427939,
       "pair": "PIEVERSEUSD",
       "reason": "negative candle and lower close",
       "signal_close": 2.87,
@@ -56722,7 +56779,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.856571,
@@ -56756,7 +56813,7 @@
           "net_return_pct": 1.68106
         }
       },
-      "mfe_pct": 2.890564,
+      "mfe_pct": 3.282642,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.8345,
@@ -56766,7 +56823,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.856571,
@@ -56800,7 +56857,7 @@
           "net_return_pct": 1.68106
         }
       },
-      "mfe_pct": 2.890564,
+      "mfe_pct": 3.282642,
       "pair": "PIEVERSEUSD",
       "reason": "negative candle and lower close",
       "signal_close": 2.8345,
@@ -60414,7 +60471,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "PIEVERSE",
       "direction": "LONG",
       "entry_price": 2.9649817499999997,
@@ -60435,12 +60492,17 @@
         "rsi14": 50.242431660615175
       },
       "id": "hourly_impulse:PIEVERSEUSD:1796266800:LONG",
-      "mae_pct": -6.441245,
+      "mae_pct": -6.818988,
       "markouts": {
         "1": {
           "exit_time": 1796270400,
           "gross_return_pct": -3.270905,
           "net_return_pct": -3.83927
+        },
+        "4": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -5.358608,
+          "net_return_pct": -5.925929
         }
       },
       "mfe_pct": 0.0,
@@ -64428,7 +64490,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.8553716,
@@ -64457,7 +64519,7 @@
           "net_return_pct": 0.599315
         }
       },
-      "mfe_pct": 2.849773,
+      "mfe_pct": 3.242016,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.868,
@@ -64467,7 +64529,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.8553716,
@@ -64496,7 +64558,7 @@
           "net_return_pct": 0.599315
         }
       },
-      "mfe_pct": 2.849773,
+      "mfe_pct": 3.242016,
       "pair": "PIEVERSEUSD",
       "reason": "negative candle and lower close",
       "signal_close": 2.868,
@@ -71136,7 +71198,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.8293846,
@@ -71165,7 +71227,7 @@
           "net_return_pct": 0.74135
         }
       },
-      "mfe_pct": 1.957479,
+      "mfe_pct": 2.353324,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.822,
@@ -71175,7 +71237,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.8293846,
@@ -71204,7 +71266,7 @@
           "net_return_pct": 0.74135
         }
       },
-      "mfe_pct": 1.957479,
+      "mfe_pct": 2.353324,
       "pair": "PIEVERSEUSD",
       "reason": "negative candle and lower close",
       "signal_close": 2.822,
@@ -76698,7 +76760,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.7754116000000004,
@@ -76719,9 +76781,15 @@
         "rsi14": 41.2387602869586
       },
       "id": "trend_continuation:PIEVERSEUSD:1796277600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.314702,
+      "markouts": {
+        "1": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -1.105724,
+          "net_return_pct": -1.676277
+        }
+      },
+      "mfe_pct": 0.454405,
       "pair": "PIEVERSEUSD",
       "reason": "close below falling EMA20",
       "signal_close": 2.7923,
@@ -76731,7 +76799,7 @@
     },
     {
       "altname": "PIEVERSEUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "PIEVERSE",
       "direction": "SHORT",
       "entry_price": 2.7754116000000004,
@@ -76752,9 +76820,15 @@
         "rsi14": 41.2387602869586
       },
       "id": "hourly_impulse:PIEVERSEUSD:1796277600:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -1.314702,
+      "markouts": {
+        "1": {
+          "exit_time": 1796281200,
+          "gross_return_pct": -1.105724,
+          "net_return_pct": -1.676277
+        }
+      },
+      "mfe_pct": 0.454405,
       "pair": "PIEVERSEUSD",
       "reason": "negative candle and lower close",
       "signal_close": 2.7923,
@@ -82797,8 +82871,74 @@
       "signal_time": 1796281200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "PIEVERSEUSD",
+      "bars_observed": 0,
+      "base": "PIEVERSE",
+      "direction": "SHORT",
+      "entry_price": 2.8213886,
+      "entry_reference": 2.8228,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.10216844090835168,
+        "atr_pct": 3.64094083989707,
+        "close": 2.8061,
+        "ema20": 2.894505665575985,
+        "ema20_3bars_ago": 2.9253969046361274,
+        "ema50": 3.041347649981477,
+        "prior20_high": 3.1594,
+        "prior20_low": 2.5953,
+        "relative_volume": 0.09479181946671723,
+        "return_24h_pct": -14.218023966740034,
+        "return_4h_pct": -5.311287329171588,
+        "rsi14": 42.2328799720239
+      },
+      "id": "trend_continuation:PIEVERSEUSD:1796281200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PIEVERSEUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 2.8061,
+      "signal_time": 1796281200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "PIEVERSEUSD",
+      "bars_observed": 0,
+      "base": "PIEVERSE",
+      "direction": "LONG",
+      "entry_price": 2.8242114,
+      "entry_reference": 2.8228,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.10216844090835168,
+        "atr_pct": 3.64094083989707,
+        "close": 2.8061,
+        "ema20": 2.894505665575985,
+        "ema20_3bars_ago": 2.9253969046361274,
+        "ema50": 3.041347649981477,
+        "prior20_high": 3.1594,
+        "prior20_low": 2.5953,
+        "relative_volume": 0.09479181946671723,
+        "return_24h_pct": -14.218023966740034,
+        "return_4h_pct": -5.311287329171588,
+        "rsi14": 42.2328799720239
+      },
+      "id": "hourly_impulse:PIEVERSEUSD:1796281200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PIEVERSEUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 2.8061,
+      "signal_time": 1796281200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T08:01:57Z",
+  "updated_utc": "2026-12-03T08:16:54Z",
   "version": 1
 }
