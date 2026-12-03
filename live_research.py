@@ -12,7 +12,7 @@ MIN_QUOTE_VOLUME = 100_000.0
 FEE_PER_SIDE = 0.0026
 SLIPPAGE_PER_SIDE = 0.0005
 HORIZONS = (1, 4, 24, 72, 168)
-EXECUTION_MODEL_VERSION = 3
+EXECUTION_MODEL_VERSION = 4
 STRATEGIES = ("trend_continuation", "donchian20_breakout", "rsi_mean_reversion", "hourly_impulse")
 
 
@@ -21,7 +21,7 @@ def now_utc():
 
 
 def fresh_state():
-    return {"version": 3, "created_utc": now_utc(), "updated_utc": None,
+    return {"version": 4, "created_utc": now_utc(), "updated_utc": None,
             "config": {"timeframe": "1h", "market_limit": MAX_MARKETS,
                        "minimum_quote_volume_usd": MIN_QUOTE_VOLUME,
                        "fee_per_side": FEE_PER_SIDE, "slippage_per_side": SLIPPAGE_PER_SIDE,
@@ -52,6 +52,7 @@ def load_state():
                 legacy = {
                     "entry_reference": signal.get("entry_reference"),
                     "entry_price": signal.get("entry_price"),
+                    "entry_mid_price": signal.get("entry_mid_price"),
                     "entry_time": signal.get("entry_time"),
                     "entry_status": signal.get("entry_status"),
                     "markouts": signal.get("markouts", {}),
@@ -60,6 +61,7 @@ def load_state():
                 if any(value not in (None, {}, "") for value in legacy.values()):
                     signal.setdefault("legacy_execution_history", []).append(legacy)
                 signal["entry_reference"] = None
+                signal["entry_mid_price"] = None
                 signal["entry_price"] = None
                 signal["entry_time"] = None
                 signal["entry_status"] = "AWAITING_EXECUTABLE_QUOTE"
