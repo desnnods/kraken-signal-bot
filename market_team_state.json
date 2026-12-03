@@ -1,12 +1,12 @@
 {
   "coordination": {
-    "board_agreements": 264,
+    "board_agreements": 266,
     "board_disagreements": 86,
     "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
-    "linked_discoveries": 377,
+    "linked_discoveries": 379,
     "unresolved": 27
   },
-  "generated_utc": "2026-12-03T00:31:41.325232+00:00",
+  "generated_utc": "2026-12-03T00:47:08.303297+00:00",
   "history": [
     {
       "coordination": {
@@ -1138,6 +1138,93 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 266,
+        "board_disagreements": 86,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 379,
+        "unresolved": 27
+      },
+      "generated_utc": "2026-12-03T00:47:08.303297+00:00",
+      "specialists": {
+        "markets_with_board": 52,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 7,
+          "TRANSITIONAL": 6,
+          "TRENDING_DOWN": 23,
+          "TRENDING_UP": 9,
+          "UNCLEAR": 7
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 7,
+            "tracking": 7,
+            "win_rate_24h_pct": null
+          },
+          "donchian20_breakout:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 28,
+            "tracking": 28,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 50,
+            "tracking": 50,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 98,
+            "tracking": 98,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 23,
+            "tracking": 23,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 6,
+            "tracking": 6,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 51,
+            "tracking": 51,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 116,
+            "tracking": 116,
+            "win_rate_24h_pct": null
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -2024,6 +2111,30 @@
           "pair": "SUIUSD",
           "regime": "RANGING"
         },
+        "TAOUSD": {
+          "altname": "TAOUSD",
+          "candle_time": 1796252400,
+          "close": 181.418,
+          "consensus": {
+            "agreement_ratio": 1.0,
+            "bias": "SHORT",
+            "directional_readings": 2,
+            "long_readings": 0,
+            "readings": {
+              "ema_trend": "SHORT",
+              "vwap_location": "SHORT"
+            },
+            "short_readings": 2
+          },
+          "indicators": {
+            "adx14": 39.9478407898509,
+            "macd_histogram": 0.07379773510409814,
+            "rsi14": 43.10011985062628,
+            "vwap24": 182.61354391022618
+          },
+          "pair": "TAOUSD",
+          "regime": "TRENDING_DOWN"
+        },
         "TONUSD": {
           "altname": "TONUSD",
           "candle_time": 1796252400,
@@ -2433,11 +2544,11 @@
           "regime": "TRENDING_DOWN"
         }
       },
-      "markets_with_board": 51,
+      "markets_with_board": 52,
       "regime_counts": {
         "RANGING": 7,
         "TRANSITIONAL": 6,
-        "TRENDING_DOWN": 22,
+        "TRENDING_DOWN": 23,
         "TRENDING_UP": 9,
         "UNCLEAR": 7
       }
@@ -4401,7 +4512,7 @@
           "strategy": "donchian20_breakout"
         }
       ],
-      "signals": 377,
+      "signals": 379,
       "strategy_direction_stats": {
         "donchian20_breakout:LONG": {
           "completed_24h": 0,
@@ -4431,8 +4542,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 97,
-          "tracking": 97,
+          "signals": 98,
+          "tracking": 98,
           "win_rate_24h_pct": null
         },
         "rsi_mean_reversion:LONG": {
@@ -4463,8 +4574,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 115,
-          "tracking": 115,
+          "signals": 116,
+          "tracking": 116,
           "win_rate_24h_pct": null
         }
       }
