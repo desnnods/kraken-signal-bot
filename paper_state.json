@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "XXRPZUSD:1796255100:SHORT",
-      "attempts": 1,
-      "created_at": 1796256088,
-      "delivered_at": "2026-12-03T00:01:28Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: XRPUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.92613\nStop reference: 0.93086686\nTarget reference: 0.91665629\nRisk distance: 0.51%\n24h change: -0.04%\n24h quote volume: $17,742,884\nRSI: 30.6 | Relative volume: 0.43x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); CoinDesk: Ripple\u2019s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead (33h old; https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead)\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XXRPZUSD:1796255100:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "SUIUSD:1796255100:SHORT",
       "attempts": 1,
       "created_at": 1796256088,
@@ -1598,6 +1590,14 @@
       "created_at": 1796337985,
       "delivered_at": "2026-12-03T22:46:25Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: RIVERUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.8851\nStop reference: 0.85337063\nTarget reference: 0.94855874\nRisk distance: 3.58%\n24h change: 3.39%\n24h quote volume: $985,760\nRSI: 55.8 | Relative volume: 2.19x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: RIVERUSD:1796337000:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "LIGHTERUSD:1796338800:SHORT",
+      "attempts": 1,
+      "created_at": 1796339778,
+      "delivered_at": "2026-12-03T23:16:19Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: LIGHTERUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 2.442\nStop reference: 2.4946095\nTarget reference: 2.336781\nRisk distance: 2.15%\n24h change: -9.82%\n24h quote volume: $1,798,823\nRSI: 47.5 | Relative volume: 0.53x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: LIGHTERUSD:1796338800:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -9710,9 +9710,79 @@
       "strength": "VALID",
       "target": 0.11360651093654035,
       "volume_ratio": 0.7675459158565839
+    },
+    {
+      "altname": "BILLUSD",
+      "direction": "LONG",
+      "entry": 0.004556277,
+      "entry_fee": 2.442941642773702,
+      "entry_time": 1796331600,
+      "exit": 0.0044307835,
+      "exit_reason": "STOP",
+      "exit_time": 1796338800,
+      "fees_est": 4.8185973639391655,
+      "gross_pnl_est": -25.879200618553334,
+      "last_checked_time": 1796337900,
+      "net_pnl_est": -30.6977979824925,
+      "pair": "BILLUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.5,
+      "quantity": 206219.45055762568,
+      "quote_volume": 1156217.3211324578,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796330700,
+      "stop": 0.004435046922369597,
+      "strength": "VALID",
+      "target": 0.004798737155260806,
+      "volume_ratio": 1.6126784026911904
+    },
+    {
+      "altname": "RIVERUSD",
+      "direction": "LONG",
+      "entry": 0.8929462499999999,
+      "entry_fee": 1.4665974346552002,
+      "entry_time": 1796337900,
+      "exit": 0.8529439423112269,
+      "exit_reason": "STOP",
+      "exit_time": 1796338800,
+      "fees_est": 2.8674940705930734,
+      "gross_pnl_est": -25.26953796820292,
+      "last_checked_time": 1796337900,
+      "net_pnl_est": -28.137032038795994,
+      "pair": "RIVERUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 631.7020049144575,
+      "quote_volume": 985759.9543496249,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796337000,
+      "stop": 0.8533706276250395,
+      "strength": "VALID",
+      "target": 0.9720974947499209,
+      "volume_ratio": 2.1923317346244433
     }
   ],
-  "last_scan_utc": "2026-12-03T23:01:34Z",
+  "last_scan_utc": "2026-12-03T23:16:18Z",
   "last_signal": {
     "AAVEUSD": 1796321772,
     "ADAUSD": 1796330774,
@@ -9749,7 +9819,7 @@
     "JUPUSD": 1796223699,
     "KASUSD": 1796294776,
     "KNTQUSD": 1796076962,
-    "LIGHTERUSD": 1796328099,
+    "LIGHTERUSD": 1796339778,
     "LINKUSD": 1796321772,
     "MONUSD": 1796320894,
     "NEARUSD": 1796332572,
@@ -9799,7 +9869,7 @@
       "entry": 0.877561,
       "entry_fee": 2.6,
       "entry_time": 1796317200,
-      "last_checked_time": 1796337900,
+      "last_checked_time": 1796338800,
       "pair": "TONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9827,7 +9897,7 @@
       "entry": 910.7251349999999,
       "entry_fee": 1.5589399155130617,
       "entry_time": 1796330700,
-      "last_checked_time": 1796337900,
+      "last_checked_time": 1796338800,
       "pair": "XZECZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9850,41 +9920,12 @@
       "volume_ratio": 0.6575010853714239
     },
     {
-      "altname": "BILLUSD",
-      "direction": "LONG",
-      "entry": 0.004556277,
-      "entry_fee": 2.442941642773702,
-      "entry_time": 1796331600,
-      "last_checked_time": 1796337900,
-      "pair": "BILLUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.5,
-      "quantity": 206219.45055762568,
-      "quote_volume": 1156217.3211324578,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796330700,
-      "stop": 0.004435046922369597,
-      "strength": "VALID",
-      "target": 0.004798737155260806,
-      "volume_ratio": 1.6126784026911904
-    },
-    {
       "altname": "FIGHTUSD",
       "direction": "LONG",
       "entry": 0.02205102,
       "entry_fee": 0.8407037571478345,
       "entry_time": 1796332500,
-      "last_checked_time": 1796337900,
+      "last_checked_time": 1796338800,
       "pair": "FIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9905,69 +9946,38 @@
       "strength": "VALID",
       "target": 0.02546082110488065,
       "volume_ratio": 0.3998406326820379
-    },
-    {
-      "altname": "RIVERUSD",
-      "direction": "LONG",
-      "entry": 0.8929462499999999,
-      "entry_fee": 1.4665974346552002,
-      "entry_time": 1796337900,
-      "last_checked_time": 1796337900,
-      "pair": "RIVERUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "minimum liquidity filter passed",
-        "entry extension acceptable",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 631.7020049144575,
-      "quote_volume": 985759.9543496249,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796337000,
-      "stop": 0.8533706276250395,
-      "strength": "VALID",
-      "target": 0.9720974947499209,
-      "volume_ratio": 2.1923317346244433
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "QNTUSD",
-      "base": "QNT",
-      "change_pct": 0.00704771301713869,
-      "created_at": 1796256088,
+      "altname": "LIGHTERUSD",
+      "base": "LIGHTER",
+      "change_pct": -9.822747415066468,
+      "created_at": 1796339778,
       "direction": "SHORT",
-      "distance_pct": -1.4530890541152544,
-      "pair": "QNTUSD",
+      "distance_pct": -0.6290474655284168,
+      "pair": "LIGHTERUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI acceptable, not ideal",
+        "RSI in preferred momentum zone",
         "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
+        "entry not excessively extended"
       ],
-      "quality_score": 7.0,
-      "quote_volume": 1727837.837876436,
+      "quality_score": 6.5,
+      "quote_volume": 1798823.0284279203,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 26.765979698374167,
-      "signal_close": 141.95,
-      "signal_time": 1796255100,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 143.01625741577178,
+      "rsi": 47.467325274704564,
+      "signal_close": 2.442,
+      "signal_time": 1796338800,
+      "stop": 2.494609479109499,
       "strength": "VALID",
-      "target_reference": 139.8174851684564,
-      "volume_ratio": 0.329604775107123
-    },
+      "target_reference": 2.3367810417810024,
+      "volume_ratio": 0.5265057766840303
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "CCUSD",
       "base": "CC",
@@ -15955,6 +15965,10 @@
       "distance_pct": 1.1945657809339942,
       "entry": 0.004556277,
       "entry_time": 1796331600,
+      "exit": 0.0044307835,
+      "exit_reason": "STOP",
+      "exit_time": 1796338800,
+      "net_pnl_est": -30.6977979824925,
       "pair": "BILLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -15973,7 +15987,7 @@
       "rsi": 50.52531705120859,
       "signal_close": 0.004544,
       "signal_time": 1796330700,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.004435046922369597,
       "strength": "VALID",
       "target_reference": 0.004761906155260807,
@@ -16200,6 +16214,10 @@
       "distance_pct": 3.1083950345086717,
       "entry": 0.8929462499999999,
       "entry_time": 1796337900,
+      "exit": 0.8529439423112269,
+      "exit_reason": "STOP",
+      "exit_time": 1796338800,
+      "net_pnl_est": -28.137032038795994,
       "pair": "RIVERUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16218,11 +16236,39 @@
       "rsi": 55.77814155876726,
       "signal_close": 0.8851,
       "signal_time": 1796337000,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.8533706276250395,
       "strength": "VALID",
       "target_reference": 0.948558744749921,
       "volume_ratio": 2.1923317346244433
+    },
+    {
+      "altname": "LIGHTERUSD",
+      "base": "LIGHTER",
+      "change_pct": -9.822747415066468,
+      "created_at": 1796339778,
+      "direction": "SHORT",
+      "distance_pct": -0.6290474655284168,
+      "pair": "LIGHTERUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quote_volume": 1798823.0284279203,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 47.467325274704564,
+      "signal_close": 2.442,
+      "signal_time": 1796338800,
+      "status": "PENDING",
+      "stop": 2.494609479109499,
+      "strength": "VALID",
+      "target_reference": 2.3367810417810024,
+      "volume_ratio": 0.5265057766840303
     }
   ]
 }
