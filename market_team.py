@@ -69,7 +69,7 @@ def strategy_statistics(signals):
     buckets = defaultdict(lambda: {"signals": 0, "completed_24h": 0,
         "positive_24h": 0, "net_returns_24h": [], "tracking": 0})
     for signal in signals:
-        key = f'{signal.get("strategy", "unknown")}:{signal.get("direction", "unknown")}'
+        key = "{}:{}:exec_v{}".format(signal.get("strategy", "unknown"), signal.get("direction", "unknown"), signal.get("execution_model_version", "legacy"))
         row = buckets[key]
         row["signals"] += 1
         markouts = signal.get("markouts") or {}
