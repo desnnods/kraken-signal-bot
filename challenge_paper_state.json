@@ -3,20 +3,20 @@
     "cash": 10000.0,
     "diagnostics": {
       "below_liquidity_floor": 2,
-      "blocked_by_btc_regime": 6,
+      "blocked_by_btc_regime": 5,
       "btc_bull": false,
-      "btc_close": 59636.3,
-      "btc_ema200": 74100.02424710887,
-      "btc_ema50": 69336.7645169581,
+      "btc_close": 58865.8,
+      "btc_ema200": 73954.91762787715,
+      "btc_ema50": 68926.13845764077,
       "eligible_markets": 0,
       "insufficient_history": 0,
       "invalid_volatility": 0,
-      "latest_daily_bar_time": 1796083200,
+      "latest_daily_bar_time": 1796169600,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 12,
+      "no_donchian_trend": 13,
       "selected_markets": 0,
-      "strategy_qualified_markets": 6,
-      "target_exposure_pct": 0.0,
+      "strategy_qualified_markets": 5,
+      "target_exposure_pct": 0,
       "universe_markets": 20
     },
     "equity": 10000.0,
@@ -2834,9 +2834,15 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796255181
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796256104
       }
     ],
-    "last_signal_day": 1796083200,
+    "last_signal_day": 1796169600,
     "max_drawdown_pct": 0.0,
     "peak": 10000.0,
     "positions": {},
@@ -2980,7 +2986,7 @@
         "total_execution_cost": 0.23415485855811516
       }
     ],
-    "equity": 9953.15293340471,
+    "equity": 9952.248559374764,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -5291,6 +5297,12 @@
         "equity": 9953.1529334,
         "peak": 10022.32035394,
         "time": 1796255181
+      },
+      {
+        "drawdown_pct": 0.699157,
+        "equity": 9952.24855937,
+        "peak": 10022.32035394,
+        "time": 1796256104
       }
     ],
     "last_signal": {
@@ -5316,8 +5328,8 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796248800,
-        "last_price": 386.31,
+        "last_checked_time": 1796252400,
+        "last_price": 388.63,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
@@ -5333,8 +5345,8 @@
         "entry_time": 1796162400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.930102243499256,
-        "last_checked_time": 1796248800,
-        "last_price": 8.83836,
+        "last_checked_time": 1796252400,
+        "last_price": 8.84063,
         "pair": "LINKUSD",
         "qty": 58.39783588946419,
         "signal_time": 1796158800,
@@ -5350,8 +5362,8 @@
         "entry_time": 1796173200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.935174581423533,
-        "last_checked_time": 1796248800,
-        "last_price": 771.14,
+        "last_checked_time": 1796252400,
+        "last_price": 769.51,
         "pair": "XZECZUSD",
         "qty": 0.2634059646595037,
         "signal_time": 1796169600,
@@ -5363,6 +5375,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-02T23:46:21Z",
+  "updated_utc": "2026-12-03T00:01:44Z",
   "version": 1
 }
