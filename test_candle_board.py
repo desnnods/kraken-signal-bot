@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from candle_board import candle_board, ema, rsi, macd, bollinger, rolling_vwap
 
 class CandleBoardTests(unittest.TestCase):
@@ -32,12 +33,8 @@ class CandleBoardTests(unittest.TestCase):
         self.assertEqual(rsi([100.0] * 40), 50.0)
 
     def test_missing_adx_is_not_mislabeled_as_ranging(self):
-        bars = self.make_bars()
-        for bar in bars:
-            bar["high"] = bar["close"]
-            bar["low"] = bar["close"]
-            bar["open"] = bar["close"]
-        board = candle_board(bars)
+        with patch("candle_board.adx", return_value=None):
+            board = candle_board(self.make_bars())
         self.assertIsNone(board["adx14"])
         self.assertEqual(board["readings"]["adx_trend_strength"]["bias"], "UNKNOWN")
 
