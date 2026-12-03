@@ -32890,6 +32890,61 @@
       "rolling_vwap24": 0.12049427779141013,
       "rsi14": 18.754129277015963
     },
+    "XXLMZUSD:1796292000": {
+      "adx14": 60.725768202376734,
+      "altname": "XLMUSD",
+      "bollinger": {
+        "lower": 0.1134074138348289,
+        "middle": 0.11975659999999999,
+        "stddev": 0.0031745930825855468,
+        "upper": 0.1261057861651711
+      },
+      "candle_time": 1796292000,
+      "close": 0.112981,
+      "macd": {
+        "histogram": -0.0007876634193195794,
+        "histogram_prev": -0.0007385334728411627,
+        "line": -0.0023301828491479465,
+        "signal": -0.0015425194298283671
+      },
+      "pair": "XXLMZUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "SHORT",
+          "detail": "bearish_pin_bar"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.11868842511639822,
+      "rsi14": 14.465373113221787
+    },
     "XXMRZUSD:1796245200": {
       "adx14": 25.704108515257243,
       "altname": "XMRUSD",
@@ -37033,22 +37088,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 673,
+    "candle_board_snapshots": 674,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T11:16:33Z",
+    "last_run_utc": "2026-12-03T11:31:51Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 0,
+    "new_signals": 3,
     "signal_counts": {
       "donchian20_breakout_LONG": 15,
       "donchian20_breakout_SHORT": 172,
-      "hourly_impulse_LONG": 230,
+      "hourly_impulse_LONG": 231,
       "hourly_impulse_SHORT": 394,
-      "rsi_mean_reversion_LONG": 217,
+      "rsi_mean_reversion_LONG": 218,
       "rsi_mean_reversion_SHORT": 25,
       "trend_continuation_LONG": 129,
-      "trend_continuation_SHORT": 514
+      "trend_continuation_SHORT": 515
     }
   },
   "seen": {
@@ -37792,6 +37847,7 @@
     "hourly_impulse:XXLMZUSD:1796274000:SHORT": true,
     "hourly_impulse:XXLMZUSD:1796277600:LONG": true,
     "hourly_impulse:XXLMZUSD:1796284800:SHORT": true,
+    "hourly_impulse:XXLMZUSD:1796292000:LONG": true,
     "hourly_impulse:XXMRZUSD:1796245200:LONG": true,
     "hourly_impulse:XXMRZUSD:1796252400:SHORT": true,
     "hourly_impulse:XXMRZUSD:1796256000:LONG": true,
@@ -38077,6 +38133,7 @@
     "rsi_mean_reversion:XXLMZUSD:1796274000:LONG": true,
     "rsi_mean_reversion:XXLMZUSD:1796277600:LONG": true,
     "rsi_mean_reversion:XXLMZUSD:1796284800:LONG": true,
+    "rsi_mean_reversion:XXLMZUSD:1796292000:LONG": true,
     "rsi_mean_reversion:XXMRZUSD:1796281200:LONG": true,
     "rsi_mean_reversion:XXMRZUSD:1796284800:LONG": true,
     "rsi_mean_reversion:XXMRZUSD:1796288400:LONG": true,
@@ -38675,6 +38732,7 @@
     "trend_continuation:XXLMZUSD:1796274000:SHORT": true,
     "trend_continuation:XXLMZUSD:1796277600:SHORT": true,
     "trend_continuation:XXLMZUSD:1796284800:SHORT": true,
+    "trend_continuation:XXLMZUSD:1796292000:SHORT": true,
     "trend_continuation:XXMRZUSD:1796245200:LONG": true,
     "trend_continuation:XXMRZUSD:1796252400:LONG": true,
     "trend_continuation:XXMRZUSD:1796256000:LONG": true,
@@ -54858,7 +54916,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 9,
+      "bars_observed": 11,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.1207845775,
@@ -54892,7 +54950,7 @@
           "net_return_pct": -0.639102
         }
       },
-      "mfe_pct": 4.270891,
+      "mfe_pct": 7.521306,
       "pair": "XXLMZUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.120849,
@@ -54902,7 +54960,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 9,
+      "bars_observed": 11,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.1207845775,
@@ -54936,7 +54994,7 @@
           "net_return_pct": -0.639102
         }
       },
-      "mfe_pct": 4.270891,
+      "mfe_pct": 7.521306,
       "pair": "XXLMZUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.120849,
@@ -54946,7 +55004,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 9,
+      "bars_observed": 11,
       "base": "XLM",
       "direction": "LONG",
       "entry_price": 0.12090542249999998,
@@ -54967,7 +55025,7 @@
         "rsi14": 28.927972489768223
       },
       "id": "rsi_mean_reversion:XXLMZUSD:1796252400:LONG",
-      "mae_pct": -4.366572,
+      "mae_pct": -7.613738,
       "markouts": {
         "1": {
           "exit_time": 1796256000,
@@ -54990,7 +55048,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 9,
+      "bars_observed": 11,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.1207845775,
@@ -55024,7 +55082,7 @@
           "net_return_pct": -0.639102
         }
       },
-      "mfe_pct": 4.270891,
+      "mfe_pct": 7.521306,
       "pair": "XXLMZUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.120849,
@@ -58737,7 +58795,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 8,
+      "bars_observed": 10,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.12099647150000001,
@@ -58771,7 +58829,7 @@
           "net_return_pct": 0.112569
         }
       },
-      "mfe_pct": 4.438536,
+      "mfe_pct": 7.683258,
       "pair": "XXLMZUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.121031,
@@ -58781,7 +58839,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 8,
+      "bars_observed": 10,
       "base": "XLM",
       "direction": "LONG",
       "entry_price": 0.12111752849999999,
@@ -58802,7 +58860,7 @@
         "rsi14": 31.44701840501689
       },
       "id": "hourly_impulse:XXLMZUSD:1796256000:LONG",
-      "mae_pct": -4.534049,
+      "mae_pct": -7.775529,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
@@ -75350,7 +75408,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 4,
+      "bars_observed": 6,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.1199829785,
@@ -75384,7 +75442,7 @@
           "net_return_pct": 2.626199
         }
       },
-      "mfe_pct": 3.631331,
+      "mfe_pct": 6.903461,
       "pair": "XXLMZUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.120171,
@@ -75394,7 +75452,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 4,
+      "bars_observed": 6,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.1199829785,
@@ -75428,7 +75486,7 @@
           "net_return_pct": 2.626199
         }
       },
-      "mfe_pct": 3.631331,
+      "mfe_pct": 6.903461,
       "pair": "XXLMZUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.120171,
@@ -75438,7 +75496,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 4,
+      "bars_observed": 6,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.1199829785,
@@ -75472,7 +75530,7 @@
           "net_return_pct": 2.626199
         }
       },
-      "mfe_pct": 3.631331,
+      "mfe_pct": 6.903461,
       "pair": "XXLMZUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.120171,
@@ -81414,7 +81472,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 3,
+      "bars_observed": 5,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.11659367400000001,
@@ -81441,9 +81499,14 @@
           "exit_time": 1796277600,
           "gross_return_pct": -0.24043,
           "net_return_pct": -0.81055
+        },
+        "4": {
+          "exit_time": 1796288400,
+          "gross_return_pct": 3.256329,
+          "net_return_pct": 2.687957
         }
       },
-      "mfe_pct": 0.829954,
+      "mfe_pct": 4.197204,
       "pair": "XXLMZUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.116596,
@@ -81453,7 +81516,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 3,
+      "bars_observed": 5,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.11659367400000001,
@@ -81480,9 +81543,14 @@
           "exit_time": 1796277600,
           "gross_return_pct": -0.24043,
           "net_return_pct": -0.81055
+        },
+        "4": {
+          "exit_time": 1796288400,
+          "gross_return_pct": 3.256329,
+          "net_return_pct": 2.687957
         }
       },
-      "mfe_pct": 0.829954,
+      "mfe_pct": 4.197204,
       "pair": "XXLMZUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 0.116596,
@@ -81492,7 +81560,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 3,
+      "bars_observed": 5,
       "base": "XLM",
       "direction": "LONG",
       "entry_price": 0.116710326,
@@ -81513,12 +81581,17 @@
         "rsi14": 17.7768947556373
       },
       "id": "rsi_mean_reversion:XXLMZUSD:1796274000:LONG",
-      "mae_pct": -0.929075,
+      "mae_pct": -4.292959,
       "markouts": {
         "1": {
           "exit_time": 1796277600,
           "gross_return_pct": 0.14024,
           "net_return_pct": -0.429831
+        },
+        "4": {
+          "exit_time": 1796288400,
+          "gross_return_pct": -3.353025,
+          "net_return_pct": -3.921348
         }
       },
       "mfe_pct": 0.985923,
@@ -81531,7 +81604,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 3,
+      "bars_observed": 5,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.11659367400000001,
@@ -81558,9 +81631,14 @@
           "exit_time": 1796277600,
           "gross_return_pct": -0.24043,
           "net_return_pct": -0.81055
+        },
+        "4": {
+          "exit_time": 1796288400,
+          "gross_return_pct": 3.256329,
+          "net_return_pct": 2.687957
         }
       },
-      "mfe_pct": 0.829954,
+      "mfe_pct": 4.197204,
       "pair": "XXLMZUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.116596,
@@ -87843,7 +87921,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 2,
+      "bars_observed": 4,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.11689052550000001,
@@ -87870,9 +87948,14 @@
           "exit_time": 1796281200,
           "gross_return_pct": 0.623255,
           "net_return_pct": 0.053566
+        },
+        "4": {
+          "exit_time": 1796292000,
+          "gross_return_pct": 3.344604,
+          "net_return_pct": 2.776277
         }
       },
-      "mfe_pct": 1.081803,
+      "mfe_pct": 4.440501,
       "pair": "XXLMZUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.116874,
@@ -87882,7 +87965,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 2,
+      "bars_observed": 4,
       "base": "XLM",
       "direction": "LONG",
       "entry_price": 0.11700747449999999,
@@ -87903,12 +87986,17 @@
         "rsi14": 20.49539570710148
       },
       "id": "rsi_mean_reversion:XXLMZUSD:1796277600:LONG",
-      "mae_pct": -1.180672,
+      "mae_pct": -4.536013,
       "markouts": {
         "1": {
           "exit_time": 1796281200,
           "gross_return_pct": -0.722582,
           "net_return_pct": -1.29222
+        },
+        "4": {
+          "exit_time": 1796292000,
+          "gross_return_pct": -3.441211,
+          "net_return_pct": -4.009491
         }
       },
       "mfe_pct": 0.158559,
@@ -87921,7 +88009,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 2,
+      "bars_observed": 4,
       "base": "XLM",
       "direction": "LONG",
       "entry_price": 0.11700747449999999,
@@ -87942,12 +88030,17 @@
         "rsi14": 20.49539570710148
       },
       "id": "hourly_impulse:XXLMZUSD:1796277600:LONG",
-      "mae_pct": -1.180672,
+      "mae_pct": -4.536013,
       "markouts": {
         "1": {
           "exit_time": 1796281200,
           "gross_return_pct": -0.722582,
           "net_return_pct": -1.29222
+        },
+        "4": {
+          "exit_time": 1796292000,
+          "gross_return_pct": -3.441211,
+          "net_return_pct": -4.009491
         }
       },
       "mfe_pct": 0.158559,
@@ -98595,7 +98688,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.11608992600000001,
@@ -98616,9 +98709,15 @@
         "rsi14": 18.754129277015963
       },
       "id": "trend_continuation:XXLMZUSD:1796284800:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.050025,
+      "markouts": {
+        "1": {
+          "exit_time": 1796288400,
+          "gross_return_pct": 2.83653,
+          "net_return_pct": 2.267949
+        }
+      },
+      "mfe_pct": 3.781487,
       "pair": "XXLMZUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.11615,
@@ -98628,7 +98727,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "XLM",
       "direction": "LONG",
       "entry_price": 0.11620607399999999,
@@ -98649,8 +98748,14 @@
         "rsi14": 18.754129277015963
       },
       "id": "rsi_mean_reversion:XXLMZUSD:1796284800:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
+      "mae_pct": -3.877658,
+      "markouts": {
+        "1": {
+          "exit_time": 1796288400,
+          "gross_return_pct": -2.933645,
+          "net_return_pct": -3.502178
+        }
+      },
       "mfe_pct": 0.0,
       "pair": "XXLMZUSD",
       "reason": "RSI14 <= 30",
@@ -98661,7 +98766,7 @@
     },
     {
       "altname": "XLMUSD",
-      "bars_observed": 0,
+      "bars_observed": 2,
       "base": "XLM",
       "direction": "SHORT",
       "entry_price": 0.11608992600000001,
@@ -98682,9 +98787,15 @@
         "rsi14": 18.754129277015963
       },
       "id": "hourly_impulse:XXLMZUSD:1796284800:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.050025,
+      "markouts": {
+        "1": {
+          "exit_time": 1796288400,
+          "gross_return_pct": 2.83653,
+          "net_return_pct": 2.267949
+        }
+      },
+      "mfe_pct": 3.781487,
       "pair": "XXLMZUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.11615,
@@ -108450,8 +108561,107 @@
       "signal_time": 1796292000,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "XLMUSD",
+      "bars_observed": 0,
+      "base": "XLM",
+      "direction": "SHORT",
+      "entry_price": 0.1129784825,
+      "entry_reference": 0.113035,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0014935666267144744,
+        "atr_pct": 1.3219626545299425,
+        "close": 0.112981,
+        "ema20": 0.1187870462755738,
+        "ema20_3bars_ago": 0.1205081334827364,
+        "ema50": 0.1211866215405622,
+        "prior20_high": 0.123647,
+        "prior20_low": 0.1117,
+        "relative_volume": 1.5512315548113846,
+        "return_24h_pct": -8.006416206621402,
+        "return_4h_pct": -3.330937590909877,
+        "rsi14": 14.465373113221787
+      },
+      "id": "trend_continuation:XXLMZUSD:1796292000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "XXLMZUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.112981,
+      "signal_time": 1796292000,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "XLMUSD",
+      "bars_observed": 0,
+      "base": "XLM",
+      "direction": "LONG",
+      "entry_price": 0.11309151749999999,
+      "entry_reference": 0.113035,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0014935666267144744,
+        "atr_pct": 1.3219626545299425,
+        "close": 0.112981,
+        "ema20": 0.1187870462755738,
+        "ema20_3bars_ago": 0.1205081334827364,
+        "ema50": 0.1211866215405622,
+        "prior20_high": 0.123647,
+        "prior20_low": 0.1117,
+        "relative_volume": 1.5512315548113846,
+        "return_24h_pct": -8.006416206621402,
+        "return_4h_pct": -3.330937590909877,
+        "rsi14": 14.465373113221787
+      },
+      "id": "rsi_mean_reversion:XXLMZUSD:1796292000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "XXLMZUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 0.112981,
+      "signal_time": 1796292000,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "XLMUSD",
+      "bars_observed": 0,
+      "base": "XLM",
+      "direction": "LONG",
+      "entry_price": 0.11309151749999999,
+      "entry_reference": 0.113035,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0014935666267144744,
+        "atr_pct": 1.3219626545299425,
+        "close": 0.112981,
+        "ema20": 0.1187870462755738,
+        "ema20_3bars_ago": 0.1205081334827364,
+        "ema50": 0.1211866215405622,
+        "prior20_high": 0.123647,
+        "prior20_low": 0.1117,
+        "relative_volume": 1.5512315548113846,
+        "return_24h_pct": -8.006416206621402,
+        "return_4h_pct": -3.330937590909877,
+        "rsi14": 14.465373113221787
+      },
+      "id": "hourly_impulse:XXLMZUSD:1796292000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "XXLMZUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.112981,
+      "signal_time": 1796292000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T11:16:33Z",
+  "updated_utc": "2026-12-03T11:31:51Z",
   "version": 1
 }
