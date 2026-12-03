@@ -18315,6 +18315,61 @@
       "rolling_vwap24": 0.04758283770773088,
       "rsi14": 25.321840118719564
     },
+    "NPCUSD:1796292000": {
+      "adx14": 31.668554669215972,
+      "altname": "NPCUSD",
+      "bollinger": {
+        "lower": 0.009219806076969272,
+        "middle": 0.0101191,
+        "stddev": 0.00044964696151536483,
+        "upper": 0.01101839392303073
+      },
+      "candle_time": 1796292000,
+      "close": 0.00919,
+      "macd": {
+        "histogram": -0.00013398619667849207,
+        "histogram_prev": -0.00013024977927282317,
+        "line": -0.00027691091607040877,
+        "signal": -0.0001429247193919167
+      },
+      "pair": "NPCUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.00939693976519377,
+      "rsi14": 29.702651445792483
+    },
     "PARTIUSD:1796292000": {
       "adx14": 54.46770196417221,
       "altname": "PARTIUSD",
@@ -37088,22 +37143,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 674,
+    "candle_board_snapshots": 675,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T11:31:51Z",
+    "last_run_utc": "2026-12-03T11:46:45Z",
     "markets_available": 40,
     "markets_observed": 40,
     "new_signals": 3,
     "signal_counts": {
       "donchian20_breakout_LONG": 15,
       "donchian20_breakout_SHORT": 172,
-      "hourly_impulse_LONG": 231,
+      "hourly_impulse_LONG": 232,
       "hourly_impulse_SHORT": 394,
-      "rsi_mean_reversion_LONG": 218,
+      "rsi_mean_reversion_LONG": 219,
       "rsi_mean_reversion_SHORT": 25,
       "trend_continuation_LONG": 129,
-      "trend_continuation_SHORT": 515
+      "trend_continuation_SHORT": 516
     }
   },
   "seen": {
@@ -37596,6 +37651,7 @@
     "hourly_impulse:NIGHTUSD:1796270400:LONG": true,
     "hourly_impulse:NIGHTUSD:1796281200:SHORT": true,
     "hourly_impulse:NIGHTUSD:1796284800:SHORT": true,
+    "hourly_impulse:NPCUSD:1796292000:LONG": true,
     "hourly_impulse:PARTIUSD:1796292000:LONG": true,
     "hourly_impulse:PEARLUSD:1796245200:SHORT": true,
     "hourly_impulse:PEARLUSD:1796248800:SHORT": true,
@@ -38041,6 +38097,7 @@
     "rsi_mean_reversion:NIGHTUSD:1796241600:LONG": true,
     "rsi_mean_reversion:NIGHTUSD:1796245200:LONG": true,
     "rsi_mean_reversion:NIGHTUSD:1796284800:LONG": true,
+    "rsi_mean_reversion:NPCUSD:1796292000:LONG": true,
     "rsi_mean_reversion:PARTIUSD:1796292000:LONG": true,
     "rsi_mean_reversion:PEARLUSD:1796248800:LONG": true,
     "rsi_mean_reversion:PEARLUSD:1796252400:LONG": true,
@@ -38472,6 +38529,7 @@
     "trend_continuation:NIGHTUSD:1796266800:SHORT": true,
     "trend_continuation:NIGHTUSD:1796281200:SHORT": true,
     "trend_continuation:NIGHTUSD:1796284800:SHORT": true,
+    "trend_continuation:NPCUSD:1796292000:SHORT": true,
     "trend_continuation:PARTIUSD:1796292000:SHORT": true,
     "trend_continuation:PEARLUSD:1796241600:SHORT": true,
     "trend_continuation:PEARLUSD:1796245200:SHORT": true,
@@ -108660,8 +108718,107 @@
       "signal_time": 1796292000,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "NPCUSD",
+      "bars_observed": 0,
+      "base": "NPC",
+      "direction": "SHORT",
+      "entry_price": 0.009145425,
+      "entry_reference": 0.00915,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0002804720732937203,
+        "atr_pct": 3.051926804066597,
+        "close": 0.00919,
+        "ema20": 0.009966919700971136,
+        "ema20_3bars_ago": 0.010225177336447542,
+        "ema50": 0.010191264711764252,
+        "prior20_high": 0.010606,
+        "prior20_low": 0.008207,
+        "relative_volume": 6.8077529555228695,
+        "return_24h_pct": -10.854593074012996,
+        "return_4h_pct": -5.840163934426224,
+        "rsi14": 29.702651445792483
+      },
+      "id": "trend_continuation:NPCUSD:1796292000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "NPCUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.00919,
+      "signal_time": 1796292000,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "NPCUSD",
+      "bars_observed": 0,
+      "base": "NPC",
+      "direction": "LONG",
+      "entry_price": 0.009154575,
+      "entry_reference": 0.00915,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0002804720732937203,
+        "atr_pct": 3.051926804066597,
+        "close": 0.00919,
+        "ema20": 0.009966919700971136,
+        "ema20_3bars_ago": 0.010225177336447542,
+        "ema50": 0.010191264711764252,
+        "prior20_high": 0.010606,
+        "prior20_low": 0.008207,
+        "relative_volume": 6.8077529555228695,
+        "return_24h_pct": -10.854593074012996,
+        "return_4h_pct": -5.840163934426224,
+        "rsi14": 29.702651445792483
+      },
+      "id": "rsi_mean_reversion:NPCUSD:1796292000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "NPCUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 0.00919,
+      "signal_time": 1796292000,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "NPCUSD",
+      "bars_observed": 0,
+      "base": "NPC",
+      "direction": "LONG",
+      "entry_price": 0.009154575,
+      "entry_reference": 0.00915,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0002804720732937203,
+        "atr_pct": 3.051926804066597,
+        "close": 0.00919,
+        "ema20": 0.009966919700971136,
+        "ema20_3bars_ago": 0.010225177336447542,
+        "ema50": 0.010191264711764252,
+        "prior20_high": 0.010606,
+        "prior20_low": 0.008207,
+        "relative_volume": 6.8077529555228695,
+        "return_24h_pct": -10.854593074012996,
+        "return_4h_pct": -5.840163934426224,
+        "rsi14": 29.702651445792483
+      },
+      "id": "hourly_impulse:NPCUSD:1796292000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "NPCUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.00919,
+      "signal_time": 1796292000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T11:31:51Z",
+  "updated_utc": "2026-12-03T11:46:45Z",
   "version": 1
 }
