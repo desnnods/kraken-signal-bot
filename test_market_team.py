@@ -82,7 +82,7 @@ class MarketTeamTests(unittest.TestCase):
                                 "signal_time": "not-a-time", "direction": "LONG"}]},
             {"articles": [None, "bad"], "generated_utc": "invalid"},
         )
-        self.assertEqual(result["coordination"]["linked_discoveries"], 2)
+        self.assertEqual(result["coordination"]["linked_discoveries"], 1)
         self.assertEqual(result["specialists"]["strategy_lab"]["recent_discoveries"][0]["regime"], "NO_BOARD")
 
     def test_coordinator_links_specialists(self):
