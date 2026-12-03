@@ -3074,6 +3074,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796291179
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796292115
       }
     ],
     "last_signal_day": 1796169600,
@@ -3084,7 +3090,7 @@
     "transactions": []
   },
   "momentum": {
-    "balance": 9977.292550335886,
+    "balance": 10002.082851887188,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -3266,9 +3272,33 @@
         "stop": 852.9386818426467,
         "target": 720.9253043933835,
         "total_execution_cost": 0.24285534281012772
+      },
+      {
+        "altname": "XMRUSD",
+        "direction": "SHORT",
+        "entry": 389.895922,
+        "entry_execution_cost": 0.1211374198247258,
+        "entry_reference_price": 390.13,
+        "entry_time": 1796029200,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 341.9927702330045,
+        "exit_execution_cost": 0.10612688031384213,
+        "exit_reason": "TARGET",
+        "exit_reference_price": 341.78769761443584,
+        "exit_time": 1796288400,
+        "initial_stop_risk_usd": 9.958571372646594,
+        "last_checked_time": 1796284800,
+        "last_price": 340.0,
+        "net_pnl": 24.790301551302644,
+        "pair": "XXMRZUSD",
+        "qty": 0.5175087783760975,
+        "signal_time": 1796025600,
+        "stop": 409.13921175422564,
+        "target": 341.78769761443584,
+        "total_execution_cost": 0.2272643001385679
       }
     ],
-    "equity": 10014.683978128733,
+    "equity": 10018.423810850274,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -5819,6 +5849,12 @@
         "equity": 10014.68397813,
         "peak": 10022.32035394,
         "time": 1796291179
+      },
+      {
+        "drawdown_pct": 0.038879,
+        "equity": 10018.42381085,
+        "peak": 10022.32035394,
+        "time": 1796292115
       }
     ],
     "last_signal": {
@@ -5829,30 +5865,13 @@
       "TAOUSD": 1796065200,
       "VVVUSD": 1796094000,
       "XETHZUSD": 1796274000,
-      "XXBTZUSD": 1796061600,
+      "XXBTZUSD": 1796288400,
       "XXLMZUSD": 1795924800,
       "XXMRZUSD": 1796025600,
       "XZECZUSD": 1796277600
     },
     "max_drawdown_pct": 0.9666272935661873,
     "open": [
-      {
-        "altname": "XMRUSD",
-        "direction": "SHORT",
-        "entry": 389.895922,
-        "entry_execution_cost": 0.1211374198247258,
-        "entry_reference_price": 390.13,
-        "entry_time": 1796029200,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796284800,
-        "last_price": 342.68,
-        "pair": "XXMRZUSD",
-        "qty": 0.5175087783760975,
-        "signal_time": 1796025600,
-        "stop": 409.13921175422564,
-        "target": 341.78769761443584
-      },
       {
         "altname": "ETHUSD",
         "direction": "SHORT",
@@ -5862,8 +5881,8 @@
         "entry_time": 1796277600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.98557875909781,
-        "last_checked_time": 1796284800,
-        "last_price": 1540.25,
+        "last_checked_time": 1796288400,
+        "last_price": 1528.05,
         "pair": "XETHZUSD",
         "qty": 0.27890011885032784,
         "signal_time": 1796274000,
@@ -5879,8 +5898,8 @@
         "entry_time": 1796281200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.993066252309383,
-        "last_checked_time": 1796284800,
-        "last_price": 719.05,
+        "last_checked_time": 1796288400,
+        "last_price": 719.45,
         "pair": "XZECZUSD",
         "qty": 0.3169140000701092,
         "signal_time": 1796277600,
@@ -5889,9 +5908,20 @@
       }
     ],
     "peak": 10022.320353936253,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 30.826084712225214,
+        "altname": "XBTUSD",
+        "direction": "SHORT",
+        "pair": "XXBTZUSD",
+        "signal_close": 52993.5,
+        "signal_time": 1796288400,
+        "stop_distance": 1698.728565177263,
+        "target_distance": 4246.821412943157
+      }
+    ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T09:46:19Z",
+  "updated_utc": "2026-12-03T10:01:55Z",
   "version": 1
 }
