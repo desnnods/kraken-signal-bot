@@ -64,6 +64,21 @@ class MarketIntelligenceTests(unittest.TestCase):
         self.assertIn("Employment Situation", rows[0]["title"])
         self.assertEqual(rows[0]["date"][:10], release_day.isoformat())
 
+    def test_bls_calendar_uses_official_mirror_when_primary_hosts_are_blocked(self):
+        from datetime import datetime, timedelta, timezone
+        release_day = datetime.now(timezone.utc).date() + timedelta(days=1)
+        date_text = release_day.strftime("%A, %B %d, %Y")
+        html = ("<table><tr><td>" + date_text +
+                "</td><td>08:30 AM</td><td>Consumer Price Index for November 2026</td></tr></table>").encode()
+        with patch.object(mi, "fetch", side_effect=[
+            OSError("primary iCal 403"), OSError("primary annual 403"),
+            OSError("primary next-year 403"), html
+        ]):
+            rows = mi.upcoming_bls_events(days=2)
+        self.assertEqual(len(rows), 1)
+        self.assertIn("Consumer Price Index", rows[0]["title"])
+        self.assertIn("blsmon1.bls.gov", rows[0]["url"])
+
     def test_bls_calendar_falls_back_to_html_when_ical_is_blocked(self):
         from datetime import datetime, timedelta, timezone
         release_day = datetime.now(timezone.utc).date() + timedelta(days=1)
