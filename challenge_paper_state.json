@@ -3,19 +3,19 @@
     "cash": 10000.0,
     "diagnostics": {
       "below_liquidity_floor": 1,
-      "blocked_by_btc_regime": 3,
+      "blocked_by_btc_regime": 4,
       "btc_bull": false,
       "btc_close": 58865.8,
       "btc_ema200": 73954.91762787715,
       "btc_ema50": 68926.13845764077,
       "eligible_markets": 0,
-      "insufficient_history": 1,
+      "insufficient_history": 0,
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1796169600,
-      "markets_with_daily_data": 19,
+      "markets_with_daily_data": 20,
       "no_donchian_trend": 15,
       "selected_markets": 0,
-      "strategy_qualified_markets": 3,
+      "strategy_qualified_markets": 4,
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
@@ -3242,6 +3242,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796309225
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796310118
       }
     ],
     "last_signal_day": 1796169600,
@@ -3532,7 +3538,7 @@
         "total_execution_cost": 0.3502018417532042
       }
     ],
-    "equity": 10010.221864982896,
+    "equity": 10008.082568214335,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -6251,6 +6257,12 @@
         "equity": 10010.22186498,
         "peak": 10051.34613809,
         "time": 1796309225
+      },
+      {
+        "drawdown_pct": 0.430426,
+        "equity": 10008.08256821,
+        "peak": 10051.34613809,
+        "time": 1796310118
       }
     ],
     "last_signal": {
@@ -6278,8 +6290,8 @@
         "entry_time": 1796292000,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.021813981547261,
-        "last_checked_time": 1796302800,
-        "last_price": 52293.2,
+        "last_checked_time": 1796306400,
+        "last_price": 52655.6,
         "pair": "XXBTZUSD",
         "qty": 0.005899597020375936,
         "signal_time": 1796288400,
@@ -6291,6 +6303,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T14:47:05Z",
+  "updated_utc": "2026-12-03T15:01:58Z",
   "version": 1
 }
