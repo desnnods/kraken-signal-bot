@@ -2145,6 +2145,61 @@
       "rolling_vwap24": 0.025600335901201664,
       "rsi14": 34.4429715740505
     },
+    "BFIUSD:1796274000": {
+      "adx14": 24.57465455550377,
+      "altname": "BFIUSD",
+      "bollinger": {
+        "lower": 0.022228320253225506,
+        "middle": 0.024295450000000003,
+        "stddev": 0.0010335648733872489,
+        "upper": 0.0263625797467745
+      },
+      "candle_time": 1796274000,
+      "close": 0.022425,
+      "macd": {
+        "histogram": -0.00020220086253401273,
+        "histogram_prev": -0.00014311736231378412,
+        "line": -0.00048305188918529654,
+        "signal": -0.0002808510266512838
+      },
+      "pair": "BFIUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.025599942469956286,
+      "rsi14": 33.21233959613356
+    },
     "BILLUSD:1796241600": {
       "adx14": 45.19154182333596,
       "altname": "BILLUSD",
@@ -9569,6 +9624,61 @@
       },
       "rolling_vwap24": 4.4452440647157266e-05,
       "rsi14": 27.550635666603938
+    },
+    "LUNAUSD:1796274000": {
+      "adx14": 56.70961295462731,
+      "altname": "LUNAUSD",
+      "bollinger": {
+        "lower": 4.056562987096344e-05,
+        "middle": 4.484e-05,
+        "stddev": 2.137185064518279e-06,
+        "upper": 4.9114370129036555e-05
+      },
+      "candle_time": 1796274000,
+      "close": 4.165e-05,
+      "macd": {
+        "histogram": -2.70566787164193e-07,
+        "histogram_prev": -2.728096720708794e-07,
+        "line": -1.3548532700084022e-06,
+        "signal": -1.0842864828442092e-06
+      },
+      "pair": "LUNAUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "SHORT",
+          "detail": "bearish_engulfing"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 4.437966168692436e-05,
+      "rsi14": 23.05396378907372
     },
     "MEMEUSD:1796241600": {
       "adx14": 58.76418464487241,
@@ -24658,22 +24768,22 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "candle_board_snapshots": 448,
+    "candle_board_snapshots": 450,
     "error_count": 0,
     "errors": [],
-    "last_run_utc": "2026-12-03T06:16:29Z",
+    "last_run_utc": "2026-12-03T06:32:21Z",
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 8,
+    "new_signals": 7,
     "signal_counts": {
       "donchian20_breakout_LONG": 11,
-      "donchian20_breakout_SHORT": 88,
+      "donchian20_breakout_SHORT": 90,
       "hourly_impulse_LONG": 157,
-      "hourly_impulse_SHORT": 250,
-      "rsi_mean_reversion_LONG": 74,
+      "hourly_impulse_SHORT": 252,
+      "rsi_mean_reversion_LONG": 75,
       "rsi_mean_reversion_SHORT": 17,
       "trend_continuation_LONG": 108,
-      "trend_continuation_SHORT": 314
+      "trend_continuation_SHORT": 316
     }
   },
   "seen": {
@@ -24685,6 +24795,7 @@
     "donchian20_breakout:APEUSD:1796274000:SHORT": true,
     "donchian20_breakout:BERAUSD:1796245200:SHORT": true,
     "donchian20_breakout:BERAUSD:1796252400:SHORT": true,
+    "donchian20_breakout:BFIUSD:1796274000:SHORT": true,
     "donchian20_breakout:BILLUSD:1796241600:LONG": true,
     "donchian20_breakout:BILLUSD:1796245200:LONG": true,
     "donchian20_breakout:BILLUSD:1796248800:LONG": true,
@@ -24718,6 +24829,7 @@
     "donchian20_breakout:LUNAUSD:1796241600:SHORT": true,
     "donchian20_breakout:LUNAUSD:1796245200:SHORT": true,
     "donchian20_breakout:LUNAUSD:1796259600:SHORT": true,
+    "donchian20_breakout:LUNAUSD:1796274000:SHORT": true,
     "donchian20_breakout:MONUSD:1796274000:SHORT": true,
     "donchian20_breakout:NEARUSD:1796241600:LONG": true,
     "donchian20_breakout:NEARUSD:1796274000:SHORT": true,
@@ -24802,6 +24914,7 @@
     "hourly_impulse:APEUSD:1796274000:SHORT": true,
     "hourly_impulse:BERAUSD:1796245200:SHORT": true,
     "hourly_impulse:BERAUSD:1796252400:SHORT": true,
+    "hourly_impulse:BFIUSD:1796274000:SHORT": true,
     "hourly_impulse:BILLUSD:1796241600:LONG": true,
     "hourly_impulse:BILLUSD:1796245200:LONG": true,
     "hourly_impulse:BILLUSD:1796248800:LONG": true,
@@ -24926,6 +25039,7 @@
     "hourly_impulse:LUNAUSD:1796259600:SHORT": true,
     "hourly_impulse:LUNAUSD:1796263200:SHORT": true,
     "hourly_impulse:LUNAUSD:1796266800:LONG": true,
+    "hourly_impulse:LUNAUSD:1796274000:SHORT": true,
     "hourly_impulse:MEMEUSD:1796245200:LONG": true,
     "hourly_impulse:MEMEUSD:1796248800:LONG": true,
     "hourly_impulse:MEMEUSD:1796252400:SHORT": true,
@@ -25230,6 +25344,7 @@
     "rsi_mean_reversion:LUNAUSD:1796263200:LONG": true,
     "rsi_mean_reversion:LUNAUSD:1796266800:LONG": true,
     "rsi_mean_reversion:LUNAUSD:1796270400:LONG": true,
+    "rsi_mean_reversion:LUNAUSD:1796274000:LONG": true,
     "rsi_mean_reversion:NEARUSD:1796241600:SHORT": true,
     "rsi_mean_reversion:NIGHTUSD:1796241600:LONG": true,
     "rsi_mean_reversion:NIGHTUSD:1796245200:LONG": true,
@@ -25310,6 +25425,7 @@
     "trend_continuation:BFIUSD:1796263200:SHORT": true,
     "trend_continuation:BFIUSD:1796266800:SHORT": true,
     "trend_continuation:BFIUSD:1796270400:SHORT": true,
+    "trend_continuation:BFIUSD:1796274000:SHORT": true,
     "trend_continuation:BILLUSD:1796241600:LONG": true,
     "trend_continuation:BILLUSD:1796245200:LONG": true,
     "trend_continuation:BILLUSD:1796248800:LONG": true,
@@ -25436,6 +25552,7 @@
     "trend_continuation:LUNAUSD:1796263200:SHORT": true,
     "trend_continuation:LUNAUSD:1796266800:SHORT": true,
     "trend_continuation:LUNAUSD:1796270400:SHORT": true,
+    "trend_continuation:LUNAUSD:1796274000:SHORT": true,
     "trend_continuation:MEMEUSD:1796241600:LONG": true,
     "trend_continuation:MEMEUSD:1796245200:LONG": true,
     "trend_continuation:MEMEUSD:1796248800:LONG": true,
@@ -27284,7 +27401,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 8,
+      "bars_observed": 9,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.404796500000001e-05,
@@ -27318,7 +27435,7 @@
           "net_return_pct": 2.332754
         }
       },
-      "mfe_pct": 5.262366,
+      "mfe_pct": 6.147764,
       "pair": "LUNAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.404e-05,
@@ -27328,7 +27445,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 8,
+      "bars_observed": 9,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.404796500000001e-05,
@@ -27362,7 +27479,7 @@
           "net_return_pct": 2.332754
         }
       },
-      "mfe_pct": 5.262366,
+      "mfe_pct": 6.147764,
       "pair": "LUNAUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 4.404e-05,
@@ -27372,7 +27489,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 8,
+      "bars_observed": 9,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.4092035e-05,
@@ -27393,7 +27510,7 @@
         "rsi14": 26.252023850428657
       },
       "id": "rsi_mean_reversion:LUNAUSD:1796241600:LONG",
-      "mae_pct": -5.357056,
+      "mae_pct": -6.241569,
       "markouts": {
         "1": {
           "exit_time": 1796245200,
@@ -27416,7 +27533,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 8,
+      "bars_observed": 9,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.404796500000001e-05,
@@ -27450,7 +27567,7 @@
           "net_return_pct": 2.332754
         }
       },
-      "mfe_pct": 5.262366,
+      "mfe_pct": 6.147764,
       "pair": "LUNAUSD",
       "reason": "negative candle and lower close",
       "signal_close": 4.404e-05,
@@ -27548,7 +27665,7 @@
     },
     {
       "altname": "BFIUSD",
-      "bars_observed": 8,
+      "bars_observed": 9,
       "base": "BFI",
       "direction": "LONG",
       "entry_price": 0.02523261,
@@ -27569,7 +27686,7 @@
         "rsi14": 52.224644290781555
       },
       "id": "trend_continuation:BFIUSD:1796241600:LONG",
-      "mae_pct": -10.235208,
+      "mae_pct": -11.126911,
       "markouts": {
         "1": {
           "exit_time": 1796245200,
@@ -30730,7 +30847,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 7,
+      "bars_observed": 8,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.299849e-05,
@@ -30764,7 +30881,7 @@
           "net_return_pct": 0.869119
         }
       },
-      "mfe_pct": 2.95008,
+      "mfe_pct": 3.857089,
       "pair": "LUNAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.304e-05,
@@ -30774,7 +30891,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 7,
+      "bars_observed": 8,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.299849e-05,
@@ -30808,7 +30925,7 @@
           "net_return_pct": 0.869119
         }
       },
-      "mfe_pct": 2.95008,
+      "mfe_pct": 3.857089,
       "pair": "LUNAUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 4.304e-05,
@@ -30818,7 +30935,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 7,
+      "bars_observed": 8,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.304151e-05,
@@ -30839,7 +30956,7 @@
         "rsi14": 22.42376315305134
       },
       "id": "rsi_mean_reversion:LUNAUSD:1796245200:LONG",
-      "mae_pct": -3.047082,
+      "mae_pct": -3.953184,
       "markouts": {
         "1": {
           "exit_time": 1796248800,
@@ -30862,7 +30979,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 7,
+      "bars_observed": 8,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.299849e-05,
@@ -30896,7 +31013,7 @@
           "net_return_pct": 0.869119
         }
       },
-      "mfe_pct": 2.95008,
+      "mfe_pct": 3.857089,
       "pair": "LUNAUSD",
       "reason": "negative candle and lower close",
       "signal_close": 4.304e-05,
@@ -31732,7 +31849,7 @@
     },
     {
       "altname": "BFIUSD",
-      "bars_observed": 7,
+      "bars_observed": 8,
       "base": "BFI",
       "direction": "LONG",
       "entry_price": 0.02523261,
@@ -31753,7 +31870,7 @@
         "rsi14": 52.22464441354107
       },
       "id": "trend_continuation:BFIUSD:1796245200:LONG",
-      "mae_pct": -10.235208,
+      "mae_pct": -11.126911,
       "markouts": {
         "1": {
           "exit_time": 1796248800,
@@ -35207,7 +35324,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 6,
+      "bars_observed": 7,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.335831e-05,
@@ -35241,7 +35358,7 @@
           "net_return_pct": 1.802842
         }
       },
-      "mfe_pct": 3.755474,
+      "mfe_pct": 4.654955,
       "pair": "LUNAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.354e-05,
@@ -35251,7 +35368,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 6,
+      "bars_observed": 7,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.340169e-05,
@@ -35272,7 +35389,7 @@
         "rsi14": 28.071742671876123
       },
       "id": "rsi_mean_reversion:LUNAUSD:1796248800:LONG",
-      "mae_pct": -3.85167,
+      "mae_pct": -4.750253,
       "markouts": {
         "1": {
           "exit_time": 1796252400,
@@ -35295,7 +35412,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 6,
+      "bars_observed": 7,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.340169e-05,
@@ -35316,7 +35433,7 @@
         "rsi14": 28.071742671876123
       },
       "id": "hourly_impulse:LUNAUSD:1796248800:LONG",
-      "mae_pct": -3.85167,
+      "mae_pct": -4.750253,
       "markouts": {
         "1": {
           "exit_time": 1796252400,
@@ -36693,7 +36810,7 @@
     },
     {
       "altname": "BFIUSD",
-      "bars_observed": 6,
+      "bars_observed": 7,
       "base": "BFI",
       "direction": "LONG",
       "entry_price": 0.024796392,
@@ -36714,7 +36831,7 @@
         "rsi14": 49.059373202634305
       },
       "id": "trend_continuation:BFIUSD:1796248800:LONG",
-      "mae_pct": -8.652033,
+      "mae_pct": -9.563456,
       "markouts": {
         "1": {
           "exit_time": 1796252400,
@@ -38372,7 +38489,7 @@
     },
     {
       "altname": "BFIUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "BFI",
       "direction": "LONG",
       "entry_price": 0.024796392,
@@ -38393,7 +38510,7 @@
         "rsi14": 49.0593732398942
       },
       "id": "trend_continuation:BFIUSD:1796252400:LONG",
-      "mae_pct": -8.652033,
+      "mae_pct": -9.563456,
       "markouts": {
         "1": {
           "exit_time": 1796256000,
@@ -41376,7 +41493,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.313842e-05,
@@ -41410,7 +41527,7 @@
           "net_return_pct": 0.516396
         }
       },
-      "mfe_pct": 3.264885,
+      "mfe_pct": 4.168952,
       "pair": "LUNAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.327e-05,
@@ -41420,7 +41537,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.318158e-05,
@@ -41441,7 +41558,7 @@
         "rsi14": 26.931486030205406
       },
       "id": "rsi_mean_reversion:LUNAUSD:1796252400:LONG",
-      "mae_pct": -3.361572,
+      "mae_pct": -4.264735,
       "markouts": {
         "1": {
           "exit_time": 1796256000,
@@ -41464,7 +41581,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 5,
+      "bars_observed": 6,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.313842e-05,
@@ -41498,7 +41615,7 @@
           "net_return_pct": 0.516396
         }
       },
-      "mfe_pct": 3.264885,
+      "mfe_pct": 4.168952,
       "pair": "LUNAUSD",
       "reason": "negative candle and lower close",
       "signal_close": 4.327e-05,
@@ -43488,7 +43605,7 @@
     },
     {
       "altname": "BFIUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "BFI",
       "direction": "LONG",
       "entry_price": 0.024796392,
@@ -43509,7 +43626,7 @@
         "rsi14": 49.059374119751226
       },
       "id": "trend_continuation:BFIUSD:1796256000:LONG",
-      "mae_pct": -8.652033,
+      "mae_pct": -9.563456,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
@@ -44808,7 +44925,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.264866500000001e-05,
@@ -44842,7 +44959,7 @@
           "net_return_pct": -0.62005
         }
       },
-      "mfe_pct": 2.15403,
+      "mfe_pct": 3.068478,
       "pair": "LUNAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.277e-05,
@@ -44852,7 +44969,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.2691335e-05,
@@ -44873,7 +44990,7 @@
         "rsi14": 24.913322545597524
       },
       "id": "rsi_mean_reversion:LUNAUSD:1796256000:LONG",
-      "mae_pct": -2.251827,
+      "mae_pct": -3.165361,
       "markouts": {
         "1": {
           "exit_time": 1796259600,
@@ -44896,7 +45013,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 4,
+      "bars_observed": 5,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.264866500000001e-05,
@@ -44930,7 +45047,7 @@
           "net_return_pct": -0.62005
         }
       },
-      "mfe_pct": 2.15403,
+      "mfe_pct": 3.068478,
       "pair": "LUNAUSD",
       "reason": "negative candle and lower close",
       "signal_close": 4.277e-05,
@@ -47699,7 +47816,7 @@
     },
     {
       "altname": "BFIUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "BFI",
       "direction": "LONG",
       "entry_price": 0.024796392,
@@ -47720,12 +47837,17 @@
         "rsi14": 49.05937394308767
       },
       "id": "trend_continuation:BFIUSD:1796259600:LONG",
-      "mae_pct": -8.652033,
+      "mae_pct": -9.563456,
       "markouts": {
         "1": {
           "exit_time": 1796263200,
           "gross_return_pct": -1.489701,
           "net_return_pct": -2.058956
+        },
+        "4": {
+          "exit_time": 1796274000,
+          "gross_return_pct": -9.563456,
+          "net_return_pct": -10.128674
         }
       },
       "mfe_pct": 0.0,
@@ -48652,7 +48774,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.235881e-05,
@@ -48679,9 +48801,14 @@
           "exit_time": 1796263200,
           "gross_return_pct": 0.068014,
           "net_return_pct": -0.501952
+        },
+        "4": {
+          "exit_time": 1796274000,
+          "gross_return_pct": 1.673347,
+          "net_return_pct": 1.104184
         }
       },
-      "mfe_pct": 1.484485,
+      "mfe_pct": 2.40519,
       "pair": "LUNAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.238e-05,
@@ -48691,7 +48818,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.235881e-05,
@@ -48718,9 +48845,14 @@
           "exit_time": 1796263200,
           "gross_return_pct": 0.068014,
           "net_return_pct": -0.501952
+        },
+        "4": {
+          "exit_time": 1796274000,
+          "gross_return_pct": 1.673347,
+          "net_return_pct": 1.104184
         }
       },
-      "mfe_pct": 1.484485,
+      "mfe_pct": 2.40519,
       "pair": "LUNAUSD",
       "reason": "close below prior 20-bar low",
       "signal_close": 4.238e-05,
@@ -48730,7 +48862,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.2401189999999996e-05,
@@ -48751,12 +48883,17 @@
         "rsi14": 23.437971876110723
       },
       "id": "rsi_mean_reversion:LUNAUSD:1796259600:LONG",
-      "mae_pct": -1.582951,
+      "mae_pct": -2.502736,
       "markouts": {
         "1": {
           "exit_time": 1796263200,
           "gross_return_pct": -0.167896,
           "net_return_pct": -0.737812
+        },
+        "4": {
+          "exit_time": 1796274000,
+          "gross_return_pct": -1.771625,
+          "net_return_pct": -2.340739
         }
       },
       "mfe_pct": 1.36508,
@@ -48769,7 +48906,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 3,
+      "bars_observed": 4,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.235881e-05,
@@ -48796,9 +48933,14 @@
           "exit_time": 1796263200,
           "gross_return_pct": 0.068014,
           "net_return_pct": -0.501952
+        },
+        "4": {
+          "exit_time": 1796274000,
+          "gross_return_pct": 1.673347,
+          "net_return_pct": 1.104184
         }
       },
-      "mfe_pct": 1.484485,
+      "mfe_pct": 2.40519,
       "pair": "LUNAUSD",
       "reason": "negative candle and lower close",
       "signal_close": 4.238e-05,
@@ -50668,7 +50810,7 @@
     },
     {
       "altname": "BFIUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "BFI",
       "direction": "SHORT",
       "entry_price": 0.0244147865,
@@ -50697,7 +50839,7 @@
           "net_return_pct": 6.657867
         }
       },
-      "mfe_pct": 7.224255,
+      "mfe_pct": 8.149924,
       "pair": "BFIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.024427,
@@ -52384,7 +52526,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.2308835000000006e-05,
@@ -52413,7 +52555,7 @@
           "net_return_pct": -1.424066
         }
       },
-      "mfe_pct": 1.368119,
+      "mfe_pct": 2.289912,
       "pair": "LUNAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.233e-05,
@@ -52423,7 +52565,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.2351165e-05,
@@ -52444,7 +52586,7 @@
         "rsi14": 23.247891312979064
       },
       "id": "rsi_mean_reversion:LUNAUSD:1796263200:LONG",
-      "mae_pct": -1.466701,
+      "mae_pct": -2.387573,
       "markouts": {
         "1": {
           "exit_time": 1796266800,
@@ -52462,7 +52604,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 2,
+      "bars_observed": 3,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.2308835000000006e-05,
@@ -52491,7 +52633,7 @@
           "net_return_pct": -1.424066
         }
       },
-      "mfe_pct": 1.368119,
+      "mfe_pct": 2.289912,
       "pair": "LUNAUSD",
       "reason": "negative candle and lower close",
       "signal_close": 4.233e-05,
@@ -55810,7 +55952,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.263867000000001e-05,
@@ -55839,7 +55981,7 @@
           "net_return_pct": -0.643515
         }
       },
-      "mfe_pct": 0.981902,
+      "mfe_pct": 3.045756,
       "pair": "LUNAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.267e-05,
@@ -55849,7 +55991,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.2681329999999996e-05,
@@ -55870,7 +56012,7 @@
         "rsi14": 27.550634873603713
       },
       "id": "rsi_mean_reversion:LUNAUSD:1796266800:LONG",
-      "mae_pct": -1.080871,
+      "mae_pct": -3.142662,
       "markouts": {
         "1": {
           "exit_time": 1796270400,
@@ -55888,7 +56030,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.2681329999999996e-05,
@@ -55909,7 +56051,7 @@
         "rsi14": 27.550634873603713
       },
       "id": "hourly_impulse:LUNAUSD:1796266800:LONG",
-      "mae_pct": -1.080871,
+      "mae_pct": -3.142662,
       "markouts": {
         "1": {
           "exit_time": 1796270400,
@@ -56566,7 +56708,7 @@
     },
     {
       "altname": "BFIUSD",
-      "bars_observed": 1,
+      "bars_observed": 2,
       "base": "BFI",
       "direction": "SHORT",
       "entry_price": 0.0226396745,
@@ -56595,7 +56737,7 @@
           "net_return_pct": -0.62005
         }
       },
-      "mfe_pct": 0.0,
+      "mfe_pct": 0.948223,
       "pair": "BFIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.022651,
@@ -60103,7 +60245,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "LUNA",
       "direction": "SHORT",
       "entry_price": 4.269864e-05,
@@ -60124,9 +60266,15 @@
         "rsi14": 27.550635666603938
       },
       "id": "trend_continuation:LUNAUSD:1796270400:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.050025,
+      "markouts": {
+        "1": {
+          "exit_time": 1796274000,
+          "gross_return_pct": 2.45591,
+          "net_return_pct": 1.887138
+        }
+      },
+      "mfe_pct": 3.181928,
       "pair": "LUNAUSD",
       "reason": "close below falling EMA20",
       "signal_close": 4.267e-05,
@@ -60136,7 +60284,7 @@
     },
     {
       "altname": "LUNAUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "LUNA",
       "direction": "LONG",
       "entry_price": 4.2741359999999994e-05,
@@ -60157,8 +60305,14 @@
         "rsi14": 27.550635666603938
       },
       "id": "rsi_mean_reversion:LUNAUSD:1796270400:LONG",
-      "mae_pct": 0.0,
-      "markouts": {},
+      "mae_pct": -3.278698,
+      "markouts": {
+        "1": {
+          "exit_time": 1796274000,
+          "gross_return_pct": -2.553405,
+          "net_return_pct": -3.122128
+        }
+      },
       "mfe_pct": 0.0,
       "pair": "LUNAUSD",
       "reason": "RSI14 <= 30",
@@ -60943,7 +61097,7 @@
     },
     {
       "altname": "BFIUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "BFI",
       "direction": "SHORT",
       "entry_price": 0.0226396745,
@@ -60964,9 +61118,15 @@
         "rsi14": 34.4429715740505
       },
       "id": "trend_continuation:BFIUSD:1796270400:SHORT",
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.050025,
+      "markouts": {
+        "1": {
+          "exit_time": 1796274000,
+          "gross_return_pct": 0.948223,
+          "net_return_pct": 0.378697
+        }
+      },
+      "mfe_pct": 0.948223,
       "pair": "BFIUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.022651,
@@ -66754,8 +66914,239 @@
       "signal_time": 1796274000,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "LUNAUSD",
+      "bars_observed": 0,
+      "base": "LUNA",
+      "direction": "SHORT",
+      "entry_price": 4.163917e-05,
+      "entry_reference": 4.166e-05,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 8.628358997559113e-07,
+        "atr_pct": 2.071634813339523,
+        "close": 4.165e-05,
+        "ema20": 4.424217722282993e-05,
+        "ema20_3bars_ago": 4.492391066636945e-05,
+        "ema50": 4.569812873967008e-05,
+        "prior20_high": 4.817e-05,
+        "prior20_low": 4.173e-05,
+        "relative_volume": 0.5415670143016047,
+        "return_24h_pct": -12.000845129938732,
+        "return_4h_pct": -1.722510618216122,
+        "rsi14": 23.05396378907372
+      },
+      "id": "trend_continuation:LUNAUSD:1796274000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "LUNAUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 4.165e-05,
+      "signal_time": 1796274000,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "LUNAUSD",
+      "bars_observed": 0,
+      "base": "LUNA",
+      "direction": "SHORT",
+      "entry_price": 4.163917e-05,
+      "entry_reference": 4.166e-05,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 8.628358997559113e-07,
+        "atr_pct": 2.071634813339523,
+        "close": 4.165e-05,
+        "ema20": 4.424217722282993e-05,
+        "ema20_3bars_ago": 4.492391066636945e-05,
+        "ema50": 4.569812873967008e-05,
+        "prior20_high": 4.817e-05,
+        "prior20_low": 4.173e-05,
+        "relative_volume": 0.5415670143016047,
+        "return_24h_pct": -12.000845129938732,
+        "return_4h_pct": -1.722510618216122,
+        "rsi14": 23.05396378907372
+      },
+      "id": "donchian20_breakout:LUNAUSD:1796274000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "LUNAUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 4.165e-05,
+      "signal_time": 1796274000,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "LUNAUSD",
+      "bars_observed": 0,
+      "base": "LUNA",
+      "direction": "LONG",
+      "entry_price": 4.168083e-05,
+      "entry_reference": 4.166e-05,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 8.628358997559113e-07,
+        "atr_pct": 2.071634813339523,
+        "close": 4.165e-05,
+        "ema20": 4.424217722282993e-05,
+        "ema20_3bars_ago": 4.492391066636945e-05,
+        "ema50": 4.569812873967008e-05,
+        "prior20_high": 4.817e-05,
+        "prior20_low": 4.173e-05,
+        "relative_volume": 0.5415670143016047,
+        "return_24h_pct": -12.000845129938732,
+        "return_4h_pct": -1.722510618216122,
+        "rsi14": 23.05396378907372
+      },
+      "id": "rsi_mean_reversion:LUNAUSD:1796274000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "LUNAUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 4.165e-05,
+      "signal_time": 1796274000,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "LUNAUSD",
+      "bars_observed": 0,
+      "base": "LUNA",
+      "direction": "SHORT",
+      "entry_price": 4.163917e-05,
+      "entry_reference": 4.166e-05,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 8.628358997559113e-07,
+        "atr_pct": 2.071634813339523,
+        "close": 4.165e-05,
+        "ema20": 4.424217722282993e-05,
+        "ema20_3bars_ago": 4.492391066636945e-05,
+        "ema50": 4.569812873967008e-05,
+        "prior20_high": 4.817e-05,
+        "prior20_low": 4.173e-05,
+        "relative_volume": 0.5415670143016047,
+        "return_24h_pct": -12.000845129938732,
+        "return_4h_pct": -1.722510618216122,
+        "rsi14": 23.05396378907372
+      },
+      "id": "hourly_impulse:LUNAUSD:1796274000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "LUNAUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 4.165e-05,
+      "signal_time": 1796274000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "BFIUSD",
+      "bars_observed": 0,
+      "base": "BFI",
+      "direction": "SHORT",
+      "entry_price": 0.022632678000000003,
+      "entry_reference": 0.022644,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0012563558031580865,
+        "atr_pct": 5.602478497917889,
+        "close": 0.022425,
+        "ema20": 0.024174201379738254,
+        "ema20_3bars_ago": 0.024736683040932496,
+        "ema50": 0.025157029483156842,
+        "prior20_high": 0.02992,
+        "prior20_low": 0.02265,
+        "relative_volume": 0.00429031226502894,
+        "return_24h_pct": -4.934503370214927,
+        "return_4h_pct": -9.518237572627497,
+        "rsi14": 33.21233959613356
+      },
+      "id": "trend_continuation:BFIUSD:1796274000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "BFIUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.022425,
+      "signal_time": 1796274000,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "BFIUSD",
+      "bars_observed": 0,
+      "base": "BFI",
+      "direction": "SHORT",
+      "entry_price": 0.022632678000000003,
+      "entry_reference": 0.022644,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0012563558031580865,
+        "atr_pct": 5.602478497917889,
+        "close": 0.022425,
+        "ema20": 0.024174201379738254,
+        "ema20_3bars_ago": 0.024736683040932496,
+        "ema50": 0.025157029483156842,
+        "prior20_high": 0.02992,
+        "prior20_low": 0.02265,
+        "relative_volume": 0.00429031226502894,
+        "return_24h_pct": -4.934503370214927,
+        "return_4h_pct": -9.518237572627497,
+        "rsi14": 33.21233959613356
+      },
+      "id": "donchian20_breakout:BFIUSD:1796274000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "BFIUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.022425,
+      "signal_time": 1796274000,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "BFIUSD",
+      "bars_observed": 0,
+      "base": "BFI",
+      "direction": "SHORT",
+      "entry_price": 0.022632678000000003,
+      "entry_reference": 0.022644,
+      "entry_status": "ENTERED",
+      "features": {
+        "atr14": 0.0012563558031580865,
+        "atr_pct": 5.602478497917889,
+        "close": 0.022425,
+        "ema20": 0.024174201379738254,
+        "ema20_3bars_ago": 0.024736683040932496,
+        "ema50": 0.025157029483156842,
+        "prior20_high": 0.02992,
+        "prior20_low": 0.02265,
+        "relative_volume": 0.00429031226502894,
+        "return_24h_pct": -4.934503370214927,
+        "return_4h_pct": -9.518237572627497,
+        "rsi14": 33.21233959613356
+      },
+      "id": "hourly_impulse:BFIUSD:1796274000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "BFIUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.022425,
+      "signal_time": 1796274000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T06:16:29Z",
+  "updated_utc": "2026-12-03T06:32:21Z",
   "version": 1
 }
