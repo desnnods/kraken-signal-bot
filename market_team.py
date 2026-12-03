@@ -210,7 +210,10 @@ def coordinate(research, context):
         if detected_time is None and signal_time is not None:
             # Legacy signals lack detection timestamps; approximate signal availability
             # at the close of their one-hour candle, not its opening timestamp.
-            detected_time = float(signal_time) + 3600
+            try:
+                detected_time = float(signal_time) + 3600
+            except (TypeError, ValueError, OverflowError):
+                detected_time = None
         # Compare a discovery only with the board snapshot from the same candle.
         # A newer board must never be used to grade an older signal.
         try:
