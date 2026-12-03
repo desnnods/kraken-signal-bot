@@ -3,7 +3,7 @@
     "cash": 10000.0,
     "diagnostics": {
       "below_liquidity_floor": 2,
-      "blocked_by_btc_regime": 6,
+      "blocked_by_btc_regime": 5,
       "btc_bull": false,
       "btc_close": 58865.8,
       "btc_ema200": 73954.91762787715,
@@ -13,9 +13,9 @@
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1796169600,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 12,
+      "no_donchian_trend": 13,
       "selected_markets": 0,
-      "strategy_qualified_markets": 6,
+      "strategy_qualified_markets": 5,
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
@@ -3002,6 +3002,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796280398
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796281315
       }
     ],
     "last_signal_day": 1796169600,
@@ -3012,7 +3018,7 @@
     "transactions": []
   },
   "momentum": {
-    "balance": 9952.568551497478,
+    "balance": 9977.292550335886,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -3170,9 +3176,33 @@
         "stop": 9.217180756524469,
         "target": 8.622032711688826,
         "total_execution_cost": 0.6192951291411836
+      },
+      {
+        "altname": "ZECUSD",
+        "direction": "SHORT",
+        "entry": 815.220574,
+        "entry_execution_cost": 0.1289177276594371,
+        "entry_reference_price": 815.71,
+        "entry_time": 1796173200,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 721.3578595760195,
+        "exit_execution_cost": 0.11393761515069062,
+        "exit_reason": "TARGET",
+        "exit_reference_price": 720.9253043933835,
+        "exit_time": 1796277600,
+        "initial_stop_risk_usd": 9.935174581423533,
+        "last_checked_time": 1796274000,
+        "last_price": 725.32,
+        "net_pnl": 24.723998838408125,
+        "pair": "XZECZUSD",
+        "qty": 0.2634059646595037,
+        "signal_time": 1796169600,
+        "stop": 852.9386818426467,
+        "target": 720.9253043933835,
+        "total_execution_cost": 0.24285534281012772
       }
     ],
-    "equity": 9981.693495204561,
+    "equity": 9980.989124635415,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -5651,6 +5681,12 @@
         "equity": 9981.6934952,
         "peak": 10022.32035394,
         "time": 1796280398
+      },
+      {
+        "drawdown_pct": 0.412392,
+        "equity": 9980.98912464,
+        "peak": 10022.32035394,
+        "time": 1796281315
       }
     ],
     "last_signal": {
@@ -5664,7 +5700,7 @@
       "XXBTZUSD": 1796061600,
       "XXLMZUSD": 1795924800,
       "XXMRZUSD": 1796025600,
-      "XZECZUSD": 1796169600
+      "XZECZUSD": 1796277600
     },
     "max_drawdown_pct": 0.9666272935661873,
     "open": [
@@ -5677,8 +5713,8 @@
         "entry_time": 1796029200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.958571372646594,
-        "last_checked_time": 1796274000,
-        "last_price": 374.89,
+        "last_checked_time": 1796277600,
+        "last_price": 373.66,
         "pair": "XXMRZUSD",
         "qty": 0.5175087783760975,
         "signal_time": 1796025600,
@@ -5686,38 +5722,38 @@
         "target": 341.78769761443584
       },
       {
-        "altname": "ZECUSD",
+        "altname": "ETHUSD",
         "direction": "SHORT",
-        "entry": 815.220574,
-        "entry_execution_cost": 0.1289177276594371,
-        "entry_reference_price": 815.71,
-        "entry_time": 1796173200,
+        "entry": 1580.271268,
+        "entry_execution_cost": 0.264601467557127,
+        "entry_reference_price": 1581.22,
+        "entry_time": 1796277600,
         "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 9.935174581423533,
-        "last_checked_time": 1796274000,
-        "last_price": 733.25,
-        "pair": "XZECZUSD",
-        "qty": 0.2634059646595037,
-        "signal_time": 1796169600,
-        "stop": 852.9386818426467,
-        "target": 720.9253043933835
+        "initial_stop_risk_usd": 9.98557875909781,
+        "last_checked_time": 1796277599,
+        "last_price": 1595.77,
+        "pair": "XETHZUSD",
+        "qty": 0.27890011885032784,
+        "signal_time": 1796274000,
+        "stop": 1616.0746903874124,
+        "target": 1490.7627120314687
       }
     ],
     "peak": 10022.320353936253,
     "pending": [
       {
-        "adx": 18.903923323487568,
-        "altname": "ETHUSD",
+        "adx": 33.47723557572329,
+        "altname": "ZECUSD",
         "direction": "SHORT",
-        "pair": "XETHZUSD",
-        "signal_close": 1581.01,
-        "signal_time": 1796274000,
-        "stop_distance": 35.80342238741251,
-        "target_distance": 89.50855596853128
+        "pair": "XZECZUSD",
+        "signal_close": 726.97,
+        "signal_time": 1796277600,
+        "stop_distance": 31.53242283426625,
+        "target_distance": 78.83105708566562
       }
     ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T06:46:38Z",
+  "updated_utc": "2026-12-03T07:01:55Z",
   "version": 1
 }
