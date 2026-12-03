@@ -3,19 +3,19 @@
     "cash": 10000.0,
     "diagnostics": {
       "below_liquidity_floor": 1,
-      "blocked_by_btc_regime": 5,
+      "blocked_by_btc_regime": 3,
       "btc_bull": false,
       "btc_close": 58865.8,
       "btc_ema200": 73954.91762787715,
       "btc_ema50": 68926.13845764077,
       "eligible_markets": 0,
-      "insufficient_history": 0,
+      "insufficient_history": 1,
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1796169600,
-      "markets_with_daily_data": 20,
-      "no_donchian_trend": 14,
+      "markets_with_daily_data": 19,
+      "no_donchian_trend": 15,
       "selected_markets": 0,
-      "strategy_qualified_markets": 5,
+      "strategy_qualified_markets": 3,
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
@@ -3236,6 +3236,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796308314
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796309225
       }
     ],
     "last_signal_day": 1796169600,
@@ -3526,7 +3532,7 @@
         "total_execution_cost": 0.3502018417532042
       }
     ],
-    "equity": 10004.647532922874,
+    "equity": 10010.221864982896,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -6239,6 +6245,12 @@
         "equity": 10004.64753292,
         "peak": 10051.34613809,
         "time": 1796308314
+      },
+      {
+        "drawdown_pct": 0.409142,
+        "equity": 10010.22186498,
+        "peak": 10051.34613809,
+        "time": 1796309225
       }
     ],
     "last_signal": {
@@ -6267,7 +6279,7 @@
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.021813981547261,
         "last_checked_time": 1796302800,
-        "last_price": 53237.5,
+        "last_price": 52293.2,
         "pair": "XXBTZUSD",
         "qty": 0.005899597020375936,
         "signal_time": 1796288400,
@@ -6279,6 +6291,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T14:31:54Z",
+  "updated_utc": "2026-12-03T14:47:05Z",
   "version": 1
 }

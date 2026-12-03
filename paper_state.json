@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "UNIUSD:1796222700:LONG",
-      "attempts": 1,
-      "created_at": 1796223699,
-      "delivered_at": "2026-12-02T15:01:39Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: UNIUSD\nDirection: LONG\nStrength: VALID (8.5/9; quality score, not win probability)\nEntry reference: 4.9071\nStop reference: 4.8634139\nTarget reference: 4.9944723\nRisk distance: 0.89%\n24h change: 1.94%\n24h quote volume: $978,302\nRSI: 57.0 | Relative volume: 1.66x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: UNIUSD:1796222700:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "JUPUSD:1796222700:LONG",
       "attempts": 1,
       "created_at": 1796223699,
@@ -1598,6 +1590,14 @@
       "created_at": 1796308297,
       "delivered_at": "2026-12-03T14:31:37Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ASTERUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.3937\nStop reference: 0.40329625\nTarget reference: 0.37450751\nRisk distance: 2.44%\n24h change: -15.75%\n24h quote volume: $2,045,543\nRSI: 40.8 | Relative volume: 0.33x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ASTERUSD:1796307300:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "USELESSUSD:1796308200:LONG",
+      "attempts": 1,
+      "created_at": 1796309178,
+      "delivered_at": "2026-12-03T14:46:19Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: USELESSUSD\nDirection: LONG\nStrength: STRONG (8.0/9; quality score, not win probability)\nEntry reference: 0.09391\nStop reference: 0.089912118\nTarget reference: 0.10190576\nRisk distance: 4.26%\n24h change: -3.23%\n24h quote volume: $2,040,890\nRSI: 54.0 | Relative volume: 1.27x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, strong market liquidity, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: USELESSUSD:1796308200:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -9270,9 +9270,41 @@
       "strength": "VALID",
       "target": 49552.70514420296,
       "volume_ratio": 0.019634460212100444
+    },
+    {
+      "altname": "XMRUSD",
+      "direction": "SHORT",
+      "entry": 337.65109,
+      "entry_fee": 2.6,
+      "entry_time": 1796304600,
+      "exit": 344.7046461263052,
+      "exit_reason": "STOP",
+      "exit_time": 1796308200,
+      "fees_est": 5.254314191399155,
+      "gross_pnl_est": -20.8900736150598,
+      "last_checked_time": 1796307300,
+      "net_pnl_est": -26.14438780645896,
+      "pair": "XXMRZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI acceptable, not ideal",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quantity": 2.961637114809847,
+      "quote_volume": 5502441.675997904,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796303700,
+      "stop": 344.53237993633707,
+      "strength": "VALID",
+      "target": 323.8885101273259,
+      "volume_ratio": 0.34292908876351913
     }
   ],
-  "last_scan_utc": "2026-12-03T14:31:37Z",
+  "last_scan_utc": "2026-12-03T14:46:18Z",
   "last_signal": {
     "AAVEUSD": 1796302901,
     "ADAUSD": 1796300170,
@@ -9331,7 +9363,7 @@
     "TRUMPUSD": 1796283965,
     "TRXUSD": 1796283965,
     "UNIUSD": 1796298373,
-    "USELESSUSD": 1796262358,
+    "USELESSUSD": 1796309178,
     "VVVUSD": 1796294776,
     "WBTCUSD": 1796304824,
     "WLFIUSD": 1796264167,
@@ -9349,38 +9381,12 @@
   },
   "open": [
     {
-      "altname": "XMRUSD",
-      "direction": "SHORT",
-      "entry": 337.65109,
-      "entry_fee": 2.6,
-      "entry_time": 1796304600,
-      "last_checked_time": 1796307300,
-      "pair": "XXMRZUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "RSI acceptable, not ideal",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 6.5,
-      "quantity": 2.961637114809847,
-      "quote_volume": 5502441.675997904,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796303700,
-      "stop": 344.53237993633707,
-      "strength": "VALID",
-      "target": 323.8885101273259,
-      "volume_ratio": 0.34292908876351913
-    },
-    {
       "altname": "ALGOUSD",
       "direction": "LONG",
       "entry": 0.101380665,
       "entry_fee": 1.0780020064386235,
       "entry_time": 1796307300,
-      "last_checked_time": 1796307300,
+      "last_checked_time": 1796308200,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9401,16 +9407,14 @@
       "strength": "VALID",
       "target": 0.11360651093654035,
       "volume_ratio": 0.7675459158565839
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "ASTERUSD",
-      "base": "ASTER",
-      "change_pct": -15.745532766809367,
-      "created_at": 1796308297,
       "direction": "SHORT",
-      "distance_pct": -0.8491046155273,
+      "entry": 0.39432274,
+      "entry_fee": 2.6,
+      "entry_time": 1796308200,
+      "last_checked_time": 1796308200,
       "pair": "ASTERUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9423,55 +9427,48 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 2535.993739544415,
       "quote_volume": 2045543.046990724,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 40.783169412688274,
-      "signal_close": 0.3937,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796307300,
       "stop": 0.40329624675031306,
       "strength": "VALID",
-      "target_reference": 0.3745075064993739,
+      "target": 0.3763757264993739,
       "volume_ratio": 0.3303547876229212
     }
   ],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "UNIUSD",
-      "base": "UNI",
-      "change_pct": 1.9369453623459432,
-      "created_at": 1796223699,
+      "altname": "USELESSUSD",
+      "base": "USELESS",
+      "change_pct": -3.2311345101682654,
+      "created_at": 1796309178,
       "direction": "LONG",
-      "distance_pct": 0.4964274674019806,
-      "entry": 4.9086530999999995,
-      "entry_time": 1796223600,
-      "exit": 4.8609821475859984,
-      "exit_reason": "STOP",
-      "exit_time": 1796223600,
-      "net_pnl_est": -14.886365479305251,
-      "pair": "UNIUSD",
+      "distance_pct": 2.4695302385208016,
+      "pair": "USELESSUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong relative volume",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
+        "volume at or above recent average",
+        "strong market liquidity",
+        "entry extension acceptable"
       ],
-      "quality_score": 8.5,
-      "quote_volume": 978302.2861369418,
+      "quality_score": 8.0,
+      "quote_volume": 2040890.1610896494,
       "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 57.00458504757477,
-      "signal_close": 4.9071,
-      "signal_time": 1796222700,
-      "status": "CLOSED",
-      "stop": 4.863413854513254,
-      "strength": "VALID",
-      "target_reference": 4.994472290973491,
-      "volume_ratio": 1.6571695738634884
-    },
+      "rsi": 54.006931548938844,
+      "signal_close": 0.09391,
+      "signal_time": 1796308200,
+      "stop": 0.08991211798965278,
+      "strength": "STRONG",
+      "target_reference": 0.10190576402069443,
+      "volume_ratio": 1.2711409730338648
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "JUPUSD",
       "base": "JUP",
@@ -15517,6 +15514,10 @@
       "distance_pct": -1.5372721392415256,
       "entry": 337.65109,
       "entry_time": 1796304600,
+      "exit": 344.7046461263052,
+      "exit_reason": "STOP",
+      "exit_time": 1796308200,
+      "net_pnl_est": -26.14438780645896,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -15532,7 +15533,7 @@
       "rsi": 31.88156718936716,
       "signal_close": 337.42,
       "signal_time": 1796303700,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 344.53237993633707,
       "strength": "VALID",
       "target_reference": 323.195240127326,
@@ -15703,6 +15704,8 @@
       "created_at": 1796308297,
       "direction": "SHORT",
       "distance_pct": -0.8491046155273,
+      "entry": 0.39432274,
+      "entry_time": 1796308200,
       "pair": "ASTERUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -15720,11 +15723,41 @@
       "rsi": 40.783169412688274,
       "signal_close": 0.3937,
       "signal_time": 1796307300,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.40329624675031306,
       "strength": "VALID",
       "target_reference": 0.3745075064993739,
       "volume_ratio": 0.3303547876229212
+    },
+    {
+      "altname": "USELESSUSD",
+      "base": "USELESS",
+      "change_pct": -3.2311345101682654,
+      "created_at": 1796309178,
+      "direction": "LONG",
+      "distance_pct": 2.4695302385208016,
+      "pair": "USELESSUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "strong market liquidity",
+        "entry extension acceptable"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 2040890.1610896494,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 54.006931548938844,
+      "signal_close": 0.09391,
+      "signal_time": 1796308200,
+      "status": "PENDING",
+      "stop": 0.08991211798965278,
+      "strength": "STRONG",
+      "target_reference": 0.10190576402069443,
+      "volume_ratio": 1.2711409730338648
     }
   ]
 }
