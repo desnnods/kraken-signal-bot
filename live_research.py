@@ -261,7 +261,14 @@ def run():
             pending = [old for old in state["signals"]
                        if old.get("pair") == pair and old.get("status") != "COMPLETE"
                        and old.get("entry_price") is None]
-            quote = ticker_quote(pair) if pending or hits else None
+            quote, quote_error = None, None
+            if pending or hits:
+                try:
+                    quote = ticker_quote(pair)
+                except Exception as exc:
+                    # Preserve discoveries when the quote endpoint is unavailable.
+                    quote_error = f"{candidate.get('altname', pair)} ticker: {type(exc).__name__}: {str(exc)[:120]}"
+                    errors.append(quote_error)
             observed_epoch = time.time()
             for old in state["signals"]:
                 if old.get("pair") == pair and old.get("status") != "COMPLETE":
@@ -279,6 +286,7 @@ def run():
                     "signal_close": bars[-1]["close"], "reason": reason,
                     "features": f, "entry_reference": None, "entry_price": None,
                     "entry_time": None, "entry_status": "AWAITING_EXECUTABLE_QUOTE",
+                    "entry_error": quote_error,
                     "entry_reference_source": None,
                     "execution_model_version": EXECUTION_MODEL_VERSION,
                     "markouts": {}, "mfe_pct": 0.0, "mae_pct": 0.0,
