@@ -1,12 +1,12 @@
 {
   "coordination": {
-    "board_agreements": 855,
-    "board_disagreements": 367,
+    "board_agreements": 959,
+    "board_disagreements": 411,
     "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
-    "linked_discoveries": 1293,
-    "unresolved": 71
+    "linked_discoveries": 1409,
+    "unresolved": 39
   },
-  "generated_utc": "2026-12-03T08:48:33.142949+00:00",
+  "generated_utc": "2026-12-03T09:02:01.249241+00:00",
   "history": [
     {
       "coordination": {
@@ -4009,6 +4009,93 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 959,
+        "board_disagreements": 411,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 1409,
+        "unresolved": 39
+      },
+      "generated_utc": "2026-12-03T09:02:01.249241+00:00",
+      "specialists": {
+        "markets_with_board": 72,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 5,
+          "TRANSITIONAL": 8,
+          "TRENDING_DOWN": 44,
+          "TRENDING_UP": 10,
+          "UNCLEAR": 5
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 15,
+            "tracking": 15,
+            "win_rate_24h_pct": null
+          },
+          "donchian20_breakout:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 136,
+            "tracking": 136,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 204,
+            "tracking": 204,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 330,
+            "tracking": 330,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 151,
+            "tracking": 151,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 21,
+            "tracking": 21,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:LONG": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 122,
+            "tracking": 122,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:SHORT": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 430,
+            "tracking": 430,
+            "win_rate_24h_pct": null
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -4041,36 +4128,33 @@
         },
         "AEROUSD": {
           "altname": "AEROUSD",
-          "candle_time": 1796281200,
-          "close": 0.3545,
+          "candle_time": 1796284800,
+          "close": 0.3578,
           "consensus": {
             "agreement_ratio": 0.6667,
             "bias": "SHORT",
-            "directional_readings": 6,
-            "long_readings": 2,
+            "directional_readings": 3,
+            "long_readings": 1,
             "readings": {
-              "bollinger_reversion": "LONG",
-              "donchian_breakout": "SHORT",
               "ema_trend": "SHORT",
-              "macd_momentum": "SHORT",
               "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 4
+            "short_readings": 2
           },
           "indicators": {
-            "adx14": 46.239401609403046,
-            "macd_histogram": -0.00382008492669114,
-            "rsi14": 20.340927052382042,
-            "vwap24": 0.37685944657535353
+            "adx14": 49.25581672389509,
+            "macd_histogram": -0.0037238100963475212,
+            "rsi14": 25.199987263627776,
+            "vwap24": 0.37354838212662556
           },
           "pair": "AEROUSD",
           "regime": "TRENDING_DOWN"
         },
         "AKEUSD": {
           "altname": "AKEUSD",
-          "candle_time": 1796281200,
-          "close": 0.00073841,
+          "candle_time": 1796284800,
+          "close": 0.00073057,
           "consensus": {
             "agreement_ratio": 0.6,
             "bias": "SHORT",
@@ -4086,18 +4170,18 @@
             "short_readings": 3
           },
           "indicators": {
-            "adx14": 30.11022903914439,
-            "macd_histogram": -1.139803693447763e-05,
-            "rsi14": 23.00346978329486,
-            "vwap24": 0.0008354824514683247
+            "adx14": 31.272817248664087,
+            "macd_histogram": -1.3714441418872901e-05,
+            "rsi14": 22.176366110429882,
+            "vwap24": 0.0008293979173361422
           },
           "pair": "AKEUSD",
           "regime": "TRENDING_DOWN"
         },
         "ALGOUSD": {
           "altname": "ALGOUSD",
-          "candle_time": 1796281200,
-          "close": 0.08603,
+          "candle_time": 1796284800,
+          "close": 0.09242,
           "consensus": {
             "agreement_ratio": 0.6667,
             "bias": "LONG",
@@ -4114,64 +4198,63 @@
             "short_readings": 2
           },
           "indicators": {
-            "adx14": 23.009982223735886,
-            "macd_histogram": 0.0003831837854983218,
-            "rsi14": 73.78399148387243,
-            "vwap24": 0.08278254041376765
+            "adx14": 26.477385232841417,
+            "macd_histogram": 0.0010153598062107854,
+            "rsi14": 83.16013081440877,
+            "vwap24": 0.08661687256166344
           },
           "pair": "ALGOUSD",
-          "regime": "RANGING"
+          "regime": "TRENDING_UP"
         },
         "APEUSD": {
           "altname": "APEUSD",
-          "candle_time": 1796281200,
-          "close": 0.05186,
+          "candle_time": 1796284800,
+          "close": 0.052,
           "consensus": {
-            "agreement_ratio": 0.75,
-            "bias": "SHORT",
+            "agreement_ratio": 0.5,
+            "bias": "MIXED/NEUTRAL",
             "directional_readings": 4,
-            "long_readings": 1,
+            "long_readings": 2,
             "readings": {
-              "donchian_breakout": "SHORT",
+              "candlestick_pattern": "LONG",
               "ema_trend": "SHORT",
               "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 3
+            "short_readings": 2
           },
           "indicators": {
-            "adx14": 57.19493142995676,
-            "macd_histogram": -0.0005246702650493901,
-            "rsi14": 16.466656876000116,
-            "vwap24": 0.05795939112427541
+            "adx14": 56.86804076382763,
+            "macd_histogram": -0.0004445696071765908,
+            "rsi14": 17.31145589129848,
+            "vwap24": 0.05785136680105379
           },
           "pair": "APEUSD",
           "regime": "TRENDING_DOWN"
         },
         "ASTERUSD": {
           "altname": "ASTERUSD",
-          "candle_time": 1796281200,
-          "close": 0.40305,
+          "candle_time": 1796284800,
+          "close": 0.41001,
           "consensus": {
-            "agreement_ratio": 0.6667,
+            "agreement_ratio": 0.6,
             "bias": "SHORT",
-            "directional_readings": 6,
+            "directional_readings": 5,
             "long_readings": 2,
             "readings": {
               "bollinger_reversion": "LONG",
-              "donchian_breakout": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
               "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 4
+            "short_readings": 3
           },
           "indicators": {
-            "adx14": 42.940944146057475,
-            "macd_histogram": -0.0060222151504375,
-            "rsi14": 10.242816890238728,
-            "vwap24": 0.44591655029664845
+            "adx14": 46.533557414423925,
+            "macd_histogram": -0.007019278900609934,
+            "rsi14": 17.468230850050702,
+            "vwap24": 0.43992145205949895
           },
           "pair": "ASTERUSD",
           "regime": "TRENDING_DOWN"
@@ -4232,8 +4315,8 @@
         },
         "BILLUSD": {
           "altname": "BILLUSD",
-          "candle_time": 1796281200,
-          "close": 0.00509,
+          "candle_time": 1796284800,
+          "close": 0.005107,
           "consensus": {
             "agreement_ratio": 1.0,
             "bias": "SHORT",
@@ -4246,34 +4329,37 @@
             "short_readings": 2
           },
           "indicators": {
-            "adx14": 57.48134922516364,
-            "macd_histogram": -5.461523499968458e-05,
-            "rsi14": 50.36260987493287,
-            "vwap24": 0.005306438572654352
+            "adx14": 55.06319450247167,
+            "macd_histogram": -7.073003656792785e-05,
+            "rsi14": 50.70730316294478,
+            "vwap24": 0.005300348545629288
           },
           "pair": "BILLUSD",
           "regime": "TRANSITIONAL"
         },
         "BLESSUSD": {
           "altname": "BLESSUSD",
-          "candle_time": 1796281200,
-          "close": 0.014,
+          "candle_time": 1796284800,
+          "close": 0.013525,
           "consensus": {
             "agreement_ratio": 1.0,
             "bias": "SHORT",
-            "directional_readings": 2,
+            "directional_readings": 5,
             "long_readings": 0,
             "readings": {
+              "candlestick_pattern": "SHORT",
+              "donchian_breakout": "SHORT",
               "ema_trend": "SHORT",
+              "macd_momentum": "SHORT",
               "vwap_location": "SHORT"
             },
-            "short_readings": 2
+            "short_readings": 5
           },
           "indicators": {
-            "adx14": 44.74962887426629,
-            "macd_histogram": -0.00012428606516114702,
-            "rsi14": 38.87173261514632,
-            "vwap24": 0.016563897721807552
+            "adx14": 46.44235055342505,
+            "macd_histogram": -0.0001346773746786948,
+            "rsi14": 34.9708596677885,
+            "vwap24": 0.016579526140124146
           },
           "pair": "BLESSUSD",
           "regime": "TRENDING_DOWN"
@@ -4303,27 +4389,25 @@
         },
         "CCDUSD": {
           "altname": "CCDUSD",
-          "candle_time": 1796281200,
-          "close": 0.002315,
+          "candle_time": 1796284800,
+          "close": 0.00234,
           "consensus": {
-            "agreement_ratio": 0.6,
+            "agreement_ratio": 0.6667,
             "bias": "SHORT",
-            "directional_readings": 5,
-            "long_readings": 2,
+            "directional_readings": 3,
+            "long_readings": 1,
             "readings": {
               "bollinger_reversion": "LONG",
-              "candlestick_pattern": "LONG",
-              "donchian_breakout": "SHORT",
               "macd_momentum": "SHORT",
               "vwap_location": "SHORT"
             },
-            "short_readings": 3
+            "short_readings": 2
           },
           "indicators": {
-            "adx14": 32.26585151173284,
-            "macd_histogram": -2.6628114614764148e-05,
-            "rsi14": 31.498112430338608,
-            "vwap24": 0.0024931757493942422
+            "adx14": 33.593021142902344,
+            "macd_histogram": -3.7552272393188804e-05,
+            "rsi14": 33.57802936641815,
+            "vwap24": 0.0024882369124255574
           },
           "pair": "CCDUSD",
           "regime": "TRANSITIONAL"
@@ -4353,8 +4437,8 @@
         },
         "CLOUDUSD": {
           "altname": "CLOUDUSD",
-          "candle_time": 1796281200,
-          "close": 0.0621,
+          "candle_time": 1796284800,
+          "close": 0.0668,
           "consensus": {
             "agreement_ratio": 1.0,
             "bias": "LONG",
@@ -4367,10 +4451,10 @@
             "short_readings": 0
           },
           "indicators": {
-            "adx14": 56.60349059703755,
-            "macd_histogram": 0.001584277500483889,
-            "rsi14": 57.74943713517381,
-            "vwap24": 0.061159773697530694
+            "adx14": 57.00706243136407,
+            "macd_histogram": 0.0015565070050557576,
+            "rsi14": 63.81404817075724,
+            "vwap24": 0.061553845326484356
           },
           "pair": "CLOUDUSD",
           "regime": "TRENDING_UP"
@@ -4456,8 +4540,8 @@
         },
         "DRVUSD": {
           "altname": "DRVUSD",
-          "candle_time": 1796281200,
-          "close": 0.34978,
+          "candle_time": 1796284800,
+          "close": 0.3448,
           "consensus": {
             "agreement_ratio": 0.6667,
             "bias": "SHORT",
@@ -4474,10 +4558,10 @@
             "short_readings": 4
           },
           "indicators": {
-            "adx14": 52.9751510101475,
-            "macd_histogram": -0.004903727055505427,
-            "rsi14": 14.740069740221543,
-            "vwap24": 0.37902689189277905
+            "adx14": 55.712303089128234,
+            "macd_histogram": -0.005702278510573365,
+            "rsi14": 13.638225644368944,
+            "vwap24": 0.37417934260933833
           },
           "pair": "DRVUSD",
           "regime": "TRENDING_DOWN"
@@ -4507,35 +4591,33 @@
         },
         "ENAUSD": {
           "altname": "ENAUSD",
-          "candle_time": 1796281200,
-          "close": 0.0994,
+          "candle_time": 1796284800,
+          "close": 0.0996,
           "consensus": {
-            "agreement_ratio": 0.8,
+            "agreement_ratio": 1.0,
             "bias": "SHORT",
-            "directional_readings": 5,
-            "long_readings": 1,
+            "directional_readings": 3,
+            "long_readings": 0,
             "readings": {
-              "bollinger_reversion": "LONG",
-              "candlestick_pattern": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
               "vwap_location": "SHORT"
             },
-            "short_readings": 4
+            "short_readings": 3
           },
           "indicators": {
-            "adx14": 27.92227826236411,
-            "macd_histogram": -0.000809376016147111,
-            "rsi14": 31.890579853158968,
-            "vwap24": 0.10192103341005769
+            "adx14": 30.35575449486421,
+            "macd_histogram": -0.0008327839273718654,
+            "rsi14": 32.79065835954523,
+            "vwap24": 0.1014450656884078
           },
           "pair": "ENAUSD",
           "regime": "TRENDING_DOWN"
         },
         "EULUSD": {
           "altname": "EULUSD",
-          "candle_time": 1796281200,
-          "close": 0.8992,
+          "candle_time": 1796284800,
+          "close": 0.8653,
           "consensus": {
             "agreement_ratio": 0.6667,
             "bias": "SHORT",
@@ -4552,100 +4634,75 @@
             "short_readings": 4
           },
           "indicators": {
-            "adx14": 33.23275730794156,
-            "macd_histogram": -0.0050875499300165605,
-            "rsi14": 28.776734687937804,
-            "vwap24": 1.0146736432883499
+            "adx14": 35.78249727888017,
+            "macd_histogram": -0.00722181764057811,
+            "rsi14": 25.545680540035164,
+            "vwap24": 1.0039669671700457
           },
           "pair": "EULUSD",
           "regime": "TRENDING_DOWN"
         },
         "EVAAUSD": {
           "altname": "EVAAUSD",
-          "candle_time": 1796281200,
-          "close": 8.0324,
+          "candle_time": 1796284800,
+          "close": 7.767,
           "consensus": {
-            "agreement_ratio": 1.0,
+            "agreement_ratio": 0.6667,
             "bias": "SHORT",
-            "directional_readings": 2,
-            "long_readings": 0,
+            "directional_readings": 3,
+            "long_readings": 1,
             "readings": {
+              "candlestick_pattern": "LONG",
               "ema_trend": "SHORT",
               "vwap_location": "SHORT"
             },
             "short_readings": 2
           },
           "indicators": {
-            "adx14": 30.993307002529775,
-            "macd_histogram": -0.6976059565152307,
-            "rsi14": 35.12374845992531,
-            "vwap24": 10.176939100165773
+            "adx14": 32.451566310894975,
+            "macd_histogram": -0.6055658088723914,
+            "rsi14": 34.40339342902743,
+            "vwap24": 9.841623765320557
           },
           "pair": "EVAAUSD",
           "regime": "TRENDING_DOWN"
         },
         "FIGHTUSD": {
           "altname": "FIGHTUSD",
-          "candle_time": 1796281200,
-          "close": 0.02743,
+          "candle_time": 1796284800,
+          "close": 0.02631,
           "consensus": {
-            "agreement_ratio": 1.0,
+            "agreement_ratio": 0.6667,
             "bias": "LONG",
-            "directional_readings": 2,
+            "directional_readings": 3,
             "long_readings": 2,
             "readings": {
               "ema_trend": "LONG",
+              "macd_momentum": "SHORT",
               "vwap_location": "LONG"
             },
-            "short_readings": 0
+            "short_readings": 1
           },
           "indicators": {
-            "adx14": 30.08809697263316,
-            "macd_histogram": -3.80890358221077e-05,
-            "rsi14": 59.713091518915185,
-            "vwap24": 0.025631300937125293
+            "adx14": 27.965073769380094,
+            "macd_histogram": -4.535811150792779e-05,
+            "rsi14": 54.91961644798439,
+            "vwap24": 0.02556509071376024
           },
           "pair": "FIGHTUSD",
           "regime": "TRENDING_UP"
         },
         "GRASSUSD": {
           "altname": "GRASSUSD",
-          "candle_time": 1796281200,
+          "candle_time": 1796284800,
           "close": 0.3224,
           "consensus": {
-            "agreement_ratio": 0.6667,
+            "agreement_ratio": 0.6,
             "bias": "SHORT",
-            "directional_readings": 6,
+            "directional_readings": 5,
             "long_readings": 2,
             "readings": {
               "bollinger_reversion": "LONG",
-              "donchian_breakout": "SHORT",
-              "ema_trend": "SHORT",
-              "macd_momentum": "SHORT",
-              "rsi_extremes": "LONG",
-              "vwap_location": "SHORT"
-            },
-            "short_readings": 4
-          },
-          "indicators": {
-            "adx14": 27.838064709301495,
-            "macd_histogram": -0.003988106008624676,
-            "rsi14": 22.454845585455672,
-            "vwap24": 0.35958281641586665
-          },
-          "pair": "GRASSUSD",
-          "regime": "TRENDING_DOWN"
-        },
-        "HYPEUSD": {
-          "altname": "HYPEUSD",
-          "candle_time": 1796281200,
-          "close": 61.35,
-          "consensus": {
-            "agreement_ratio": 0.75,
-            "bias": "SHORT",
-            "directional_readings": 4,
-            "long_readings": 1,
-            "readings": {
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
               "rsi_extremes": "LONG",
@@ -4654,18 +4711,18 @@
             "short_readings": 3
           },
           "indicators": {
-            "adx14": 31.37266943262782,
-            "macd_histogram": -0.37293654029868084,
-            "rsi14": 29.065777347408357,
-            "vwap24": 64.56615383510984
+            "adx14": 30.4446060657876,
+            "macd_histogram": -0.004568658717420805,
+            "rsi14": 22.454843797631142,
+            "vwap24": 0.3571860834683542
           },
-          "pair": "HYPEUSD",
+          "pair": "GRASSUSD",
           "regime": "TRENDING_DOWN"
         },
-        "ICNTUSD": {
-          "altname": "ICNTUSD",
-          "candle_time": 1796281200,
-          "close": 0.233,
+        "HYPEUSD": {
+          "altname": "HYPEUSD",
+          "candle_time": 1796284800,
+          "close": 61.21,
           "consensus": {
             "agreement_ratio": 0.6667,
             "bias": "SHORT",
@@ -4679,10 +4736,35 @@
             "short_readings": 2
           },
           "indicators": {
-            "adx14": 59.370010322507866,
-            "macd_histogram": -0.003962214997197202,
-            "rsi14": 19.53269076517695,
-            "vwap24": 0.26433171188053134
+            "adx14": 32.797501414854466,
+            "macd_histogram": -0.37124276838992176,
+            "rsi14": 28.603029085065756,
+            "vwap24": 64.42026968535863
+          },
+          "pair": "HYPEUSD",
+          "regime": "TRENDING_DOWN"
+        },
+        "ICNTUSD": {
+          "altname": "ICNTUSD",
+          "candle_time": 1796284800,
+          "close": 0.2316,
+          "consensus": {
+            "agreement_ratio": 0.6667,
+            "bias": "SHORT",
+            "directional_readings": 3,
+            "long_readings": 1,
+            "readings": {
+              "ema_trend": "SHORT",
+              "rsi_extremes": "LONG",
+              "vwap_location": "SHORT"
+            },
+            "short_readings": 2
+          },
+          "indicators": {
+            "adx14": 61.697590606485505,
+            "macd_histogram": -0.003731390974289976,
+            "rsi14": 19.066118796999206,
+            "vwap24": 0.26040453107125733
           },
           "pair": "ICNTUSD",
           "regime": "TRENDING_DOWN"
@@ -4714,36 +4796,34 @@
         },
         "KNTQUSD": {
           "altname": "KNTQUSD",
-          "candle_time": 1796281200,
-          "close": 0.19034,
+          "candle_time": 1796284800,
+          "close": 0.19279,
           "consensus": {
-            "agreement_ratio": 0.6667,
+            "agreement_ratio": 0.75,
             "bias": "SHORT",
-            "directional_readings": 6,
-            "long_readings": 2,
+            "directional_readings": 4,
+            "long_readings": 1,
             "readings": {
-              "bollinger_reversion": "LONG",
-              "donchian_breakout": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
               "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 4
+            "short_readings": 3
           },
           "indicators": {
-            "adx14": 30.796673673668895,
-            "macd_histogram": -0.005489336922625865,
-            "rsi14": 20.676694936423033,
-            "vwap24": 0.2226575441783195
+            "adx14": 31.37703917612728,
+            "macd_histogram": -0.005550794641681293,
+            "rsi14": 23.069230251751762,
+            "vwap24": 0.21872742177249502
           },
           "pair": "KNTQUSD",
           "regime": "TRENDING_DOWN"
         },
         "LIGHTERUSD": {
           "altname": "LIGHTERUSD",
-          "candle_time": 1796281200,
-          "close": 2.489,
+          "candle_time": 1796284800,
+          "close": 2.439,
           "consensus": {
             "agreement_ratio": 0.6667,
             "bias": "SHORT",
@@ -4760,10 +4840,10 @@
             "short_readings": 4
           },
           "indicators": {
-            "adx14": 33.391916869758695,
-            "macd_histogram": -0.022991431008060823,
-            "rsi14": 21.485337936020187,
-            "vwap24": 2.656145506723038
+            "adx14": 35.578792000657955,
+            "macd_histogram": -0.027382686818009566,
+            "rsi14": 19.25314496126319,
+            "vwap24": 2.6437879714435346
           },
           "pair": "LIGHTERUSD",
           "regime": "TRENDING_DOWN"
@@ -4797,100 +4877,101 @@
         },
         "MEMEUSD": {
           "altname": "MEMEUSD",
-          "candle_time": 1796281200,
-          "close": 0.0005323,
+          "candle_time": 1796284800,
+          "close": 0.0004908,
           "consensus": {
             "agreement_ratio": 1.0,
             "bias": "SHORT",
-            "directional_readings": 2,
+            "directional_readings": 3,
             "long_readings": 0,
             "readings": {
+              "donchian_breakout": "SHORT",
               "macd_momentum": "SHORT",
               "vwap_location": "SHORT"
             },
-            "short_readings": 2
+            "short_readings": 3
           },
           "indicators": {
-            "adx14": 42.73282595609658,
-            "macd_histogram": -2.0594304514505354e-05,
-            "rsi14": 48.87502349122214,
-            "vwap24": 0.0006316386079000352
+            "adx14": 40.07581462982093,
+            "macd_histogram": -2.4211888537394048e-05,
+            "rsi14": 45.00753768933172,
+            "vwap24": 0.0006311676495176659
           },
           "pair": "MEMEUSD",
           "regime": "TRANSITIONAL"
         },
         "MONUSD": {
           "altname": "MONUSD",
-          "candle_time": 1796281200,
-          "close": 0.00863,
+          "candle_time": 1796284800,
+          "close": 0.00877,
           "consensus": {
-            "agreement_ratio": 1.0,
+            "agreement_ratio": 0.6667,
             "bias": "SHORT",
-            "directional_readings": 4,
-            "long_readings": 0,
+            "directional_readings": 3,
+            "long_readings": 1,
             "readings": {
-              "candlestick_pattern": "SHORT",
+              "candlestick_pattern": "LONG",
               "ema_trend": "SHORT",
-              "macd_momentum": "SHORT",
               "vwap_location": "SHORT"
             },
-            "short_readings": 4
+            "short_readings": 2
           },
           "indicators": {
-            "adx14": 20.480168560833057,
-            "macd_histogram": -4.949008523399861e-05,
-            "rsi14": 40.50179151643353,
-            "vwap24": 0.009130956023978908
+            "adx14": 19.524211641743182,
+            "macd_histogram": -4.138575021198687e-05,
+            "rsi14": 45.11297637209849,
+            "vwap24": 0.009100355720633257
           },
           "pair": "MONUSD",
           "regime": "RANGING"
         },
         "NEARUSD": {
           "altname": "NEARUSD",
-          "candle_time": 1796281200,
-          "close": 3.1297,
+          "candle_time": 1796284800,
+          "close": 3.1357,
           "consensus": {
             "agreement_ratio": 1.0,
             "bias": "SHORT",
-            "directional_readings": 2,
+            "directional_readings": 1,
             "long_readings": 0,
             "readings": {
-              "macd_momentum": "SHORT",
               "vwap_location": "SHORT"
             },
-            "short_readings": 2
+            "short_readings": 1
           },
           "indicators": {
-            "adx14": 31.641266595466522,
-            "macd_histogram": -0.006602791018640025,
-            "rsi14": 48.227402791208405,
-            "vwap24": 3.153600257690823
+            "adx14": 30.825312822521663,
+            "macd_histogram": -0.0059652806996408556,
+            "rsi14": 48.72765879854078,
+            "vwap24": 3.1528062473125416
           },
           "pair": "NEARUSD",
-          "regime": "TRANSITIONAL"
+          "regime": "UNCLEAR"
         },
         "NIGHTUSD": {
           "altname": "NIGHTUSD",
-          "candle_time": 1796281200,
-          "close": 0.04647,
+          "candle_time": 1796284800,
+          "close": 0.04497,
           "consensus": {
-            "agreement_ratio": 0.75,
+            "agreement_ratio": 0.6667,
             "bias": "SHORT",
-            "directional_readings": 4,
-            "long_readings": 1,
+            "directional_readings": 6,
+            "long_readings": 2,
             "readings": {
               "bollinger_reversion": "LONG",
-              "candlestick_pattern": "SHORT",
+              "donchian_breakout": "SHORT",
               "ema_trend": "SHORT",
+              "macd_momentum": "SHORT",
+              "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 3
+            "short_readings": 4
           },
           "indicators": {
-            "adx14": 35.933238350665434,
-            "macd_histogram": 8.470592927585486e-05,
-            "rsi14": 32.49967287256001,
-            "vwap24": 0.04787384266936162
+            "adx14": 35.285210942624325,
+            "macd_histogram": -6.331784766882263e-05,
+            "rsi14": 25.321840118719564,
+            "vwap24": 0.04758283770773088
           },
           "pair": "NIGHTUSD",
           "regime": "TRENDING_DOWN"
@@ -4977,25 +5058,26 @@
         },
         "PIEVERSEUSD": {
           "altname": "PIEVERSEUSD",
-          "candle_time": 1796281200,
-          "close": 2.8061,
+          "candle_time": 1796284800,
+          "close": 2.7582,
           "consensus": {
             "agreement_ratio": 1.0,
             "bias": "SHORT",
-            "directional_readings": 3,
+            "directional_readings": 4,
             "long_readings": 0,
             "readings": {
+              "candlestick_pattern": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
               "vwap_location": "SHORT"
             },
-            "short_readings": 3
+            "short_readings": 4
           },
           "indicators": {
-            "adx14": 19.855662495312895,
-            "macd_histogram": -0.00082596188856629,
-            "rsi14": 42.2328799720239,
-            "vwap24": 3.0046008532525703
+            "adx14": 19.926879695577703,
+            "macd_histogram": -0.004320407312991548,
+            "rsi14": 39.72094627571153,
+            "vwap24": 2.962371502848025
           },
           "pair": "PIEVERSEUSD",
           "regime": "RANGING"
@@ -5027,8 +5109,8 @@
         },
         "PONSUSD": {
           "altname": "PONSUSD",
-          "candle_time": 1796281200,
-          "close": 0.1018,
+          "candle_time": 1796284800,
+          "close": 0.1022,
           "consensus": {
             "agreement_ratio": 0.6667,
             "bias": "SHORT",
@@ -5036,7 +5118,7 @@
             "long_readings": 2,
             "readings": {
               "bollinger_reversion": "LONG",
-              "donchian_breakout": "SHORT",
+              "candlestick_pattern": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
               "rsi_extremes": "LONG",
@@ -5045,10 +5127,10 @@
             "short_readings": 4
           },
           "indicators": {
-            "adx14": 39.08907305701446,
-            "macd_histogram": -0.0021307311803082955,
-            "rsi14": 26.511422353955552,
-            "vwap24": 0.11961127580543973
+            "adx14": 39.20397275978269,
+            "macd_histogram": -0.002428879997876057,
+            "rsi14": 27.386720854225487,
+            "vwap24": 0.11885818373795375
           },
           "pair": "PONSUSD",
           "regime": "TRENDING_DOWN"
@@ -5080,28 +5162,26 @@
         },
         "PUMPUSD": {
           "altname": "PUMPUSD",
-          "candle_time": 1796281200,
-          "close": 0.002642,
+          "candle_time": 1796284800,
+          "close": 0.002668,
           "consensus": {
-            "agreement_ratio": 0.6667,
+            "agreement_ratio": 0.75,
             "bias": "SHORT",
-            "directional_readings": 6,
-            "long_readings": 2,
+            "directional_readings": 4,
+            "long_readings": 1,
             "readings": {
-              "bollinger_reversion": "LONG",
-              "donchian_breakout": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
               "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 4
+            "short_readings": 3
           },
           "indicators": {
-            "adx14": 36.68836589055785,
-            "macd_histogram": -2.4886394401207597e-05,
-            "rsi14": 24.405684280481452,
-            "vwap24": 0.0028306228275573444
+            "adx14": 38.50452018281927,
+            "macd_histogram": -2.4938882302001076e-05,
+            "rsi14": 29.15667887097858,
+            "vwap24": 0.0028196068024755627
           },
           "pair": "PUMPUSD",
           "regime": "TRENDING_DOWN"
@@ -5158,8 +5238,8 @@
         },
         "RIVERUSD": {
           "altname": "RIVERUSD",
-          "candle_time": 1796281200,
-          "close": 1.0034,
+          "candle_time": 1796284800,
+          "close": 1.0227,
           "consensus": {
             "agreement_ratio": 1.0,
             "bias": "LONG",
@@ -5172,10 +5252,10 @@
             "short_readings": 0
           },
           "indicators": {
-            "adx14": 58.68109654188893,
-            "macd_histogram": 0.013127524614444136,
-            "rsi14": 56.56592831998938,
-            "vwap24": 0.96527136793655
+            "adx14": 57.553089586182274,
+            "macd_histogram": 0.0076146805379386645,
+            "rsi14": 57.86758866131547,
+            "vwap24": 0.9709628859743277
           },
           "pair": "RIVERUSD",
           "regime": "TRENDING_UP"
@@ -5206,8 +5286,8 @@
         },
         "SOLUSD": {
           "altname": "SOLUSD",
-          "candle_time": 1796281200,
-          "close": 66.97,
+          "candle_time": 1796284800,
+          "close": 66.83,
           "consensus": {
             "agreement_ratio": 0.6,
             "bias": "SHORT",
@@ -5223,10 +5303,10 @@
             "short_readings": 3
           },
           "indicators": {
-            "adx14": 33.98146619719176,
-            "macd_histogram": -0.4721470648132805,
-            "rsi14": 20.461704796170338,
-            "vwap24": 70.03775449387122
+            "adx14": 36.69672034879944,
+            "macd_histogram": -0.500321049443338,
+            "rsi14": 20.043026998974113,
+            "vwap24": 69.8206091775755
           },
           "pair": "SOLUSD",
           "regime": "TRENDING_DOWN"
@@ -5285,26 +5365,27 @@
         },
         "STRKUSD": {
           "altname": "STRKUSD",
-          "candle_time": 1796281200,
-          "close": 0.02723,
+          "candle_time": 1796284800,
+          "close": 0.02999,
           "consensus": {
-            "agreement_ratio": 0.75,
+            "agreement_ratio": 0.6,
             "bias": "LONG",
-            "directional_readings": 4,
+            "directional_readings": 5,
             "long_readings": 3,
             "readings": {
               "bollinger_reversion": "SHORT",
               "donchian_breakout": "LONG",
               "macd_momentum": "LONG",
+              "rsi_extremes": "SHORT",
               "vwap_location": "LONG"
             },
-            "short_readings": 1
+            "short_readings": 2
           },
           "indicators": {
-            "adx14": 41.182843494627946,
-            "macd_histogram": 0.00018281890529045378,
-            "rsi14": 64.1013680279948,
-            "vwap24": 0.025767199045604212
+            "adx14": 42.90267942511319,
+            "macd_histogram": 0.0004562224541970949,
+            "rsi14": 78.0042992689693,
+            "vwap24": 0.027023213430963394
           },
           "pair": "STRKUSD",
           "regime": "TRANSITIONAL"
@@ -5338,55 +5419,50 @@
         },
         "TAOUSD": {
           "altname": "TAOUSD",
-          "candle_time": 1796281200,
-          "close": 171.8747,
+          "candle_time": 1796284800,
+          "close": 173.125,
           "consensus": {
-            "agreement_ratio": 0.6667,
+            "agreement_ratio": 1.0,
             "bias": "SHORT",
-            "directional_readings": 6,
-            "long_readings": 2,
+            "directional_readings": 3,
+            "long_readings": 0,
             "readings": {
-              "bollinger_reversion": "LONG",
-              "candlestick_pattern": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
-              "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 4
+            "short_readings": 3
           },
           "indicators": {
-            "adx14": 38.095399852694435,
-            "macd_histogram": -1.228399690741443,
-            "rsi14": 25.701848093268424,
-            "vwap24": 179.1236477889511
+            "adx14": 41.03306590196496,
+            "macd_histogram": -1.2455155072000603,
+            "rsi14": 30.33630880466059,
+            "vwap24": 178.51521013441945
           },
           "pair": "TAOUSD",
           "regime": "TRENDING_DOWN"
         },
         "TELUSD": {
           "altname": "TELUSD",
-          "candle_time": 1796281200,
-          "close": 0.001835,
+          "candle_time": 1796284800,
+          "close": 0.001849,
           "consensus": {
-            "agreement_ratio": 0.6,
+            "agreement_ratio": 0.6667,
             "bias": "SHORT",
-            "directional_readings": 5,
-            "long_readings": 2,
+            "directional_readings": 3,
+            "long_readings": 1,
             "readings": {
-              "bollinger_reversion": "LONG",
               "ema_trend": "SHORT",
-              "macd_momentum": "SHORT",
               "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 3
+            "short_readings": 2
           },
           "indicators": {
-            "adx14": 31.24737928599337,
-            "macd_histogram": -3.5749251065068264e-05,
-            "rsi14": 17.59321022712973,
-            "vwap24": 0.002119988864655696
+            "adx14": 29.948108639409757,
+            "macd_histogram": -3.535927685466231e-05,
+            "rsi14": 19.931956007993918,
+            "vwap24": 0.0021054665487632578
           },
           "pair": "TELUSD",
           "regime": "TRENDING_DOWN"
@@ -5417,24 +5493,27 @@
         },
         "TREADUSD": {
           "altname": "TREADUSD",
-          "candle_time": 1796281200,
-          "close": 1.436,
+          "candle_time": 1796284800,
+          "close": 1.354,
           "consensus": {
-            "agreement_ratio": 0.5,
-            "bias": "MIXED/NEUTRAL",
-            "directional_readings": 2,
+            "agreement_ratio": 0.8,
+            "bias": "SHORT",
+            "directional_readings": 5,
             "long_readings": 1,
             "readings": {
+              "bollinger_reversion": "LONG",
+              "candlestick_pattern": "SHORT",
+              "donchian_breakout": "SHORT",
               "macd_momentum": "SHORT",
-              "vwap_location": "LONG"
+              "vwap_location": "SHORT"
             },
-            "short_readings": 1
+            "short_readings": 4
           },
           "indicators": {
-            "adx14": 19.0231415429495,
-            "macd_histogram": -0.003503350502286666,
-            "rsi14": 44.814739660334745,
-            "vwap24": 1.4302774201550121
+            "adx14": 21.994687617858173,
+            "macd_histogram": -0.010191686442605881,
+            "rsi14": 32.74957554908404,
+            "vwap24": 1.4181865868200325
           },
           "pair": "TREADUSD",
           "regime": "RANGING"
@@ -5543,15 +5622,14 @@
         },
         "VVVUSD": {
           "altname": "VVVUSD",
-          "candle_time": 1796281200,
-          "close": 21.426,
+          "candle_time": 1796284800,
+          "close": 21.19,
           "consensus": {
-            "agreement_ratio": 0.6667,
+            "agreement_ratio": 0.8,
             "bias": "SHORT",
-            "directional_readings": 6,
-            "long_readings": 2,
+            "directional_readings": 5,
+            "long_readings": 1,
             "readings": {
-              "bollinger_reversion": "LONG",
               "donchian_breakout": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
@@ -5561,10 +5639,10 @@
             "short_readings": 4
           },
           "indicators": {
-            "adx14": 51.665586576536555,
-            "macd_histogram": -0.21629767408633915,
-            "rsi14": 17.28408850480035,
-            "vwap24": 22.758682933105877
+            "adx14": 53.78016507490419,
+            "macd_histogram": -0.2334075516296067,
+            "rsi14": 16.136285306598168,
+            "vwap24": 22.63673028954211
           },
           "pair": "VVVUSD",
           "regime": "TRENDING_DOWN"
@@ -5626,8 +5704,8 @@
         },
         "XETHZUSD": {
           "altname": "ETHUSD",
-          "candle_time": 1796281200,
-          "close": 1575.1,
+          "candle_time": 1796284800,
+          "close": 1567.07,
           "consensus": {
             "agreement_ratio": 0.6,
             "bias": "SHORT",
@@ -5643,10 +5721,10 @@
             "short_readings": 3
           },
           "indicators": {
-            "adx14": 36.66919666095919,
-            "macd_histogram": -9.03852989401395,
-            "rsi14": 26.643880323543442,
-            "vwap24": 1638.6494427028265
+            "adx14": 39.26241969146006,
+            "macd_histogram": -10.091606574758222,
+            "rsi14": 25.34856573475642,
+            "vwap24": 1634.036469909754
           },
           "pair": "XETHZUSD",
           "regime": "TRENDING_DOWN"
@@ -5733,8 +5811,8 @@
         },
         "XXMRZUSD": {
           "altname": "XMRUSD",
-          "candle_time": 1796281200,
-          "close": 356.58,
+          "candle_time": 1796284800,
+          "close": 355.55,
           "consensus": {
             "agreement_ratio": 0.6667,
             "bias": "SHORT",
@@ -5751,129 +5829,73 @@
             "short_readings": 4
           },
           "indicators": {
-            "adx14": 24.091662880413573,
-            "macd_histogram": -2.721452856880835,
-            "rsi14": 24.154659959585416,
-            "vwap24": 383.38804935200807
+            "adx14": 24.790184763875384,
+            "macd_histogram": -3.5830175381591616,
+            "rsi14": 23.71483564115644,
+            "vwap24": 381.1385386157509
           },
           "pair": "XXMRZUSD",
           "regime": "RANGING"
         },
         "XXRPZUSD": {
           "altname": "XRPUSD",
-          "candle_time": 1796281200,
-          "close": 0.89806,
+          "candle_time": 1796284800,
+          "close": 0.89852,
           "consensus": {
-            "agreement_ratio": 0.5,
-            "bias": "MIXED/NEUTRAL",
-            "directional_readings": 6,
-            "long_readings": 3,
+            "agreement_ratio": 0.8,
+            "bias": "SHORT",
+            "directional_readings": 5,
+            "long_readings": 1,
             "readings": {
-              "bollinger_reversion": "LONG",
-              "candlestick_pattern": "LONG",
+              "candlestick_pattern": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
               "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 3
+            "short_readings": 4
           },
           "indicators": {
-            "adx14": 36.438603993114434,
-            "macd_histogram": -0.0035236616627810184,
-            "rsi14": 22.101221458345208,
-            "vwap24": 0.9271316510165545
+            "adx14": 38.80125377010339,
+            "macd_histogram": -0.0035396483867808897,
+            "rsi14": 22.743818469095658,
+            "vwap24": 0.9246871665126921
           },
           "pair": "XXRPZUSD",
           "regime": "TRENDING_DOWN"
         },
         "XZECZUSD": {
           "altname": "ZECUSD",
-          "candle_time": 1796281200,
-          "close": 719.57,
+          "candle_time": 1796284800,
+          "close": 718.83,
           "consensus": {
-            "agreement_ratio": 0.5,
-            "bias": "MIXED/NEUTRAL",
+            "agreement_ratio": 0.6667,
+            "bias": "SHORT",
             "directional_readings": 6,
-            "long_readings": 3,
+            "long_readings": 2,
             "readings": {
               "bollinger_reversion": "LONG",
-              "candlestick_pattern": "LONG",
+              "candlestick_pattern": "SHORT",
               "ema_trend": "SHORT",
               "macd_momentum": "SHORT",
               "rsi_extremes": "LONG",
               "vwap_location": "SHORT"
             },
-            "short_readings": 3
+            "short_readings": 4
           },
           "indicators": {
-            "adx14": 46.63688352168429,
-            "macd_histogram": -5.465378936247276,
-            "rsi14": 19.815606746501828,
-            "vwap24": 755.643423252416
+            "adx14": 48.25741693213609,
+            "macd_histogram": -5.764231681553145,
+            "rsi14": 19.664468219088278,
+            "vwap24": 752.4579200315806
           },
           "pair": "XZECZUSD",
           "regime": "TRENDING_DOWN"
         },
         "ZAMAUSD": {
           "altname": "ZAMAUSD",
-          "candle_time": 1796281200,
-          "close": 0.04842,
-          "consensus": {
-            "agreement_ratio": 0.7143,
-            "bias": "SHORT",
-            "directional_readings": 7,
-            "long_readings": 2,
-            "readings": {
-              "bollinger_reversion": "LONG",
-              "candlestick_pattern": "SHORT",
-              "donchian_breakout": "SHORT",
-              "ema_trend": "SHORT",
-              "macd_momentum": "SHORT",
-              "rsi_extremes": "LONG",
-              "vwap_location": "SHORT"
-            },
-            "short_readings": 5
-          },
-          "indicators": {
-            "adx14": 61.95792968620636,
-            "macd_histogram": -0.00039322049097681184,
-            "rsi14": 16.719037868050847,
-            "vwap24": 0.050685937214313345
-          },
-          "pair": "ZAMAUSD",
-          "regime": "TRENDING_DOWN"
-        },
-        "ZEUSUSD": {
-          "altname": "ZEUSUSD",
-          "candle_time": 1796281200,
-          "close": 0.0043,
-          "consensus": {
-            "agreement_ratio": 0.75,
-            "bias": "SHORT",
-            "directional_readings": 4,
-            "long_readings": 1,
-            "readings": {
-              "bollinger_reversion": "LONG",
-              "donchian_breakout": "SHORT",
-              "macd_momentum": "SHORT",
-              "vwap_location": "SHORT"
-            },
-            "short_readings": 3
-          },
-          "indicators": {
-            "adx14": 44.093855550442775,
-            "macd_histogram": -0.00012189747922229183,
-            "rsi14": 35.226778600150794,
-            "vwap24": 0.005347965503852545
-          },
-          "pair": "ZEUSUSD",
-          "regime": "TRANSITIONAL"
-        },
-        "ZROUSD": {
-          "altname": "ZROUSD",
-          "candle_time": 1796281200,
-          "close": 0.941,
+          "candle_time": 1796284800,
+          "close": 0.04764,
           "consensus": {
             "agreement_ratio": 0.6667,
             "bias": "SHORT",
@@ -5890,10 +5912,62 @@
             "short_readings": 4
           },
           "indicators": {
-            "adx14": 32.62985830114243,
-            "macd_histogram": -0.011408796246106388,
-            "rsi14": 17.268343373481528,
-            "vwap24": 1.0184872743688722
+            "adx14": 64.52596732940188,
+            "macd_histogram": -0.00044842685106580976,
+            "rsi14": 14.652935109378433,
+            "vwap24": 0.05065456619057492
+          },
+          "pair": "ZAMAUSD",
+          "regime": "TRENDING_DOWN"
+        },
+        "ZEUSUSD": {
+          "altname": "ZEUSUSD",
+          "candle_time": 1796284800,
+          "close": 0.0041,
+          "consensus": {
+            "agreement_ratio": 0.8,
+            "bias": "SHORT",
+            "directional_readings": 5,
+            "long_readings": 1,
+            "readings": {
+              "bollinger_reversion": "LONG",
+              "donchian_breakout": "SHORT",
+              "ema_trend": "SHORT",
+              "macd_momentum": "SHORT",
+              "vwap_location": "SHORT"
+            },
+            "short_readings": 4
+          },
+          "indicators": {
+            "adx14": 44.833182641102724,
+            "macd_histogram": -0.00013022616649035828,
+            "rsi14": 32.3096652466123,
+            "vwap24": 0.005342155308709826
+          },
+          "pair": "ZEUSUSD",
+          "regime": "TRENDING_DOWN"
+        },
+        "ZROUSD": {
+          "altname": "ZROUSD",
+          "candle_time": 1796284800,
+          "close": 0.949,
+          "consensus": {
+            "agreement_ratio": 0.6667,
+            "bias": "SHORT",
+            "directional_readings": 3,
+            "long_readings": 1,
+            "readings": {
+              "ema_trend": "SHORT",
+              "rsi_extremes": "LONG",
+              "vwap_location": "SHORT"
+            },
+            "short_readings": 2
+          },
+          "indicators": {
+            "adx14": 34.31945013323691,
+            "macd_histogram": -0.01113383881478312,
+            "rsi14": 21.25204234959314,
+            "vwap24": 1.0154308386885604
           },
           "pair": "ZROUSD",
           "regime": "TRENDING_DOWN"
@@ -5901,11 +5975,11 @@
       },
       "markets_with_board": 72,
       "regime_counts": {
-        "RANGING": 6,
-        "TRANSITIONAL": 10,
-        "TRENDING_DOWN": 43,
-        "TRENDING_UP": 9,
-        "UNCLEAR": 4
+        "RANGING": 5,
+        "TRANSITIONAL": 8,
+        "TRENDING_DOWN": 44,
+        "TRENDING_UP": 10,
+        "UNCLEAR": 5
       }
     },
     "market_intelligence": {
@@ -5942,7 +6016,7 @@
           "altname": "EVAAUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:EVAAUSD:1796281200:SHORT",
+          "id": "trend_continuation:EVAAUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -5950,15 +6024,15 @@
           },
           "pair": "EVAAUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
           "altname": "EVAAUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "hourly_impulse:EVAAUSD:1796281200:LONG",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:EVAAUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -5966,231 +6040,135 @@
           },
           "pair": "EVAAUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
         {
-          "altname": "KNTQUSD",
+          "altname": "ALGOUSD",
           "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:KNTQUSD:1796281200:SHORT",
+          "direction": "LONG",
+          "id": "trend_continuation:ALGOUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "KNTQUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "pair": "ALGOUSD",
+          "regime": "TRENDING_UP",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
-          "altname": "KNTQUSD",
+          "altname": "ALGOUSD",
           "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:KNTQUSD:1796281200:SHORT",
+          "direction": "LONG",
+          "id": "donchian20_breakout:ALGOUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "KNTQUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "pair": "ALGOUSD",
+          "regime": "TRENDING_UP",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "donchian20_breakout"
         },
         {
-          "altname": "KNTQUSD",
+          "altname": "ALGOUSD",
           "board_agrees": false,
-          "direction": "LONG",
-          "id": "rsi_mean_reversion:KNTQUSD:1796281200:LONG",
+          "direction": "SHORT",
+          "id": "rsi_mean_reversion:ALGOUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "KNTQUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "pair": "ALGOUSD",
+          "regime": "TRENDING_UP",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
         {
-          "altname": "KNTQUSD",
+          "altname": "ALGOUSD",
           "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:KNTQUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "KNTQUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "MEMEUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:MEMEUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "MEMEUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "MEMEUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:MEMEUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "MEMEUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "ZECUSD",
-          "board_agrees": null,
-          "direction": "SHORT",
-          "id": "trend_continuation:XZECZUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "XZECZUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "ZECUSD",
-          "board_agrees": null,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:XZECZUSD:1796281200:LONG",
+          "id": "hourly_impulse:ALGOUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "XZECZUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
-        },
-        {
-          "altname": "ZECUSD",
-          "board_agrees": null,
-          "direction": "SHORT",
-          "id": "hourly_impulse:XZECZUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "XZECZUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "pair": "ALGOUSD",
+          "regime": "TRENDING_UP",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
         {
-          "altname": "ZEUSUSD",
+          "altname": "STRKUSD",
           "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:ZEUSUSD:1796281200:SHORT",
+          "direction": "LONG",
+          "id": "trend_continuation:STRKUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "ZEUSUSD",
+          "pair": "STRKUSD",
           "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
-          "altname": "ZEUSUSD",
+          "altname": "STRKUSD",
           "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:ZEUSUSD:1796281200:SHORT",
+          "direction": "LONG",
+          "id": "donchian20_breakout:STRKUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "ZEUSUSD",
+          "pair": "STRKUSD",
           "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "donchian20_breakout"
         },
         {
-          "altname": "ZEUSUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:ZEUSUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ZEUSUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "CLOUDUSD",
-          "board_agrees": true,
-          "direction": "LONG",
-          "id": "trend_continuation:CLOUDUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "CLOUDUSD",
-          "regime": "TRENDING_UP",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "CLOUDUSD",
+          "altname": "STRKUSD",
           "board_agrees": false,
           "direction": "SHORT",
-          "id": "hourly_impulse:CLOUDUSD:1796281200:SHORT",
+          "id": "rsi_mean_reversion:STRKUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "CLOUDUSD",
-          "regime": "TRENDING_UP",
-          "signal_time": 1796281200,
+          "pair": "STRKUSD",
+          "regime": "TRANSITIONAL",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "STRKUSD",
+          "board_agrees": true,
+          "direction": "LONG",
+          "id": "hourly_impulse:STRKUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "STRKUSD",
+          "regime": "TRANSITIONAL",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
@@ -6198,7 +6176,7 @@
           "altname": "RIVERUSD",
           "board_agrees": true,
           "direction": "LONG",
-          "id": "trend_continuation:RIVERUSD:1796281200:LONG",
+          "id": "trend_continuation:RIVERUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6206,7 +6184,7 @@
           },
           "pair": "RIVERUSD",
           "regime": "TRENDING_UP",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
@@ -6214,7 +6192,7 @@
           "altname": "RIVERUSD",
           "board_agrees": true,
           "direction": "LONG",
-          "id": "hourly_impulse:RIVERUSD:1796281200:LONG",
+          "id": "hourly_impulse:RIVERUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6222,71 +6200,231 @@
           },
           "pair": "RIVERUSD",
           "regime": "TRENDING_UP",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
         {
-          "altname": "PONSUSD",
+          "altname": "MEMEUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:PONSUSD:1796281200:SHORT",
+          "id": "trend_continuation:MEMEUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "PONSUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "pair": "MEMEUSD",
+          "regime": "TRANSITIONAL",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
-          "altname": "PONSUSD",
+          "altname": "MEMEUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "donchian20_breakout:PONSUSD:1796281200:SHORT",
+          "id": "donchian20_breakout:MEMEUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "PONSUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "pair": "MEMEUSD",
+          "regime": "TRANSITIONAL",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "donchian20_breakout"
         },
         {
-          "altname": "PONSUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "rsi_mean_reversion:PONSUSD:1796281200:LONG",
+          "altname": "MEMEUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:MEMEUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "PONSUSD",
+          "pair": "MEMEUSD",
+          "regime": "TRANSITIONAL",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "ZEUSUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:ZEUSUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZEUSUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "ZEUSUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "donchian20_breakout:ZEUSUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZEUSUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "donchian20_breakout"
+        },
+        {
+          "altname": "ZEUSUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:ZEUSUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZEUSUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "KNTQUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:KNTQUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "KNTQUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "KNTQUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:KNTQUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "KNTQUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
         {
-          "altname": "PONSUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:PONSUSD:1796281200:SHORT",
+          "altname": "KNTQUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "hourly_impulse:KNTQUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "PONSUSD",
+          "pair": "KNTQUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "ZECUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:XZECZUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "XZECZUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "ZECUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:XZECZUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "XZECZUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "ZECUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:XZECZUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "XZECZUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "CLOUDUSD",
+          "board_agrees": true,
+          "direction": "LONG",
+          "id": "trend_continuation:CLOUDUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "CLOUDUSD",
+          "regime": "TRENDING_UP",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "CLOUDUSD",
+          "board_agrees": true,
+          "direction": "LONG",
+          "id": "hourly_impulse:CLOUDUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "CLOUDUSD",
+          "regime": "TRENDING_UP",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
@@ -6294,7 +6432,7 @@
           "altname": "AKEUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:AKEUSD:1796281200:SHORT",
+          "id": "trend_continuation:AKEUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6302,7 +6440,7 @@
           },
           "pair": "AKEUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
@@ -6310,7 +6448,7 @@
           "altname": "AKEUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:AKEUSD:1796281200:LONG",
+          "id": "rsi_mean_reversion:AKEUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6318,7 +6456,7 @@
           },
           "pair": "AKEUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
@@ -6326,7 +6464,7 @@
           "altname": "AKEUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "hourly_impulse:AKEUSD:1796281200:SHORT",
+          "id": "hourly_impulse:AKEUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6334,183 +6472,55 @@
           },
           "pair": "AKEUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
         {
-          "altname": "ZROUSD",
+          "altname": "PONSUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:ZROUSD:1796281200:SHORT",
+          "id": "trend_continuation:PONSUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "ZROUSD",
+          "pair": "PONSUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
-          "altname": "ZROUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:ZROUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ZROUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "donchian20_breakout"
-        },
-        {
-          "altname": "ZROUSD",
+          "altname": "PONSUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:ZROUSD:1796281200:LONG",
+          "id": "rsi_mean_reversion:PONSUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "ZROUSD",
+          "pair": "PONSUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
         {
-          "altname": "ZROUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:ZROUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ZROUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "ASTERUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:ASTERUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ASTERUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "ASTERUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:ASTERUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ASTERUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "donchian20_breakout"
-        },
-        {
-          "altname": "ASTERUSD",
+          "altname": "PONSUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:ASTERUSD:1796281200:LONG",
+          "id": "hourly_impulse:PONSUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "ASTERUSD",
+          "pair": "PONSUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
-        },
-        {
-          "altname": "ASTERUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:ASTERUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ASTERUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "ICNTUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:ICNTUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ICNTUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "ICNTUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "rsi_mean_reversion:ICNTUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ICNTUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
-        },
-        {
-          "altname": "ICNTUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:ICNTUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ICNTUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
@@ -6518,7 +6528,7 @@
           "altname": "DRVUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:DRVUSD:1796281200:SHORT",
+          "id": "trend_continuation:DRVUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6526,7 +6536,7 @@
           },
           "pair": "DRVUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
@@ -6534,7 +6544,7 @@
           "altname": "DRVUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "donchian20_breakout:DRVUSD:1796281200:SHORT",
+          "id": "donchian20_breakout:DRVUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6542,7 +6552,7 @@
           },
           "pair": "DRVUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "donchian20_breakout"
         },
@@ -6550,7 +6560,7 @@
           "altname": "DRVUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:DRVUSD:1796281200:LONG",
+          "id": "rsi_mean_reversion:DRVUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6558,7 +6568,7 @@
           },
           "pair": "DRVUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
@@ -6566,7 +6576,7 @@
           "altname": "DRVUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "hourly_impulse:DRVUSD:1796281200:SHORT",
+          "id": "hourly_impulse:DRVUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6574,7 +6584,343 @@
           },
           "pair": "DRVUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "ICNTUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:ICNTUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ICNTUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "ICNTUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:ICNTUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ICNTUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "ICNTUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:ICNTUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ICNTUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "ASTERUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:ASTERUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ASTERUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "ASTERUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:ASTERUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ASTERUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "ASTERUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "hourly_impulse:ASTERUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ASTERUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "ZROUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:ZROUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZROUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "ZROUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:ZROUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZROUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "ZROUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "hourly_impulse:ZROUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZROUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "XMRUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:XXMRZUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "XXMRZUSD",
+          "regime": "RANGING",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "XMRUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "donchian20_breakout:XXMRZUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "XXMRZUSD",
+          "regime": "RANGING",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "donchian20_breakout"
+        },
+        {
+          "altname": "XMRUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:XXMRZUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "XXMRZUSD",
+          "regime": "RANGING",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "XMRUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:XXMRZUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "XXMRZUSD",
+          "regime": "RANGING",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "VVVUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:VVVUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "VVVUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "VVVUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "donchian20_breakout:VVVUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "VVVUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "donchian20_breakout"
+        },
+        {
+          "altname": "VVVUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:VVVUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "VVVUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "VVVUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:VVVUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "VVVUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "EULUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:EULUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "EULUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "EULUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "donchian20_breakout:EULUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "EULUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "donchian20_breakout"
+        },
+        {
+          "altname": "EULUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:EULUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "EULUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "EULUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:EULUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "EULUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
@@ -6582,7 +6928,7 @@
           "altname": "ETHUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:XETHZUSD:1796281200:SHORT",
+          "id": "trend_continuation:XETHZUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [
@@ -6636,7 +6982,7 @@
           },
           "pair": "XETHZUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
@@ -6644,7 +6990,7 @@
           "altname": "ETHUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:XETHZUSD:1796281200:LONG",
+          "id": "rsi_mean_reversion:XETHZUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [
@@ -6698,7 +7044,7 @@
           },
           "pair": "XETHZUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
@@ -6706,7 +7052,7 @@
           "altname": "ETHUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "hourly_impulse:XETHZUSD:1796281200:SHORT",
+          "id": "hourly_impulse:XETHZUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [
@@ -6760,55 +7106,112 @@
           },
           "pair": "XETHZUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
         {
-          "altname": "SOLUSD",
+          "altname": "HYPEUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:SOLUSD:1796281200:SHORT",
+          "id": "trend_continuation:HYPEUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
-            "matching_articles": [],
+            "matching_articles": [
+              {
+                "age_hours": 11.5,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "Decrypt",
+                "title": "Anthropic\u2019s Cryptography Breakthrough Turns Out to Be More Theory Than Real Life",
+                "topics": [],
+                "url": "https://decrypt.co/384358/anthropic-cryptography-breakthrough-academic-theory"
+              },
+              {
+                "age_hours": 16.7,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "Cointelegraph",
+                "title": "Blockstream researcher expects quantum-safe Bitcoin proposal in 2027",
+                "topics": [],
+                "url": "https://cointelegraph.com/news/bitcoin-quantum-safe-proposal-2027-blockstream?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+              }
+            ],
             "risk_headline_count": 0
           },
-          "pair": "SOLUSD",
+          "pair": "HYPEUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
-          "altname": "SOLUSD",
+          "altname": "HYPEUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:SOLUSD:1796281200:LONG",
+          "id": "rsi_mean_reversion:HYPEUSD:1796284800:LONG",
           "news": {
             "context_available": true,
-            "matching_articles": [],
+            "matching_articles": [
+              {
+                "age_hours": 11.5,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "Decrypt",
+                "title": "Anthropic\u2019s Cryptography Breakthrough Turns Out to Be More Theory Than Real Life",
+                "topics": [],
+                "url": "https://decrypt.co/384358/anthropic-cryptography-breakthrough-academic-theory"
+              },
+              {
+                "age_hours": 16.7,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "Cointelegraph",
+                "title": "Blockstream researcher expects quantum-safe Bitcoin proposal in 2027",
+                "topics": [],
+                "url": "https://cointelegraph.com/news/bitcoin-quantum-safe-proposal-2027-blockstream?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+              }
+            ],
             "risk_headline_count": 0
           },
-          "pair": "SOLUSD",
+          "pair": "HYPEUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
         {
-          "altname": "SOLUSD",
+          "altname": "HYPEUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "hourly_impulse:SOLUSD:1796281200:SHORT",
+          "id": "hourly_impulse:HYPEUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
-            "matching_articles": [],
+            "matching_articles": [
+              {
+                "age_hours": 11.5,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "Decrypt",
+                "title": "Anthropic\u2019s Cryptography Breakthrough Turns Out to Be More Theory Than Real Life",
+                "topics": [],
+                "url": "https://decrypt.co/384358/anthropic-cryptography-breakthrough-academic-theory"
+              },
+              {
+                "age_hours": 16.7,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "Cointelegraph",
+                "title": "Blockstream researcher expects quantum-safe Bitcoin proposal in 2027",
+                "topics": [],
+                "url": "https://cointelegraph.com/news/bitcoin-quantum-safe-proposal-2027-blockstream?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+              }
+            ],
             "risk_headline_count": 0
           },
-          "pair": "SOLUSD",
+          "pair": "HYPEUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
@@ -6816,7 +7219,7 @@
           "altname": "BILLUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:BILLUSD:1796281200:SHORT",
+          "id": "trend_continuation:BILLUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6824,15 +7227,15 @@
           },
           "pair": "BILLUSD",
           "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
           "altname": "BILLUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:BILLUSD:1796281200:SHORT",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "hourly_impulse:BILLUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -6840,352 +7243,55 @@
           },
           "pair": "BILLUSD",
           "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
         {
-          "altname": "ALGOUSD",
+          "altname": "SOLUSD",
           "board_agrees": true,
-          "direction": "LONG",
-          "id": "trend_continuation:ALGOUSD:1796281200:LONG",
+          "direction": "SHORT",
+          "id": "trend_continuation:SOLUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "ALGOUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
+          "pair": "SOLUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
-          "altname": "ALGOUSD",
-          "board_agrees": true,
-          "direction": "LONG",
-          "id": "donchian20_breakout:ALGOUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ALGOUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "donchian20_breakout"
-        },
-        {
-          "altname": "ALGOUSD",
+          "altname": "SOLUSD",
           "board_agrees": false,
-          "direction": "SHORT",
-          "id": "rsi_mean_reversion:ALGOUSD:1796281200:SHORT",
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:SOLUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "ALGOUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
+          "pair": "SOLUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
         {
-          "altname": "ALGOUSD",
-          "board_agrees": true,
-          "direction": "LONG",
-          "id": "hourly_impulse:ALGOUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "ALGOUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "VVVUSD",
+          "altname": "SOLUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:VVVUSD:1796281200:SHORT",
+          "id": "hourly_impulse:SOLUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "VVVUSD",
+          "pair": "SOLUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "VVVUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:VVVUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "VVVUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "donchian20_breakout"
-        },
-        {
-          "altname": "VVVUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "rsi_mean_reversion:VVVUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "VVVUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
-        },
-        {
-          "altname": "VVVUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:VVVUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "VVVUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "HYPEUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:HYPEUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [
-              {
-                "age_hours": 11.5,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Decrypt",
-                "title": "Anthropic\u2019s Cryptography Breakthrough Turns Out to Be More Theory Than Real Life",
-                "topics": [],
-                "url": "https://decrypt.co/384358/anthropic-cryptography-breakthrough-academic-theory"
-              },
-              {
-                "age_hours": 16.7,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Cointelegraph",
-                "title": "Blockstream researcher expects quantum-safe Bitcoin proposal in 2027",
-                "topics": [],
-                "url": "https://cointelegraph.com/news/bitcoin-quantum-safe-proposal-2027-blockstream?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-              }
-            ],
-            "risk_headline_count": 0
-          },
-          "pair": "HYPEUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "HYPEUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "rsi_mean_reversion:HYPEUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [
-              {
-                "age_hours": 11.5,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Decrypt",
-                "title": "Anthropic\u2019s Cryptography Breakthrough Turns Out to Be More Theory Than Real Life",
-                "topics": [],
-                "url": "https://decrypt.co/384358/anthropic-cryptography-breakthrough-academic-theory"
-              },
-              {
-                "age_hours": 16.7,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Cointelegraph",
-                "title": "Blockstream researcher expects quantum-safe Bitcoin proposal in 2027",
-                "topics": [],
-                "url": "https://cointelegraph.com/news/bitcoin-quantum-safe-proposal-2027-blockstream?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-              }
-            ],
-            "risk_headline_count": 0
-          },
-          "pair": "HYPEUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
-        },
-        {
-          "altname": "HYPEUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:HYPEUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [
-              {
-                "age_hours": 11.5,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Decrypt",
-                "title": "Anthropic\u2019s Cryptography Breakthrough Turns Out to Be More Theory Than Real Life",
-                "topics": [],
-                "url": "https://decrypt.co/384358/anthropic-cryptography-breakthrough-academic-theory"
-              },
-              {
-                "age_hours": 16.7,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Cointelegraph",
-                "title": "Blockstream researcher expects quantum-safe Bitcoin proposal in 2027",
-                "topics": [],
-                "url": "https://cointelegraph.com/news/bitcoin-quantum-safe-proposal-2027-blockstream?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-              }
-            ],
-            "risk_headline_count": 0
-          },
-          "pair": "HYPEUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "STRKUSD",
-          "board_agrees": true,
-          "direction": "LONG",
-          "id": "trend_continuation:STRKUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "STRKUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "STRKUSD",
-          "board_agrees": true,
-          "direction": "LONG",
-          "id": "donchian20_breakout:STRKUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "STRKUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "donchian20_breakout"
-        },
-        {
-          "altname": "STRKUSD",
-          "board_agrees": true,
-          "direction": "LONG",
-          "id": "hourly_impulse:STRKUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "STRKUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "XMRUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:XXMRZUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "XXMRZUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "XMRUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:XXMRZUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "XXMRZUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "donchian20_breakout"
-        },
-        {
-          "altname": "XMRUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "rsi_mean_reversion:XXMRZUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "XXMRZUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
-        },
-        {
-          "altname": "XMRUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:XXMRZUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "XXMRZUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
@@ -7193,7 +7299,7 @@
           "altname": "GRASSUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:GRASSUSD:1796281200:SHORT",
+          "id": "trend_continuation:GRASSUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -7201,15 +7307,15 @@
           },
           "pair": "GRASSUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
           "altname": "GRASSUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:GRASSUSD:1796281200:SHORT",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:GRASSUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -7217,151 +7323,119 @@
           },
           "pair": "GRASSUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "LIGHTERUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:LIGHTERUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "LIGHTERUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "LIGHTERUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "donchian20_breakout:LIGHTERUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "LIGHTERUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "donchian20_breakout"
         },
         {
-          "altname": "GRASSUSD",
+          "altname": "LIGHTERUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:GRASSUSD:1796281200:LONG",
+          "id": "rsi_mean_reversion:LIGHTERUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "GRASSUSD",
+          "pair": "LIGHTERUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
         {
-          "altname": "GRASSUSD",
+          "altname": "LIGHTERUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "hourly_impulse:GRASSUSD:1796281200:SHORT",
+          "id": "hourly_impulse:LIGHTERUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "GRASSUSD",
+          "pair": "LIGHTERUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
         {
-          "altname": "EULUSD",
+          "altname": "BLESSUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:EULUSD:1796281200:SHORT",
+          "id": "trend_continuation:BLESSUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "EULUSD",
+          "pair": "BLESSUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
-          "altname": "EULUSD",
+          "altname": "BLESSUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "donchian20_breakout:EULUSD:1796281200:SHORT",
+          "id": "donchian20_breakout:BLESSUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "EULUSD",
+          "pair": "BLESSUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "donchian20_breakout"
         },
         {
-          "altname": "EULUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "rsi_mean_reversion:EULUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "EULUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
-        },
-        {
-          "altname": "EULUSD",
+          "altname": "BLESSUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "hourly_impulse:EULUSD:1796281200:SHORT",
+          "id": "hourly_impulse:BLESSUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "EULUSD",
+          "pair": "BLESSUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "TELUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:TELUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "TELUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "TELUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "rsi_mean_reversion:TELUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "TELUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
-        },
-        {
-          "altname": "TELUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:TELUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "TELUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
@@ -7369,7 +7443,7 @@
           "altname": "ENAUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:ENAUSD:1796281200:SHORT",
+          "id": "trend_continuation:ENAUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -7377,15 +7451,15 @@
           },
           "pair": "ENAUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
           "altname": "ENAUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:ENAUSD:1796281200:SHORT",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "hourly_impulse:ENAUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -7393,47 +7467,127 @@
           },
           "pair": "ENAUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
         {
-          "altname": "APEUSD",
+          "altname": "TELUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:APEUSD:1796281200:SHORT",
+          "id": "trend_continuation:TELUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "APEUSD",
+          "pair": "TELUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
-          "altname": "APEUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:APEUSD:1796281200:SHORT",
+          "altname": "TELUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:TELUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "APEUSD",
+          "pair": "TELUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "TELUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "hourly_impulse:TELUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "TELUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "ZAMAUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:ZAMAUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZAMAUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "ZAMAUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "donchian20_breakout:ZAMAUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZAMAUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "donchian20_breakout"
         },
         {
-          "altname": "APEUSD",
+          "altname": "ZAMAUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:APEUSD:1796281200:LONG",
+          "id": "rsi_mean_reversion:ZAMAUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZAMAUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "rsi_mean_reversion"
+        },
+        {
+          "altname": "ZAMAUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "hourly_impulse:ZAMAUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "ZAMAUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "APEUSD",
+          "board_agrees": null,
+          "direction": "SHORT",
+          "id": "trend_continuation:APEUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -7441,15 +7595,15 @@
           },
           "pair": "APEUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
+          "strategy": "trend_continuation"
         },
         {
           "altname": "APEUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:APEUSD:1796281200:SHORT",
+          "board_agrees": null,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:APEUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -7457,214 +7611,23 @@
           },
           "pair": "APEUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "LIGHTERUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:LIGHTERUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "LIGHTERUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "LIGHTERUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:LIGHTERUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "LIGHTERUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "donchian20_breakout"
-        },
-        {
-          "altname": "LIGHTERUSD",
-          "board_agrees": false,
-          "direction": "LONG",
-          "id": "rsi_mean_reversion:LIGHTERUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "LIGHTERUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
         {
-          "altname": "LIGHTERUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:LIGHTERUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "LIGHTERUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "XRPUSD",
-          "board_agrees": null,
-          "direction": "SHORT",
-          "id": "trend_continuation:XXRPZUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [
-              {
-                "age_hours": 13.4,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "CoinDesk",
-                "title": "Ripple\u2019s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead",
-                "topics": [],
-                "url": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead"
-              },
-              {
-                "age_hours": 33.1,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Cointelegraph",
-                "title": "XRP Ledger\u2019s tokenized fund market posts 10x annual growth, led by credit funds",
-                "topics": [
-                  "ETF_OR_INSTITUTIONAL"
-                ],
-                "url": "https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-              }
-            ],
-            "risk_headline_count": 0
-          },
-          "pair": "XXRPZUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "XRPUSD",
+          "altname": "APEUSD",
           "board_agrees": null,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:XXRPZUSD:1796281200:LONG",
-          "news": {
-            "context_available": true,
-            "matching_articles": [
-              {
-                "age_hours": 13.4,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "CoinDesk",
-                "title": "Ripple\u2019s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead",
-                "topics": [],
-                "url": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead"
-              },
-              {
-                "age_hours": 33.1,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Cointelegraph",
-                "title": "XRP Ledger\u2019s tokenized fund market posts 10x annual growth, led by credit funds",
-                "topics": [
-                  "ETF_OR_INSTITUTIONAL"
-                ],
-                "url": "https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-              }
-            ],
-            "risk_headline_count": 0
-          },
-          "pair": "XXRPZUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "rsi_mean_reversion"
-        },
-        {
-          "altname": "XRPUSD",
-          "board_agrees": null,
-          "direction": "SHORT",
-          "id": "hourly_impulse:XXRPZUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [
-              {
-                "age_hours": 13.4,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "CoinDesk",
-                "title": "Ripple\u2019s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead",
-                "topics": [],
-                "url": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead"
-              },
-              {
-                "age_hours": 33.1,
-                "keyword_context": "MIXED/UNCLEAR",
-                "risk_flag": false,
-                "source": "Cointelegraph",
-                "title": "XRP Ledger\u2019s tokenized fund market posts 10x annual growth, led by credit funds",
-                "topics": [
-                  "ETF_OR_INSTITUTIONAL"
-                ],
-                "url": "https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-              }
-            ],
-            "risk_headline_count": 0
-          },
-          "pair": "XXRPZUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "hourly_impulse"
-        },
-        {
-          "altname": "MONUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "trend_continuation:MONUSD:1796281200:SHORT",
+          "id": "hourly_impulse:APEUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "MONUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "trend_continuation"
-        },
-        {
-          "altname": "MONUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:MONUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "MONUSD",
-          "regime": "RANGING",
-          "signal_time": 1796281200,
+          "pair": "APEUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
@@ -7672,7 +7635,7 @@
           "altname": "NEARUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:NEARUSD:1796281200:SHORT",
+          "id": "trend_continuation:NEARUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [
@@ -7711,8 +7674,8 @@
             "risk_headline_count": 0
           },
           "pair": "NEARUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
+          "regime": "UNCLEAR",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
@@ -7720,7 +7683,7 @@
           "altname": "NEARUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "hourly_impulse:NEARUSD:1796281200:LONG",
+          "id": "hourly_impulse:NEARUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [
@@ -7759,72 +7722,151 @@
             "risk_headline_count": 0
           },
           "pair": "NEARUSD",
-          "regime": "TRANSITIONAL",
-          "signal_time": 1796281200,
+          "regime": "UNCLEAR",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
         {
-          "altname": "PUMPUSD",
+          "altname": "XRPUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:PUMPUSD:1796281200:SHORT",
+          "id": "trend_continuation:XXRPZUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
-            "matching_articles": [],
+            "matching_articles": [
+              {
+                "age_hours": 13.4,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "CoinDesk",
+                "title": "Ripple\u2019s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead",
+                "topics": [],
+                "url": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead"
+              },
+              {
+                "age_hours": 33.1,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "Cointelegraph",
+                "title": "XRP Ledger\u2019s tokenized fund market posts 10x annual growth, led by credit funds",
+                "topics": [
+                  "ETF_OR_INSTITUTIONAL"
+                ],
+                "url": "https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+              }
+            ],
             "risk_headline_count": 0
           },
-          "pair": "PUMPUSD",
+          "pair": "XXRPZUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
         {
-          "altname": "PUMPUSD",
-          "board_agrees": true,
-          "direction": "SHORT",
-          "id": "donchian20_breakout:PUMPUSD:1796281200:SHORT",
-          "news": {
-            "context_available": true,
-            "matching_articles": [],
-            "risk_headline_count": 0
-          },
-          "pair": "PUMPUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
-          "status": "TRACKING",
-          "strategy": "donchian20_breakout"
-        },
-        {
-          "altname": "PUMPUSD",
+          "altname": "XRPUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:PUMPUSD:1796281200:LONG",
+          "id": "rsi_mean_reversion:XXRPZUSD:1796284800:LONG",
           "news": {
             "context_available": true,
-            "matching_articles": [],
+            "matching_articles": [
+              {
+                "age_hours": 13.4,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "CoinDesk",
+                "title": "Ripple\u2019s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead",
+                "topics": [],
+                "url": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead"
+              },
+              {
+                "age_hours": 33.1,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "Cointelegraph",
+                "title": "XRP Ledger\u2019s tokenized fund market posts 10x annual growth, led by credit funds",
+                "topics": [
+                  "ETF_OR_INSTITUTIONAL"
+                ],
+                "url": "https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+              }
+            ],
             "risk_headline_count": 0
           },
-          "pair": "PUMPUSD",
+          "pair": "XXRPZUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         },
         {
-          "altname": "PUMPUSD",
+          "altname": "XRPUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "hourly_impulse:XXRPZUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [
+              {
+                "age_hours": 13.4,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "CoinDesk",
+                "title": "Ripple\u2019s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead",
+                "topics": [],
+                "url": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead"
+              },
+              {
+                "age_hours": 33.1,
+                "keyword_context": "MIXED/UNCLEAR",
+                "risk_flag": false,
+                "source": "Cointelegraph",
+                "title": "XRP Ledger\u2019s tokenized fund market posts 10x annual growth, led by credit funds",
+                "topics": [
+                  "ETF_OR_INSTITUTIONAL"
+                ],
+                "url": "https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+              }
+            ],
+            "risk_headline_count": 0
+          },
+          "pair": "XXRPZUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "FIGHTUSD",
           "board_agrees": true,
-          "direction": "SHORT",
-          "id": "hourly_impulse:PUMPUSD:1796281200:SHORT",
+          "direction": "LONG",
+          "id": "trend_continuation:FIGHTUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
             "risk_headline_count": 0
           },
-          "pair": "PUMPUSD",
-          "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "pair": "FIGHTUSD",
+          "regime": "TRENDING_UP",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "FIGHTUSD",
+          "board_agrees": false,
+          "direction": "SHORT",
+          "id": "hourly_impulse:FIGHTUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "FIGHTUSD",
+          "regime": "TRENDING_UP",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "hourly_impulse"
         },
@@ -7832,7 +7874,7 @@
           "altname": "TAOUSD",
           "board_agrees": true,
           "direction": "SHORT",
-          "id": "trend_continuation:TAOUSD:1796281200:SHORT",
+          "id": "trend_continuation:TAOUSD:1796284800:SHORT",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -7840,7 +7882,7 @@
           },
           "pair": "TAOUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "trend_continuation"
         },
@@ -7848,7 +7890,7 @@
           "altname": "TAOUSD",
           "board_agrees": false,
           "direction": "LONG",
-          "id": "rsi_mean_reversion:TAOUSD:1796281200:LONG",
+          "id": "hourly_impulse:TAOUSD:1796284800:LONG",
           "news": {
             "context_available": true,
             "matching_articles": [],
@@ -7856,75 +7898,107 @@
           },
           "pair": "TAOUSD",
           "regime": "TRENDING_DOWN",
-          "signal_time": 1796281200,
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "hourly_impulse"
+        },
+        {
+          "altname": "PUMPUSD",
+          "board_agrees": true,
+          "direction": "SHORT",
+          "id": "trend_continuation:PUMPUSD:1796284800:SHORT",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "PUMPUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
+          "status": "TRACKING",
+          "strategy": "trend_continuation"
+        },
+        {
+          "altname": "PUMPUSD",
+          "board_agrees": false,
+          "direction": "LONG",
+          "id": "rsi_mean_reversion:PUMPUSD:1796284800:LONG",
+          "news": {
+            "context_available": true,
+            "matching_articles": [],
+            "risk_headline_count": 0
+          },
+          "pair": "PUMPUSD",
+          "regime": "TRENDING_DOWN",
+          "signal_time": 1796284800,
           "status": "TRACKING",
           "strategy": "rsi_mean_reversion"
         }
       ],
-      "signals": 1293,
+      "signals": 1409,
       "strategy_direction_stats": {
         "donchian20_breakout:LONG": {
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 13,
-          "tracking": 13,
+          "signals": 15,
+          "tracking": 15,
           "win_rate_24h_pct": null
         },
         "donchian20_breakout:SHORT": {
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 125,
-          "tracking": 125,
+          "signals": 136,
+          "tracking": 136,
           "win_rate_24h_pct": null
         },
         "hourly_impulse:LONG": {
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 186,
-          "tracking": 186,
+          "signals": 204,
+          "tracking": 204,
           "win_rate_24h_pct": null
         },
         "hourly_impulse:SHORT": {
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 310,
-          "tracking": 310,
+          "signals": 330,
+          "tracking": 330,
           "win_rate_24h_pct": null
         },
         "rsi_mean_reversion:LONG": {
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 128,
-          "tracking": 128,
+          "signals": 151,
+          "tracking": 151,
           "win_rate_24h_pct": null
         },
         "rsi_mean_reversion:SHORT": {
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 19,
-          "tracking": 19,
+          "signals": 21,
+          "tracking": 21,
           "win_rate_24h_pct": null
         },
         "trend_continuation:LONG": {
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 117,
-          "tracking": 117,
+          "signals": 122,
+          "tracking": 122,
           "win_rate_24h_pct": null
         },
         "trend_continuation:SHORT": {
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 395,
-          "tracking": 395,
+          "signals": 430,
+          "tracking": 430,
           "win_rate_24h_pct": null
         }
       }
