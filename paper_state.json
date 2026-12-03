@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "XETHZUSD:1796205600:SHORT",
-      "attempts": 1,
-      "created_at": 1796206564,
-      "delivered_at": "2026-12-02T10:16:08Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ETHUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 1665.16\nStop reference: 1674.3628\nTarget reference: 1646.7543\nRisk distance: 0.55%\n24h change: 0.22%\n24h quote volume: $68,576,141\nRSI: 43.0 | Relative volume: 0.98x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); CoinDesk: Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes (21h old; https://www.coindesk.com/tech/2026/12/01/ethereum-researcher-says-anthropic-s-ai-finding-vindicates-bitcoin-s-bet-on-hashes); Cointelegraph: Russia\u2019s biggest bank rolls out wallets with BTC, ETH and USDT support (21h old; https://cointelegraph.com/news/russia-sberbank-crypto-wallets-btc-eth-usdt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound)\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XETHZUSD:1796205600:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "XXMRZUSD:1796206500:SHORT",
       "attempts": 1,
       "created_at": 1796207477,
@@ -1598,6 +1590,14 @@
       "created_at": 1796296567,
       "delivered_at": "2026-12-03T11:16:09Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: INJUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 5.845\nStop reference: 5.9551024\nTarget reference: 5.6247953\nRisk distance: 1.88%\n24h change: -2.76%\n24h quote volume: $1,315,526\nRSI: 41.8 | Relative volume: 0.31x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -5.55%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: INJUSD:1796295600:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "ZROUSD:1796296500:SHORT",
+      "attempts": 1,
+      "created_at": 1796297484,
+      "delivered_at": "2026-12-03T11:31:24Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ZROUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.928\nStop reference: 0.94508328\nTarget reference: 0.89383345\nRisk distance: 1.84%\n24h change: -12.86%\n24h quote volume: $1,718,555\nRSI: 36.9 | Relative volume: 0.30x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -5.55%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ZROUSD:1796296500:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -8836,9 +8836,43 @@
       "strength": "VALID",
       "target": 2.7225690292474627,
       "volume_ratio": 1.1382652247200196
+    },
+    {
+      "altname": "ALGOUSD",
+      "direction": "LONG",
+      "entry": 0.09006501,
+      "entry_fee": 1.8201408884086356,
+      "entry_time": 1796292000,
+      "exit": 0.09644947817205017,
+      "exit_reason": "TARGET",
+      "exit_time": 1796296500,
+      "fees_est": 3.7693067063730674,
+      "gross_pnl_est": 49.62497290607536,
+      "last_checked_time": 1796295600,
+      "net_pnl_est": 45.85566619970229,
+      "pair": "ALGOUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quantity": 7772.765337498717,
+      "quote_volume": 4144637.7452880456,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796291100,
+      "stop": 0.08684865148221603,
+      "strength": "VALID",
+      "target": 0.09649772703556794,
+      "volume_ratio": 0.615103382630601
     }
   ],
-  "last_scan_utc": "2026-12-03T11:16:07Z",
+  "last_scan_utc": "2026-12-03T11:31:24Z",
   "last_signal": {
     "AAVEUSD": 1796289386,
     "ADAUSD": 1796288494,
@@ -8907,44 +8941,16 @@
     "XXRPZUSD": 1796293887,
     "XZECZUSD": 1796239875,
     "ZEUSUSD": 1796229972,
-    "ZROUSD": 1796285779
+    "ZROUSD": 1796297484
   },
   "open": [
-    {
-      "altname": "ALGOUSD",
-      "direction": "LONG",
-      "entry": 0.09006501,
-      "entry_fee": 1.8201408884086356,
-      "entry_time": 1796292000,
-      "last_checked_time": 1796295600,
-      "pair": "ALGOUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry extension acceptable",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quantity": 7772.765337498717,
-      "quote_volume": 4144637.7452880456,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796291100,
-      "stop": 0.08684865148221603,
-      "strength": "VALID",
-      "target": 0.09649772703556794,
-      "volume_ratio": 0.615103382630601
-    },
     {
       "altname": "AVAXUSD",
       "direction": "SHORT",
       "entry": 5.995001,
       "entry_fee": 2.6,
       "entry_time": 1796292000,
-      "last_checked_time": 1796295600,
+      "last_checked_time": 1796296500,
       "pair": "AVAXUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8972,7 +8978,7 @@
       "entry": 39.490245,
       "entry_fee": 2.6,
       "entry_time": 1796292000,
-      "last_checked_time": 1796295600,
+      "last_checked_time": 1796296500,
       "pair": "XLTCZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -8999,7 +9005,7 @@
       "entry": 53392.790250000005,
       "entry_fee": 2.6,
       "entry_time": 1796293800,
-      "last_checked_time": 1796295600,
+      "last_checked_time": 1796296500,
       "pair": "WBTCUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9018,16 +9024,14 @@
       "strength": "VALID",
       "target": 51212.557074095384,
       "volume_ratio": 2.1795413370674215
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "RIVERUSD",
-      "base": "RIVER",
-      "change_pct": 22.323911028730326,
-      "created_at": 1796296567,
       "direction": "LONG",
-      "distance_pct": 3.0792887452486295,
+      "entry": 1.0547271,
+      "entry_fee": 0.7636229534426295,
+      "entry_time": 1796296500,
+      "last_checked_time": 1796296500,
       "pair": "RIVERUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9041,48 +9045,48 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 278.4617328401564,
       "quote_volume": 1021214.6483398061,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 53.70001353766154,
-      "signal_close": 1.0422,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796295600,
       "stop": 0.9649481571448588,
       "strength": "VALID",
-      "target_reference": 1.1967036857102824,
+      "target": 1.2342849857102824,
       "volume_ratio": 1.0163494864654083
     }
   ],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "ETHUSD",
-      "base": "ETH",
-      "change_pct": 0.2238738603195456,
-      "created_at": 1796206564,
+      "altname": "ZROUSD",
+      "base": "ZRO",
+      "change_pct": -12.863849765258205,
+      "created_at": 1796297484,
       "direction": "SHORT",
-      "distance_pct": -0.35512211003106964,
-      "pair": "XETHZUSD",
+      "distance_pct": -1.535990175745027,
+      "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong market liquidity",
+        "minimum liquidity filter passed",
         "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 68576140.87257522,
+      "quality_score": 7.5,
+      "quote_volume": 1718554.65744448,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 43.046363662086854,
-      "signal_close": 1665.16,
-      "signal_time": 1796205600,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 1674.3628322613981,
+      "rsi": 36.91091268801839,
+      "signal_close": 0.928,
+      "signal_time": 1796296500,
+      "stop": 0.9450832774128353,
       "strength": "VALID",
-      "target_reference": 1646.7543354772038,
-      "volume_ratio": 0.9820180719988243
-    },
+      "target_reference": 0.8938334451743296,
+      "volume_ratio": 0.30434223746579175
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "XMRUSD",
       "base": "XMR",
@@ -14766,6 +14770,10 @@
       "distance_pct": 3.533924820264163,
       "entry": 0.09006501,
       "entry_time": 1796292000,
+      "exit": 0.09644947817205017,
+      "exit_reason": "TARGET",
+      "exit_time": 1796296500,
+      "net_pnl_est": 45.85566619970229,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -14783,7 +14791,7 @@
       "rsi": 61.87582641389331,
       "signal_close": 0.09005,
       "signal_time": 1796291100,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.08684865148221603,
       "strength": "VALID",
       "target_reference": 0.09645269703556796,
@@ -15189,6 +15197,8 @@
       "created_at": 1796296567,
       "direction": "LONG",
       "distance_pct": 3.0792887452486295,
+      "entry": 1.0547271,
+      "entry_time": 1796296500,
       "pair": "RIVERUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -15207,7 +15217,7 @@
       "rsi": 53.70001353766154,
       "signal_close": 1.0422,
       "signal_time": 1796295600,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.9649481571448588,
       "strength": "VALID",
       "target_reference": 1.1967036857102824,
@@ -15332,6 +15342,36 @@
       "strength": "VALID",
       "target_reference": 5.624795269623072,
       "volume_ratio": 0.31076860745573603
+    },
+    {
+      "altname": "ZROUSD",
+      "base": "ZRO",
+      "change_pct": -12.863849765258205,
+      "created_at": 1796297484,
+      "direction": "SHORT",
+      "distance_pct": -1.535990175745027,
+      "pair": "ZROUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 1718554.65744448,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 36.91091268801839,
+      "signal_close": 0.928,
+      "signal_time": 1796296500,
+      "status": "PENDING",
+      "stop": 0.9450832774128353,
+      "strength": "VALID",
+      "target_reference": 0.8938334451743296,
+      "volume_ratio": 0.30434223746579175
     }
   ]
 }
