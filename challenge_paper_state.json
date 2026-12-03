@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 10000.0,
     "diagnostics": {
-      "below_liquidity_floor": 2,
+      "below_liquidity_floor": 1,
       "blocked_by_btc_regime": 5,
       "btc_bull": false,
       "btc_close": 58865.8,
@@ -13,7 +13,7 @@
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1796169600,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 13,
+      "no_donchian_trend": 14,
       "selected_markets": 0,
       "strategy_qualified_markets": 5,
       "target_exposure_pct": 0.0,
@@ -3086,6 +3086,12 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796292991
+      },
+      {
+        "drawdown_pct": 0.0,
+        "equity": 10000.0,
+        "peak": 10000.0,
+        "time": 1796293901
       }
     ],
     "last_signal_day": 1796169600,
@@ -3304,7 +3310,7 @@
         "total_execution_cost": 0.2272643001385679
       }
     ],
-    "equity": 10018.395271476913,
+    "equity": 10017.417642578508,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -5867,6 +5873,12 @@
         "equity": 10018.39527148,
         "peak": 10022.32035394,
         "time": 1796292991
+      },
+      {
+        "drawdown_pct": 0.048918,
+        "equity": 10017.41764258,
+        "peak": 10022.32035394,
+        "time": 1796293901
       }
     ],
     "last_signal": {
@@ -5894,7 +5906,7 @@
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.98557875909781,
         "last_checked_time": 1796288400,
-        "last_price": 1528.05,
+        "last_price": 1531.86,
         "pair": "XETHZUSD",
         "qty": 0.27890011885032784,
         "signal_time": 1796274000,
@@ -5911,7 +5923,7 @@
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.993066252309383,
         "last_checked_time": 1796288400,
-        "last_price": 719.54,
+        "last_price": 719.27,
         "pair": "XZECZUSD",
         "qty": 0.3169140000701092,
         "signal_time": 1796277600,
@@ -5934,6 +5946,6 @@
     ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T10:16:31Z",
+  "updated_utc": "2026-12-03T10:31:41Z",
   "version": 1
 }
