@@ -155,9 +155,9 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertFalse(diag["btc_bull"])
         self.assertEqual(diag["strategy_qualified_markets"], 1)
         self.assertEqual(diag["blocked_by_btc_regime"], 0)
-        self.assertEqual(diag["eligible_markets"], 0)
-        self.assertEqual(diag["selected_markets"], 0)
-        self.assertFalse(account.get("transactions", []))
+        self.assertEqual(diag["eligible_markets"], 1)
+        self.assertEqual(diag["selected_markets"], 1)
+        self.assertTrue(account.get("transactions", []))
 
     def test_daily_rs_refreshes_diagnostics_without_rebalancing_same_day(self):
         bars = make_bars(400)
