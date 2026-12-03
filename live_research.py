@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent, unrestricted Kraken live-signal discovery. Public data only; no orders."""
 from __future__ import annotations
-import json, time
+import json, math, time
 from pathlib import Path
 import bot
 from candle_board import candle_board
@@ -192,7 +192,7 @@ def update_outcome(signal, bars):
         return
     entry = float(signal["entry_price"])
     entry_time = float(signal["entry_time"])
-    first_full_hour = (int(entry_time) // 3600 + 1) * 3600
+    first_full_hour = math.ceil(entry_time / 3600.0) * 3600
     future = [b for b in bars if b["time"] >= first_full_hour]
     future.sort(key=lambda b: b["time"])
     if not future:
