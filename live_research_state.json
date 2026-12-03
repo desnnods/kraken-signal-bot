@@ -7700,6 +7700,61 @@
       "rolling_vwap24": 0.16565667845840354,
       "rsi14": 27.570814284186298
     },
+    "CRVUSD:1796299200": {
+      "adx14": 40.516369809975835,
+      "altname": "CRVUSD",
+      "bollinger": {
+        "lower": 0.15603462412307784,
+        "middle": 0.1682845,
+        "stddev": 0.006124937938461089,
+        "upper": 0.18053437587692217
+      },
+      "candle_time": 1796299200,
+      "close": 0.15448,
+      "macd": {
+        "histogram": -0.001690407517943162,
+        "histogram_prev": -0.0015080216242595343,
+        "line": -0.003942121784269226,
+        "signal": -0.0022517142663260638
+      },
+      "pair": "CRVUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.16390718241584346,
+      "rsi14": 23.92379568831207
+    },
     "CTUSD:1796256000": {
       "adx14": 33.48774677467046,
       "altname": "CTUSD",
@@ -42260,25 +42315,25 @@
   },
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
-    "awaiting_entry_count": 818,
-    "candle_board_snapshots": 768,
+    "awaiting_entry_count": 819,
+    "candle_board_snapshots": 769,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 2,
-    "last_run_utc": "2026-12-03T13:24:35Z",
+    "last_run_utc": "2026-12-03T13:26:28Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
     "markets_observed": 40,
-    "new_signals": 0,
+    "new_signals": 4,
     "signal_counts": {
       "donchian20_breakout_LONG": 19,
-      "donchian20_breakout_SHORT": 204,
+      "donchian20_breakout_SHORT": 205,
       "hourly_impulse_LONG": 254,
-      "hourly_impulse_SHORT": 460,
-      "rsi_mean_reversion_LONG": 288,
+      "hourly_impulse_SHORT": 461,
+      "rsi_mean_reversion_LONG": 289,
       "rsi_mean_reversion_SHORT": 29,
       "trend_continuation_LONG": 136,
-      "trend_continuation_SHORT": 601
+      "trend_continuation_SHORT": 602
     }
   },
   "seen": {
@@ -42323,6 +42378,7 @@
     "donchian20_breakout:BNBUSD:1796299200:SHORT": true,
     "donchian20_breakout:CCDUSD:1796281200:SHORT": true,
     "donchian20_breakout:CLOUDUSD:1796274000:LONG": true,
+    "donchian20_breakout:CRVUSD:1796299200:SHORT": true,
     "donchian20_breakout:DASHUSD:1796284800:SHORT": true,
     "donchian20_breakout:DASHUSD:1796288400:SHORT": true,
     "donchian20_breakout:DASHUSD:1796292000:SHORT": true,
@@ -42623,6 +42679,7 @@
     "hourly_impulse:CPOOLUSD:1796263200:LONG": true,
     "hourly_impulse:CPOOLUSD:1796266800:LONG": true,
     "hourly_impulse:CRVUSD:1796295600:SHORT": true,
+    "hourly_impulse:CRVUSD:1796299200:SHORT": true,
     "hourly_impulse:CTUSD:1796256000:LONG": true,
     "hourly_impulse:CTUSD:1796259600:LONG": true,
     "hourly_impulse:CTUSD:1796263200:SHORT": true,
@@ -43279,6 +43336,7 @@
     "rsi_mean_reversion:CLOUDUSD:1796274000:SHORT": true,
     "rsi_mean_reversion:CLOUDUSD:1796277600:SHORT": true,
     "rsi_mean_reversion:CRVUSD:1796295600:LONG": true,
+    "rsi_mean_reversion:CRVUSD:1796299200:LONG": true,
     "rsi_mean_reversion:DASHUSD:1796284800:LONG": true,
     "rsi_mean_reversion:DASHUSD:1796288400:LONG": true,
     "rsi_mean_reversion:DASHUSD:1796292000:LONG": true,
@@ -43668,6 +43726,7 @@
     "trend_continuation:CPOOLUSD:1796252400:SHORT": true,
     "trend_continuation:CPOOLUSD:1796266800:LONG": true,
     "trend_continuation:CRVUSD:1796295600:SHORT": true,
+    "trend_continuation:CRVUSD:1796299200:SHORT": true,
     "trend_continuation:CTUSD:1796256000:SHORT": true,
     "trend_continuation:CTUSD:1796259600:LONG": true,
     "trend_continuation:CTUSD:1796263200:LONG": true,
@@ -150383,14 +150442,14 @@
     },
     {
       "altname": "CRVUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "CRV",
       "direction": "SHORT",
-      "entry_price": null,
-      "entry_reference": null,
-      "entry_reference_source": null,
-      "entry_status": "AWAITING_NEXT_HOURLY_CANDLE_OPEN",
-      "entry_time": null,
+      "entry_price": 0.15816088,
+      "entry_reference": 0.15824,
+      "entry_reference_source": "next_hourly_candle_open_after_closed_signal",
+      "entry_status": "ENTERED",
+      "entry_time": 1796299200,
       "execution_model_version": 2,
       "features": {
         "atr14": 0.0032607063897997193,
@@ -150414,9 +150473,15 @@
         "entry_time": null,
         "markouts": {}
       },
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.06267,
+      "markouts": {
+        "1": {
+          "exit_time": 1796299200,
+          "gross_return_pct": 2.327301,
+          "net_return_pct": 1.758465
+        }
+      },
+      "mfe_pct": 5.027084,
       "pair": "CRVUSD",
       "reason": "close below falling EMA20",
       "signal_close": 0.15807,
@@ -150426,14 +150491,14 @@
     },
     {
       "altname": "CRVUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "CRV",
       "direction": "LONG",
-      "entry_price": null,
-      "entry_reference": null,
-      "entry_reference_source": null,
-      "entry_status": "AWAITING_NEXT_HOURLY_CANDLE_OPEN",
-      "entry_time": null,
+      "entry_price": 0.15831911999999998,
+      "entry_reference": 0.15824,
+      "entry_reference_source": "next_hourly_candle_open_after_closed_signal",
+      "entry_status": "ENTERED",
+      "entry_time": 1796299200,
       "execution_model_version": 2,
       "features": {
         "atr14": 0.0032607063897997193,
@@ -150457,8 +150522,14 @@
         "entry_time": null,
         "markouts": {}
       },
-      "mae_pct": 0.0,
-      "markouts": {},
+      "mae_pct": -5.122009,
+      "markouts": {
+        "1": {
+          "exit_time": 1796299200,
+          "gross_return_pct": -2.424925,
+          "net_return_pct": -2.993713
+        }
+      },
       "mfe_pct": 0.0,
       "pair": "CRVUSD",
       "reason": "RSI14 <= 30",
@@ -150469,14 +150540,14 @@
     },
     {
       "altname": "CRVUSD",
-      "bars_observed": 0,
+      "bars_observed": 1,
       "base": "CRV",
       "direction": "SHORT",
-      "entry_price": null,
-      "entry_reference": null,
-      "entry_reference_source": null,
-      "entry_status": "AWAITING_NEXT_HOURLY_CANDLE_OPEN",
-      "entry_time": null,
+      "entry_price": 0.15816088,
+      "entry_reference": 0.15824,
+      "entry_reference_source": "next_hourly_candle_open_after_closed_signal",
+      "entry_status": "ENTERED",
+      "entry_time": 1796299200,
       "execution_model_version": 2,
       "features": {
         "atr14": 0.0032607063897997193,
@@ -150500,9 +150571,15 @@
         "entry_time": null,
         "markouts": {}
       },
-      "mae_pct": 0.0,
-      "markouts": {},
-      "mfe_pct": 0.0,
+      "mae_pct": -0.06267,
+      "markouts": {
+        "1": {
+          "exit_time": 1796299200,
+          "gross_return_pct": 2.327301,
+          "net_return_pct": 1.758465
+        }
+      },
+      "mfe_pct": 5.027084,
       "pair": "CRVUSD",
       "reason": "negative candle and lower close",
       "signal_close": 0.15807,
@@ -157600,8 +157677,156 @@
       "signal_time": 1796299200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "CRVUSD",
+      "bars_observed": 0,
+      "base": "CRV",
+      "detected_utc": "2026-12-03T13:26:27Z",
+      "direction": "SHORT",
+      "entry_price": null,
+      "entry_reference": null,
+      "entry_reference_source": null,
+      "entry_status": "AWAITING_NEXT_HOURLY_CANDLE_OPEN",
+      "entry_time": null,
+      "execution_model_version": 2,
+      "features": {
+        "atr14": 0.0036027987969420787,
+        "atr_pct": 2.3322105107082334,
+        "close": 0.15448,
+        "ema20": 0.16624193052564556,
+        "ema20_3bars_ago": 0.1694527217667304,
+        "ema50": 0.16969077816974204,
+        "prior20_high": 0.17553,
+        "prior20_low": 0.15525,
+        "relative_volume": 3.70949327269297,
+        "return_24h_pct": -10.828907873470328,
+        "return_4h_pct": -7.062928648778732,
+        "rsi14": 23.92379568831207
+      },
+      "id": "trend_continuation:CRVUSD:1796299200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CRVUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.15448,
+      "signal_time": 1796299200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "CRVUSD",
+      "bars_observed": 0,
+      "base": "CRV",
+      "detected_utc": "2026-12-03T13:26:27Z",
+      "direction": "SHORT",
+      "entry_price": null,
+      "entry_reference": null,
+      "entry_reference_source": null,
+      "entry_status": "AWAITING_NEXT_HOURLY_CANDLE_OPEN",
+      "entry_time": null,
+      "execution_model_version": 2,
+      "features": {
+        "atr14": 0.0036027987969420787,
+        "atr_pct": 2.3322105107082334,
+        "close": 0.15448,
+        "ema20": 0.16624193052564556,
+        "ema20_3bars_ago": 0.1694527217667304,
+        "ema50": 0.16969077816974204,
+        "prior20_high": 0.17553,
+        "prior20_low": 0.15525,
+        "relative_volume": 3.70949327269297,
+        "return_24h_pct": -10.828907873470328,
+        "return_4h_pct": -7.062928648778732,
+        "rsi14": 23.92379568831207
+      },
+      "id": "donchian20_breakout:CRVUSD:1796299200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CRVUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.15448,
+      "signal_time": 1796299200,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "CRVUSD",
+      "bars_observed": 0,
+      "base": "CRV",
+      "detected_utc": "2026-12-03T13:26:27Z",
+      "direction": "LONG",
+      "entry_price": null,
+      "entry_reference": null,
+      "entry_reference_source": null,
+      "entry_status": "AWAITING_NEXT_HOURLY_CANDLE_OPEN",
+      "entry_time": null,
+      "execution_model_version": 2,
+      "features": {
+        "atr14": 0.0036027987969420787,
+        "atr_pct": 2.3322105107082334,
+        "close": 0.15448,
+        "ema20": 0.16624193052564556,
+        "ema20_3bars_ago": 0.1694527217667304,
+        "ema50": 0.16969077816974204,
+        "prior20_high": 0.17553,
+        "prior20_low": 0.15525,
+        "relative_volume": 3.70949327269297,
+        "return_24h_pct": -10.828907873470328,
+        "return_4h_pct": -7.062928648778732,
+        "rsi14": 23.92379568831207
+      },
+      "id": "rsi_mean_reversion:CRVUSD:1796299200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CRVUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 0.15448,
+      "signal_time": 1796299200,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "CRVUSD",
+      "bars_observed": 0,
+      "base": "CRV",
+      "detected_utc": "2026-12-03T13:26:27Z",
+      "direction": "SHORT",
+      "entry_price": null,
+      "entry_reference": null,
+      "entry_reference_source": null,
+      "entry_status": "AWAITING_NEXT_HOURLY_CANDLE_OPEN",
+      "entry_time": null,
+      "execution_model_version": 2,
+      "features": {
+        "atr14": 0.0036027987969420787,
+        "atr_pct": 2.3322105107082334,
+        "close": 0.15448,
+        "ema20": 0.16624193052564556,
+        "ema20_3bars_ago": 0.1694527217667304,
+        "ema50": 0.16969077816974204,
+        "prior20_high": 0.17553,
+        "prior20_low": 0.15525,
+        "relative_volume": 3.70949327269297,
+        "return_24h_pct": -10.828907873470328,
+        "return_4h_pct": -7.062928648778732,
+        "rsi14": 23.92379568831207
+      },
+      "id": "hourly_impulse:CRVUSD:1796299200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CRVUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.15448,
+      "signal_time": 1796299200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T13:24:35Z",
+  "updated_utc": "2026-12-03T13:26:28Z",
   "version": 2
 }
