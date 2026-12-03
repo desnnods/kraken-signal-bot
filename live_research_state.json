@@ -24255,6 +24255,61 @@
       "rolling_vwap24": 0.028815005563833682,
       "rsi14": 39.974423138218405
     },
+    "PONDUSD:1796299200": {
+      "adx14": 55.24546929172413,
+      "altname": "PONDUSD",
+      "bollinger": {
+        "lower": 0.0007986737350083777,
+        "middle": 0.0009091,
+        "stddev": 5.521313249581118e-05,
+        "upper": 0.0010195262649916224
+      },
+      "candle_time": 1796299200,
+      "close": 0.000974,
+      "macd": {
+        "histogram": 1.73725812437373e-06,
+        "histogram_prev": -7.358102961507734e-08,
+        "line": 2.4816939139207686e-05,
+        "signal": 2.3079681014833956e-05
+      },
+      "pair": "PONDUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "LONG",
+          "detail": "bullish_engulfing"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "LONG",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.0009730723384561774,
+      "rsi14": 57.55553790253775
+    },
     "PONSUSD:1796241600": {
       "adx14": 32.79389863354857,
       "altname": "PONSUSD",
@@ -44351,26 +44406,26 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 806,
+    "candle_board_snapshots": 807,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-03T13:43:56Z",
+    "last_run_utc": "2026-12-03T13:47:21Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 83,
-    "markets_observed": 83,
-    "new_signals": 0,
-    "pending_pairs_added": 43,
-    "quote_entry_count": 2081,
+    "markets_included": 84,
+    "markets_observed": 84,
+    "new_signals": 2,
+    "pending_pairs_added": 44,
+    "quote_entry_count": 2083,
     "signal_counts": {
       "donchian20_breakout_LONG": 19,
       "donchian20_breakout_SHORT": 210,
-      "hourly_impulse_LONG": 266,
+      "hourly_impulse_LONG": 267,
       "hourly_impulse_SHORT": 482,
       "rsi_mean_reversion_LONG": 305,
       "rsi_mean_reversion_SHORT": 29,
-      "trend_continuation_LONG": 137,
+      "trend_continuation_LONG": 138,
       "trend_continuation_SHORT": 633
     }
   },
@@ -45007,6 +45062,7 @@
     "hourly_impulse:PNUTUSD:1796245200:LONG": true,
     "hourly_impulse:PNUTUSD:1796248800:LONG": true,
     "hourly_impulse:PNUTUSD:1796299200:SHORT": true,
+    "hourly_impulse:PONDUSD:1796299200:LONG": true,
     "hourly_impulse:PONSUSD:1796241600:LONG": true,
     "hourly_impulse:PONSUSD:1796245200:SHORT": true,
     "hourly_impulse:PONSUSD:1796248800:SHORT": true,
@@ -46099,6 +46155,7 @@
     "trend_continuation:PNUTUSD:1796245200:LONG": true,
     "trend_continuation:PNUTUSD:1796248800:LONG": true,
     "trend_continuation:PNUTUSD:1796299200:SHORT": true,
+    "trend_continuation:PONDUSD:1796299200:LONG": true,
     "trend_continuation:PONSUSD:1796241600:LONG": true,
     "trend_continuation:PONSUSD:1796245200:LONG": true,
     "trend_continuation:PONSUSD:1796248800:LONG": true,
@@ -189324,8 +189381,88 @@
       "signal_time": 1796299200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "PONDUSD",
+      "bars_observed": 0,
+      "base": "POND",
+      "detected_utc": "2026-12-03T13:46:42Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.0010705,
+      "entry_price": 0.0010875435,
+      "entry_reference": 0.001087,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 3.13093,
+      "entry_status": "ENTERED",
+      "entry_time": 1796305602.3566456,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 6.555629502260855e-05,
+        "atr_pct": 6.730625772341741,
+        "close": 0.000974,
+        "ema20": 0.0009167364122725337,
+        "ema20_3bars_ago": 0.0009034363484554506,
+        "ema50": 0.0008878904558181188,
+        "prior20_high": 0.001189,
+        "prior20_low": 0.000839,
+        "relative_volume": 1.3934158088593769,
+        "return_24h_pct": 16.507177033492827,
+        "return_4h_pct": 9.315375982042662,
+        "rsi14": 57.55553790253775
+      },
+      "id": "trend_continuation:PONDUSD:1796299200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PONDUSD",
+      "reason": "close above rising EMA20",
+      "signal_close": 0.000974,
+      "signal_time": 1796299200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "PONDUSD",
+      "bars_observed": 0,
+      "base": "POND",
+      "detected_utc": "2026-12-03T13:46:42Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.0010705,
+      "entry_price": 0.0010875435,
+      "entry_reference": 0.001087,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 3.13093,
+      "entry_status": "ENTERED",
+      "entry_time": 1796305602.3566456,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 6.555629502260855e-05,
+        "atr_pct": 6.730625772341741,
+        "close": 0.000974,
+        "ema20": 0.0009167364122725337,
+        "ema20_3bars_ago": 0.0009034363484554506,
+        "ema50": 0.0008878904558181188,
+        "prior20_high": 0.001189,
+        "prior20_low": 0.000839,
+        "relative_volume": 1.3934158088593769,
+        "return_24h_pct": 16.507177033492827,
+        "return_4h_pct": 9.315375982042662,
+        "rsi14": 57.55553790253775
+      },
+      "id": "hourly_impulse:PONDUSD:1796299200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PONDUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.000974,
+      "signal_time": 1796299200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-03T13:43:56Z",
+  "updated_utc": "2026-12-03T13:47:21Z",
   "version": 4
 }
