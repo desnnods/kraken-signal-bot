@@ -196,6 +196,8 @@ def coordinate(research, context):
     # Link the independent research discoveries to the latest candle-board view.
     discoveries = []
     for signal in signals:
+        if not isinstance(signal, dict):
+            continue
         pair = signal.get("pair")
         signal_time = signal.get("signal_time")
         detected_time = signal.get("detected_utc")
