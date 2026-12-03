@@ -24,7 +24,7 @@ class MarketTeamTests(unittest.TestCase):
             {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
              "markouts": {"24": {"net_return_pct": -0.2}}},
         ])
-        row = stats["trend:LONG"]
+        row = stats["trend:LONG:exec_vlegacy"]
         self.assertEqual(row["signals"], 3)
         self.assertEqual(row["completed_24h"], 2)
         self.assertEqual(row["tracking"], 1)
