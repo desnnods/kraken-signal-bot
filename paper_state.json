@@ -9816,7 +9816,7 @@
       "volume_ratio": 0.3998406326820379
     }
   ],
-  "last_scan_utc": "2026-12-03T23:31:21Z",
+  "last_scan_utc": "2026-12-03T23:46:09Z",
   "last_signal": {
     "AAVEUSD": 1796321772,
     "ADAUSD": 1796330774,
@@ -9903,7 +9903,7 @@
       "entry": 0.877561,
       "entry_fee": 2.6,
       "entry_time": 1796317200,
-      "last_checked_time": 1796339700,
+      "last_checked_time": 1796340600,
       "pair": "TONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9931,7 +9931,7 @@
       "entry": 910.7251349999999,
       "entry_fee": 1.5589399155130617,
       "entry_time": 1796330700,
-      "last_checked_time": 1796339700,
+      "last_checked_time": 1796340600,
       "pair": "XZECZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9959,7 +9959,7 @@
       "entry": 2.4517735,
       "entry_fee": 2.6,
       "entry_time": 1796339700,
-      "last_checked_time": 1796339700,
+      "last_checked_time": 1796340600,
       "pair": "LIGHTERUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -9978,16 +9978,14 @@
       "strength": "VALID",
       "target": 2.366101541781002,
       "volume_ratio": 0.5265057766840303
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "XMRUSD",
-      "base": "XMR",
-      "change_pct": -8.636351939061736,
-      "created_at": 1796340681,
       "direction": "SHORT",
-      "distance_pct": -0.26580962303459466,
+      "entry": 354.912455,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796340600,
+      "last_checked_time": 1796340600,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10000,23 +9998,22 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 2.817596243558147,
       "quote_volume": 8163479.176323666,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 50.37958794206621,
-      "signal_close": 355.09,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796339700,
       "stop": 362.4211735122221,
       "strength": "VALID",
-      "target_reference": 340.4276529755558,
+      "target": 339.8950179755559,
       "volume_ratio": 0.9586481018155206
     },
     {
       "altname": "DASHUSD",
-      "base": "DASH",
-      "change_pct": -7.686303983349719,
-      "created_at": 1796340681,
       "direction": "SHORT",
-      "distance_pct": -0.6252093976511162,
+      "entry": 31.808088000000005,
+      "entry_fee": 2.6,
+      "entry_time": 1796340600,
+      "last_checked_time": 1796340600,
       "pair": "DASHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10029,17 +10026,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 31.438544812879034,
       "quote_volume": 9330110.71443618,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 47.54403552593927,
-      "signal_close": 31.935,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796339700,
       "stop": 32.50993920838062,
       "strength": "VALID",
-      "target_reference": 30.785121583238745,
+      "target": 30.40438558323877,
       "volume_ratio": 0.11354717348869138
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "VVVUSD",
@@ -16215,6 +16212,8 @@
       "created_at": 1796340681,
       "direction": "SHORT",
       "distance_pct": -0.26580962303459466,
+      "entry": 354.912455,
+      "entry_time": 1796340600,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16232,7 +16231,7 @@
       "rsi": 50.37958794206621,
       "signal_close": 355.09,
       "signal_time": 1796339700,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 362.4211735122221,
       "strength": "VALID",
       "target_reference": 340.4276529755558,
@@ -16245,6 +16244,8 @@
       "created_at": 1796340681,
       "direction": "SHORT",
       "distance_pct": -0.6252093976511162,
+      "entry": 31.808088000000005,
+      "entry_time": 1796340600,
       "pair": "DASHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16262,7 +16263,7 @@
       "rsi": 47.54403552593927,
       "signal_close": 31.935,
       "signal_time": 1796339700,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 32.50993920838062,
       "strength": "VALID",
       "target_reference": 30.785121583238745,
