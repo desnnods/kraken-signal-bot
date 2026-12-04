@@ -150865,6 +150865,61 @@
       "rolling_vwap24": 0.011000840663110686,
       "rsi14": 25.97311790874383
     },
+    "XDCUSD:1796389200": {
+      "adx14": 44.729469756542606,
+      "altname": "XDCUSD",
+      "bollinger": {
+        "lower": 0.022537579453390504,
+        "middle": 0.025157000000000002,
+        "stddev": 0.001309710273304749,
+        "upper": 0.0277764205466095
+      },
+      "candle_time": 1796389200,
+      "close": 0.02669,
+      "macd": {
+        "histogram": 0.0002694366017215123,
+        "histogram_prev": 0.00032684964380342457,
+        "line": 0.0005980513107187863,
+        "signal": 0.00032861470899727394
+      },
+      "pair": "XDCUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "LONG",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.02516282934331295,
+      "rsi14": 66.20901073609528
+    },
     "XDGUSD:1796270400": {
       "adx14": 35.397467779338875,
       "altname": "XDGUSD",
@@ -174151,26 +174206,26 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 3166,
+    "candle_board_snapshots": 3167,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-04T14:17:06Z",
+    "last_run_utc": "2026-12-04T14:32:33Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 104,
-    "markets_observed": 104,
-    "new_signals": 0,
-    "pending_pairs_added": 64,
-    "quote_entry_count": 6612,
+    "markets_included": 105,
+    "markets_observed": 105,
+    "new_signals": 2,
+    "pending_pairs_added": 65,
+    "quote_entry_count": 6614,
     "signal_counts": {
       "donchian20_breakout_LONG": 51,
       "donchian20_breakout_SHORT": 308,
       "hourly_impulse_LONG": 1244,
-      "hourly_impulse_SHORT": 1632,
+      "hourly_impulse_SHORT": 1633,
       "rsi_mean_reversion_LONG": 438,
       "rsi_mean_reversion_SHORT": 75,
-      "trend_continuation_LONG": 624,
+      "trend_continuation_LONG": 625,
       "trend_continuation_SHORT": 2240
     }
   },
@@ -177005,6 +177060,7 @@
     "hourly_impulse:WLFIUSD:1796382000:SHORT": true,
     "hourly_impulse:WLFIUSD:1796385600:LONG": true,
     "hourly_impulse:WLFIUSD:1796389200:SHORT": true,
+    "hourly_impulse:XDCUSD:1796389200:SHORT": true,
     "hourly_impulse:XDGUSD:1796270400:SHORT": true,
     "hourly_impulse:XDGUSD:1796295600:SHORT": true,
     "hourly_impulse:XDGUSD:1796299200:SHORT": true,
@@ -180410,6 +180466,7 @@
     "trend_continuation:WLFIUSD:1796382000:SHORT": true,
     "trend_continuation:WLFIUSD:1796385600:SHORT": true,
     "trend_continuation:WLFIUSD:1796389200:SHORT": true,
+    "trend_continuation:XDCUSD:1796389200:LONG": true,
     "trend_continuation:XDGUSD:1796270400:SHORT": true,
     "trend_continuation:XDGUSD:1796295600:SHORT": true,
     "trend_continuation:XDGUSD:1796299200:SHORT": true,
@@ -608785,8 +608842,88 @@
       "signal_time": 1796389200,
       "status": "TRACKING",
       "strategy": "trend_continuation"
+    },
+    {
+      "altname": "XDCUSD",
+      "bars_observed": 0,
+      "base": "XDC",
+      "detected_utc": "2026-12-04T14:31:49Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.026345,
+      "entry_price": 0.026383185,
+      "entry_reference": 0.02637,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.18997,
+      "entry_status": "ENTERED",
+      "entry_time": 1796394709.8509438,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0005246225726041811,
+        "atr_pct": 1.9656147343731025,
+        "close": 0.02669,
+        "ema20": 0.025690726756120746,
+        "ema20_3bars_ago": 0.025304219345157346,
+        "ema50": 0.0253225151672649,
+        "prior20_high": 0.0276,
+        "prior20_low": 0.02367,
+        "relative_volume": 0.6861501791572203,
+        "return_24h_pct": 8.716904276985748,
+        "return_4h_pct": -2.2344322344322487,
+        "rsi14": 66.20901073609528
+      },
+      "id": "trend_continuation:XDCUSD:1796389200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "XDCUSD",
+      "reason": "close above rising EMA20",
+      "signal_close": 0.02669,
+      "signal_time": 1796389200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "XDCUSD",
+      "bars_observed": 0,
+      "base": "XDC",
+      "detected_utc": "2026-12-04T14:31:49Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.026345,
+      "entry_price": 0.02630684,
+      "entry_reference": 0.02632,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.18997,
+      "entry_status": "ENTERED",
+      "entry_time": 1796394709.8509438,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0005246225726041811,
+        "atr_pct": 1.9656147343731025,
+        "close": 0.02669,
+        "ema20": 0.025690726756120746,
+        "ema20_3bars_ago": 0.025304219345157346,
+        "ema50": 0.0253225151672649,
+        "prior20_high": 0.0276,
+        "prior20_low": 0.02367,
+        "relative_volume": 0.6861501791572203,
+        "return_24h_pct": 8.716904276985748,
+        "return_4h_pct": -2.2344322344322487,
+        "rsi14": 66.20901073609528
+      },
+      "id": "hourly_impulse:XDCUSD:1796389200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "XDCUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.02669,
+      "signal_time": 1796389200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-04T14:17:06Z",
+  "updated_utc": "2026-12-04T14:32:33Z",
   "version": 4
 }
