@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "TAOUSD:1796353200:SHORT",
-      "attempts": 1,
-      "created_at": 1796354175,
-      "delivered_at": "2026-12-04T03:16:16Z",
-      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TAOUSD\nDirection: SHORT\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 173.302\nStop reference: 175.50342\nTarget reference: 168.89915\nRisk distance: 1.27%\n24h change: -1.28%\n24h quote volume: $11,355,242\nRSI: 41.4 | Relative volume: 2.23x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TAOUSD:1796353200:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "ZROUSD:1796355000:SHORT",
       "attempts": 1,
       "created_at": 1796355976,
@@ -1598,6 +1590,14 @@
       "created_at": 1796410909,
       "delivered_at": "2026-12-04T19:01:49Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TONUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.793\nStop reference: 0.80552131\nTarget reference: 0.76795738\nRisk distance: 1.58%\n24h change: -7.56%\n24h quote volume: $795,648\nRSI: 31.4 | Relative volume: 1.61x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI acceptable, not ideal, strong relative volume, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.02%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TONUSD:1796409900:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "FLRUSD:1796410800:SHORT",
+      "attempts": 1,
+      "created_at": 1796411775,
+      "delivered_at": "2026-12-04T19:16:15Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: FLRUSD\nDirection: SHORT\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 0.004233\nStop reference: 0.0043877322\nTarget reference: 0.0039235356\nRisk distance: 3.66%\n24h change: -4.29%\n24h quote volume: $934,393\nRSI: 22.2 | Relative volume: 26.16x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, strong relative volume, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.02%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: FLRUSD:1796410800:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -10971,9 +10971,43 @@
       "strength": "VALID",
       "target": 37.88089748099098,
       "volume_ratio": 0.6523806729711539
+    },
+    {
+      "altname": "ENAUSD",
+      "direction": "SHORT",
+      "entry": 0.09425285,
+      "entry_fee": 2.6,
+      "entry_time": 1796408100,
+      "exit": 0.09590130347887578,
+      "exit_reason": "STOP",
+      "exit_time": 1796410800,
+      "fees_est": 5.245473203675825,
+      "gross_pnl_est": -17.489693721471344,
+      "last_checked_time": 1796409900,
+      "net_pnl_est": -22.73516692514717,
+      "pair": "ENAUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quantity": 10609.758750000663,
+      "quote_volume": 2964031.0422742697,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796407200,
+      "stop": 0.09585337679048055,
+      "strength": "STRONG",
+      "target": 0.0910517964190389,
+      "volume_ratio": 5.653609575510782
     }
   ],
-  "last_scan_utc": "2026-12-04T19:01:49Z",
+  "last_scan_utc": "2026-12-04T19:16:15Z",
   "last_signal": {
     "AAVEUSD": 1796406384,
     "ADAUSD": 1796406384,
@@ -11003,6 +11037,7 @@
     "FETUSD": 1796015765,
     "FIGHTUSD": 1796395573,
     "FILUSD": 1796405496,
+    "FLRUSD": 1796411775,
     "HBARUSD": 1796405496,
     "HYPEUSD": 1796406384,
     "ICPUSD": 1796407306,
@@ -11062,7 +11097,7 @@
       "entry": 0.837581,
       "entry_fee": 2.6,
       "entry_time": 1796397300,
-      "last_checked_time": 1796409900,
+      "last_checked_time": 1796410800,
       "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11091,7 +11126,7 @@
       "entry": 163.73809,
       "entry_fee": 2.6,
       "entry_time": 1796401800,
-      "last_checked_time": 1796409900,
+      "last_checked_time": 1796410800,
       "pair": "TAOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11119,7 +11154,7 @@
       "entry": 0.25081453000000004,
       "entry_fee": 2.6,
       "entry_time": 1796401800,
-      "last_checked_time": 1796409900,
+      "last_checked_time": 1796410800,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11142,40 +11177,12 @@
       "volume_ratio": 0.41585181017221734
     },
     {
-      "altname": "ENAUSD",
-      "direction": "SHORT",
-      "entry": 0.09425285,
-      "entry_fee": 2.6,
-      "entry_time": 1796408100,
-      "last_checked_time": 1796409900,
-      "pair": "ENAUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 9.0,
-      "quantity": 10609.758750000663,
-      "quote_volume": 2964031.0422742697,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796407200,
-      "stop": 0.09585337679048055,
-      "strength": "STRONG",
-      "target": 0.0910517964190389,
-      "volume_ratio": 5.653609575510782
-    },
-    {
       "altname": "PENGUUSD",
       "direction": "SHORT",
       "entry": 0.0037801090000000002,
       "entry_fee": 2.6,
       "entry_time": 1796408100,
-      "last_checked_time": 1796409900,
+      "last_checked_time": 1796410800,
       "pair": "PENGUUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11199,44 +11206,38 @@
       "volume_ratio": 19.92982020115731
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "ZROUSD",
-      "base": "ZRO",
-      "change_pct": -2.287581699346408,
-      "created_at": 1796355976,
+      "altname": "FLRUSD",
+      "base": "FLR",
+      "change_pct": -4.2937853107344655,
+      "created_at": 1796411775,
       "direction": "SHORT",
-      "distance_pct": -1.3426149319268634,
-      "entry": 0.8965515000000001,
-      "entry_time": 1796355900,
-      "exit": 0.8674963343375215,
-      "exit_reason": "TARGET",
-      "exit_time": 1796372100,
-      "net_pnl_est": 27.291952880789346,
-      "pair": "ZROUSD",
+      "distance_pct": -2.2567160442863403,
+      "pair": "FLRUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 2317233.20309793,
+      "quality_score": 7.0,
+      "quote_volume": 934393.2317468167,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 38.83993828481438,
-      "signal_close": 0.897,
-      "signal_time": 1796355000,
-      "status": "CLOSED",
-      "stop": 0.9112958485319733,
+      "rsi": 22.24448863078493,
+      "signal_close": 0.004233,
+      "signal_time": 1796410800,
+      "stop": 0.004387732197541336,
       "strength": "VALID",
-      "target_reference": 0.8684083029360535,
-      "volume_ratio": 0.7491643904030224
-    },
+      "target_reference": 0.003923535604917328,
+      "volume_ratio": 26.16361298655599
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "JUPUSD",
       "base": "JUP",
@@ -17071,6 +17072,10 @@
       "distance_pct": -1.7990845432734195,
       "entry": 0.09425285,
       "entry_time": 1796408100,
+      "exit": 0.09590130347887578,
+      "exit_reason": "STOP",
+      "exit_time": 1796410800,
+      "net_pnl_est": -22.73516692514717,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -17088,7 +17093,7 @@
       "rsi": 37.040471434170165,
       "signal_close": 0.0942,
       "signal_time": 1796407200,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.09585337679048055,
       "strength": "STRONG",
       "target_reference": 0.09089324641903891,
@@ -17369,6 +17374,36 @@
       "strength": "VALID",
       "target_reference": 0.7679573764362014,
       "volume_ratio": 1.6149969928274295
+    },
+    {
+      "altname": "FLRUSD",
+      "base": "FLR",
+      "change_pct": -4.2937853107344655,
+      "created_at": 1796411775,
+      "direction": "SHORT",
+      "distance_pct": -2.2567160442863403,
+      "pair": "FLRUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quote_volume": 934393.2317468167,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 22.24448863078493,
+      "signal_close": 0.004233,
+      "signal_time": 1796410800,
+      "status": "PENDING",
+      "stop": 0.004387732197541336,
+      "strength": "VALID",
+      "target_reference": 0.003923535604917328,
+      "volume_ratio": 26.16361298655599
     }
   ]
 }
