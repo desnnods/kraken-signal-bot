@@ -1,32 +1,165 @@
-# Kraken paper-signal bot
+# Kraken Signal Bot — Integrated Research & Paper-Trading System
 
-The live scanner in bot.py uses public Kraken market data only. It never places orders and does not require Kraken API keys.
+## Mission
 
-## Research and backtesting
+Build **one connected trading-research system made of specialised compartments**. Each compartment has a clear job, produces structured evidence, and passes its output to the next stage. The goal is to discover, test and validate robust strategies for a Kraken-style $10,000 funded challenge before considering any real-money deployment.
 
-research_backtest.py is a separate offline research runner. It does not change the live scanner or Telegram signal logic.
+This is not intended to be a pile of unrelated indicators or several bots competing to send alerts. It is one coordinated system with independent specialists, shared market observations, auditable state and strict separation between strategy experiments.
+
+**Current operating mode: public market data + paper trading only.** The system does not place orders, does not use private Kraken API keys and must not be connected to live execution as part of research. No OpenAI API dependency is required or intended.
+
+## System map: one pipeline, specialised compartments
+
+```text
+                 PUBLIC KRAKEN MARKET DATA
+                           |
+             +-------------+-------------+
+             |                           |
+       MARKET SCANNER              MARKET INTELLIGENCE
+       bot.py                      market_intelligence.py
+       prices / volume /            news / macro / broad
+       candidate discovery         market context (context only)
+             |                           |
+             +-------------+-------------+
+                           |
+                 CANDLE / MARKET ANALYSIS
+                 candle_board.py
+                 completed-candle indicators,
+                 trend, momentum, volatility,
+                 volume and regime readings
+                           |
+             +-------------+-------------+
+             |                           |
+       STRATEGY RESEARCH             SIGNAL QUALITY
+       live_research.py              signal_quality.py
+       independent hypotheses        transparent setup scoring
+       and forward markouts           for scanner prioritisation
+             |                           |
+             +-------------+-------------+
+                           |
+                 SPECIALIST COORDINATION
+                 market_team.py
+                 compares evidence, regimes,
+                 strategy direction and context
+                 (descriptive agreement, not a
+                 probability or an order command)
+                           |
+             +-------------+-------------+
+             |                           |
+      HOURLY MOMENTUM-VOLUME       DAILY RELATIVE-STRENGTH /
+      challenge_paper.py           DONCHIAN
+      independent $10k ledger      independent $10k ledger
+             |                           |
+             +-------------+-------------+
+                           |
+                 AUDIT, TEST & VALIDATE
+                 research_backtest.py
+                 costs, fills, trade metrics,
+                 out-of-sample and walk-forward
+                 comparisons before promotion
+```
+
+The diagram describes the intended information architecture, not a claim that every module currently runs in one synchronous call. The scheduled workflow is the operational orchestrator for the scanner, paper-account update, independent research and specialist coordination. The market-intelligence producer is a separate module; the coordinator can consume its saved `market_context.json` when available. Keep workflow wiring and data freshness explicit: a missing or stale context file must never be treated as bullish, bearish or neutral evidence.
+
+## What each compartment is responsible for
+
+| Compartment | Main file(s) | Responsibility | Must not do |
+|---|---|---|---|
+| Market scanner | `bot.py` | Discover liquid Kraken USD spot markets, calculate scanner setups, maintain the general paper ledger and deliver Telegram alerts. | Place real orders or silently rewrite challenge history. |
+| Market intelligence | `market_intelligence.py`, `market_context.json` | Summarise relevant crypto, macro and market context from public sources. | Create trade signals or overrule price/volume evidence. |
+| Candle analyst | `candle_board.py` | Calculate transparent readings from completed OHLCV candles. | Pretend indicator agreement is a probability of profit. |
+| Signal-quality scorer | `signal_quality.py` | Explain and prioritise scanner setups using explicit criteria. | Turn a score into a guaranteed win rate. |
+| Strategy lab | `live_research.py`, `live_research_state.json` | Discover LONG and SHORT hypotheses without challenge-account restrictions; record executable observed entries and mature markouts. | Mix discovery observations into funded-account P&L or force trades. |
+| Specialist coordinator | `market_team.py`, `market_team_state.json` | Bring together candle readings, strategy observations and available context; record agreement and market regimes. | Place orders, alter challenge accounts or disguise agreement counts as probabilities. |
+| Challenge simulator | `challenge_paper.py`, `challenge_paper_state.json` | Maintain two independent $10,000 shadow accounts with their own fills, positions, equity and drawdown. | Merge strategies, reset accounts or access live trading credentials. |
+| Backtesting and validation | `research_backtest.py` | Compare fixed strategy candidates on historical OHLCVT with execution-cost assumptions, held-out data and chronological walk-forward folds. | Optimise parameters on the final holdout or claim a backtest guarantees future returns. |
+
+## The two challenge strategies stay separate
+
+Both shadow accounts start at $10,000 and maintain independent cash/balance, positions, transactions or closed trades, equity history, peak equity and drawdown.
+
+### A. Hourly momentum-volume
+
+Tests hourly breakout/momentum participation with higher-timeframe trend context, ADX and relative volume. The current challenge implementation uses its own entry, stop, target, time-exit and position rules. Its open and closed trades belong only to the momentum ledger.
+
+### B. Daily relative-strength / Donchian
+
+Ranks eligible markets by relative strength and uses Donchian-style trend/breakout information for selection and portfolio rebalancing. It maintains its own holdings and cash transactions in the daily ledger.
+
+These strategies are **not blended into one signal**. The coordinator may compare their observations, but it does not combine their positions or P&L. A combined strategy is only considered after each approach has enough independently recorded, cost-aware evidence.
+
+## Research discipline and promotion gates
+
+The system must learn from both winners and losers. Do not remove inconvenient trades, force a minimum number of entries, or optimise to a tiny sample.
+
+Every meaningful strategy comparison should report:
+
+- Number of eligible observations, entries, completed trades and still-open trades.
+- LONG and SHORT results separately, plus market and regime coverage.
+- Entry timing and fill assumptions, stop gaps, spread, slippage and commission.
+- Gross and net P&L, win rate, expectancy, profit factor and average win/loss.
+- Equity curve, peak-to-trough drawdown, exposure, concurrent positions and capital usage.
+- Missed/blocked entries, stale signals, execution delays and other execution-quality diagnostics.
+- In-sample, untouched out-of-sample and chronological walk-forward results.
+- Sensitivity to plausible fee and slippage assumptions.
+
+A strategy is not promoted because one backtest, one market, one direction or a handful of trades looks good. Require a meaningful trade sample, positive net expectancy after realistic costs, credible drawdown, and repeatability across multiple forward periods and market conditions. Record uncertainty when evidence is insufficient.
+
+### Historical backtest usage
 
 1. Download Kraken's historical OHLCVT archive from the official [Kraken data page](https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data).
 2. Extract the 15-minute CSVs. Kraken rows are headerless: timestamp, open, high, low, close, volume, trades.
-3. Run: python research_backtest.py --data-dir ./Kraken_OHLCVT --out ./research_results
+3. Run:
 
-Optional pair filter: python research_backtest.py --data-dir ./Kraken_OHLCVT --pairs XBTUSD,ETHUSD,SOLUSD
+```bash
+python research_backtest.py --data-dir ./Kraken_OHLCVT --out ./research_results
+```
 
-The runner tests five fixed, interpretable candidates:
-- Trend breakout: 4h EMA200 regime, 1h Donchian-20 breakout and ADX filter.
-- Trend pullback: 4h EMA50/EMA200 alignment, 1h EMA20/EMA50 structure and RSI recovery.
-- Range mean reversion: 1h Bollinger extremes, RSI exhaustion and ADX range filter.
-- Hourly momentum-volume benchmark: 4h trend alignment, 1h 55-bar breakout, ADX >=25, relative volume >=1.20x and a 96-bar time stop.
-- Hourly momentum-volume live-matched: the current shadow entry thresholds, 1h 20-bar breakout, ADX >=18, relative volume >=1.05x, 2 ATR stop and 5 ATR target, with the same 96-hour time stop used by the live shadow account. Any position still open at the end of the historical sample is liquidated at the final close for measurement only.
+Optional pair filter:
 
-The two momentum variants are deliberately reported separately. Neither is promoted based on a single backtest; both receive the same held-out and fixed-parameter walk-forward evaluation.
+```bash
+python research_backtest.py --data-dir ./Kraken_OHLCVT --pairs XBTUSD,ETHUSD,SOLUSD
+```
 
-Execution assumptions are intentionally cautious: signal after a completed 1h bar, entry at the next 1h open, 0.04% spread plus 0.02% slippage on each side (6 bps per side), no separate commission, stop-first if stop and target occur in the same candle, adverse candle-open fills when a stop is gapped through, and a 96-bar time stop. The latest 30% of each market's history is held out as out-of-sample; thresholds are fixed, not optimized on that holdout. A separate fixed-parameter walk-forward report divides the later half of the combined sample into four chronological forward folds; parameters are not re-optimized between folds.
+The runner includes fixed, interpretable trend-breakout, trend-pullback, range-mean-reversion and hourly momentum-volume candidates, including a live-threshold-matched momentum variant. It reports held-out and fixed-parameter walk-forward results. See the script and generated report for the exact versioned assumptions.
 
-Outputs:
-- research_results/report.json: overall, in-sample, out-of-sample, long and short metrics.
-- research_results/trades.csv: individual simulated trades.
+The current historical research model uses 4 bps spread plus 2 bps slippage per side and reports separate commission sensitivity scenarios. Those are model assumptions, not a verified statement of the user's exchange fee tier. The challenge simulator's fill accounting and the historical research model are distinct; do not describe challenge P&L as fully commission-adjusted until the challenge ledger explicitly accounts for commission. Preserve old records and make any accounting-model change versioned and auditable.
 
-Metrics include win rate, net P&L, profit factor, expectancy and trade-sequence drawdown. The portfolio view applies a three-position concurrency cap, fixed $10 stop-risk and a $1,000 notional cap per trade, but it does not model shared account equity/compounding, cross-strategy overlap, funding/borrow or margin; treat it as a fixed-dollar research screen, not a complete funded-account simulation. Base-case commission is zero. The report now adds commission sensitivity at 0, 5, 10 and 26 basis points per side; these are stress scenarios, not claims about the account's actual fee schedule. OHLC candles cannot reveal the true intrabar order of fills. Verify the funded venue's actual commission and shorting costs before interpreting any edge.
+Typical outputs:
+- `research_results/report.json`: aggregate, in-sample, out-of-sample, directional and walk-forward metrics.
+- `research_results/trades.csv`: individual simulated trades.
 
-No strategy is presumed profitable. A candidate only earns consideration for paper deployment if it has enough trades, positive net expectancy after costs, a profit factor comfortably above 1, and positive out-of-sample results across more than one market and both market regimes. Backtests are not a promise of future returns.
+## Automation and state preservation
+
+The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, persists paper-account state, runs independent signal research and persists coordinated specialist analysis. It is scheduled and can also be manually dispatched.
+
+State files are part of the research record:
+- `paper_state.json` — general scanner paper history.
+- `challenge_paper_state.json` — the two independent challenge ledgers.
+- `live_research_state.json` — independent discovery observations and markouts.
+- `market_team_state.json` — coordinated specialist snapshots.
+- `market_context.json` — saved market/news context when generated.
+
+Do not delete, reset, truncate or replace account histories to make performance look better. Any schema migration must preserve old records, be tested against legacy state and be safely recoverable. A successful manual Actions run does not prove that scheduled runs are reliable; monitor event type, cadence, job steps, state timestamps and commit/push outcomes separately.
+
+## Tests
+
+Run the complete local regression suite:
+
+```bash
+python -m py_compile bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py research_backtest.py signal_quality.py test_*.py
+python -m unittest -v test_bot test_challenge_paper test_live_research test_candle_board test_market_intelligence test_market_team test_research_backtest test_signal_quality
+```
+
+Changes should be incremental. Add tests for new behavior, preserve existing working scanner behavior and paper history, and verify the corresponding GitHub Actions run succeeds before reporting completion.
+
+## Safety and scope
+
+- Public market data only; no private Kraken API keys.
+- No live orders, auto-execution or real-money trading.
+- No OpenAI API dependency.
+- News and macro are context, never the primary trading engine.
+- LONG and SHORT discovery may be researched independently; actual product availability, margin rules and shorting costs must be verified before any future live-use discussion.
+- Paper results and historical simulations are not proof of future profitability.
+
+**North-star objective:** one dependable, auditable research system whose specialised compartments share evidence, challenge each other, and improve independently—then promote only strategies that survive realistic, out-of-sample testing.
