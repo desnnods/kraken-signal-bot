@@ -121990,6 +121990,61 @@
       "rolling_vwap24": 0.6374812380646416,
       "rsi14": 49.205108211332536
     },
+    "SYRUPUSD:1796385600": {
+      "adx14": 29.430701581893135,
+      "altname": "SYRUPUSD",
+      "bollinger": {
+        "lower": 0.06797592995790384,
+        "middle": 0.071481,
+        "stddev": 0.00175253502104808,
+        "upper": 0.07498607004209616
+      },
+      "candle_time": 1796385600,
+      "close": 0.06857,
+      "macd": {
+        "histogram": -0.00021967165510449404,
+        "histogram_prev": -0.0001647258524243465,
+        "line": -0.0009396990248757287,
+        "signal": -0.0007200273697712346
+      },
+      "pair": "SYRUPUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.07207195097013784,
+      "rsi14": 37.2774445999551
+    },
     "TAOUSD:1796252400": {
       "adx14": 39.9478407898509,
       "altname": "TAOUSD",
@@ -168376,27 +168431,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 3061,
+    "candle_board_snapshots": 3062,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-04T13:32:56Z",
+    "last_run_utc": "2026-12-04T13:47:13Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 103,
-    "markets_observed": 103,
-    "new_signals": 0,
-    "pending_pairs_added": 63,
-    "quote_entry_count": 6417,
+    "markets_included": 104,
+    "markets_observed": 104,
+    "new_signals": 3,
+    "pending_pairs_added": 64,
+    "quote_entry_count": 6420,
     "signal_counts": {
       "donchian20_breakout_LONG": 51,
-      "donchian20_breakout_SHORT": 300,
+      "donchian20_breakout_SHORT": 301,
       "hourly_impulse_LONG": 1216,
-      "hourly_impulse_SHORT": 1571,
+      "hourly_impulse_SHORT": 1572,
       "rsi_mean_reversion_LONG": 434,
       "rsi_mean_reversion_SHORT": 75,
       "trend_continuation_LONG": 602,
-      "trend_continuation_SHORT": 2168
+      "trend_continuation_SHORT": 2169
     }
   },
   "seen": {
@@ -168646,6 +168701,7 @@
     "donchian20_breakout:SUIUSD:1796274000:SHORT": true,
     "donchian20_breakout:SUIUSD:1796288400:SHORT": true,
     "donchian20_breakout:SUIUSD:1796299200:SHORT": true,
+    "donchian20_breakout:SYRUPUSD:1796385600:SHORT": true,
     "donchian20_breakout:TAOUSD:1796274000:SHORT": true,
     "donchian20_breakout:TAOUSD:1796288400:SHORT": true,
     "donchian20_breakout:TELUSD:1796270400:SHORT": true,
@@ -170761,6 +170817,7 @@
     "hourly_impulse:SUIUSD:1796378400:LONG": true,
     "hourly_impulse:SUIUSD:1796382000:SHORT": true,
     "hourly_impulse:SUIUSD:1796385600:LONG": true,
+    "hourly_impulse:SYRUPUSD:1796385600:SHORT": true,
     "hourly_impulse:TAOUSD:1796252400:SHORT": true,
     "hourly_impulse:TAOUSD:1796270400:SHORT": true,
     "hourly_impulse:TAOUSD:1796274000:SHORT": true,
@@ -174048,6 +174105,7 @@
     "trend_continuation:SUIUSD:1796374800:SHORT": true,
     "trend_continuation:SUIUSD:1796378400:SHORT": true,
     "trend_continuation:SUIUSD:1796382000:SHORT": true,
+    "trend_continuation:SYRUPUSD:1796385600:SHORT": true,
     "trend_continuation:TAOUSD:1796252400:SHORT": true,
     "trend_continuation:TAOUSD:1796270400:SHORT": true,
     "trend_continuation:TAOUSD:1796274000:SHORT": true,
@@ -577426,8 +577484,128 @@
       "signal_time": 1796385600,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "SYRUPUSD",
+      "bars_observed": 0,
+      "base": "SYRUP",
+      "detected_utc": "2026-12-04T13:46:44Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.06888,
+      "entry_price": 0.068775595,
+      "entry_reference": 0.06881,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.203459,
+      "entry_status": "ENTERED",
+      "entry_time": 1796392004.6493728,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.001683263959300204,
+        "atr_pct": 2.4548110825436837,
+        "close": 0.06857,
+        "ema20": 0.07098089193752105,
+        "ema20_3bars_ago": 0.07146517863148892,
+        "ema50": 0.0721901819170512,
+        "prior20_high": 0.07551,
+        "prior20_low": 0.06887,
+        "relative_volume": 3.9893659822620267,
+        "return_24h_pct": 0.23388393509722327,
+        "return_4h_pct": -1.3948806442335315,
+        "rsi14": 37.2774445999551
+      },
+      "id": "trend_continuation:SYRUPUSD:1796385600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SYRUPUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.06857,
+      "signal_time": 1796385600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "SYRUPUSD",
+      "bars_observed": 0,
+      "base": "SYRUP",
+      "detected_utc": "2026-12-04T13:46:44Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.06888,
+      "entry_price": 0.068775595,
+      "entry_reference": 0.06881,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.203459,
+      "entry_status": "ENTERED",
+      "entry_time": 1796392004.6493728,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.001683263959300204,
+        "atr_pct": 2.4548110825436837,
+        "close": 0.06857,
+        "ema20": 0.07098089193752105,
+        "ema20_3bars_ago": 0.07146517863148892,
+        "ema50": 0.0721901819170512,
+        "prior20_high": 0.07551,
+        "prior20_low": 0.06887,
+        "relative_volume": 3.9893659822620267,
+        "return_24h_pct": 0.23388393509722327,
+        "return_4h_pct": -1.3948806442335315,
+        "rsi14": 37.2774445999551
+      },
+      "id": "donchian20_breakout:SYRUPUSD:1796385600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SYRUPUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.06857,
+      "signal_time": 1796385600,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "SYRUPUSD",
+      "bars_observed": 0,
+      "base": "SYRUP",
+      "detected_utc": "2026-12-04T13:46:44Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.06888,
+      "entry_price": 0.068775595,
+      "entry_reference": 0.06881,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.203459,
+      "entry_status": "ENTERED",
+      "entry_time": 1796392004.6493728,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.001683263959300204,
+        "atr_pct": 2.4548110825436837,
+        "close": 0.06857,
+        "ema20": 0.07098089193752105,
+        "ema20_3bars_ago": 0.07146517863148892,
+        "ema50": 0.0721901819170512,
+        "prior20_high": 0.07551,
+        "prior20_low": 0.06887,
+        "relative_volume": 3.9893659822620267,
+        "return_24h_pct": 0.23388393509722327,
+        "return_4h_pct": -1.3948806442335315,
+        "rsi14": 37.2774445999551
+      },
+      "id": "hourly_impulse:SYRUPUSD:1796385600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SYRUPUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.06857,
+      "signal_time": 1796385600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-04T13:32:56Z",
+  "updated_utc": "2026-12-04T13:47:13Z",
   "version": 4
 }
