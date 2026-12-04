@@ -73,6 +73,7 @@ The diagram describes the intended information architecture, not a claim that ev
 | Specialist coordinator | `market_team.py`, `market_team_state.json` | Bring together candle readings, strategy observations and available context; record agreement and market regimes. | Place orders, alter challenge accounts or disguise agreement counts as probabilities. |
 | Challenge simulator | `challenge_paper.py`, `challenge_paper_state.json` | Maintain two independent $10,000 shadow accounts with their own fills, positions, equity and drawdown. | Merge strategies, reset accounts or access live trading credentials. |
 | Backtesting and validation | `research_backtest.py` | Compare fixed strategy candidates on historical OHLCVT with execution-cost assumptions, held-out data and chronological walk-forward folds. | Optimise parameters on the final holdout or claim a backtest guarantees future returns. |
+| Evidence-gated learning loop | `learning_loop.py`, `learning_feedback_state.json` | Feed completed, cost-aware markouts back into strategy, candle, market-context and risk reviews; compare outcomes by horizon, direction, regime and board agreement. | Change strategy rules automatically, treat small samples as proof, or mix execution-model versions. |
 
 ## The two challenge strategies stay separate
 
@@ -131,13 +132,14 @@ Typical outputs:
 
 ## Automation and state preservation
 
-The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, persists paper-account state, runs independent signal research and persists coordinated specialist analysis. It is scheduled and can also be manually dispatched.
+The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, persists paper-account state, runs independent signal research, coordinates the specialist team, then computes and persists evidence-gated learning feedback. The coordinator consumes the previous cycle's feedback, creating a continuous loop across runs. It is scheduled and can also be manually dispatched.
 
 State files are part of the research record:
 - `paper_state.json` — general scanner paper history.
 - `challenge_paper_state.json` — the two independent challenge ledgers.
 - `live_research_state.json` — independent discovery observations and markouts.
-- `market_team_state.json` — coordinated specialist snapshots.
+- `market_team_state.json` — coordinated specialist snapshots, including the previous cycle's feedback.
+- `learning_feedback_state.json` — completed-markout performance slices and evidence-gated department handoffs.
 - `market_context.json` — saved market/news context when generated.
 
 Do not delete, reset, truncate or replace account histories to make performance look better. Any schema migration must preserve old records, be tested against legacy state and be safely recoverable. A successful manual Actions run does not prove that scheduled runs are reliable; monitor event type, cadence, job steps, state timestamps and commit/push outcomes separately.
@@ -147,8 +149,8 @@ Do not delete, reset, truncate or replace account histories to make performance 
 Run the complete local regression suite:
 
 ```bash
-python -m py_compile bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py research_backtest.py signal_quality.py test_*.py
-python -m unittest -v test_bot test_challenge_paper test_live_research test_candle_board test_market_intelligence test_market_team test_research_backtest test_signal_quality
+python -m py_compile bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
+python -m unittest -v test_bot test_challenge_paper test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
 ```
 
 Changes should be incremental. Add tests for new behavior, preserve existing working scanner behavior and paper history, and verify the corresponding GitHub Actions run succeeds before reporting completion.
