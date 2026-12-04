@@ -6,7 +6,7 @@
     "linked_discoveries": 5635,
     "unresolved": 527
   },
-  "generated_utc": "2026-12-04T09:44:50.838029+00:00",
+  "generated_utc": "2026-12-04T09:47:09.238182+00:00",
   "history": [
     {
       "coordination": {
@@ -13581,6 +13581,94 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 3832,
+        "board_disagreements": 1276,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 5635,
+        "unresolved": 527
+      },
+      "generated_utc": "2026-12-04T09:47:09.238182+00:00",
+      "specialists": {
+        "learning_available": true,
+        "markets_with_board": 101,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 14,
+          "TRANSITIONAL": 5,
+          "TRENDING_DOWN": 70,
+          "TRENDING_UP": 5,
+          "UNCLEAR": 7
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 45,
+            "tracking": 45,
+            "win_rate_24h_pct": null
+          },
+          "donchian20_breakout:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 280,
+            "tracking": 280,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 1012,
+            "tracking": 1012,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 1411,
+            "tracking": 1411,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 408,
+            "tracking": 408,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 71,
+            "tracking": 71,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 536,
+            "tracking": 536,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 1872,
+            "tracking": 1872,
+            "win_rate_24h_pct": null
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -16113,11 +16201,23 @@
       }
     },
     "learning_loop": {
-      "available": false,
-      "guardrails": [],
-      "handoffs": {},
-      "minimum_sample": null,
-      "mode": "NO_FEEDBACK_YET",
+      "available": true,
+      "guardrails": [
+        "Only COMPLETE signals with recorded net markouts are evaluated.",
+        "Legacy execution-model observations remain visibly versioned and are never silently blended with current fills.",
+        "No strategy parameter, filter, signal, position, or paper-account balance is changed.",
+        "Small samples are labelled insufficient; confidence intervals are descriptive and not proof of future profitability.",
+        "Market/news context is joined only from the coordinator's signal-time record; missing context remains unresolved."
+      ],
+      "handoffs": {
+        "candle_analyst": "Compare outcomes across contemporaneous regimes and board agreement.",
+        "coordinator": "Resolve disagreement using completed evidence; UNKNOWN/UNRESOLVED context stays unknown.",
+        "market_intelligence": "News context is descriptive only; test dated event cohorts separately before attributing edge.",
+        "risk_manager": "Use observed MAE, drawdown and execution costs to stress-test sizing; do not infer safety from win rate.",
+        "strategy_lab": "Compare strategy and direction slices; retain independent variants."
+      },
+      "minimum_sample": 30,
+      "mode": "evidence_gated_feedback_observation_only",
       "performance_slices": []
     },
     "market_intelligence": {
