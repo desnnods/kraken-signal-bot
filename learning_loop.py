@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Evidence-gated feedback loop across Kraken research specialists.
+
+Reads completed, executable-quote markouts and the coordinator's signal-time
+context. Writes descriptive feedback for the next coordination cycle. It never
+changes strategy parameters, creates orders, or edits historical observations.
+"""
+from __future__ import annotations
+
+import json
+import math
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+RESEARCH = Path("live_research_state.json")
+TEAM = Path("market_team_state.json")
+OUT = Path("learning_feedback_state.json")
+HORIZONS = ("1", "4", "24", "72", "168")
+MIN_SAMPLE = 30
+MAX_HISTORY = 500
+
+
+def read_json(path):
+    if not path.exists():
+        return {}
+    try:
+        value = json.loads(path.read_text())
+        return value if isinstance(value, dict) else {"_read_error": "JSON root is not an object"}
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"_read_error": f"{type(exc).__name__}: {exc}"}
+
+
+def _number(value):
+    try:
+        result = float(value)
+        return result if math.isfinite(result) else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _context_index(team):
+    specialists = team.get("specialists", {})
+    strategy = specialists.get("strategy_lab", {}) if isinstance(specialists, dict) else {}
+    discoveries = strategy.get("recent_discoveries", []) if isinstance(strategy, dict) else []
+    result = {}
+    for item in discoveries if isinstance(discoveries, list) else []:
+        if isinstance(item, dict) and item.get("id") is not None:
+            result[str(item["id"])] = item
+    return result
+
+
+def build_feedback(research, team=None):
+    """Summarise only completed markouts, joined to contemporaneous team context."""
+    research = research if isinstance(research, dict) else {}
+    team = team if isinstance(team, dict) else {}
+    signals = research.get("signals", [])
+    signals = signals if isinstance(signals, list) else []
+    context_by_id = _context_index(team)
+    buckets = defaultdict(lambda: {"n": 0, "wins": 0, "returns": [], "mfe": [], "mae": []})
+    excluded = {"not_complete": 0, "missing_markout": 0, "legacy_execution": 0}
+    completed = 0
+
+    for signal in signals:
+        if not isinstance(signal, dict):
+            continue
+        if signal.get("status") != "COMPLETE":
+            excluded["not_complete"] += 1
+            continue
+        markouts = signal.get("markouts")
+        markouts = markouts if isinstance(markouts, dict) else {}
+        context = context_by_id.get(str(signal.get("id")), {})
+        regime = context.get("regime", "UNKNOWN")
+        agreement = context.get("board_agrees")
+        agreement_key = "AGREES" if agreement is True else "DISAGREES" if agreement is False else "UNRESOLVED"
+        strategy = str(signal.get("strategy") or "unknown")
+        direction = str(signal.get("direction") or "unknown")
+        version = str(signal.get("execution_model_version", "legacy"))
+        if version == "legacy":
+            excluded["legacy_execution"] += 1
+        completed += 1
+
+        for horizon in HORIZONS:
+            mark = markouts.get(horizon)
+            value = _number(mark.get("net_return_pct")) if isinstance(mark, dict) else None
+            if value is None:
+                excluded["missing_markout"] += 1
+                continue
+            # Keep the strategy-level view separate from context-specific slices.
+            keys = [
+                (horizon, strategy, direction, "ALL", "ALL", version),
+                (horizon, strategy, direction, regime, agreement_key, version),
+            ]
+            for key in keys:
+                row = buckets[key]
+                row["n"] += 1
+                row["wins"] += int(value > 0)
+                row["returns"].append(value)
+                if horizon == "24":
+                    mfe, mae = _number(signal.get("mfe_pct")), _number(signal.get("mae_pct"))
+                    if mfe is not None:
+                        row["mfe"].append(mfe)
+                    if mae is not None:
+                        row["mae"].append(mae)
+
+    summaries = []
+    for key, row in sorted(buckets.items()):
+        horizon, strategy, direction, regime, agreement, version = key
+        values = row["returns"]
+        n = len(values)
+        mean = sum(values) / n if n else None
+        variance = sum((x - mean) ** 2 for x in values) / (n - 1) if n > 1 else None
+        se = math.sqrt(variance / n) if variance is not None and n else None
+        # Approximate 95% interval; deliberately used only as a conservative
+        # evidence label, not as a probability or forecast.
+        lower = mean - 1.96 * se if mean is not None and se is not None else None
+        upper = mean + 1.96 * se if mean is not None and se is not None else None
+        if n < MIN_SAMPLE:
+            verdict = "INSUFFICIENT_SAMPLE"
+        elif lower is not None and lower > 0:
+            verdict = "POSITIVE_HISTORICAL_EVIDENCE"
+        elif upper is not None and upper < 0:
+            verdict = "NEGATIVE_HISTORICAL_EVIDENCE"
+        else:
+            verdict = "INCONCLUSIVE"
+        summaries.append({
+            "horizon_hours": int(horizon), "strategy": strategy,
+            "direction": direction, "regime": regime,
+            "candle_board_relation": agreement, "execution_model_version": version,
+            "completed_observations": n,
+            "win_rate_pct": round(100 * row["wins"] / n, 2) if n else None,
+            "mean_net_return_pct": round(mean, 6) if mean is not None else None,
+            "ci95_lower_pct": round(lower, 6) if lower is not None else None,
+            "ci95_upper_pct": round(upper, 6) if upper is not None else None,
+            "mean_mfe_pct": round(sum(row["mfe"]) / len(row["mfe"]), 6) if row["mfe"] else None,
+            "mean_mae_pct": round(sum(row["mae"]) / len(row["mae"]), 6) if row["mae"] else None,
+            "evidence": verdict,
+            "action": "OBSERVE_ONLY",
+        })
+
+    # Department-level handoffs are deliberately recommendations for further
+    # testing, never automatic parameter changes or signal suppression.
+    handoffs = {
+        "strategy_lab": "Compare strategy and direction slices; retain independent variants.",
+        "candle_analyst": "Compare outcomes across contemporaneous regimes and board agreement.",
+        "market_intelligence": "News context is descriptive only; test dated event cohorts separately before attributing edge.",
+        "risk_manager": "Use observed MAE, drawdown and execution costs to stress-test sizing; do not infer safety from win rate.",
+        "coordinator": "Resolve disagreement using completed evidence; UNKNOWN/UNRESOLVED context stays unknown.",
+    }
+    return {
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "mode": "evidence_gated_feedback_observation_only",
+        "source_updated_utc": research.get("updated_utc"),
+        "minimum_sample_for_evidence_label": MIN_SAMPLE,
+        "completed_signals_seen": completed,
+        "excluded_or_missing": excluded,
+        "handoffs": handoffs,
+        "performance_slices": summaries,
+        "guardrails": [
+            "Only COMPLETE signals with recorded net markouts are evaluated.",
+            "Legacy execution-model observations remain visibly versioned and are never silently blended with current fills.",
+            "No strategy parameter, filter, signal, position, or paper-account balance is changed.",
+            "Small samples are labelled insufficient; confidence intervals are descriptive and not proof of future profitability.",
+            "Market/news context is joined only from the coordinator's signal-time record; missing context remains unresolved.",
+        ],
+    }
+
+
+def run():
+    result = build_feedback(read_json(RESEARCH), read_json(TEAM))
+    old = read_json(OUT)
+    history = old.get("history", []) if isinstance(old, dict) else []
+    if not isinstance(history, list):
+        history = []
+    history.append({
+        "generated_utc": result["generated_utc"],
+        "completed_signals_seen": result["completed_signals_seen"],
+        "slice_count": len(result["performance_slices"]),
+        "evidence_counts": {
+            label: sum(x["evidence"] == label for x in result["performance_slices"])
+            for label in ("POSITIVE_HISTORICAL_EVIDENCE", "NEGATIVE_HISTORICAL_EVIDENCE",
+                          "INCONCLUSIVE", "INSUFFICIENT_SAMPLE")
+        },
+    })
+    result["history"] = history[-MAX_HISTORY:]
+    tmp = OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(result, indent=2, sort_keys=True))
+    tmp.replace(OUT)
+    print("LEARNING LOOP:", json.dumps({
+        "completed_signals_seen": result["completed_signals_seen"],
+        "performance_slices": len(result["performance_slices"]),
+        "evidence_counts": result["history"][-1]["evidence_counts"],
+        "mode": result["mode"],
+    }, sort_keys=True))
+    return result
+
+
+if __name__ == "__main__":
+    run()
