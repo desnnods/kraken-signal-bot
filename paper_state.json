@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "ADAUSD:1796287500:SHORT",
-      "attempts": 1,
-      "created_at": 1796288494,
-      "delivered_at": "2026-12-03T09:01:36Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ADAUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.141055\nStop reference: 0.14239796\nTarget reference: 0.13836908\nRisk distance: 0.95%\n24h change: -1.81%\n24h quote volume: $3,439,143\nRSI: 42.8 | Relative volume: 0.07x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: ADAUSD:1796287500:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "APEUSD:1796288400:SHORT",
       "attempts": 1,
       "created_at": 1796289386,
@@ -1598,6 +1590,14 @@
       "created_at": 1796364101,
       "delivered_at": "2026-12-04T06:01:42Z",
       "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: DASHUSD\nDirection: SHORT\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 31.269\nStop reference: 31.577677\nTarget reference: 30.651645\nRisk distance: 0.99%\n24h change: -2.79%\n24h quote volume: $9,224,946\nRSI: 35.4 | Relative volume: 20.91x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: DASHUSD:1796363100:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "FIGHTUSD:1796364000:LONG",
+      "attempts": 1,
+      "created_at": 1796364975,
+      "delivered_at": "2026-12-04T06:16:15Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: FIGHTUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.02018\nStop reference: 0.019177752\nTarget reference: 0.022184496\nRisk distance: 4.97%\n24h change: 2.40%\n24h quote volume: $1,495,153\nRSI: 54.0 | Relative volume: 2.33x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: FIGHTUSD:1796364000:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -10122,7 +10122,7 @@
       "volume_ratio": 2.4572770624341818
     }
   ],
-  "last_scan_utc": "2026-12-04T06:01:41Z",
+  "last_scan_utc": "2026-12-04T06:16:15Z",
   "last_signal": {
     "AAVEUSD": 1796361382,
     "ADAUSD": 1796356893,
@@ -10150,7 +10150,7 @@
     "EURCUSD": 1795942874,
     "EVAAUSD": 1796238091,
     "FETUSD": 1796015765,
-    "FIGHTUSD": 1796352376,
+    "FIGHTUSD": 1796364975,
     "FILUSD": 1796320894,
     "HBARUSD": 1796353323,
     "HYPEUSD": 1796344305,
@@ -10209,7 +10209,7 @@
       "entry": 910.7251349999999,
       "entry_fee": 1.5589399155130617,
       "entry_time": 1796330700,
-      "last_checked_time": 1796363100,
+      "last_checked_time": 1796364000,
       "pair": "XZECZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10237,7 +10237,7 @@
       "entry": 0.8965515000000001,
       "entry_fee": 2.6,
       "entry_time": 1796355900,
-      "last_checked_time": 1796363100,
+      "last_checked_time": 1796364000,
       "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10265,7 +10265,7 @@
       "entry": 0.23358315000000002,
       "entry_fee": 2.6,
       "entry_time": 1796355900,
-      "last_checked_time": 1796363100,
+      "last_checked_time": 1796364000,
       "pair": "JUPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10293,7 +10293,7 @@
       "entry": 0.6126935,
       "entry_fee": 2.6,
       "entry_time": 1796361300,
-      "last_checked_time": 1796363100,
+      "last_checked_time": 1796364000,
       "pair": "DOTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10320,7 +10320,7 @@
       "entry": 0.09784889999999999,
       "entry_fee": 2.2169966725802945,
       "entry_time": 1796363100,
-      "last_checked_time": 1796363100,
+      "last_checked_time": 1796364000,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10345,36 +10345,6 @@
   ],
   "pending": [],
   "recent_signals": [
-    {
-      "altname": "AAVEUSD",
-      "base": "AAVE",
-      "change_pct": -3.6062791684344564,
-      "created_at": 1796289386,
-      "direction": "SHORT",
-      "distance_pct": -1.3177676521594395,
-      "pair": "AAVEUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.5,
-      "quote_volume": 1612562.2956706944,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 32.95733933149879,
-      "signal_close": 90.94,
-      "signal_time": 1796288400,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 91.94618559867385,
-      "strength": "VALID",
-      "target_reference": 88.9276288026523,
-      "volume_ratio": 0.649382922766063
-    },
     {
       "altname": "CRVUSD",
       "base": "CRV",
@@ -16571,6 +16541,37 @@
       "strength": "STRONG",
       "target_reference": 30.651645080772337,
       "volume_ratio": 20.90837472721903
+    },
+    {
+      "altname": "FIGHTUSD",
+      "base": "FIGHT",
+      "change_pct": 2.3964053919121486,
+      "created_at": 1796364975,
+      "direction": "LONG",
+      "distance_pct": 3.148071253962036,
+      "pair": "FIGHTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 1495153.4780560064,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 54.04957108808919,
+      "signal_close": 0.02018,
+      "signal_time": 1796364000,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.01917775201593416,
+      "strength": "VALID",
+      "target_reference": 0.022184495968131678,
+      "volume_ratio": 2.3311530496879724
     }
   ]
 }
