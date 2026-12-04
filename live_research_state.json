@@ -89430,6 +89430,61 @@
       "rolling_vwap24": 0.009438148968782747,
       "rsi14": 42.78845602861492
     },
+    "ONDOUSD:1796392800": {
+      "adx14": 25.139850566348965,
+      "altname": "ONDOUSD",
+      "bollinger": {
+        "lower": 0.25022418429006404,
+        "middle": 0.261025,
+        "stddev": 0.005400407854967994,
+        "upper": 0.27182581570993597
+      },
+      "candle_time": 1796392800,
+      "close": 0.25279,
+      "macd": {
+        "histogram": -0.00044277911944840334,
+        "histogram_prev": -0.0003664850350164799,
+        "line": -0.003682985387026272,
+        "signal": -0.0032402062675778685
+      },
+      "pair": "ONDOUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.2619441686363455,
+      "rsi14": 36.81003230151629
+    },
     "PACTUSD:1796295600": {
       "adx14": 54.80268289000314,
       "altname": "PACTUSD",
@@ -147675,6 +147730,61 @@
       "rolling_vwap24": 0.0022834430230102734,
       "rsi14": 31.98073226948216
     },
+    "VIRTUALUSD:1796392800": {
+      "adx14": 30.58487325955262,
+      "altname": "VIRTUALUSD",
+      "bollinger": {
+        "lower": 0.3115697987757699,
+        "middle": 0.32666500000000004,
+        "stddev": 0.007547600612115079,
+        "upper": 0.3417602012242302
+      },
+      "candle_time": 1796392800,
+      "close": 0.3184,
+      "macd": {
+        "histogram": 0.00016532914694568704,
+        "histogram_prev": 0.00018793693574961027,
+        "line": -0.005674841044752965,
+        "signal": -0.005840170191698652
+      },
+      "pair": "VIRTUALUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.3288223626617775,
+      "rsi14": 39.44901272346922
+    },
     "VVVUSD:1796241600": {
       "adx14": 31.22450343909845,
       "altname": "VVVUSD",
@@ -180036,27 +180146,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 3273,
+    "candle_board_snapshots": 3275,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-04T15:17:52Z",
+    "last_run_utc": "2026-12-04T15:32:21Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 106,
-    "markets_observed": 106,
-    "new_signals": 4,
-    "pending_pairs_added": 66,
-    "quote_entry_count": 6831,
+    "markets_included": 108,
+    "markets_observed": 108,
+    "new_signals": 5,
+    "pending_pairs_added": 68,
+    "quote_entry_count": 6836,
     "signal_counts": {
       "donchian20_breakout_LONG": 52,
-      "donchian20_breakout_SHORT": 320,
+      "donchian20_breakout_SHORT": 321,
       "hourly_impulse_LONG": 1260,
-      "hourly_impulse_SHORT": 1716,
+      "hourly_impulse_SHORT": 1718,
       "rsi_mean_reversion_LONG": 446,
       "rsi_mean_reversion_SHORT": 75,
       "trend_continuation_LONG": 644,
-      "trend_continuation_SHORT": 2318
+      "trend_continuation_SHORT": 2320
     }
   },
   "seen": {
@@ -180250,6 +180360,7 @@
     "donchian20_breakout:NIGHTUSD:1796284800:SHORT": true,
     "donchian20_breakout:NIGHTUSD:1796306400:LONG": true,
     "donchian20_breakout:NIGHTUSD:1796310000:LONG": true,
+    "donchian20_breakout:ONDOUSD:1796392800:SHORT": true,
     "donchian20_breakout:PACTUSD:1796295600:SHORT": true,
     "donchian20_breakout:PARTIUSD:1796385600:LONG": true,
     "donchian20_breakout:PEARLUSD:1796245200:SHORT": true,
@@ -181897,6 +182008,7 @@
     "hourly_impulse:NPCUSD:1796385600:LONG": true,
     "hourly_impulse:NPCUSD:1796389200:LONG": true,
     "hourly_impulse:NPCUSD:1796392800:SHORT": true,
+    "hourly_impulse:ONDOUSD:1796392800:SHORT": true,
     "hourly_impulse:PACTUSD:1796295600:SHORT": true,
     "hourly_impulse:PACTUSD:1796299200:SHORT": true,
     "hourly_impulse:PACTUSD:1796302800:LONG": true,
@@ -182859,6 +182971,7 @@
     "hourly_impulse:VELOUSD:1796385600:LONG": true,
     "hourly_impulse:VELOUSD:1796389200:SHORT": true,
     "hourly_impulse:VELOUSD:1796392800:SHORT": true,
+    "hourly_impulse:VIRTUALUSD:1796392800:SHORT": true,
     "hourly_impulse:VVVUSD:1796241600:SHORT": true,
     "hourly_impulse:VVVUSD:1796245200:SHORT": true,
     "hourly_impulse:VVVUSD:1796248800:SHORT": true,
@@ -185405,6 +185518,7 @@
     "trend_continuation:NPCUSD:1796382000:SHORT": true,
     "trend_continuation:NPCUSD:1796389200:LONG": true,
     "trend_continuation:NPCUSD:1796392800:SHORT": true,
+    "trend_continuation:ONDOUSD:1796392800:SHORT": true,
     "trend_continuation:PACTUSD:1796295600:SHORT": true,
     "trend_continuation:PACTUSD:1796299200:SHORT": true,
     "trend_continuation:PACTUSD:1796302800:SHORT": true,
@@ -186360,6 +186474,7 @@
     "trend_continuation:VELOUSD:1796385600:SHORT": true,
     "trend_continuation:VELOUSD:1796389200:SHORT": true,
     "trend_continuation:VELOUSD:1796392800:SHORT": true,
+    "trend_continuation:VIRTUALUSD:1796392800:SHORT": true,
     "trend_continuation:VVVUSD:1796241600:SHORT": true,
     "trend_continuation:VVVUSD:1796245200:SHORT": true,
     "trend_continuation:VVVUSD:1796248800:SHORT": true,
@@ -627896,8 +628011,208 @@
       "signal_time": 1796392800,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "VIRTUALUSD",
+      "bars_observed": 0,
+      "base": "VIRTUAL",
+      "detected_utc": "2026-12-04T15:31:51Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.30955,
+      "entry_price": 0.30934525,
+      "entry_reference": 0.3095,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.03231,
+      "entry_status": "ENTERED",
+      "entry_time": 1796398311.4300742,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.007533248639511473,
+        "atr_pct": 2.365970050097824,
+        "close": 0.3184,
+        "ema20": 0.32596991185864477,
+        "ema20_3bars_ago": 0.3276192088821853,
+        "ema50": 0.3357010555695886,
+        "prior20_high": 0.3448,
+        "prior20_low": 0.3151,
+        "relative_volume": 1.8266076119445536,
+        "return_24h_pct": -6.627565982404693,
+        "return_4h_pct": -0.3754693366708306,
+        "rsi14": 39.44901272346922
+      },
+      "id": "trend_continuation:VIRTUALUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "VIRTUALUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.3184,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "VIRTUALUSD",
+      "bars_observed": 0,
+      "base": "VIRTUAL",
+      "detected_utc": "2026-12-04T15:31:51Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.30955,
+      "entry_price": 0.30934525,
+      "entry_reference": 0.3095,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.03231,
+      "entry_status": "ENTERED",
+      "entry_time": 1796398311.4300742,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.007533248639511473,
+        "atr_pct": 2.365970050097824,
+        "close": 0.3184,
+        "ema20": 0.32596991185864477,
+        "ema20_3bars_ago": 0.3276192088821853,
+        "ema50": 0.3357010555695886,
+        "prior20_high": 0.3448,
+        "prior20_low": 0.3151,
+        "relative_volume": 1.8266076119445536,
+        "return_24h_pct": -6.627565982404693,
+        "return_4h_pct": -0.3754693366708306,
+        "rsi14": 39.44901272346922
+      },
+      "id": "hourly_impulse:VIRTUALUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "VIRTUALUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.3184,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ONDOUSD",
+      "bars_observed": 0,
+      "base": "ONDO",
+      "detected_utc": "2026-12-04T15:31:53Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.249035,
+      "entry_price": 0.24877555,
+      "entry_reference": 0.2489,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.108477,
+      "entry_status": "ENTERED",
+      "entry_time": 1796398313.0013192,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.005335139895564007,
+        "atr_pct": 2.1105027475628018,
+        "close": 0.25279,
+        "ema20": 0.2597451835114206,
+        "ema20_3bars_ago": 0.2614157143168489,
+        "ema50": 0.26583256107703046,
+        "prior20_high": 0.27477,
+        "prior20_low": 0.25363,
+        "relative_volume": 0.9113473802583141,
+        "return_24h_pct": -4.9161212668321514,
+        "return_4h_pct": -1.3617917902294385,
+        "rsi14": 36.81003230151629
+      },
+      "id": "trend_continuation:ONDOUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ONDOUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.25279,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "ONDOUSD",
+      "bars_observed": 0,
+      "base": "ONDO",
+      "detected_utc": "2026-12-04T15:31:53Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.249035,
+      "entry_price": 0.24877555,
+      "entry_reference": 0.2489,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.108477,
+      "entry_status": "ENTERED",
+      "entry_time": 1796398313.0013192,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.005335139895564007,
+        "atr_pct": 2.1105027475628018,
+        "close": 0.25279,
+        "ema20": 0.2597451835114206,
+        "ema20_3bars_ago": 0.2614157143168489,
+        "ema50": 0.26583256107703046,
+        "prior20_high": 0.27477,
+        "prior20_low": 0.25363,
+        "relative_volume": 0.9113473802583141,
+        "return_24h_pct": -4.9161212668321514,
+        "return_4h_pct": -1.3617917902294385,
+        "rsi14": 36.81003230151629
+      },
+      "id": "donchian20_breakout:ONDOUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ONDOUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.25279,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "ONDOUSD",
+      "bars_observed": 0,
+      "base": "ONDO",
+      "detected_utc": "2026-12-04T15:31:53Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.249035,
+      "entry_price": 0.24877555,
+      "entry_reference": 0.2489,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.108477,
+      "entry_status": "ENTERED",
+      "entry_time": 1796398313.0013192,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.005335139895564007,
+        "atr_pct": 2.1105027475628018,
+        "close": 0.25279,
+        "ema20": 0.2597451835114206,
+        "ema20_3bars_ago": 0.2614157143168489,
+        "ema50": 0.26583256107703046,
+        "prior20_high": 0.27477,
+        "prior20_low": 0.25363,
+        "relative_volume": 0.9113473802583141,
+        "return_24h_pct": -4.9161212668321514,
+        "return_4h_pct": -1.3617917902294385,
+        "rsi14": 36.81003230151629
+      },
+      "id": "hourly_impulse:ONDOUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ONDOUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.25279,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-04T15:17:52Z",
+  "updated_utc": "2026-12-04T15:32:21Z",
   "version": 4
 }
