@@ -14,6 +14,7 @@ from pathlib import Path
 RESEARCH = Path("live_research_state.json")
 CONTEXT = Path("market_context.json")
 OUT = Path("market_team_state.json")
+FEEDBACK = Path("learning_feedback_state.json")
 MAX_HISTORY = 500
 
 
@@ -166,13 +167,14 @@ def news_context(context, base, signal_time=None):
             "context_as_of_utc": generated}
 
 
-def coordinate(research, context):
+def coordinate(research, context, feedback=None):
     research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
     signals = research.get("signals", [])
     boards = boards if isinstance(boards, dict) else {}
     signals = signals if isinstance(signals, list) else []
     context = context if isinstance(context, dict) else {"_read_error": "Invalid context root"}
+    feedback = feedback if isinstance(feedback, dict) else {}
     by_pair = {}
     by_pair_time = {}
     for item in boards.values():
@@ -268,6 +270,12 @@ def coordinate(research, context):
                 "recent_discoveries": discoveries[:100]},
             "risk_manager": {"status": "OBSERVATION_ONLY",
                 "note": "Risk checks are not used to suppress discovery; challenge eligibility remains separate."},
+            "learning_loop": {"available": bool(feedback) and "_read_error" not in feedback,
+                "mode": feedback.get("mode", "NO_FEEDBACK_YET"),
+                "minimum_sample": feedback.get("minimum_sample_for_evidence_label"),
+                "performance_slices": feedback.get("performance_slices", []),
+                "handoffs": feedback.get("handoffs", {}),
+                "guardrails": feedback.get("guardrails", [])},
         },
         "coordination": {
             "linked_discoveries": len(discoveries),
@@ -280,8 +288,8 @@ def coordinate(research, context):
 
 
 def run():
-    research, context = read_json(RESEARCH), read_json(CONTEXT)
-    result = coordinate(research, context)
+    research, context, feedback = read_json(RESEARCH), read_json(CONTEXT), read_json(FEEDBACK)
+    result = coordinate(research, context, feedback)
     old = read_json(OUT)
     history = old.get("history", []) if isinstance(old, dict) else []
     history = history if isinstance(history, list) else []
@@ -292,6 +300,7 @@ def run():
                         "regime_counts": result["specialists"]["candle_analyst"]["regime_counts"],
                         "strategy_direction_stats": result["specialists"]["strategy_lab"]["strategy_direction_stats"],
                         "news_available": result["specialists"]["market_intelligence"]["available"],
+                        "learning_available": result["specialists"]["learning_loop"]["available"],
                     }})
     result["history"] = history[-MAX_HISTORY:]
     tmp = OUT.with_suffix(".tmp")
