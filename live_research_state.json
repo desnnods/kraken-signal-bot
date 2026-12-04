@@ -40040,6 +40040,61 @@
       "rolling_vwap24": 0.1413753880677617,
       "rsi14": 41.78076577376146
     },
+    "CVXUSD:1796396400": {
+      "adx14": 47.5059219340851,
+      "altname": "CVXUSD",
+      "bollinger": {
+        "lower": 0.9615136645991229,
+        "middle": 1.0292,
+        "stddev": 0.03384316770043847,
+        "upper": 1.0968863354008769
+      },
+      "candle_time": 1796396400,
+      "close": 0.967,
+      "macd": {
+        "histogram": -0.003949693350458222,
+        "histogram_prev": -0.0027819025132736416,
+        "line": -0.0221802303539953,
+        "signal": -0.01823053700353708
+      },
+      "pair": "CVXUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 1.0281207022959937,
+      "rsi14": 31.194288881466676
+    },
     "DASHUSD:1796284800": {
       "adx14": 42.92273479512411,
       "altname": "DASHUSD",
@@ -186416,27 +186471,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 3389,
+    "candle_board_snapshots": 3390,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-04T16:17:38Z",
+    "last_run_utc": "2026-12-04T16:33:34Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 112,
-    "markets_observed": 112,
-    "new_signals": 0,
-    "pending_pairs_added": 72,
-    "quote_entry_count": 7103,
+    "markets_included": 113,
+    "markets_observed": 113,
+    "new_signals": 3,
+    "pending_pairs_added": 73,
+    "quote_entry_count": 7106,
     "signal_counts": {
       "donchian20_breakout_LONG": 53,
-      "donchian20_breakout_SHORT": 363,
+      "donchian20_breakout_SHORT": 364,
       "hourly_impulse_LONG": 1272,
-      "hourly_impulse_SHORT": 1814,
+      "hourly_impulse_SHORT": 1815,
       "rsi_mean_reversion_LONG": 458,
       "rsi_mean_reversion_SHORT": 75,
       "trend_continuation_LONG": 658,
-      "trend_continuation_SHORT": 2410
+      "trend_continuation_SHORT": 2411
     }
   },
   "seen": {
@@ -186524,6 +186579,7 @@
     "donchian20_breakout:CTUSD:1796302800:LONG": true,
     "donchian20_breakout:CTUSD:1796342400:LONG": true,
     "donchian20_breakout:CTUSD:1796374800:SHORT": true,
+    "donchian20_breakout:CVXUSD:1796396400:SHORT": true,
     "donchian20_breakout:DASHUSD:1796284800:SHORT": true,
     "donchian20_breakout:DASHUSD:1796288400:SHORT": true,
     "donchian20_breakout:DASHUSD:1796292000:SHORT": true,
@@ -187490,6 +187546,7 @@
     "hourly_impulse:CTUSD:1796389200:LONG": true,
     "hourly_impulse:CTUSD:1796392800:LONG": true,
     "hourly_impulse:CTUSD:1796396400:SHORT": true,
+    "hourly_impulse:CVXUSD:1796396400:SHORT": true,
     "hourly_impulse:DASHUSD:1796284800:SHORT": true,
     "hourly_impulse:DASHUSD:1796288400:SHORT": true,
     "hourly_impulse:DASHUSD:1796292000:SHORT": true,
@@ -191139,6 +191196,7 @@
     "trend_continuation:CTUSD:1796389200:SHORT": true,
     "trend_continuation:CTUSD:1796392800:SHORT": true,
     "trend_continuation:CTUSD:1796396400:SHORT": true,
+    "trend_continuation:CVXUSD:1796396400:SHORT": true,
     "trend_continuation:DASHUSD:1796284800:SHORT": true,
     "trend_continuation:DASHUSD:1796288400:SHORT": true,
     "trend_continuation:DASHUSD:1796292000:SHORT": true,
@@ -649563,8 +649621,128 @@
       "signal_time": 1796396400,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "CVXUSD",
+      "bars_observed": 0,
+      "base": "CVX",
+      "detected_utc": "2026-12-04T16:32:45Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.9495,
+      "entry_price": 0.947526,
+      "entry_reference": 0.948,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.316456,
+      "entry_status": "ENTERED",
+      "entry_time": 1796401965.8707232,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.02064398359434716,
+        "atr_pct": 2.1348483551548254,
+        "close": 0.967,
+        "ema20": 1.019468891364436,
+        "ema20_3bars_ago": 1.0319375131835606,
+        "ema50": 1.051699646046479,
+        "prior20_high": 1.093,
+        "prior20_low": 0.984,
+        "relative_volume": 4.518323189453633,
+        "return_24h_pct": -10.296846011131732,
+        "return_4h_pct": -3.2032032032032087,
+        "rsi14": 31.194288881466676
+      },
+      "id": "trend_continuation:CVXUSD:1796396400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CVXUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.967,
+      "signal_time": 1796396400,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "CVXUSD",
+      "bars_observed": 0,
+      "base": "CVX",
+      "detected_utc": "2026-12-04T16:32:45Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.9495,
+      "entry_price": 0.947526,
+      "entry_reference": 0.948,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.316456,
+      "entry_status": "ENTERED",
+      "entry_time": 1796401965.8707232,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.02064398359434716,
+        "atr_pct": 2.1348483551548254,
+        "close": 0.967,
+        "ema20": 1.019468891364436,
+        "ema20_3bars_ago": 1.0319375131835606,
+        "ema50": 1.051699646046479,
+        "prior20_high": 1.093,
+        "prior20_low": 0.984,
+        "relative_volume": 4.518323189453633,
+        "return_24h_pct": -10.296846011131732,
+        "return_4h_pct": -3.2032032032032087,
+        "rsi14": 31.194288881466676
+      },
+      "id": "donchian20_breakout:CVXUSD:1796396400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CVXUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.967,
+      "signal_time": 1796396400,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "CVXUSD",
+      "bars_observed": 0,
+      "base": "CVX",
+      "detected_utc": "2026-12-04T16:32:45Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.9495,
+      "entry_price": 0.947526,
+      "entry_reference": 0.948,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.316456,
+      "entry_status": "ENTERED",
+      "entry_time": 1796401965.8707232,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.02064398359434716,
+        "atr_pct": 2.1348483551548254,
+        "close": 0.967,
+        "ema20": 1.019468891364436,
+        "ema20_3bars_ago": 1.0319375131835606,
+        "ema50": 1.051699646046479,
+        "prior20_high": 1.093,
+        "prior20_low": 0.984,
+        "relative_volume": 4.518323189453633,
+        "return_24h_pct": -10.296846011131732,
+        "return_4h_pct": -3.2032032032032087,
+        "rsi14": 31.194288881466676
+      },
+      "id": "hourly_impulse:CVXUSD:1796396400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CVXUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.967,
+      "signal_time": 1796396400,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-04T16:17:38Z",
+  "updated_utc": "2026-12-04T16:33:34Z",
   "version": 4
 }
