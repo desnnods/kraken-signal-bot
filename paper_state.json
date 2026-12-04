@@ -10631,7 +10631,7 @@
       "volume_ratio": 1.0442161769529166
     }
   ],
-  "last_scan_utc": "2026-12-04T13:16:14Z",
+  "last_scan_utc": "2026-12-04T13:31:36Z",
   "last_signal": {
     "AAVEUSD": 1796383893,
     "ADAUSD": 1796382972,
@@ -10720,7 +10720,7 @@
       "entry": 0.09805095000000001,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796367600,
-      "last_checked_time": 1796389200,
+      "last_checked_time": 1796390100,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10748,7 +10748,7 @@
       "entry": 3.3412697999999996,
       "entry_fee": 2.6,
       "entry_time": 1796387400,
-      "last_checked_time": 1796389200,
+      "last_checked_time": 1796390100,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10776,7 +10776,7 @@
       "entry": 0.12196094999999998,
       "entry_fee": 2.6,
       "entry_time": 1796388300,
-      "last_checked_time": 1796389200,
+      "last_checked_time": 1796390100,
       "pair": "ARBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10798,16 +10798,14 @@
       "strength": "VALID",
       "target": 0.12455959122084315,
       "volume_ratio": 2.843170640297671
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "XMRUSD",
-      "base": "XMR",
-      "change_pct": -5.426052889324207,
-      "created_at": 1796390174,
       "direction": "SHORT",
-      "distance_pct": -0.9476086010607501,
+      "entry": 337.79102,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796390100,
+      "last_checked_time": 1796390100,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10820,23 +10818,22 @@
         "entry not excessively extended"
       ],
       "quality_score": 9.0,
+      "quantity": 2.9604102560216075,
       "quote_volume": 5737680.252665259,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 42.14640744443505,
-      "signal_close": 337.49,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796389200,
       "stop": 342.5749002116742,
       "strength": "STRONG",
-      "target_reference": 327.3201995766516,
+      "target": 328.22325957665157,
       "volume_ratio": 2.6489470271307485
     },
     {
       "altname": "TAOUSD",
-      "base": "TAO",
-      "change_pct": -4.200083931071741,
-      "created_at": 1796390174,
       "direction": "SHORT",
-      "distance_pct": -0.36643942010261243,
+      "entry": 168.05782905,
+      "entry_fee": 2.6,
+      "entry_time": 1796390100,
+      "last_checked_time": 1796390100,
       "pair": "TAOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10849,17 +10846,17 @@
         "entry not excessively extended"
       ],
       "quality_score": 9.0,
+      "quantity": 5.950332725662446,
       "quote_volume": 7003066.847907399,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 46.513275345478846,
-      "signal_close": 168.2825,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796389200,
       "stop": 170.36644485896576,
       "strength": "STRONG",
-      "target_reference": 164.11461028206844,
+      "target": 163.4405974320685,
       "volume_ratio": 1.666150041651464
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "CCUSD",
@@ -16902,6 +16899,8 @@
       "created_at": 1796390174,
       "direction": "SHORT",
       "distance_pct": -0.9476086010607501,
+      "entry": 337.79102,
+      "entry_time": 1796390100,
       "pair": "XXMRZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16919,7 +16918,7 @@
       "rsi": 42.14640744443505,
       "signal_close": 337.49,
       "signal_time": 1796389200,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 342.5749002116742,
       "strength": "STRONG",
       "target_reference": 327.3201995766516,
@@ -16932,6 +16931,8 @@
       "created_at": 1796390174,
       "direction": "SHORT",
       "distance_pct": -0.36643942010261243,
+      "entry": 168.05782905,
+      "entry_time": 1796390100,
       "pair": "TAOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16949,7 +16950,7 @@
       "rsi": 46.513275345478846,
       "signal_close": 168.2825,
       "signal_time": 1796389200,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 170.36644485896576,
       "strength": "STRONG",
       "target_reference": 164.11461028206844,
