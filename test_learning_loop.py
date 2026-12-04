@@ -1,0 +1,57 @@
+import unittest
+
+from learning_loop import build_feedback
+
+
+class LearningLoopTests(unittest.TestCase):
+    def make_signal(self, i, value, *, version=4, status="COMPLETE"):
+        return {
+            "id": f"s{i}", "strategy": "hourly_impulse", "direction": "LONG",
+            "status": status, "execution_model_version": version,
+            "markouts": {"1": {"net_return_pct": value},
+                         "24": {"net_return_pct": value}},
+            "mfe_pct": 1.2, "mae_pct": -0.5,
+        }
+
+    def test_incomplete_and_missing_markouts_are_not_scored(self):
+        result = build_feedback({
+            "signals": [self.make_signal(1, 1, status="TRACKING"),
+                        {"id": "s2", "status": "COMPLETE", "markouts": {}}]
+        })
+        self.assertEqual(result["completed_signals_seen"], 1)
+        self.assertTrue(all(x["completed_observations"] == 0
+                            for x in result["performance_slices"]))
+
+    def test_small_sample_never_claims_edge(self):
+        result = build_feedback({"signals": [self.make_signal(i, 2.0) for i in range(5)]})
+        rows = [x for x in result["performance_slices"] if x["horizon_hours"] == 24]
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(x["evidence"] == "INSUFFICIENT_SAMPLE" for x in rows))
+        self.assertTrue(all(x["action"] == "OBSERVE_ONLY" for x in rows))
+
+    def test_large_consistent_sample_is_labelled_historical_not_prediction(self):
+        result = build_feedback({"signals": [self.make_signal(i, 2.0) for i in range(40)]})
+        rows = [x for x in result["performance_slices"] if x["horizon_hours"] == 24]
+        self.assertTrue(all(x["evidence"] == "POSITIVE_HISTORICAL_EVIDENCE" for x in rows))
+        self.assertTrue(all(x["action"] == "OBSERVE_ONLY" for x in rows))
+
+    def test_board_and_regime_context_are_separate_slices(self):
+        signals = [self.make_signal(i, 0.5) for i in range(3)]
+        team = {"specialists": {"strategy_lab": {"recent_discoveries": [
+            {"id": f"s{i}", "regime": "TRENDING_UP", "board_agrees": True}
+            for i in range(3)
+        ]}}}
+        result = build_feedback({"signals": signals}, team)
+        rows = [x for x in result["performance_slices"] if x["horizon_hours"] == 24]
+        self.assertEqual({x["regime"] for x in rows}, {"ALL", "TRENDING_UP"})
+        self.assertIn("AGREES", {x["candle_board_relation"] for x in rows})
+
+    def test_execution_versions_remain_separate(self):
+        signals = [self.make_signal(1, 1, version=3), self.make_signal(2, 1, version=4)]
+        result = build_feedback({"signals": signals})
+        rows = [x for x in result["performance_slices"] if x["horizon_hours"] == 24]
+        self.assertEqual({x["execution_model_version"] for x in rows}, {"3", "4"})
+
+
+if __name__ == "__main__":
+    unittest.main()
