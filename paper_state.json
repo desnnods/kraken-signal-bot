@@ -10595,9 +10595,43 @@
       "strength": "VALID",
       "target": 0.047327838347420784,
       "volume_ratio": 0.8725047665254432
+    },
+    {
+      "altname": "ALGOUSD",
+      "direction": "LONG",
+      "entry": 0.10295145,
+      "entry_fee": 2.342142174912478,
+      "entry_time": 1796380200,
+      "exit": 0.10861141092433572,
+      "exit_reason": "TARGET",
+      "exit_time": 1796388300,
+      "fees_est": 4.813048278737499,
+      "gross_pnl_est": 49.524588043286094,
+      "last_checked_time": 1796387400,
+      "net_pnl_est": 44.7115397645486,
+      "pair": "ALGOUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "strong market liquidity",
+        "entry extension acceptable"
+      ],
+      "quality_score": 8.0,
+      "quantity": 8749.987624534439,
+      "quote_volume": 14010058.071854299,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796379300,
+      "stop": 0.10009430310188308,
+      "strength": "STRONG",
+      "target": 0.10866574379623384,
+      "volume_ratio": 1.0442161769529166
     }
   ],
-  "last_scan_utc": "2026-12-04T12:46:14Z",
+  "last_scan_utc": "2026-12-04T13:01:41Z",
   "last_signal": {
     "AAVEUSD": 1796383893,
     "ADAUSD": 1796382972,
@@ -10686,7 +10720,7 @@
       "entry": 0.09805095000000001,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796367600,
-      "last_checked_time": 1796387400,
+      "last_checked_time": 1796388300,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10709,40 +10743,12 @@
       "volume_ratio": 1.1977766065584585
     },
     {
-      "altname": "ALGOUSD",
-      "direction": "LONG",
-      "entry": 0.10295145,
-      "entry_fee": 2.342142174912478,
-      "entry_time": 1796380200,
-      "last_checked_time": 1796387400,
-      "pair": "ALGOUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "strong market liquidity",
-        "entry extension acceptable"
-      ],
-      "quality_score": 8.0,
-      "quantity": 8749.987624534439,
-      "quote_volume": 14010058.071854299,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796379300,
-      "stop": 0.10009430310188308,
-      "strength": "STRONG",
-      "target": 0.10866574379623384,
-      "volume_ratio": 1.0442161769529166
-    },
-    {
       "altname": "NEARUSD",
       "direction": "LONG",
       "entry": 3.3412697999999996,
       "entry_fee": 2.6,
       "entry_time": 1796387400,
-      "last_checked_time": 1796387400,
+      "last_checked_time": 1796388300,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10763,16 +10769,14 @@
       "strength": "VALID",
       "target": 3.4633424545102733,
       "volume_ratio": 0.6519551678557608
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "ARBUSD",
-      "base": "ARB",
-      "change_pct": 1.5833333333333366,
-      "created_at": 1796388374,
       "direction": "LONG",
-      "distance_pct": 3.002674519500404,
+      "entry": 0.12196094999999998,
+      "entry_fee": 2.6,
+      "entry_time": 1796388300,
+      "last_checked_time": 1796388300,
       "pair": "ARBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10786,17 +10790,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 8199.345774200678,
       "quote_volume": 1706713.251976379,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 65.44671237681433,
-      "signal_close": 0.1224,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796387400,
       "stop": 0.1206616293895784,
       "strength": "VALID",
-      "target_reference": 0.12587674122084316,
+      "target": 0.12455959122084315,
       "volume_ratio": 2.843170640297671
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "AEROUSD",
@@ -16033,6 +16037,10 @@
       "distance_pct": 4.14961308689367,
       "entry": 0.10295145,
       "entry_time": 1796380200,
+      "exit": 0.10861141092433572,
+      "exit_reason": "TARGET",
+      "exit_time": 1796388300,
+      "net_pnl_est": 44.7115397645486,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16050,7 +16058,7 @@
       "rsi": 65.73338177312107,
       "signal_close": 0.10317,
       "signal_time": 1796379300,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.10009430310188308,
       "strength": "STRONG",
       "target_reference": 0.10932139379623383,
@@ -16952,6 +16960,8 @@
       "created_at": 1796388374,
       "direction": "LONG",
       "distance_pct": 3.002674519500404,
+      "entry": 0.12196094999999998,
+      "entry_time": 1796388300,
       "pair": "ARBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16970,7 +16980,7 @@
       "rsi": 65.44671237681433,
       "signal_close": 0.1224,
       "signal_time": 1796387400,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.1206616293895784,
       "strength": "VALID",
       "target_reference": 0.12587674122084316,
