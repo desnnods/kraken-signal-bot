@@ -55770,6 +55770,61 @@
       "rolling_vwap24": 2.543886891479035,
       "rsi14": 34.365350379656434
     },
+    "FARTCOINUSD:1796392800": {
+      "adx14": 32.86119647095817,
+      "altname": "FARTCOINUSD",
+      "bollinger": {
+        "lower": 0.07578668029133624,
+        "middle": 0.0789315,
+        "stddev": 0.0015724098543318805,
+        "upper": 0.08207631970866376
+      },
+      "candle_time": 1796392800,
+      "close": 0.07675,
+      "macd": {
+        "histogram": -6.116440617789324e-05,
+        "histogram_prev": -3.674390598455636e-05,
+        "line": -0.0011740739516854087,
+        "signal": -0.0011129095455075155
+      },
+      "pair": "FARTCOINUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.07993948655404207,
+      "rsi14": 37.09689040572605
+    },
     "FHEUSD:1796302800": {
       "adx14": 37.61613302766555,
       "altname": "FHEUSD",
@@ -156090,6 +156145,61 @@
       "rolling_vwap24": 0.01085174323400621,
       "rsi14": 28.696478570333085
     },
+    "WUSD:1796392800": {
+      "adx14": 18.93254282660038,
+      "altname": "WUSD",
+      "bollinger": {
+        "lower": 0.008391041451151464,
+        "middle": 0.00869635,
+        "stddev": 0.00015265427442426877,
+        "upper": 0.009001658548848537
+      },
+      "candle_time": 1796392800,
+      "close": 0.008369,
+      "macd": {
+        "histogram": -3.47316115459862e-05,
+        "histogram_prev": -2.8558827756947492e-05,
+        "line": -9.088862815405906e-05,
+        "signal": -5.615701660807286e-05
+      },
+      "pair": "WUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "SHORT",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.008726940511676348,
+      "rsi14": 37.22138730876519
+    },
     "XDCUSD:1796389200": {
       "adx14": 44.729469756542606,
       "altname": "XDCUSD",
@@ -180146,27 +180256,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 3275,
+    "candle_board_snapshots": 3277,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-04T15:32:21Z",
+    "last_run_utc": "2026-12-04T15:47:53Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 108,
-    "markets_observed": 108,
-    "new_signals": 5,
-    "pending_pairs_added": 68,
-    "quote_entry_count": 6836,
+    "markets_included": 110,
+    "markets_observed": 110,
+    "new_signals": 6,
+    "pending_pairs_added": 70,
+    "quote_entry_count": 6842,
     "signal_counts": {
       "donchian20_breakout_LONG": 52,
-      "donchian20_breakout_SHORT": 321,
+      "donchian20_breakout_SHORT": 323,
       "hourly_impulse_LONG": 1260,
-      "hourly_impulse_SHORT": 1718,
+      "hourly_impulse_SHORT": 1720,
       "rsi_mean_reversion_LONG": 446,
       "rsi_mean_reversion_SHORT": 75,
       "trend_continuation_LONG": 644,
-      "trend_continuation_SHORT": 2320
+      "trend_continuation_SHORT": 2322
     }
   },
   "seen": {
@@ -180286,6 +180396,7 @@
     "donchian20_breakout:EVAAUSD:1796335200:SHORT": true,
     "donchian20_breakout:EVAAUSD:1796338800:SHORT": true,
     "donchian20_breakout:EVAAUSD:1796342400:SHORT": true,
+    "donchian20_breakout:FARTCOINUSD:1796392800:SHORT": true,
     "donchian20_breakout:FHEUSD:1796302800:LONG": true,
     "donchian20_breakout:FHEUSD:1796306400:LONG": true,
     "donchian20_breakout:FIGHTUSD:1796295600:SHORT": true,
@@ -180480,6 +180591,7 @@
     "donchian20_breakout:WLFIUSD:1796367600:SHORT": true,
     "donchian20_breakout:WLFIUSD:1796374800:SHORT": true,
     "donchian20_breakout:WLFIUSD:1796389200:SHORT": true,
+    "donchian20_breakout:WUSD:1796392800:SHORT": true,
     "donchian20_breakout:XETHZUSD:1796252400:SHORT": true,
     "donchian20_breakout:XETHZUSD:1796274000:SHORT": true,
     "donchian20_breakout:XETHZUSD:1796288400:SHORT": true,
@@ -181451,6 +181563,7 @@
     "hourly_impulse:EVAAUSD:1796385600:LONG": true,
     "hourly_impulse:EVAAUSD:1796389200:SHORT": true,
     "hourly_impulse:EVAAUSD:1796392800:SHORT": true,
+    "hourly_impulse:FARTCOINUSD:1796392800:SHORT": true,
     "hourly_impulse:FHEUSD:1796302800:LONG": true,
     "hourly_impulse:FHEUSD:1796306400:LONG": true,
     "hourly_impulse:FHEUSD:1796310000:LONG": true,
@@ -183102,6 +183215,7 @@
     "hourly_impulse:WLFIUSD:1796385600:LONG": true,
     "hourly_impulse:WLFIUSD:1796389200:SHORT": true,
     "hourly_impulse:WLFIUSD:1796392800:LONG": true,
+    "hourly_impulse:WUSD:1796392800:SHORT": true,
     "hourly_impulse:XDCUSD:1796389200:SHORT": true,
     "hourly_impulse:XDCUSD:1796392800:SHORT": true,
     "hourly_impulse:XDGUSD:1796270400:SHORT": true,
@@ -184971,6 +185085,7 @@
     "trend_continuation:EVAAUSD:1796385600:SHORT": true,
     "trend_continuation:EVAAUSD:1796389200:SHORT": true,
     "trend_continuation:EVAAUSD:1796392800:SHORT": true,
+    "trend_continuation:FARTCOINUSD:1796392800:SHORT": true,
     "trend_continuation:FHEUSD:1796302800:LONG": true,
     "trend_continuation:FHEUSD:1796306400:LONG": true,
     "trend_continuation:FHEUSD:1796310000:LONG": true,
@@ -186616,6 +186731,7 @@
     "trend_continuation:WLFIUSD:1796385600:SHORT": true,
     "trend_continuation:WLFIUSD:1796389200:SHORT": true,
     "trend_continuation:WLFIUSD:1796392800:SHORT": true,
+    "trend_continuation:WUSD:1796392800:SHORT": true,
     "trend_continuation:XDCUSD:1796389200:LONG": true,
     "trend_continuation:XDCUSD:1796392800:LONG": true,
     "trend_continuation:XDGUSD:1796270400:SHORT": true,
@@ -628211,8 +628327,248 @@
       "signal_time": 1796392800,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "FARTCOINUSD",
+      "bars_observed": 0,
+      "base": "FARTCOIN",
+      "detected_utc": "2026-12-04T15:47:07Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.075185,
+      "entry_price": 0.07508244000000001,
+      "entry_reference": 0.07512,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.173056,
+      "entry_status": "ENTERED",
+      "entry_time": 1796399227.6686485,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0017708115163795628,
+        "atr_pct": 2.307246275413111,
+        "close": 0.07675,
+        "ema20": 0.07876930373070985,
+        "ema20_3bars_ago": 0.07926072340721735,
+        "ema50": 0.08048127207359879,
+        "prior20_high": 0.083,
+        "prior20_low": 0.07685,
+        "relative_volume": 1.3847035110471204,
+        "return_24h_pct": -7.852083083203265,
+        "return_4h_pct": -1.8542199488491118,
+        "rsi14": 37.09689040572605
+      },
+      "id": "trend_continuation:FARTCOINUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "FARTCOINUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.07675,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "FARTCOINUSD",
+      "bars_observed": 0,
+      "base": "FARTCOIN",
+      "detected_utc": "2026-12-04T15:47:07Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.075185,
+      "entry_price": 0.07508244000000001,
+      "entry_reference": 0.07512,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.173056,
+      "entry_status": "ENTERED",
+      "entry_time": 1796399227.6686485,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0017708115163795628,
+        "atr_pct": 2.307246275413111,
+        "close": 0.07675,
+        "ema20": 0.07876930373070985,
+        "ema20_3bars_ago": 0.07926072340721735,
+        "ema50": 0.08048127207359879,
+        "prior20_high": 0.083,
+        "prior20_low": 0.07685,
+        "relative_volume": 1.3847035110471204,
+        "return_24h_pct": -7.852083083203265,
+        "return_4h_pct": -1.8542199488491118,
+        "rsi14": 37.09689040572605
+      },
+      "id": "donchian20_breakout:FARTCOINUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "FARTCOINUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.07675,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "FARTCOINUSD",
+      "bars_observed": 0,
+      "base": "FARTCOIN",
+      "detected_utc": "2026-12-04T15:47:07Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.075185,
+      "entry_price": 0.07508244000000001,
+      "entry_reference": 0.07512,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.173056,
+      "entry_status": "ENTERED",
+      "entry_time": 1796399227.6686485,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0017708115163795628,
+        "atr_pct": 2.307246275413111,
+        "close": 0.07675,
+        "ema20": 0.07876930373070985,
+        "ema20_3bars_ago": 0.07926072340721735,
+        "ema50": 0.08048127207359879,
+        "prior20_high": 0.083,
+        "prior20_low": 0.07685,
+        "relative_volume": 1.3847035110471204,
+        "return_24h_pct": -7.852083083203265,
+        "return_4h_pct": -1.8542199488491118,
+        "rsi14": 37.09689040572605
+      },
+      "id": "hourly_impulse:FARTCOINUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "FARTCOINUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.07675,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "WUSD",
+      "bars_observed": 0,
+      "base": "W",
+      "detected_utc": "2026-12-04T15:47:08Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.0080865,
+      "entry_price": 0.008072961500000001,
+      "entry_reference": 0.008077,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.235236,
+      "entry_status": "ENTERED",
+      "entry_time": 1796399228.317993,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0001886689001179101,
+        "atr_pct": 2.2543780633039803,
+        "close": 0.008369,
+        "ema20": 0.00864639442062057,
+        "ema20_3bars_ago": 0.008720262826850428,
+        "ema50": 0.008759604446388687,
+        "prior20_high": 0.009042,
+        "prior20_low": 0.008408,
+        "relative_volume": 0.8127377086769138,
+        "return_24h_pct": -5.9662921348314635,
+        "return_4h_pct": -3.9701663798049402,
+        "rsi14": 37.22138730876519
+      },
+      "id": "trend_continuation:WUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "WUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.008369,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "WUSD",
+      "bars_observed": 0,
+      "base": "W",
+      "detected_utc": "2026-12-04T15:47:08Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.0080865,
+      "entry_price": 0.008072961500000001,
+      "entry_reference": 0.008077,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.235236,
+      "entry_status": "ENTERED",
+      "entry_time": 1796399228.317993,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0001886689001179101,
+        "atr_pct": 2.2543780633039803,
+        "close": 0.008369,
+        "ema20": 0.00864639442062057,
+        "ema20_3bars_ago": 0.008720262826850428,
+        "ema50": 0.008759604446388687,
+        "prior20_high": 0.009042,
+        "prior20_low": 0.008408,
+        "relative_volume": 0.8127377086769138,
+        "return_24h_pct": -5.9662921348314635,
+        "return_4h_pct": -3.9701663798049402,
+        "rsi14": 37.22138730876519
+      },
+      "id": "donchian20_breakout:WUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "WUSD",
+      "reason": "close below prior 20-bar low",
+      "signal_close": 0.008369,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "WUSD",
+      "bars_observed": 0,
+      "base": "W",
+      "detected_utc": "2026-12-04T15:47:08Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.0080865,
+      "entry_price": 0.008072961500000001,
+      "entry_reference": 0.008077,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.235236,
+      "entry_status": "ENTERED",
+      "entry_time": 1796399228.317993,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0001886689001179101,
+        "atr_pct": 2.2543780633039803,
+        "close": 0.008369,
+        "ema20": 0.00864639442062057,
+        "ema20_3bars_ago": 0.008720262826850428,
+        "ema50": 0.008759604446388687,
+        "prior20_high": 0.009042,
+        "prior20_low": 0.008408,
+        "relative_volume": 0.8127377086769138,
+        "return_24h_pct": -5.9662921348314635,
+        "return_4h_pct": -3.9701663798049402,
+        "rsi14": 37.22138730876519
+      },
+      "id": "hourly_impulse:WUSD:1796392800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "WUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.008369,
+      "signal_time": 1796392800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-04T15:32:21Z",
+  "updated_utc": "2026-12-04T15:47:53Z",
   "version": 4
 }
