@@ -10085,9 +10085,44 @@
       "strength": "VALID",
       "target": 0.613789935188059,
       "volume_ratio": 3.0126786007654256
+    },
+    {
+      "altname": "MONUSD",
+      "direction": "SHORT",
+      "entry": 0.008405795,
+      "entry_fee": 2.6,
+      "entry_time": 1796352300,
+      "exit": 0.008576302798767664,
+      "exit_reason": "STOP",
+      "exit_time": 1796361300,
+      "fees_est": 5.252739839217579,
+      "gross_pnl_est": -20.28455354522248,
+      "last_checked_time": 1796360400,
+      "net_pnl_est": -25.53729338444006,
+      "pair": "MONUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.5,
+      "quantity": 118965.54698276604,
+      "quote_volume": 1363012.1662742624,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796351400,
+      "stop": 0.008572016790372478,
+      "strength": "VALID",
+      "target": 0.008073351419255047,
+      "volume_ratio": 2.4572770624341818
     }
   ],
-  "last_scan_utc": "2026-12-04T05:16:22Z",
+  "last_scan_utc": "2026-12-04T05:31:20Z",
   "last_signal": {
     "AAVEUSD": 1796361382,
     "ADAUSD": 1796356893,
@@ -10174,7 +10209,7 @@
       "entry": 910.7251349999999,
       "entry_fee": 1.5589399155130617,
       "entry_time": 1796330700,
-      "last_checked_time": 1796360400,
+      "last_checked_time": 1796361300,
       "pair": "XZECZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10197,41 +10232,12 @@
       "volume_ratio": 0.6575010853714239
     },
     {
-      "altname": "MONUSD",
-      "direction": "SHORT",
-      "entry": 0.008405795,
-      "entry_fee": 2.6,
-      "entry_time": 1796352300,
-      "last_checked_time": 1796360400,
-      "pair": "MONUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "minimum liquidity filter passed",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.5,
-      "quantity": 118965.54698276604,
-      "quote_volume": 1363012.1662742624,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796351400,
-      "stop": 0.008572016790372478,
-      "strength": "VALID",
-      "target": 0.008073351419255047,
-      "volume_ratio": 2.4572770624341818
-    },
-    {
       "altname": "ZROUSD",
       "direction": "SHORT",
       "entry": 0.8965515000000001,
       "entry_fee": 2.6,
       "entry_time": 1796355900,
-      "last_checked_time": 1796360400,
+      "last_checked_time": 1796361300,
       "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10259,7 +10265,7 @@
       "entry": 0.23358315000000002,
       "entry_fee": 2.6,
       "entry_time": 1796355900,
-      "last_checked_time": 1796360400,
+      "last_checked_time": 1796361300,
       "pair": "JUPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10280,16 +10286,14 @@
       "strength": "VALID",
       "target": 0.22647444170954306,
       "volume_ratio": 0.23457570644497075
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "DOTUSD",
-      "base": "DOT",
-      "change_pct": -4.134690681284258,
-      "created_at": 1796361382,
       "direction": "SHORT",
-      "distance_pct": -2.2253455009205547,
+      "entry": 0.6126935,
+      "entry_fee": 2.6,
+      "entry_time": 1796361300,
+      "last_checked_time": 1796361300,
       "pair": "DOTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10301,17 +10305,17 @@
         "entry extension acceptable"
       ],
       "quality_score": 6.5,
+      "quantity": 1632.137439029466,
       "quote_volume": 1530621.3294701783,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 30.269586616408233,
-      "signal_close": 0.6128,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796360400,
       "stop": 0.6204859148418376,
       "strength": "VALID",
-      "target_reference": 0.5974281703163249,
+      "target": 0.5971086703163249,
       "volume_ratio": 0.8976044593671515
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "ICPUSD",
@@ -15515,6 +15519,10 @@
       "distance_pct": -1.6111448203163494,
       "entry": 0.008405795,
       "entry_time": 1796352300,
+      "exit": 0.008576302798767664,
+      "exit_reason": "STOP",
+      "exit_time": 1796361300,
+      "net_pnl_est": -25.53729338444006,
       "pair": "MONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -15533,7 +15541,7 @@
       "rsi": 41.78217971587396,
       "signal_close": 0.00842,
       "signal_time": 1796351400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.008572016790372478,
       "strength": "VALID",
       "target_reference": 0.008115966419255046,
@@ -16395,6 +16403,8 @@
       "created_at": 1796361382,
       "direction": "SHORT",
       "distance_pct": -2.2253455009205547,
+      "entry": 0.6126935,
+      "entry_time": 1796361300,
       "pair": "DOTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16411,7 +16421,7 @@
       "rsi": 30.269586616408233,
       "signal_close": 0.6128,
       "signal_time": 1796360400,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.6204859148418376,
       "strength": "VALID",
       "target_reference": 0.5974281703163249,
