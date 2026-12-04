@@ -1,0 +1,40 @@
+{
+  "completed_signals_seen": 0,
+  "excluded_or_missing": {
+    "legacy_execution": 0,
+    "missing_markout": 0,
+    "not_complete": 5635
+  },
+  "generated_utc": "2026-12-04T09:44:52.507865+00:00",
+  "guardrails": [
+    "Only COMPLETE signals with recorded net markouts are evaluated.",
+    "Legacy execution-model observations remain visibly versioned and are never silently blended with current fills.",
+    "No strategy parameter, filter, signal, position, or paper-account balance is changed.",
+    "Small samples are labelled insufficient; confidence intervals are descriptive and not proof of future profitability.",
+    "Market/news context is joined only from the coordinator's signal-time record; missing context remains unresolved."
+  ],
+  "handoffs": {
+    "candle_analyst": "Compare outcomes across contemporaneous regimes and board agreement.",
+    "coordinator": "Resolve disagreement using completed evidence; UNKNOWN/UNRESOLVED context stays unknown.",
+    "market_intelligence": "News context is descriptive only; test dated event cohorts separately before attributing edge.",
+    "risk_manager": "Use observed MAE, drawdown and execution costs to stress-test sizing; do not infer safety from win rate.",
+    "strategy_lab": "Compare strategy and direction slices; retain independent variants."
+  },
+  "history": [
+    {
+      "completed_signals_seen": 0,
+      "evidence_counts": {
+        "INCONCLUSIVE": 0,
+        "INSUFFICIENT_SAMPLE": 0,
+        "NEGATIVE_HISTORICAL_EVIDENCE": 0,
+        "POSITIVE_HISTORICAL_EVIDENCE": 0
+      },
+      "generated_utc": "2026-12-04T09:44:52.507865+00:00",
+      "slice_count": 0
+    }
+  ],
+  "minimum_sample_for_evidence_label": 30,
+  "mode": "evidence_gated_feedback_observation_only",
+  "performance_slices": [],
+  "source_updated_utc": "2026-12-04T09:44:47Z"
+}
