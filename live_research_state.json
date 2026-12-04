@@ -82390,6 +82390,61 @@
       "rolling_vwap24": 0.013506047851764506,
       "rsi14": 52.88587379456101
     },
+    "STABLEUSD:1796353200": {
+      "adx14": 25.0053237709326,
+      "altname": "STABLEUSD",
+      "bollinger": {
+        "lower": 0.021024352579581754,
+        "middle": 0.021726500000000003,
+        "stddev": 0.00035107371020912375,
+        "upper": 0.022428647420418252
+      },
+      "candle_time": 1796353200,
+      "close": 0.02145,
+      "macd": {
+        "histogram": 1.178454779312253e-06,
+        "histogram_prev": -5.581598327469601e-06,
+        "line": -0.00031510359326706455,
+        "signal": -0.0003162820480463768
+      },
+      "pair": "STABLEUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.021911246574878435,
+      "rsi14": 42.121038098836586
+    },
     "STRKUSD:1796241600": {
       "adx14": 33.301718504729436,
       "altname": "STRKUSD",
@@ -118381,27 +118436,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 2152,
+    "candle_board_snapshots": 2153,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-04T04:16:57Z",
+    "last_run_utc": "2026-12-04T04:32:13Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 98,
-    "markets_observed": 98,
-    "new_signals": 0,
-    "pending_pairs_added": 58,
-    "quote_entry_count": 4627,
+    "markets_included": 99,
+    "markets_observed": 99,
+    "new_signals": 2,
+    "pending_pairs_added": 59,
+    "quote_entry_count": 4629,
     "signal_counts": {
       "donchian20_breakout_LONG": 40,
       "donchian20_breakout_SHORT": 243,
-      "hourly_impulse_LONG": 861,
+      "hourly_impulse_LONG": 862,
       "hourly_impulse_SHORT": 1101,
       "rsi_mean_reversion_LONG": 379,
       "rsi_mean_reversion_SHORT": 62,
       "trend_continuation_LONG": 470,
-      "trend_continuation_SHORT": 1471
+      "trend_continuation_SHORT": 1472
     }
   },
   "seen": {
@@ -120042,6 +120097,7 @@
     "hourly_impulse:SPKUSD:1796346000:SHORT": true,
     "hourly_impulse:SPKUSD:1796349600:SHORT": true,
     "hourly_impulse:SPKUSD:1796353200:LONG": true,
+    "hourly_impulse:STABLEUSD:1796353200:LONG": true,
     "hourly_impulse:STRKUSD:1796241600:LONG": true,
     "hourly_impulse:STRKUSD:1796245200:SHORT": true,
     "hourly_impulse:STRKUSD:1796248800:SHORT": true,
@@ -122443,6 +122499,7 @@
     "trend_continuation:SPKUSD:1796338800:LONG": true,
     "trend_continuation:SPKUSD:1796346000:SHORT": true,
     "trend_continuation:SPKUSD:1796349600:SHORT": true,
+    "trend_continuation:STABLEUSD:1796353200:SHORT": true,
     "trend_continuation:STRKUSD:1796241600:SHORT": true,
     "trend_continuation:STRKUSD:1796245200:SHORT": true,
     "trend_continuation:STRKUSD:1796248800:SHORT": true,
@@ -428200,8 +428257,88 @@
       "signal_time": 1796353200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "STABLEUSD",
+      "bars_observed": 0,
+      "base": "STABLE",
+      "detected_utc": "2026-12-04T04:31:34Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.026154999999999998,
+      "entry_price": 0.02570714,
+      "entry_reference": 0.02572,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 3.382582,
+      "entry_status": "ENTERED",
+      "entry_time": 1796358694.7738605,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.00035073906092456333,
+        "atr_pct": 1.6351471371774513,
+        "close": 0.02145,
+        "ema20": 0.021807546067054578,
+        "ema20_3bars_ago": 0.02196743900378954,
+        "ema50": 0.022398775990661382,
+        "prior20_high": 0.02289,
+        "prior20_low": 0.02115,
+        "relative_volume": 0.41947991297126286,
+        "return_24h_pct": -5.755711775043926,
+        "return_4h_pct": -1.060885608856088,
+        "rsi14": 42.121038098836586
+      },
+      "id": "trend_continuation:STABLEUSD:1796353200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "STABLEUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.02145,
+      "signal_time": 1796353200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "STABLEUSD",
+      "bars_observed": 0,
+      "base": "STABLE",
+      "detected_utc": "2026-12-04T04:31:34Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.026154999999999998,
+      "entry_price": 0.026603295,
+      "entry_reference": 0.02659,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 3.382582,
+      "entry_status": "ENTERED",
+      "entry_time": 1796358694.7738605,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.00035073906092456333,
+        "atr_pct": 1.6351471371774513,
+        "close": 0.02145,
+        "ema20": 0.021807546067054578,
+        "ema20_3bars_ago": 0.02196743900378954,
+        "ema50": 0.022398775990661382,
+        "prior20_high": 0.02289,
+        "prior20_low": 0.02115,
+        "relative_volume": 0.41947991297126286,
+        "return_24h_pct": -5.755711775043926,
+        "return_4h_pct": -1.060885608856088,
+        "rsi14": 42.121038098836586
+      },
+      "id": "hourly_impulse:STABLEUSD:1796353200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "STABLEUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.02145,
+      "signal_time": 1796353200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-04T04:16:57Z",
+  "updated_utc": "2026-12-04T04:32:13Z",
   "version": 4
 }
