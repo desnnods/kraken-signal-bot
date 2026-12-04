@@ -1,25 +1,25 @@
 {
   "daily_rs": {
-    "cash": 10000.0,
+    "cash": 9735.575217532456,
     "diagnostics": {
-      "below_liquidity_floor": 1,
+      "below_liquidity_floor": 2,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
-      "btc_close": 58865.8,
-      "btc_ema200": 73954.91762787715,
-      "btc_ema50": 68926.13845764077,
-      "eligible_markets": 5,
+      "btc_close": 52760.7,
+      "btc_ema200": 73748.4472581184,
+      "btc_ema50": 68292.19969481,
+      "eligible_markets": 4,
       "insufficient_history": 0,
       "invalid_volatility": 0,
-      "latest_daily_bar_time": 1796169600,
+      "latest_daily_bar_time": 1796256000,
       "markets_with_daily_data": 20,
       "no_donchian_trend": 14,
       "selected_markets": 3,
-      "strategy_qualified_markets": 5,
-      "target_exposure_pct": 0.0,
+      "strategy_qualified_markets": 4,
+      "target_exposure_pct": 2.6427,
       "universe_markets": 20
     },
-    "equity": 10000.0,
+    "equity": 9999.68288053272,
     "equity_history": [
       {
         "drawdown_pct": 0.0,
@@ -3470,14 +3470,64 @@
         "equity": 10000.0,
         "peak": 10000.0,
         "time": 1796341579
+      },
+      {
+        "drawdown_pct": 0.003171,
+        "equity": 9999.68288053,
+        "peak": 10000.0,
+        "time": 1796342510
       }
     ],
-    "last_signal_day": 1796169600,
-    "max_drawdown_pct": 0.0,
+    "last_signal_day": 1796256000,
+    "max_drawdown_pct": 0.0031711946727955363,
     "peak": 10000.0,
-    "positions": {},
+    "positions": {
+      "HYPEUSD": {
+        "last_price": 65.29,
+        "qty": 1.1283420167457203
+      },
+      "NEARUSD": {
+        "last_price": 3.4902,
+        "qty": 32.96418686967393
+      },
+      "XZECZUSD": {
+        "last_price": 943.7,
+        "qty": 0.08005210071849139
+      }
+    },
     "status": "RUNNING",
-    "transactions": []
+    "transactions": [
+      {
+        "estimated_cost": 0.045327100468824204,
+        "notional": 75.54516744804033,
+        "pair": "XZECZUSD",
+        "price": 943.7,
+        "quantity": 0.08005210071849139,
+        "reason": "daily_rebalance",
+        "side": "BUY",
+        "time": 1796256000
+      },
+      {
+        "estimated_cost": 0.06903096300752158,
+        "notional": 115.05160501253596,
+        "pair": "NEARUSD",
+        "price": 3.4902,
+        "quantity": 32.96418686967393,
+        "reason": "daily_rebalance",
+        "side": "BUY",
+        "time": 1796256000
+      },
+      {
+        "estimated_cost": 0.044201670163996856,
+        "notional": 73.66945027332808,
+        "pair": "HYPEUSD",
+        "price": 65.29,
+        "quantity": 1.1283420167457203,
+        "reason": "daily_rebalance",
+        "side": "BUY",
+        "time": 1796256000
+      }
+    ]
   },
   "momentum": {
     "balance": 9986.073254979103,
@@ -6755,6 +6805,12 @@
         "equity": 9986.07325498,
         "peak": 10051.34613809,
         "time": 1796341579
+      },
+      {
+        "drawdown_pct": 0.649394,
+        "equity": 9986.07325498,
+        "peak": 10051.34613809,
+        "time": 1796342510
       }
     ],
     "last_signal": {
@@ -6778,6 +6834,6 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-03T23:46:19Z",
+  "updated_utc": "2026-12-04T00:01:50Z",
   "version": 1
 }
