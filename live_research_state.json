@@ -29535,6 +29535,61 @@
       "rolling_vwap24": 0.09898973306617904,
       "rsi14": 53.38556801051761
     },
+    "ETHFIUSD:1796346000": {
+      "adx14": 33.88403354075774,
+      "altname": "ETHFIUSD",
+      "bollinger": {
+        "lower": 0.4243026917022427,
+        "middle": 0.445315,
+        "stddev": 0.010506154148878644,
+        "upper": 0.4663273082977573
+      },
+      "candle_time": 1796346000,
+      "close": 0.438,
+      "macd": {
+        "histogram": -0.00036734881006055507,
+        "histogram_prev": 0.0001052496958879566,
+        "line": -0.0034032878656753973,
+        "signal": -0.0030359390556148422
+      },
+      "pair": "ETHFIUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.4354847708188809,
+      "rsi14": 43.333728959803395
+    },
     "EULUSD:1796241600": {
       "adx14": 20.819209692021357,
       "altname": "EULUSD",
@@ -107546,18 +107601,18 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 1955,
+    "candle_board_snapshots": 1956,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-04T02:02:50Z",
+    "last_run_utc": "2026-12-04T02:17:42Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 95,
-    "markets_observed": 95,
-    "new_signals": 167,
-    "pending_pairs_added": 55,
-    "quote_entry_count": 4275,
+    "markets_included": 96,
+    "markets_observed": 96,
+    "new_signals": 1,
+    "pending_pairs_added": 56,
+    "quote_entry_count": 4276,
     "signal_counts": {
       "donchian20_breakout_LONG": 39,
       "donchian20_breakout_SHORT": 238,
@@ -107566,7 +107621,7 @@
       "rsi_mean_reversion_LONG": 371,
       "rsi_mean_reversion_SHORT": 61,
       "trend_continuation_LONG": 433,
-      "trend_continuation_SHORT": 1333
+      "trend_continuation_SHORT": 1334
     }
   },
   "seen": {
@@ -110567,6 +110622,7 @@
     "trend_continuation:ENAUSD:1796338800:LONG": true,
     "trend_continuation:ENAUSD:1796342400:LONG": true,
     "trend_continuation:ENAUSD:1796346000:LONG": true,
+    "trend_continuation:ETHFIUSD:1796346000:SHORT": true,
     "trend_continuation:EULUSD:1796241600:SHORT": true,
     "trend_continuation:EULUSD:1796245200:SHORT": true,
     "trend_continuation:EULUSD:1796248800:SHORT": true,
@@ -397880,8 +397936,48 @@
       "signal_time": 1796346000,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ETHFIUSD",
+      "bars_observed": 0,
+      "base": "ETHFI",
+      "detected_utc": "2026-12-04T02:17:05Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.4306,
+      "entry_price": 0.42978500000000003,
+      "entry_reference": 0.43,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.27907,
+      "entry_status": "ENTERED",
+      "entry_time": 1796350625.8297346,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.011600446079632915,
+        "atr_pct": 2.6485036711490677,
+        "close": 0.438,
+        "ema20": 0.44832093112486443,
+        "ema20_3bars_ago": 0.45145052385877965,
+        "ema50": 0.45112755865982945,
+        "prior20_high": 0.4642,
+        "prior20_low": 0.4181,
+        "relative_volume": 0.06963860975804932,
+        "return_24h_pct": -6.14956074566102,
+        "return_4h_pct": -3.140203449800971,
+        "rsi14": 43.333728959803395
+      },
+      "id": "trend_continuation:ETHFIUSD:1796346000:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ETHFIUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.438,
+      "signal_time": 1796346000,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
     }
   ],
-  "updated_utc": "2026-12-04T02:02:50Z",
+  "updated_utc": "2026-12-04T02:17:42Z",
   "version": 4
 }
