@@ -65285,6 +65285,61 @@
       "rolling_vwap24": 0.2016119594659968,
       "rsi14": 33.45584887620893
     },
+    "JUPUSD:1796385600": {
+      "adx14": 31.36521936031811,
+      "altname": "JUPUSD",
+      "bollinger": {
+        "lower": 0.22038528469445803,
+        "middle": 0.230431,
+        "stddev": 0.005022857652770981,
+        "upper": 0.24047671530554196
+      },
+      "candle_time": 1796385600,
+      "close": 0.22882,
+      "macd": {
+        "histogram": -0.00044124903196961045,
+        "histogram_prev": -0.0005294214288921266,
+        "line": -0.00011886002938887863,
+        "signal": 0.0003223890025807318
+      },
+      "pair": "JUPUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.2283543286054856,
+      "rsi14": 49.27548264413263
+    },
     "KNTQUSD:1796248800": {
       "adx14": 40.011934544246,
       "altname": "KNTQUSD",
@@ -168321,27 +168376,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 3060,
+    "candle_board_snapshots": 3061,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-04T13:02:41Z",
+    "last_run_utc": "2026-12-04T13:17:11Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 102,
-    "markets_observed": 102,
-    "new_signals": 182,
-    "pending_pairs_added": 62,
-    "quote_entry_count": 6415,
+    "markets_included": 103,
+    "markets_observed": 103,
+    "new_signals": 2,
+    "pending_pairs_added": 63,
+    "quote_entry_count": 6417,
     "signal_counts": {
       "donchian20_breakout_LONG": 51,
       "donchian20_breakout_SHORT": 300,
-      "hourly_impulse_LONG": 1215,
+      "hourly_impulse_LONG": 1216,
       "hourly_impulse_SHORT": 1571,
       "rsi_mean_reversion_LONG": 434,
       "rsi_mean_reversion_SHORT": 75,
       "trend_continuation_LONG": 602,
-      "trend_continuation_SHORT": 2167
+      "trend_continuation_SHORT": 2168
     }
   },
   "seen": {
@@ -169758,6 +169813,7 @@
     "hourly_impulse:INJUSD:1796382000:LONG": true,
     "hourly_impulse:INJUSD:1796385600:LONG": true,
     "hourly_impulse:JTOUSD:1796385600:LONG": true,
+    "hourly_impulse:JUPUSD:1796385600:LONG": true,
     "hourly_impulse:KNTQUSD:1796248800:SHORT": true,
     "hourly_impulse:KNTQUSD:1796252400:SHORT": true,
     "hourly_impulse:KNTQUSD:1796256000:LONG": true,
@@ -173075,6 +173131,7 @@
     "trend_continuation:INJUSD:1796382000:SHORT": true,
     "trend_continuation:INJUSD:1796385600:LONG": true,
     "trend_continuation:JTOUSD:1796385600:SHORT": true,
+    "trend_continuation:JUPUSD:1796385600:SHORT": true,
     "trend_continuation:KNTQUSD:1796252400:SHORT": true,
     "trend_continuation:KNTQUSD:1796256000:SHORT": true,
     "trend_continuation:KNTQUSD:1796259600:SHORT": true,
@@ -577289,8 +577346,88 @@
       "signal_time": 1796385600,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "JUPUSD",
+      "bars_observed": 0,
+      "base": "JUP",
+      "detected_utc": "2026-12-04T13:16:42Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.227345,
+      "entry_price": 0.227096395,
+      "entry_reference": 0.22721,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.118833,
+      "entry_status": "ENTERED",
+      "entry_time": 1796390202.8036573,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.004898084033541629,
+        "atr_pct": 2.140583879705283,
+        "close": 0.22882,
+        "ema20": 0.22916855114936127,
+        "ema20_3bars_ago": 0.229679033706697,
+        "ema50": 0.23079113429599568,
+        "prior20_high": 0.24219,
+        "prior20_low": 0.21837,
+        "relative_volume": 0.35435211038544806,
+        "return_24h_pct": 8.78577541123895,
+        "return_4h_pct": -0.38744503939750485,
+        "rsi14": 49.27548264413263
+      },
+      "id": "trend_continuation:JUPUSD:1796385600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "JUPUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.22882,
+      "signal_time": 1796385600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "JUPUSD",
+      "bars_observed": 0,
+      "base": "JUP",
+      "detected_utc": "2026-12-04T13:16:42Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.227345,
+      "entry_price": 0.22759374,
+      "entry_reference": 0.22748,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.118833,
+      "entry_status": "ENTERED",
+      "entry_time": 1796390202.8036573,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.004898084033541629,
+        "atr_pct": 2.140583879705283,
+        "close": 0.22882,
+        "ema20": 0.22916855114936127,
+        "ema20_3bars_ago": 0.229679033706697,
+        "ema50": 0.23079113429599568,
+        "prior20_high": 0.24219,
+        "prior20_low": 0.21837,
+        "relative_volume": 0.35435211038544806,
+        "return_24h_pct": 8.78577541123895,
+        "return_4h_pct": -0.38744503939750485,
+        "rsi14": 49.27548264413263
+      },
+      "id": "hourly_impulse:JUPUSD:1796385600:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "JUPUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.22882,
+      "signal_time": 1796385600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-04T13:02:41Z",
+  "updated_utc": "2026-12-04T13:17:11Z",
   "version": 4
 }
