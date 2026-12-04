@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "ENAUSD:1796327100:SHORT",
-      "attempts": 1,
-      "created_at": 1796328099,
-      "delivered_at": "2026-12-03T20:01:41Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ENAUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.0971\nStop reference: 0.099041518\nTarget reference: 0.093216964\nRisk distance: 2.00%\n24h change: -7.90%\n24h quote volume: $5,601,031\nRSI: 39.3 | Relative volume: 0.15x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: ENAUSD:1796327100:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "XDGUSD:1796327100:SHORT",
       "attempts": 1,
       "created_at": 1796328099,
@@ -1598,6 +1590,14 @@
       "created_at": 1796392898,
       "delivered_at": "2026-12-04T14:01:41Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TRUMPUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.8072\nStop reference: 0.82102566\nTarget reference: 0.77954869\nRisk distance: 1.71%\n24h change: -1.39%\n24h quote volume: $1,681,255\nRSI: 42.9 | Relative volume: 0.78x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TRUMPUSD:1796391900:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "NIGHTUSD:1796392800:SHORT",
+      "attempts": 1,
+      "created_at": 1796393772,
+      "delivered_at": "2026-12-04T14:16:12Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: NIGHTUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.04939\nStop reference: 0.04993755\nTarget reference: 0.048294901\nRisk distance: 1.11%\n24h change: -3.44%\n24h quote volume: $2,169,442\nRSI: 48.9 | Relative volume: 0.28x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: NIGHTUSD:1796392800:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -10699,7 +10699,7 @@
       "volume_ratio": 1.666150041651464
     }
   ],
-  "last_scan_utc": "2026-12-04T14:01:38Z",
+  "last_scan_utc": "2026-12-04T14:16:12Z",
   "last_signal": {
     "AAVEUSD": 1796383893,
     "ADAUSD": 1796382972,
@@ -10741,7 +10741,7 @@
     "MONUSD": 1796382972,
     "MORPHOUSD": 1796382972,
     "NEARUSD": 1796387486,
-    "NIGHTUSD": 1796378513,
+    "NIGHTUSD": 1796393772,
     "ONDOUSD": 1796390174,
     "PAXGUSD": 1796270489,
     "PEARLUSD": 1796381174,
@@ -10788,7 +10788,7 @@
       "entry": 0.09805095000000001,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796367600,
-      "last_checked_time": 1796391900,
+      "last_checked_time": 1796392800,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10816,7 +10816,7 @@
       "entry": 3.3412697999999996,
       "entry_fee": 2.6,
       "entry_time": 1796387400,
-      "last_checked_time": 1796391900,
+      "last_checked_time": 1796392800,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10844,7 +10844,7 @@
       "entry": 0.12196094999999998,
       "entry_fee": 2.6,
       "entry_time": 1796388300,
-      "last_checked_time": 1796391900,
+      "last_checked_time": 1796392800,
       "pair": "ARBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10873,7 +10873,7 @@
       "entry": 0.01013493,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796391900,
-      "last_checked_time": 1796391900,
+      "last_checked_time": 1796392800,
       "pair": "WLFIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10894,16 +10894,14 @@
       "strength": "VALID",
       "target": 0.009761751816591266,
       "volume_ratio": 0.39999641551181553
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "STRKUSD",
-      "base": "STRK",
-      "change_pct": 4.037448800468102,
-      "created_at": 1796392898,
       "direction": "LONG",
-      "distance_pct": 3.7824776043380406,
+      "entry": 0.035227604999999995,
+      "entry_fee": 1.777886048669172,
+      "entry_time": 1796392800,
+      "last_checked_time": 1796392800,
       "pair": "STRKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10916,48 +10914,18 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 19410.979724883942,
       "quote_volume": 6444540.676164446,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 64.47990894542292,
-      "signal_close": 0.03522,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796391900,
       "stop": 0.033939674130238115,
       "strength": "VALID",
-      "target_reference": 0.03778065173952378,
+      "target": 0.037803466739523756,
       "volume_ratio": 0.6456694672679136
     }
   ],
+  "pending": [],
   "recent_signals": [
-    {
-      "altname": "ENAUSD",
-      "base": "ENA",
-      "change_pct": -7.897240723120835,
-      "created_at": 1796328099,
-      "direction": "SHORT",
-      "distance_pct": -1.9117515409407597,
-      "pair": "ENAUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quote_volume": 5601031.309462072,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 39.269595690554624,
-      "signal_close": 0.0971,
-      "signal_time": 1796327100,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.09904151814342921,
-      "strength": "VALID",
-      "target_reference": 0.0932169637131416,
-      "volume_ratio": 0.15031916144623186
-    },
     {
       "altname": "XDGUSD",
       "base": "XDG",
@@ -16971,6 +16939,8 @@
       "created_at": 1796392898,
       "direction": "LONG",
       "distance_pct": 3.7824776043380406,
+      "entry": 0.035227604999999995,
+      "entry_time": 1796392800,
       "pair": "STRKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16988,7 +16958,7 @@
       "rsi": 64.47990894542292,
       "signal_close": 0.03522,
       "signal_time": 1796391900,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.033939674130238115,
       "strength": "VALID",
       "target_reference": 0.03778065173952378,
@@ -17114,6 +17084,36 @@
       "strength": "VALID",
       "target_reference": 0.7795486861076724,
       "volume_ratio": 0.7836061839919283
+    },
+    {
+      "altname": "NIGHTUSD",
+      "base": "NIGHT",
+      "change_pct": -3.4408602150537537,
+      "created_at": 1796393772,
+      "direction": "SHORT",
+      "distance_pct": -0.0886818673999544,
+      "pair": "NIGHTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 2169442.005913787,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 48.860394247491506,
+      "signal_close": 0.04939,
+      "signal_time": 1796392800,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.049937549615072935,
+      "strength": "VALID",
+      "target_reference": 0.04829490076985414,
+      "volume_ratio": 0.27914080057934243
     }
   ]
 }
