@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "AAVEUSD:1796288400:SHORT",
-      "attempts": 1,
-      "created_at": 1796289386,
-      "delivered_at": "2026-12-03T09:16:27Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: AAVEUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 90.94\nStop reference: 91.946186\nTarget reference: 88.927629\nRisk distance: 1.11%\n24h change: -3.61%\n24h quote volume: $1,612,562\nRSI: 33.0 | Relative volume: 0.65x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -5.55%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: AAVEUSD:1796288400:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "CRVUSD:1796288400:SHORT",
       "attempts": 1,
       "created_at": 1796289386,
@@ -1598,6 +1590,14 @@
       "created_at": 1796365894,
       "delivered_at": "2026-12-04T06:31:35Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: TAOUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 169.7414\nStop reference: 171.57444\nTarget reference: 166.07531\nRisk distance: 1.08%\n24h change: -3.09%\n24h quote volume: $9,625,132\nRSI: 36.3 | Relative volume: 0.41x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: TAOUSD:1796364900:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "ARBUSD:1796365800:LONG",
+      "attempts": 1,
+      "created_at": 1796366766,
+      "delivered_at": "2026-12-04T06:46:06Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ARBUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.1202\nStop reference: 0.11854795\nTarget reference: 0.1235041\nRisk distance: 1.37%\n24h change: 0.17%\n24h quote volume: $1,620,975\nRSI: 56.4 | Relative volume: 0.29x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ARBUSD:1796365800:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -10120,9 +10120,42 @@
       "strength": "VALID",
       "target": 0.008073351419255047,
       "volume_ratio": 2.4572770624341818
+    },
+    {
+      "altname": "DOTUSD",
+      "direction": "SHORT",
+      "entry": 0.6126935,
+      "entry_fee": 2.6,
+      "entry_time": 1796361300,
+      "exit": 0.6207961577992585,
+      "exit_reason": "STOP",
+      "exit_time": 1796365800,
+      "fees_est": 5.234384092989516,
+      "gross_pnl_est": -13.224651149813814,
+      "last_checked_time": 1796364900,
+      "net_pnl_est": -18.45903524280333,
+      "pair": "DOTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI acceptable, not ideal",
+        "minimum liquidity filter passed",
+        "entry extension acceptable"
+      ],
+      "quality_score": 6.5,
+      "quantity": 1632.137439029466,
+      "quote_volume": 1530621.3294701783,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796360400,
+      "stop": 0.6204859148418376,
+      "strength": "VALID",
+      "target": 0.5971086703163249,
+      "volume_ratio": 0.8976044593671515
     }
   ],
-  "last_scan_utc": "2026-12-04T06:31:34Z",
+  "last_scan_utc": "2026-12-04T06:46:06Z",
   "last_signal": {
     "AAVEUSD": 1796361382,
     "ADAUSD": 1796356893,
@@ -10130,7 +10163,7 @@
     "AKEUSD": 1796344305,
     "ALGOUSD": 1796363182,
     "APEUSD": 1796302901,
-    "ARBUSD": 1796344305,
+    "ARBUSD": 1796366766,
     "ASTERUSD": 1796360500,
     "ATOMUSD": 1796240760,
     "AVAXUSD": 1796355976,
@@ -10209,7 +10242,7 @@
       "entry": 910.7251349999999,
       "entry_fee": 1.5589399155130617,
       "entry_time": 1796330700,
-      "last_checked_time": 1796364900,
+      "last_checked_time": 1796365800,
       "pair": "XZECZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10237,7 +10270,7 @@
       "entry": 0.8965515000000001,
       "entry_fee": 2.6,
       "entry_time": 1796355900,
-      "last_checked_time": 1796364900,
+      "last_checked_time": 1796365800,
       "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10265,7 +10298,7 @@
       "entry": 0.23358315000000002,
       "entry_fee": 2.6,
       "entry_time": 1796355900,
-      "last_checked_time": 1796364900,
+      "last_checked_time": 1796365800,
       "pair": "JUPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10288,39 +10321,12 @@
       "volume_ratio": 0.23457570644497075
     },
     {
-      "altname": "DOTUSD",
-      "direction": "SHORT",
-      "entry": 0.6126935,
-      "entry_fee": 2.6,
-      "entry_time": 1796361300,
-      "last_checked_time": 1796364900,
-      "pair": "DOTUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI acceptable, not ideal",
-        "minimum liquidity filter passed",
-        "entry extension acceptable"
-      ],
-      "quality_score": 6.5,
-      "quantity": 1632.137439029466,
-      "quote_volume": 1530621.3294701783,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796360400,
-      "stop": 0.6204859148418376,
-      "strength": "VALID",
-      "target": 0.5971086703163249,
-      "volume_ratio": 0.8976044593671515
-    },
-    {
       "altname": "ALGOUSD",
       "direction": "LONG",
       "entry": 0.09784889999999999,
       "entry_fee": 2.2169966725802945,
       "entry_time": 1796363100,
-      "last_checked_time": 1796364900,
+      "last_checked_time": 1796365800,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10343,44 +10349,38 @@
       "volume_ratio": 1.2410797078837528
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "ALGOUSD",
-      "base": "ALGO",
-      "change_pct": 14.051876101737593,
-      "created_at": 1796292100,
+      "altname": "ARBUSD",
+      "base": "ARB",
+      "change_pct": 0.16666666666667052,
+      "created_at": 1796366766,
       "direction": "LONG",
-      "distance_pct": 3.533924820264163,
-      "entry": 0.09006501,
-      "entry_time": 1796292000,
-      "exit": 0.09644947817205017,
-      "exit_reason": "TARGET",
-      "exit_time": 1796296500,
-      "net_pnl_est": 45.85566619970229,
-      "pair": "ALGOUSD",
+      "distance_pct": 1.2649193274367274,
+      "pair": "ARBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry extension acceptable",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
-      "quote_volume": 4144637.7452880456,
+      "quote_volume": 1620974.8140014121,
       "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 61.87582641389331,
-      "signal_close": 0.09005,
-      "signal_time": 1796291100,
-      "status": "CLOSED",
-      "stop": 0.08684865148221603,
+      "rsi": 56.35548150951373,
+      "signal_close": 0.1202,
+      "signal_time": 1796365800,
+      "stop": 0.11854794775984112,
       "strength": "VALID",
-      "target_reference": 0.09645269703556796,
-      "volume_ratio": 0.615103382630601
-    },
+      "target_reference": 0.12350410448031778,
+      "volume_ratio": 0.2932163563847031
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "AVAXUSD",
       "base": "AVAX",
@@ -16157,6 +16157,10 @@
       "distance_pct": -2.2253455009205547,
       "entry": 0.6126935,
       "entry_time": 1796361300,
+      "exit": 0.6207961577992585,
+      "exit_reason": "STOP",
+      "exit_time": 1796365800,
+      "net_pnl_est": -18.45903524280333,
       "pair": "DOTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -16173,7 +16177,7 @@
       "rsi": 30.269586616408233,
       "signal_close": 0.6128,
       "signal_time": 1796360400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.6204859148418376,
       "strength": "VALID",
       "target_reference": 0.5974281703163249,
@@ -16572,6 +16576,36 @@
       "strength": "VALID",
       "target_reference": 166.07531147140793,
       "volume_ratio": 0.41482345048344843
+    },
+    {
+      "altname": "ARBUSD",
+      "base": "ARB",
+      "change_pct": 0.16666666666667052,
+      "created_at": 1796366766,
+      "direction": "LONG",
+      "distance_pct": 1.2649193274367274,
+      "pair": "ARBUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 1620974.8140014121,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 56.35548150951373,
+      "signal_close": 0.1202,
+      "signal_time": 1796365800,
+      "status": "PENDING",
+      "stop": 0.11854794775984112,
+      "strength": "VALID",
+      "target_reference": 0.12350410448031778,
+      "volume_ratio": 0.2932163563847031
     }
   ]
 }
