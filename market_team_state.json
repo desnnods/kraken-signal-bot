@@ -1,12 +1,12 @@
 {
   "coordination": {
-    "board_agreements": 2884,
+    "board_agreements": 2885,
     "board_disagreements": 1063,
     "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
-    "linked_discoveries": 4275,
+    "linked_discoveries": 4276,
     "unresolved": 328
   },
-  "generated_utc": "2026-12-04T02:02:54.476963+00:00",
+  "generated_utc": "2026-12-04T02:17:44.782694+00:00",
   "history": [
     {
       "coordination": {
@@ -10795,6 +10795,93 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 2885,
+        "board_disagreements": 1063,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 4276,
+        "unresolved": 328
+      },
+      "generated_utc": "2026-12-04T02:17:44.782694+00:00",
+      "specialists": {
+        "markets_with_board": 96,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 9,
+          "TRANSITIONAL": 14,
+          "TRENDING_DOWN": 46,
+          "TRENDING_UP": 11,
+          "UNCLEAR": 16
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 39,
+            "tracking": 39,
+            "win_rate_24h_pct": null
+          },
+          "donchian20_breakout:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 238,
+            "tracking": 238,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 814,
+            "tracking": 814,
+            "win_rate_24h_pct": null
+          },
+          "hourly_impulse:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 986,
+            "tracking": 986,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 371,
+            "tracking": 371,
+            "win_rate_24h_pct": null
+          },
+          "rsi_mean_reversion:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 61,
+            "tracking": 61,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:LONG:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 433,
+            "tracking": 433,
+            "win_rate_24h_pct": null
+          },
+          "trend_continuation:SHORT:exec_v4": {
+            "completed_24h": 0,
+            "mean_net_24h_pct": null,
+            "positive_24h": 0,
+            "signals": 1334,
+            "tracking": 1334,
+            "win_rate_24h_pct": null
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -11457,6 +11544,31 @@
           },
           "pair": "ENAUSD",
           "regime": "TRANSITIONAL"
+        },
+        "ETHFIUSD": {
+          "altname": "ETHFIUSD",
+          "candle_time": 1796346000,
+          "close": 0.438,
+          "consensus": {
+            "agreement_ratio": 0.6667,
+            "bias": "SHORT",
+            "directional_readings": 3,
+            "long_readings": 1,
+            "readings": {
+              "ema_trend": "SHORT",
+              "macd_momentum": "SHORT",
+              "vwap_location": "LONG"
+            },
+            "short_readings": 2
+          },
+          "indicators": {
+            "adx14": 33.88403354075774,
+            "macd_histogram": -0.00036734881006055507,
+            "rsi14": 43.333728959803395,
+            "vwap24": 0.4354847708188809
+          },
+          "pair": "ETHFIUSD",
+          "regime": "TRENDING_DOWN"
         },
         "EULUSD": {
           "altname": "EULUSD",
@@ -13120,11 +13232,11 @@
           "regime": "TRENDING_DOWN"
         }
       },
-      "markets_with_board": 95,
+      "markets_with_board": 96,
       "regime_counts": {
         "RANGING": 9,
         "TRANSITIONAL": 14,
-        "TRENDING_DOWN": 45,
+        "TRENDING_DOWN": 46,
         "TRENDING_UP": 11,
         "UNCLEAR": 16
       }
@@ -15026,7 +15138,7 @@
           "strategy": "donchian20_breakout"
         }
       ],
-      "signals": 4275,
+      "signals": 4276,
       "strategy_direction_stats": {
         "donchian20_breakout:LONG:exec_v4": {
           "completed_24h": 0,
@@ -15088,8 +15200,8 @@
           "completed_24h": 0,
           "mean_net_24h_pct": null,
           "positive_24h": 0,
-          "signals": 1333,
-          "tracking": 1333,
+          "signals": 1334,
+          "tracking": 1334,
           "win_rate_24h_pct": null
         }
       }
