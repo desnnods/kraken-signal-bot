@@ -5,7 +5,7 @@
     "missing_markout": 0,
     "not_complete": 6032
   },
-  "generated_utc": "2026-12-04T11:02:33.484448+00:00",
+  "generated_utc": "2026-12-04T11:17:14.016961+00:00",
   "guardrails": [
     "Only COMPLETE signals with recorded net markouts are evaluated.",
     "Legacy execution-model observations remain visibly versioned and are never silently blended with current fills.",
@@ -108,10 +108,21 @@
       },
       "generated_utc": "2026-12-04T11:02:33.484448+00:00",
       "slice_count": 0
+    },
+    {
+      "completed_signals_seen": 0,
+      "evidence_counts": {
+        "INCONCLUSIVE": 0,
+        "INSUFFICIENT_SAMPLE": 0,
+        "NEGATIVE_HISTORICAL_EVIDENCE": 0,
+        "POSITIVE_HISTORICAL_EVIDENCE": 0
+      },
+      "generated_utc": "2026-12-04T11:17:14.016961+00:00",
+      "slice_count": 0
     }
   ],
   "minimum_sample_for_evidence_label": 30,
   "mode": "evidence_gated_feedback_observation_only",
   "performance_slices": [],
-  "source_updated_utc": "2026-12-04T11:02:28Z"
+  "source_updated_utc": "2026-12-04T11:17:08Z"
 }
