@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "ENAUSD:1796269500:LONG",
-      "attempts": 1,
-      "created_at": 1796270489,
-      "delivered_at": "2026-12-03T04:01:29Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ENAUSD\nDirection: LONG\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 0.1075\nStop reference: 0.10661249\nTarget reference: 0.10927502\nRisk distance: 0.83%\n24h change: 2.28%\n24h quote volume: $1,230,100\nRSI: 60.2 | Relative volume: 1.28x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, volume at or above recent average, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.67%; Fear & Greed 12/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ENAUSD:1796269500:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "PAXGUSD:1796269500:LONG",
       "attempts": 1,
       "created_at": 1796270489,
@@ -1598,6 +1590,14 @@
       "created_at": 1796346122,
       "delivered_at": "2026-12-04T01:02:03Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: RENDERUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 1.231\nStop reference: 1.2474297\nTarget reference: 1.1981406\nRisk distance: 1.33%\n24h change: -0.32%\n24h quote volume: $2,266,631\nRSI: 46.2 | Relative volume: 0.24x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: RENDERUSD:1796345100:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "CRVUSD:1796347800:SHORT",
+      "attempts": 1,
+      "created_at": 1796348774,
+      "delivered_at": "2026-12-04T01:46:15Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: CRVUSD\nDirection: SHORT\nStrength: STRONG (7.5/9; quality score, not win probability)\nEntry reference: 0.16207\nStop reference: 0.16441682\nTarget reference: 0.15737636\nRisk distance: 1.45%\n24h change: -0.12%\n24h quote volume: $2,866,810\nRSI: 50.1 | Relative volume: 1.03x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, volume at or above recent average, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -12.25%; Fear & Greed 13/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: CRVUSD:1796347800:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -9916,7 +9916,7 @@
       "volume_ratio": 0.11354717348869138
     }
   ],
-  "last_scan_utc": "2026-12-04T01:31:21Z",
+  "last_scan_utc": "2026-12-04T01:46:14Z",
   "last_signal": {
     "AAVEUSD": 1796321772,
     "ADAUSD": 1796343368,
@@ -9933,7 +9933,7 @@
     "BLESSUSD": 1796312768,
     "BNBUSD": 1796343368,
     "CCUSD": 1796343368,
-    "CRVUSD": 1796319096,
+    "CRVUSD": 1796348774,
     "DASHUSD": 1796340681,
     "DGAIUSD": 1796295702,
     "DOTUSD": 1796342496,
@@ -10003,7 +10003,7 @@
       "entry": 0.877561,
       "entry_fee": 2.6,
       "entry_time": 1796317200,
-      "last_checked_time": 1796346900,
+      "last_checked_time": 1796347800,
       "pair": "TONUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10031,7 +10031,7 @@
       "entry": 910.7251349999999,
       "entry_fee": 1.5589399155130617,
       "entry_time": 1796330700,
-      "last_checked_time": 1796346900,
+      "last_checked_time": 1796347800,
       "pair": "XZECZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10059,7 +10059,7 @@
       "entry": 0.63818075,
       "entry_fee": 2.6,
       "entry_time": 1796342400,
-      "last_checked_time": 1796346900,
+      "last_checked_time": 1796347800,
       "pair": "DOTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10088,7 +10088,7 @@
       "entry": 0.00075398282,
       "entry_fee": 1.9326354030516701,
       "entry_time": 1796344200,
-      "last_checked_time": 1796346900,
+      "last_checked_time": 1796347800,
       "pair": "AKEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -10112,36 +10112,37 @@
       "volume_ratio": 3.5903853069638503
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "BNBUSD",
-      "base": "BNB",
-      "change_pct": 0.6481879386907252,
-      "created_at": 1796270489,
-      "direction": "LONG",
-      "distance_pct": 0.11059358893720699,
-      "pair": "BNBUSD",
+      "altname": "CRVUSD",
+      "base": "CRV",
+      "change_pct": -0.11709601873536313,
+      "created_at": 1796348774,
+      "direction": "SHORT",
+      "distance_pct": -0.09428889075965914,
+      "pair": "CRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
+        "volume at or above recent average",
+        "strong market liquidity",
         "entry not excessively extended"
       ],
-      "quality_score": 6.5,
-      "quote_volume": 1370175.471511,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 53.63500963740434,
-      "signal_close": 562.1,
-      "signal_time": 1796269500,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 560.5661345261922,
-      "strength": "VALID",
-      "target_reference": 565.1677309476158,
-      "volume_ratio": 0.9294113667843198
-    },
+      "quality_score": 7.5,
+      "quote_volume": 2866810.1649195408,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 50.11761569964697,
+      "signal_close": 0.16207,
+      "signal_time": 1796347800,
+      "stop": 0.1644168203275164,
+      "strength": "STRONG",
+      "target_reference": 0.1573763593449672,
+      "volume_ratio": 1.0297681622974046
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "FIGHTUSD",
       "base": "FIGHT",
@@ -16396,6 +16397,35 @@
       "strength": "VALID",
       "target_reference": 1.198140553875486,
       "volume_ratio": 0.23626007761581022
+    },
+    {
+      "altname": "CRVUSD",
+      "base": "CRV",
+      "change_pct": -0.11709601873536313,
+      "created_at": 1796348774,
+      "direction": "SHORT",
+      "distance_pct": -0.09428889075965914,
+      "pair": "CRVUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "volume at or above recent average",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 2866810.1649195408,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 50.11761569964697,
+      "signal_close": 0.16207,
+      "signal_time": 1796347800,
+      "status": "PENDING",
+      "stop": 0.1644168203275164,
+      "strength": "STRONG",
+      "target_reference": 0.1573763593449672,
+      "volume_ratio": 1.0297681622974046
     }
   ]
 }
