@@ -19,7 +19,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 21
     },
-    "equity": 9991.828718589499,
+    "equity": 9989.738869903027,
     "equity_history": [
       {
         "drawdown_pct": 0.0,
@@ -3824,6 +3824,12 @@
         "equity": 9991.82871859,
         "peak": 10001.23361667,
         "time": 1796391984
+      },
+      {
+        "drawdown_pct": 0.114933,
+        "equity": 9989.7388699,
+        "peak": 10001.23361667,
+        "time": 1796392912
       }
     ],
     "last_signal_day": 1796256000,
@@ -3878,7 +3884,7 @@
     ]
   },
   "momentum": {
-    "balance": 9986.073254979103,
+    "balance": 9975.545495211154,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -4204,9 +4210,33 @@
         "stop": 0.8732437408888104,
         "target": 0.7704124707779737,
         "total_execution_cost": 0.35063608823102344
+      },
+      {
+        "altname": "PAXGUSD",
+        "direction": "SHORT",
+        "entry": 3624.0242799999996,
+        "entry_execution_cost": 0.5389572438985646,
+        "entry_reference_price": 3626.2,
+        "entry_time": 1796364000,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 3666.5238618158705,
+        "exit_execution_cost": 0.544623751162158,
+        "exit_reason": "STOP",
+        "exit_reference_price": 3664.3252666558774,
+        "exit_time": 1796389200,
+        "initial_stop_risk_usd": 9.983136016786569,
+        "last_checked_time": 1796385600,
+        "last_price": 3692.07,
+        "net_pnl": -10.527759767948728,
+        "pair": "PAXGUSD",
+        "qty": 0.2477144319574758,
+        "signal_time": 1796360400,
+        "stop": 3664.3252666558774,
+        "target": 3523.2718133603057,
+        "total_execution_cost": 1.0835809950607227
       }
     ],
-    "equity": 9963.52575689664,
+    "equity": 9972.361719507897,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -7507,6 +7537,12 @@
         "equity": 9963.5257569,
         "peak": 10051.34613809,
         "time": 1796391984
+      },
+      {
+        "drawdown_pct": 0.785809,
+        "equity": 9972.36171951,
+        "peak": 10051.34613809,
+        "time": 1796392912
       }
     ],
     "last_signal": {
@@ -7521,7 +7557,7 @@
       "XETHZUSD": 1796274000,
       "XXBTZUSD": 1796367600,
       "XXLMZUSD": 1795924800,
-      "XXMRZUSD": 1796025600,
+      "XXMRZUSD": 1796389200,
       "XXRPZUSD": 1796360400,
       "XZECZUSD": 1796277600
     },
@@ -7536,30 +7572,13 @@
         "entry_time": 1796364000,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.986073254979114,
-        "last_checked_time": 1796385600,
-        "last_price": 0.82911,
+        "last_checked_time": 1796389200,
+        "last_price": 0.823,
         "pair": "XXRPZUSD",
         "qty": 338.25370132476667,
         "signal_time": 1796360400,
         "stop": 0.8614629720173111,
         "target": 0.7581344459567221
-      },
-      {
-        "altname": "PAXGUSD",
-        "direction": "SHORT",
-        "entry": 3624.0242799999996,
-        "entry_execution_cost": 0.5389572438985646,
-        "entry_reference_price": 3626.2,
-        "entry_time": 1796364000,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 9.983136016786569,
-        "last_checked_time": 1796385600,
-        "last_price": 3683.76,
-        "pair": "PAXGUSD",
-        "qty": 0.2477144319574758,
-        "signal_time": 1796360400,
-        "stop": 3664.3252666558774,
-        "target": 3523.2718133603057
       },
       {
         "altname": "XBTUSD",
@@ -7570,8 +7589,8 @@
         "entry_time": 1796371200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.988637596836002,
-        "last_checked_time": 1796385600,
-        "last_price": 52328.2,
+        "last_checked_time": 1796389200,
+        "last_price": 51877.6,
         "pair": "XXBTZUSD",
         "qty": 0.00432683126287188,
         "signal_time": 1796367600,
@@ -7580,9 +7599,20 @@
       }
     ],
     "peak": 10051.34613808653,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 31.91593552833704,
+        "altname": "XMRUSD",
+        "direction": "SHORT",
+        "pair": "XXMRZUSD",
+        "signal_close": 334.57,
+        "signal_time": 1796389200,
+        "stop_distance": 15.472919769205403,
+        "target_distance": 38.682299423013504
+      }
+    ],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-04T13:46:24Z",
+  "updated_utc": "2026-12-04T14:01:52Z",
   "version": 1
 }
