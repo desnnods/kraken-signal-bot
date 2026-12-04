@@ -102905,6 +102905,61 @@
       "rolling_vwap24": 0.0497899723181896,
       "rsi14": 49.25916071625501
     },
+    "NILUSD:1796410800": {
+      "adx14": 31.00782540780887,
+      "altname": "NILUSD",
+      "bollinger": {
+        "lower": 0.03797374158866489,
+        "middle": 0.04011,
+        "stddev": 0.0010681292056675534,
+        "upper": 0.04224625841133511
+      },
+      "candle_time": 1796410800,
+      "close": 0.0386,
+      "macd": {
+        "histogram": -0.0001778441119138916,
+        "histogram_prev": -0.00019643320268020572,
+        "line": -0.0006584405408649602,
+        "signal": -0.0004805964289510686
+      },
+      "pair": "NILUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.040407742776275894,
+      "rsi14": 35.596993993485796
+    },
     "NPCUSD:1796292000": {
       "adx14": 31.668554669215972,
       "altname": "NPCUSD",
@@ -211606,18 +211661,18 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 3847,
+    "candle_board_snapshots": 3848,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-04T20:32:59Z",
+    "last_run_utc": "2026-12-04T20:47:11Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 115,
-    "markets_observed": 115,
-    "new_signals": 0,
-    "pending_pairs_added": 75,
-    "quote_entry_count": 8170,
+    "markets_included": 116,
+    "markets_observed": 116,
+    "new_signals": 1,
+    "pending_pairs_added": 76,
+    "quote_entry_count": 8171,
     "signal_counts": {
       "donchian20_breakout_LONG": 55,
       "donchian20_breakout_SHORT": 495,
@@ -211626,7 +211681,7 @@
       "rsi_mean_reversion_LONG": 545,
       "rsi_mean_reversion_SHORT": 76,
       "trend_continuation_LONG": 699,
-      "trend_continuation_SHORT": 2808
+      "trend_continuation_SHORT": 2809
     }
   },
   "seen": {
@@ -218001,6 +218056,7 @@
     "trend_continuation:NIGHTUSD:1796403600:SHORT": true,
     "trend_continuation:NIGHTUSD:1796407200:SHORT": true,
     "trend_continuation:NIGHTUSD:1796410800:SHORT": true,
+    "trend_continuation:NILUSD:1796410800:SHORT": true,
     "trend_continuation:NPCUSD:1796292000:SHORT": true,
     "trend_continuation:NPCUSD:1796295600:SHORT": true,
     "trend_continuation:NPCUSD:1796299200:SHORT": true,
@@ -736666,8 +736722,48 @@
       "signal_time": 1796410800,
       "status": "TRACKING",
       "strategy": "trend_continuation"
+    },
+    {
+      "altname": "NILUSD",
+      "bars_observed": 0,
+      "base": "NIL",
+      "detected_utc": "2026-12-04T20:46:37Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.03685,
+      "entry_price": 0.036781600000000005,
+      "entry_reference": 0.0368,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.271739,
+      "entry_status": "ENTERED",
+      "entry_time": 1796417197.2952871,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0005538016511385456,
+        "atr_pct": 1.4347193034677346,
+        "close": 0.0386,
+        "ema20": 0.03980377471607594,
+        "ema20_3bars_ago": 0.04026023584277289,
+        "ema50": 0.040643802216871874,
+        "prior20_high": 0.0431,
+        "prior20_low": 0.0379,
+        "relative_volume": 2.591984061778353,
+        "return_24h_pct": -4.926108374384219,
+        "return_4h_pct": -1.781170483460559,
+        "rsi14": 35.596993993485796
+      },
+      "id": "trend_continuation:NILUSD:1796410800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "NILUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.0386,
+      "signal_time": 1796410800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
     }
   ],
-  "updated_utc": "2026-12-04T20:32:59Z",
+  "updated_utc": "2026-12-04T20:47:11Z",
   "version": 4
 }
