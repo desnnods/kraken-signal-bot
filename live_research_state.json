@@ -180565,6 +180565,61 @@
       "rolling_vwap24": 0.04585145088898288,
       "rsi14": 44.6906909038876
     },
+    "MEGAUSD:1796500800": {
+      "adx14": 31.20322168441522,
+      "altname": "MEGAUSD",
+      "bollinger": {
+        "lower": 0.033314303276835995,
+        "middle": 0.035037,
+        "stddev": 0.0008613483615820022,
+        "upper": 0.036759696723164
+      },
+      "candle_time": 1796500800,
+      "close": 0.03685,
+      "macd": {
+        "histogram": 0.00024565746362482244,
+        "histogram_prev": 0.00018944022660004513,
+        "line": 6.178417916483103e-05,
+        "signal": -0.0001838732844599914
+      },
+      "pair": "MEGAUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "SHORT",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "LONG",
+          "detail": "bullish_engulfing"
+        },
+        "donchian_breakout": {
+          "bias": "LONG",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.036185284784011236,
+      "rsi14": 59.071808808573024
+    },
     "MEMEUSD:1796241600": {
       "adx14": 58.76418464487241,
       "altname": "MEMEUSD",
@@ -400256,26 +400311,26 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 7277,
+    "candle_board_snapshots": 7278,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-05T21:03:33Z",
+    "last_run_utc": "2026-12-05T21:18:04Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 145,
-    "markets_observed": 145,
-    "new_signals": 269,
-    "pending_pairs_added": 105,
-    "quote_entry_count": 15968,
+    "markets_included": 146,
+    "markets_observed": 146,
+    "new_signals": 3,
+    "pending_pairs_added": 106,
+    "quote_entry_count": 15971,
     "signal_counts": {
-      "donchian20_breakout_LONG": 91,
+      "donchian20_breakout_LONG": 92,
       "donchian20_breakout_SHORT": 748,
-      "hourly_impulse_LONG": 2826,
+      "hourly_impulse_LONG": 2827,
       "hourly_impulse_SHORT": 3736,
       "rsi_mean_reversion_LONG": 1678,
       "rsi_mean_reversion_SHORT": 110,
-      "trend_continuation_LONG": 1042,
+      "trend_continuation_LONG": 1043,
       "trend_continuation_SHORT": 5737
     }
   },
@@ -400641,6 +400696,7 @@
     "donchian20_breakout:LUNAUSD:1796410800:SHORT": true,
     "donchian20_breakout:LUNAUSD:1796414400:SHORT": true,
     "donchian20_breakout:LUNAUSD:1796421600:SHORT": true,
+    "donchian20_breakout:MEGAUSD:1796500800:LONG": true,
     "donchian20_breakout:MEMEUSD:1796284800:SHORT": true,
     "donchian20_breakout:MEMEUSD:1796299200:SHORT": true,
     "donchian20_breakout:MEMEUSD:1796320800:SHORT": true,
@@ -404066,6 +404122,7 @@
     "hourly_impulse:MANAUSD:1796493600:SHORT": true,
     "hourly_impulse:MANAUSD:1796497200:LONG": true,
     "hourly_impulse:MANAUSD:1796500800:LONG": true,
+    "hourly_impulse:MEGAUSD:1796500800:LONG": true,
     "hourly_impulse:MEMEUSD:1796245200:LONG": true,
     "hourly_impulse:MEMEUSD:1796248800:LONG": true,
     "hourly_impulse:MEMEUSD:1796252400:SHORT": true,
@@ -412521,6 +412578,7 @@
     "trend_continuation:MANAUSD:1796493600:SHORT": true,
     "trend_continuation:MANAUSD:1796497200:SHORT": true,
     "trend_continuation:MANAUSD:1796500800:SHORT": true,
+    "trend_continuation:MEGAUSD:1796500800:LONG": true,
     "trend_continuation:MEMEUSD:1796241600:LONG": true,
     "trend_continuation:MEMEUSD:1796245200:LONG": true,
     "trend_continuation:MEMEUSD:1796248800:LONG": true,
@@ -1397448,8 +1397506,128 @@
       "signal_time": 1796500800,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "MEGAUSD",
+      "bars_observed": 0,
+      "base": "MEGA",
+      "detected_utc": "2026-12-05T21:17:04Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.037434999999999996,
+      "entry_price": 0.037498739999999996,
+      "entry_reference": 0.03748,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.240706,
+      "entry_status": "ENTERED",
+      "entry_time": 1796505424.1783533,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0010062268523531356,
+        "atr_pct": 2.7306020416638686,
+        "close": 0.03685,
+        "ema20": 0.03554737828186936,
+        "ema20_3bars_ago": 0.03535707687248755,
+        "ema50": 0.03595303256488261,
+        "prior20_high": 0.03661,
+        "prior20_low": 0.033,
+        "relative_volume": 123.59288888903018,
+        "return_24h_pct": -1.6021361815754198,
+        "return_4h_pct": 2.1341463414634054,
+        "rsi14": 59.071808808573024
+      },
+      "id": "trend_continuation:MEGAUSD:1796500800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "MEGAUSD",
+      "reason": "close above rising EMA20",
+      "signal_close": 0.03685,
+      "signal_time": 1796500800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "MEGAUSD",
+      "bars_observed": 0,
+      "base": "MEGA",
+      "detected_utc": "2026-12-05T21:17:04Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.037434999999999996,
+      "entry_price": 0.037498739999999996,
+      "entry_reference": 0.03748,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.240706,
+      "entry_status": "ENTERED",
+      "entry_time": 1796505424.1783533,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0010062268523531356,
+        "atr_pct": 2.7306020416638686,
+        "close": 0.03685,
+        "ema20": 0.03554737828186936,
+        "ema20_3bars_ago": 0.03535707687248755,
+        "ema50": 0.03595303256488261,
+        "prior20_high": 0.03661,
+        "prior20_low": 0.033,
+        "relative_volume": 123.59288888903018,
+        "return_24h_pct": -1.6021361815754198,
+        "return_4h_pct": 2.1341463414634054,
+        "rsi14": 59.071808808573024
+      },
+      "id": "donchian20_breakout:MEGAUSD:1796500800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "MEGAUSD",
+      "reason": "close above prior 20-bar high",
+      "signal_close": 0.03685,
+      "signal_time": 1796500800,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "MEGAUSD",
+      "bars_observed": 0,
+      "base": "MEGA",
+      "detected_utc": "2026-12-05T21:17:04Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.037434999999999996,
+      "entry_price": 0.037498739999999996,
+      "entry_reference": 0.03748,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.240706,
+      "entry_status": "ENTERED",
+      "entry_time": 1796505424.1783533,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0010062268523531356,
+        "atr_pct": 2.7306020416638686,
+        "close": 0.03685,
+        "ema20": 0.03554737828186936,
+        "ema20_3bars_ago": 0.03535707687248755,
+        "ema50": 0.03595303256488261,
+        "prior20_high": 0.03661,
+        "prior20_low": 0.033,
+        "relative_volume": 123.59288888903018,
+        "return_24h_pct": -1.6021361815754198,
+        "return_4h_pct": 2.1341463414634054,
+        "rsi14": 59.071808808573024
+      },
+      "id": "hourly_impulse:MEGAUSD:1796500800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "MEGAUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.03685,
+      "signal_time": 1796500800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-05T21:03:33Z",
+  "updated_utc": "2026-12-05T21:18:04Z",
   "version": 4
 }
