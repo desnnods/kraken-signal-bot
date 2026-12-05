@@ -249920,6 +249920,61 @@
       "rolling_vwap24": 0.020047040345259122,
       "rsi14": 34.63968984030973
     },
+    "STBLUSD:1796479200": {
+      "adx14": 66.48485490134438,
+      "altname": "STBLUSD",
+      "bollinger": {
+        "lower": 0.012116787220319333,
+        "middle": 0.01481825,
+        "stddev": 0.0013507313898403338,
+        "upper": 0.017519712779680667
+      },
+      "candle_time": 1796479200,
+      "close": 0.013612,
+      "macd": {
+        "histogram": -3.812949547909875e-06,
+        "histogram_prev": -2.7244661071955042e-05,
+        "line": -0.0010203817383512403,
+        "signal": -0.0010165687888033304
+      },
+      "pair": "STBLUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.01537015096865003,
+      "rsi14": 20.843885645635794
+    },
     "STRKUSD:1796241600": {
       "adx14": 33.301718504729436,
       "altname": "STRKUSD",
@@ -352461,27 +352516,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 6408,
+    "candle_board_snapshots": 6409,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-05T15:33:25Z",
+    "last_run_utc": "2026-12-05T15:47:41Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 142,
-    "markets_observed": 142,
-    "new_signals": 0,
-    "pending_pairs_added": 102,
-    "quote_entry_count": 14283,
+    "markets_included": 143,
+    "markets_observed": 143,
+    "new_signals": 3,
+    "pending_pairs_added": 103,
+    "quote_entry_count": 14286,
     "signal_counts": {
       "donchian20_breakout_LONG": 77,
       "donchian20_breakout_SHORT": 737,
-      "hourly_impulse_LONG": 2418,
+      "hourly_impulse_LONG": 2419,
       "hourly_impulse_SHORT": 3382,
-      "rsi_mean_reversion_LONG": 1582,
+      "rsi_mean_reversion_LONG": 1583,
       "rsi_mean_reversion_SHORT": 100,
       "trend_continuation_LONG": 891,
-      "trend_continuation_SHORT": 5096
+      "trend_continuation_SHORT": 5097
     }
   },
   "seen": {
@@ -357369,6 +357424,7 @@
     "hourly_impulse:STABLEUSD:1796472000:SHORT": true,
     "hourly_impulse:STABLEUSD:1796475600:LONG": true,
     "hourly_impulse:STABLEUSD:1796479200:SHORT": true,
+    "hourly_impulse:STBLUSD:1796479200:LONG": true,
     "hourly_impulse:STRKUSD:1796241600:LONG": true,
     "hourly_impulse:STRKUSD:1796245200:SHORT": true,
     "hourly_impulse:STRKUSD:1796248800:SHORT": true,
@@ -360179,6 +360235,7 @@
     "rsi_mean_reversion:STABLEUSD:1796360400:SHORT": true,
     "rsi_mean_reversion:STABLEUSD:1796428800:LONG": true,
     "rsi_mean_reversion:STABLEUSD:1796432400:LONG": true,
+    "rsi_mean_reversion:STBLUSD:1796479200:LONG": true,
     "rsi_mean_reversion:STRKUSD:1796241600:LONG": true,
     "rsi_mean_reversion:STRKUSD:1796245200:LONG": true,
     "rsi_mean_reversion:STRKUSD:1796248800:LONG": true,
@@ -365012,6 +365069,7 @@
     "trend_continuation:STABLEUSD:1796472000:SHORT": true,
     "trend_continuation:STABLEUSD:1796475600:SHORT": true,
     "trend_continuation:STABLEUSD:1796479200:SHORT": true,
+    "trend_continuation:STBLUSD:1796479200:SHORT": true,
     "trend_continuation:STRKUSD:1796241600:SHORT": true,
     "trend_continuation:STRKUSD:1796245200:SHORT": true,
     "trend_continuation:STRKUSD:1796248800:SHORT": true,
@@ -1241929,8 +1241987,128 @@
       "signal_time": 1796479200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "STBLUSD",
+      "bars_observed": 0,
+      "base": "STBL",
+      "detected_utc": "2026-12-05T15:46:52Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.01318,
+      "entry_price": 0.013154419500000002,
+      "entry_reference": 0.013161,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.288732,
+      "entry_status": "ENTERED",
+      "entry_time": 1796485612.4738274,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0003707469143992185,
+        "atr_pct": 2.723677008516151,
+        "close": 0.013612,
+        "ema20": 0.014804599311607826,
+        "ema20_3bars_ago": 0.01523568978346699,
+        "ema50": 0.016362737848306764,
+        "prior20_high": 0.017846,
+        "prior20_low": 0.013311,
+        "relative_volume": 0.07928744143749349,
+        "return_24h_pct": -24.247314819967713,
+        "return_4h_pct": -2.4439188704937997,
+        "rsi14": 20.843885645635794
+      },
+      "id": "trend_continuation:STBLUSD:1796479200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "STBLUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.013612,
+      "signal_time": 1796479200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "STBLUSD",
+      "bars_observed": 0,
+      "base": "STBL",
+      "detected_utc": "2026-12-05T15:46:52Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.01318,
+      "entry_price": 0.0132055995,
+      "entry_reference": 0.013199,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.288732,
+      "entry_status": "ENTERED",
+      "entry_time": 1796485612.4738274,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0003707469143992185,
+        "atr_pct": 2.723677008516151,
+        "close": 0.013612,
+        "ema20": 0.014804599311607826,
+        "ema20_3bars_ago": 0.01523568978346699,
+        "ema50": 0.016362737848306764,
+        "prior20_high": 0.017846,
+        "prior20_low": 0.013311,
+        "relative_volume": 0.07928744143749349,
+        "return_24h_pct": -24.247314819967713,
+        "return_4h_pct": -2.4439188704937997,
+        "rsi14": 20.843885645635794
+      },
+      "id": "rsi_mean_reversion:STBLUSD:1796479200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "STBLUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 0.013612,
+      "signal_time": 1796479200,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "STBLUSD",
+      "bars_observed": 0,
+      "base": "STBL",
+      "detected_utc": "2026-12-05T15:46:52Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.01318,
+      "entry_price": 0.0132055995,
+      "entry_reference": 0.013199,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.288732,
+      "entry_status": "ENTERED",
+      "entry_time": 1796485612.4738274,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0003707469143992185,
+        "atr_pct": 2.723677008516151,
+        "close": 0.013612,
+        "ema20": 0.014804599311607826,
+        "ema20_3bars_ago": 0.01523568978346699,
+        "ema50": 0.016362737848306764,
+        "prior20_high": 0.017846,
+        "prior20_low": 0.013311,
+        "relative_volume": 0.07928744143749349,
+        "return_24h_pct": -24.247314819967713,
+        "return_4h_pct": -2.4439188704937997,
+        "rsi14": 20.843885645635794
+      },
+      "id": "hourly_impulse:STBLUSD:1796479200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "STBLUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.013612,
+      "signal_time": 1796479200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-05T15:33:25Z",
+  "updated_utc": "2026-12-05T15:47:41Z",
   "version": 4
 }
