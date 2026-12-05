@@ -45155,6 +45155,61 @@
       "rolling_vwap24": 0.0023453519814805317,
       "rsi14": 21.77342565850074
     },
+    "CCUSD:1796443200": {
+      "adx14": 29.468636145484716,
+      "altname": "CCUSD",
+      "bollinger": {
+        "lower": 0.062359312820437426,
+        "middle": 0.0680705,
+        "stddev": 0.0028555935897812915,
+        "upper": 0.07378168717956259
+      },
+      "candle_time": 1796443200,
+      "close": 0.06637,
+      "macd": {
+        "histogram": -0.0003194106271772084,
+        "histogram_prev": -0.0005523372333638566,
+        "line": -0.0018114946959613826,
+        "signal": -0.0014920840687841742
+      },
+      "pair": "CCUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.06712374815430351,
+      "rsi14": 43.468324687018864
+    },
     "CHIPUSD:1796248800": {
       "adx14": 26.877492442540863,
       "altname": "CHIPUSD",
@@ -125124,6 +125179,61 @@
       },
       "rolling_vwap24": 0.00036050774723644355,
       "rsi14": 31.733706954224587
+    },
+    "MNTUSD:1796443200": {
+      "adx14": 54.84578204121982,
+      "altname": "MNTUSD",
+      "bollinger": {
+        "lower": 0.2345492655800721,
+        "middle": 0.31897000000000003,
+        "stddev": 0.042210367209963955,
+        "upper": 0.40339073441992795
+      },
+      "candle_time": 1796443200,
+      "close": 0.2716,
+      "macd": {
+        "histogram": -0.005984300199184493,
+        "histogram_prev": -0.007674940693921627,
+        "line": -0.02549319084726398,
+        "signal": -0.019508890648079487
+      },
+      "pair": "MNTUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "LONG",
+          "detail": "bullish_pin_bar"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.28016236574817466,
+      "rsi14": 27.336084162797874
     },
     "MONUSD:1796241600": {
       "adx14": 31.413057502717596,
@@ -275241,27 +275351,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 5004,
+    "candle_board_snapshots": 5006,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-05T05:03:20Z",
+    "last_run_utc": "2026-12-05T05:17:58Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 136,
-    "markets_observed": 136,
-    "new_signals": 302,
-    "pending_pairs_added": 96,
-    "quote_entry_count": 11198,
+    "markets_included": 138,
+    "markets_observed": 138,
+    "new_signals": 4,
+    "pending_pairs_added": 98,
+    "quote_entry_count": 11202,
     "signal_counts": {
       "donchian20_breakout_LONG": 62,
       "donchian20_breakout_SHORT": 674,
-      "hourly_impulse_LONG": 1873,
+      "hourly_impulse_LONG": 1874,
       "hourly_impulse_SHORT": 2687,
-      "rsi_mean_reversion_LONG": 1194,
+      "rsi_mean_reversion_LONG": 1195,
       "rsi_mean_reversion_SHORT": 77,
       "trend_continuation_LONG": 743,
-      "trend_continuation_SHORT": 3888
+      "trend_continuation_SHORT": 3890
     }
   },
   "seen": {
@@ -276711,6 +276821,7 @@
     "hourly_impulse:CCDUSD:1796432400:SHORT": true,
     "hourly_impulse:CCDUSD:1796436000:SHORT": true,
     "hourly_impulse:CCDUSD:1796439600:LONG": true,
+    "hourly_impulse:CCUSD:1796443200:LONG": true,
     "hourly_impulse:CHIPUSD:1796299200:SHORT": true,
     "hourly_impulse:CHIPUSD:1796302800:LONG": true,
     "hourly_impulse:CHIPUSD:1796306400:LONG": true,
@@ -281155,6 +281266,7 @@
     "rsi_mean_reversion:MEMEUSD:1796421600:LONG": true,
     "rsi_mean_reversion:MEMEUSD:1796425200:LONG": true,
     "rsi_mean_reversion:MEMEUSD:1796428800:LONG": true,
+    "rsi_mean_reversion:MNTUSD:1796443200:LONG": true,
     "rsi_mean_reversion:MONUSD:1796421600:LONG": true,
     "rsi_mean_reversion:MORPHOUSD:1796432400:LONG": true,
     "rsi_mean_reversion:MORPHOUSD:1796436000:LONG": true,
@@ -282587,6 +282699,7 @@
     "trend_continuation:CCDUSD:1796436000:SHORT": true,
     "trend_continuation:CCDUSD:1796439600:SHORT": true,
     "trend_continuation:CCDUSD:1796443200:SHORT": true,
+    "trend_continuation:CCUSD:1796443200:SHORT": true,
     "trend_continuation:CHIPUSD:1796248800:SHORT": true,
     "trend_continuation:CHIPUSD:1796299200:SHORT": true,
     "trend_continuation:CHIPUSD:1796302800:SHORT": true,
@@ -283949,6 +284062,7 @@
     "trend_continuation:MEMEUSD:1796436000:SHORT": true,
     "trend_continuation:MEMEUSD:1796439600:SHORT": true,
     "trend_continuation:MEMEUSD:1796443200:SHORT": true,
+    "trend_continuation:MNTUSD:1796443200:SHORT": true,
     "trend_continuation:MONUSD:1796241600:LONG": true,
     "trend_continuation:MONUSD:1796245200:LONG": true,
     "trend_continuation:MONUSD:1796248800:LONG": true,
@@ -977594,8 +977708,168 @@
       "signal_time": 1796443200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "MNTUSD",
+      "bars_observed": 0,
+      "base": "MNT",
+      "detected_utc": "2026-12-05T05:16:57Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.3046,
+      "entry_price": 0.30194895,
+      "entry_reference": 0.3021,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 1.655081,
+      "entry_status": "ENTERED",
+      "entry_time": 1796447817.7263813,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.014058870675636662,
+        "atr_pct": 5.176314681751348,
+        "close": 0.2716,
+        "ema20": 0.30645047559595107,
+        "ema20_3bars_ago": 0.3194483531847358,
+        "ema50": 0.3360289879280594,
+        "prior20_high": 0.3605,
+        "prior20_low": 0.2155,
+        "relative_volume": 1.932938115185788,
+        "return_24h_pct": -23.836231071228266,
+        "return_4h_pct": 8.164078056551173,
+        "rsi14": 27.336084162797874
+      },
+      "id": "trend_continuation:MNTUSD:1796443200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "MNTUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.2716,
+      "signal_time": 1796443200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "MNTUSD",
+      "bars_observed": 0,
+      "base": "MNT",
+      "detected_utc": "2026-12-05T05:16:57Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.3046,
+      "entry_price": 0.30725355,
+      "entry_reference": 0.3071,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 1.655081,
+      "entry_status": "ENTERED",
+      "entry_time": 1796447817.7263813,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.014058870675636662,
+        "atr_pct": 5.176314681751348,
+        "close": 0.2716,
+        "ema20": 0.30645047559595107,
+        "ema20_3bars_ago": 0.3194483531847358,
+        "ema50": 0.3360289879280594,
+        "prior20_high": 0.3605,
+        "prior20_low": 0.2155,
+        "relative_volume": 1.932938115185788,
+        "return_24h_pct": -23.836231071228266,
+        "return_4h_pct": 8.164078056551173,
+        "rsi14": 27.336084162797874
+      },
+      "id": "rsi_mean_reversion:MNTUSD:1796443200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "MNTUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 0.2716,
+      "signal_time": 1796443200,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "CCUSD",
+      "bars_observed": 0,
+      "base": "CC",
+      "detected_utc": "2026-12-05T05:16:58Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.06751,
+      "entry_price": 0.06744626000000001,
+      "entry_reference": 0.06748,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.088915,
+      "entry_status": "ENTERED",
+      "entry_time": 1796447818.866523,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0017553765529513218,
+        "atr_pct": 2.644834342249995,
+        "close": 0.06637,
+        "ema20": 0.06744051579779749,
+        "ema20_3bars_ago": 0.06825263694465702,
+        "ema50": 0.06992050421642111,
+        "prior20_high": 0.07187,
+        "prior20_low": 0.06148,
+        "relative_volume": 0.6353255637309982,
+        "return_24h_pct": -6.177551597398923,
+        "return_4h_pct": 4.011910358877913,
+        "rsi14": 43.468324687018864
+      },
+      "id": "trend_continuation:CCUSD:1796443200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CCUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.06637,
+      "signal_time": 1796443200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "CCUSD",
+      "bars_observed": 0,
+      "base": "CC",
+      "detected_utc": "2026-12-05T05:16:58Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.06751,
+      "entry_price": 0.06757377,
+      "entry_reference": 0.06754,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.088915,
+      "entry_status": "ENTERED",
+      "entry_time": 1796447818.866523,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0017553765529513218,
+        "atr_pct": 2.644834342249995,
+        "close": 0.06637,
+        "ema20": 0.06744051579779749,
+        "ema20_3bars_ago": 0.06825263694465702,
+        "ema50": 0.06992050421642111,
+        "prior20_high": 0.07187,
+        "prior20_low": 0.06148,
+        "relative_volume": 0.6353255637309982,
+        "return_24h_pct": -6.177551597398923,
+        "return_4h_pct": 4.011910358877913,
+        "rsi14": 43.468324687018864
+      },
+      "id": "hourly_impulse:CCUSD:1796443200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "CCUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.06637,
+      "signal_time": 1796443200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-05T05:03:20Z",
+  "updated_utc": "2026-12-05T05:17:58Z",
   "version": 4
 }
