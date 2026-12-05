@@ -1,12 +1,12 @@
 {
   "coordination": {
-    "board_agreements": 9285,
+    "board_agreements": 9287,
     "board_disagreements": 3366,
     "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
-    "linked_discoveries": 13979,
+    "linked_discoveries": 13981,
     "unresolved": 1328
   },
-  "generated_utc": "2026-12-05T14:32:50.983705+00:00",
+  "generated_utc": "2026-12-05T14:48:13.574477+00:00",
   "history": [
     {
       "coordination": {
@@ -24405,6 +24405,94 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 9287,
+        "board_disagreements": 3366,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 13981,
+        "unresolved": 1328
+      },
+      "generated_utc": "2026-12-05T14:48:13.574477+00:00",
+      "specialists": {
+        "learning_available": true,
+        "markets_with_board": 142,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 8,
+          "TRANSITIONAL": 4,
+          "TRENDING_DOWN": 122,
+          "TRENDING_UP": 6,
+          "UNCLEAR": 2
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG:exec_v4": {
+            "completed_24h": 51,
+            "mean_net_24h_pct": -9.6463,
+            "positive_24h": 6,
+            "signals": 74,
+            "tracking": 74,
+            "win_rate_24h_pct": 11.76
+          },
+          "donchian20_breakout:SHORT:exec_v4": {
+            "completed_24h": 301,
+            "mean_net_24h_pct": 2.8111,
+            "positive_24h": 149,
+            "signals": 734,
+            "tracking": 734,
+            "win_rate_24h_pct": 49.5
+          },
+          "hourly_impulse:LONG:exec_v4": {
+            "completed_24h": 1216,
+            "mean_net_24h_pct": -9.9539,
+            "positive_24h": 203,
+            "signals": 2356,
+            "tracking": 2356,
+            "win_rate_24h_pct": 16.69
+          },
+          "hourly_impulse:SHORT:exec_v4": {
+            "completed_24h": 1572,
+            "mean_net_24h_pct": 7.3788,
+            "positive_24h": 1137,
+            "signals": 3318,
+            "tracking": 3318,
+            "win_rate_24h_pct": 72.33
+          },
+          "rsi_mean_reversion:LONG:exec_v4": {
+            "completed_24h": 434,
+            "mean_net_24h_pct": -5.1661,
+            "positive_24h": 168,
+            "signals": 1549,
+            "tracking": 1549,
+            "win_rate_24h_pct": 38.71
+          },
+          "rsi_mean_reversion:SHORT:exec_v4": {
+            "completed_24h": 75,
+            "mean_net_24h_pct": 7.882,
+            "positive_24h": 60,
+            "signals": 98,
+            "tracking": 98,
+            "win_rate_24h_pct": 80.0
+          },
+          "trend_continuation:LONG:exec_v4": {
+            "completed_24h": 602,
+            "mean_net_24h_pct": -10.1652,
+            "positive_24h": 71,
+            "signals": 878,
+            "tracking": 878,
+            "win_rate_24h_pct": 11.79
+          },
+          "trend_continuation:SHORT:exec_v4": {
+            "completed_24h": 2169,
+            "mean_net_24h_pct": 7.4997,
+            "positive_24h": 1559,
+            "signals": 4974,
+            "tracking": 4974,
+            "win_rate_24h_pct": 71.88
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -25380,6 +25468,30 @@
             "vwap24": 0.08678486457551703
           },
           "pair": "ENAUSD",
+          "regime": "TRENDING_DOWN"
+        },
+        "ESPORTSUSD": {
+          "altname": "ESPORTSUSD",
+          "candle_time": 1796475600,
+          "close": 0.00623,
+          "consensus": {
+            "agreement_ratio": 1.0,
+            "bias": "SHORT",
+            "directional_readings": 2,
+            "long_readings": 0,
+            "readings": {
+              "ema_trend": "SHORT",
+              "vwap_location": "SHORT"
+            },
+            "short_readings": 2
+          },
+          "indicators": {
+            "adx14": 52.60273358363641,
+            "macd_histogram": 4.5508237993487316e-05,
+            "rsi14": 30.56364506703541,
+            "vwap24": 0.0070996796895413765
+          },
+          "pair": "ESPORTSUSD",
           "regime": "TRENDING_DOWN"
         },
         "ETHFIUSD": {
@@ -27925,11 +28037,11 @@
           "regime": "TRENDING_DOWN"
         }
       },
-      "markets_with_board": 141,
+      "markets_with_board": 142,
       "regime_counts": {
         "RANGING": 8,
         "TRANSITIONAL": 4,
-        "TRENDING_DOWN": 121,
+        "TRENDING_DOWN": 122,
         "TRENDING_UP": 6,
         "UNCLEAR": 2
       }
@@ -34696,7 +34808,7 @@
           "strategy": "trend_continuation"
         }
       ],
-      "signals": 13979,
+      "signals": 13981,
       "strategy_direction_stats": {
         "donchian20_breakout:LONG:exec_v4": {
           "completed_24h": 51,
@@ -34726,8 +34838,8 @@
           "completed_24h": 1572,
           "mean_net_24h_pct": 7.3788,
           "positive_24h": 1137,
-          "signals": 3317,
-          "tracking": 3317,
+          "signals": 3318,
+          "tracking": 3318,
           "win_rate_24h_pct": 72.33
         },
         "rsi_mean_reversion:LONG:exec_v4": {
@@ -34758,8 +34870,8 @@
           "completed_24h": 2169,
           "mean_net_24h_pct": 7.4997,
           "positive_24h": 1559,
-          "signals": 4973,
-          "tracking": 4973,
+          "signals": 4974,
+          "tracking": 4974,
           "win_rate_24h_pct": 71.88
         }
       }
