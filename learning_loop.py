@@ -39,7 +39,7 @@ def _number(value):
         return None
 
 
-def _context_index(team):
+def _context_index(team, research):
     specialists = team.get("specialists", {})
     strategy = specialists.get("strategy_lab", {}) if isinstance(specialists, dict) else {}
     discoveries = strategy.get("recent_discoveries", []) if isinstance(strategy, dict) else []
@@ -47,6 +47,36 @@ def _context_index(team):
     for item in discoveries if isinstance(discoveries, list) else []:
         if isinstance(item, dict) and item.get("id") is not None:
             result[str(item["id"])] = item
+
+    # market_team retains only its 100 newest discovery cards. Recover older
+    # context from the immutable board snapshot for the exact signal candle.
+    boards = research.get("candle_board", {})
+    if isinstance(boards, dict):
+        for signal in research.get("signals", []):
+            if not isinstance(signal, dict) or signal.get("id") is None:
+                continue
+            key = str(signal["id"])
+            if key in result:
+                continue
+            try:
+                board = boards.get(f'{signal.get("pair")}:{int(signal.get("signal_time"))}')
+            except (TypeError, ValueError, OverflowError):
+                board = None
+            if not isinstance(board, dict):
+                continue
+            readings = board.get("readings", {})
+            readings = readings if isinstance(readings, dict) else {}
+            def bias(name):
+                row = readings.get(name, {})
+                return row.get("bias", "NEUTRAL") if isinstance(row, dict) else "NEUTRAL"
+            adx, trend, macd = bias("adx_trend_strength"), bias("ema_trend"), bias("macd_momentum")
+            regime = ("TRENDING_UP" if trend == "LONG" else "TRENDING_DOWN") if adx == "TRENDING" and trend in ("LONG", "SHORT") else "RANGING" if adx == "RANGING" else "UNCLEAR" if adx == "UNKNOWN" or (trend == "NEUTRAL" and macd == "NEUTRAL") else "TRANSITIONAL"
+            directional = [row.get("bias") for row in readings.values() if isinstance(row, dict) and row.get("bias") in ("LONG", "SHORT")]
+            longs, shorts = directional.count("LONG"), directional.count("SHORT")
+            board_bias = "LONG" if longs > shorts else "SHORT" if shorts > longs else None
+            result[key] = {"regime": regime,
+                           "board_agrees": board_bias == signal.get("direction") if board_bias else None,
+                           "context_source": "same_candle_board_snapshot"}
     return result
 
 
@@ -56,7 +86,7 @@ def build_feedback(research, team=None):
     team = team if isinstance(team, dict) else {}
     signals = research.get("signals", [])
     signals = signals if isinstance(signals, list) else []
-    context_by_id = _context_index(team)
+    context_by_id = _context_index(team, research)
     buckets = defaultdict(lambda: {"n": 0, "wins": 0, "returns": [], "mfe": [], "mae": []})
     excluded = {"no_executable_entry": 0, "missing_markout": 0, "legacy_execution": 0}
     signals_with_outcomes = 0
