@@ -37510,6 +37510,61 @@
       "rolling_vwap24": 465.23687487411513,
       "rsi14": 19.115901404121374
     },
+    "BTRUSD:1796436000": {
+      "adx14": 34.296710258660596,
+      "altname": "BTRUSD",
+      "bollinger": {
+        "lower": 0.04097270460976467,
+        "middle": 0.043065,
+        "stddev": 0.0010461476951176638,
+        "upper": 0.04515729539023533
+      },
+      "candle_time": 1796436000,
+      "close": 0.04373,
+      "macd": {
+        "histogram": -9.888169990400527e-05,
+        "histogram_prev": -0.0002597007115184123,
+        "line": -0.00027048990950127166,
+        "signal": -0.0001716082095972664
+      },
+      "pair": "BTRUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.04166442320928012,
+      "rsi14": 54.389101864754906
+    },
     "CAPUSD:1796241600": {
       "adx14": 26.19031240634457,
       "altname": "CAPUSD",
@@ -260226,22 +260281,22 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 4731,
+    "candle_board_snapshots": 4732,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-05T03:03:12Z",
+    "last_run_utc": "2026-12-05T03:18:04Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 135,
-    "markets_observed": 135,
-    "new_signals": 343,
-    "pending_pairs_added": 95,
-    "quote_entry_count": 10577,
+    "markets_included": 136,
+    "markets_observed": 136,
+    "new_signals": 1,
+    "pending_pairs_added": 96,
+    "quote_entry_count": 10578,
     "signal_counts": {
       "donchian20_breakout_LONG": 57,
       "donchian20_breakout_SHORT": 673,
-      "hourly_impulse_LONG": 1664,
+      "hourly_impulse_LONG": 1665,
       "hourly_impulse_SHORT": 2651,
       "rsi_mean_reversion_LONG": 1088,
       "rsi_mean_reversion_SHORT": 76,
@@ -261574,6 +261629,7 @@
     "hourly_impulse:BNBUSD:1796428800:SHORT": true,
     "hourly_impulse:BNBUSD:1796432400:SHORT": true,
     "hourly_impulse:BNBUSD:1796436000:LONG": true,
+    "hourly_impulse:BTRUSD:1796436000:LONG": true,
     "hourly_impulse:CAPUSD:1796245200:SHORT": true,
     "hourly_impulse:CAPUSD:1796248800:LONG": true,
     "hourly_impulse:CAPUSD:1796252400:SHORT": true,
@@ -923488,8 +923544,48 @@
       "signal_time": 1796436000,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "BTRUSD",
+      "bars_observed": 0,
+      "base": "BTR",
+      "detected_utc": "2026-12-05T03:17:07Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.04452,
+      "entry_price": 0.044722349999999994,
+      "entry_reference": 0.0447,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.811908,
+      "entry_status": "ENTERED",
+      "entry_time": 1796440627.5786858,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0013162904593724159,
+        "atr_pct": 3.010039925388557,
+        "close": 0.04373,
+        "ema20": 0.042788561832292495,
+        "ema20_3bars_ago": 0.0429901197155359,
+        "ema50": 0.043076193968867325,
+        "prior20_high": 0.0446,
+        "prior20_low": 0.03662,
+        "relative_volume": 0.7618584004253391,
+        "return_24h_pct": 2.821537738067237,
+        "return_4h_pct": 6.50267900633219,
+        "rsi14": 54.389101864754906
+      },
+      "id": "hourly_impulse:BTRUSD:1796436000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "BTRUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.04373,
+      "signal_time": 1796436000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-05T03:03:12Z",
+  "updated_utc": "2026-12-05T03:18:04Z",
   "version": 4
 }
