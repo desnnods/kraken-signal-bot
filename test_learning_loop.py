@@ -4,22 +4,23 @@ from learning_loop import build_feedback
 
 
 class LearningLoopTests(unittest.TestCase):
-    def make_signal(self, i, value, *, version=4, status="COMPLETE"):
+    def make_signal(self, i, value, *, version=4, status="TRACKING"):
         return {
             "id": f"s{i}", "strategy": "hourly_impulse", "direction": "LONG",
-            "status": status, "execution_model_version": version,
+            "status": status, "entry_price": 10.0, "entry_time": 1000.0, "execution_model_version": version,
             "markouts": {"1": {"net_return_pct": value},
                          "24": {"net_return_pct": value}},
             "mfe_pct": 1.2, "mae_pct": -0.5,
         }
 
-    def test_incomplete_and_missing_markouts_are_not_scored(self):
+    def test_tracking_signal_completed_horizons_are_scored_without_waiting_for_168h(self):
         result = build_feedback({
             "signals": [self.make_signal(1, 1, status="TRACKING"),
-                        {"id": "s2", "status": "COMPLETE", "markouts": {}}]
+                        {"id": "s2", "status": "TRACKING", "markouts": {}}]
         })
-        self.assertEqual(result["completed_signals_seen"], 1)
-        self.assertTrue(all(x["completed_observations"] == 0
+        self.assertEqual(result["signals_with_completed_markouts"], 1)
+        self.assertEqual({x["horizon_hours"] for x in result["performance_slices"]}, {1, 24})
+        self.assertTrue(all(x["completed_observations"] == 1
                             for x in result["performance_slices"]))
 
     def test_small_sample_never_claims_edge(self):
