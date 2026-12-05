@@ -7,7 +7,8 @@ class LearningLoopTests(unittest.TestCase):
     def make_signal(self, i, value, *, version=4, status="TRACKING"):
         return {
             "id": f"s{i}", "strategy": "hourly_impulse", "direction": "LONG",
-            "status": status, "entry_price": 10.0, "entry_time": 1000.0, "execution_model_version": version,
+            "status": status, "entry_price": 10.0, "entry_time": 1000.0 + i * 86400,
+            "pair": f"PAIR{i}", "execution_model_version": version,
             "markouts": {"1": {"net_return_pct": value},
                          "24": {"net_return_pct": value}},
             "mfe_pct": 1.2, "mae_pct": -0.5,
@@ -35,6 +36,18 @@ class LearningLoopTests(unittest.TestCase):
         rows = [x for x in result["performance_slices"] if x["horizon_hours"] == 24]
         self.assertTrue(all(x["evidence"] == "POSITIVE_HISTORICAL_EVIDENCE" for x in rows))
         self.assertTrue(all(x["action"] == "OBSERVE_ONLY" for x in rows))
+
+
+    def test_overlapping_signals_from_one_pair_day_do_not_fake_sample_size(self):
+        signals = [self.make_signal(i, 2.0) for i in range(40)]
+        for signal in signals:
+            signal["pair"] = "SAMEPAIR"
+            signal["entry_time"] = 1700000000
+        result = build_feedback({"signals": signals})
+        rows = [x for x in result["performance_slices"] if x["horizon_hours"] == 24]
+        self.assertTrue(all(x["completed_observations"] == 40 for x in rows))
+        self.assertTrue(all(x["independent_pair_days"] == 1 for x in rows))
+        self.assertTrue(all(x["evidence"] == "INSUFFICIENT_SAMPLE" for x in rows))
 
     def test_board_and_regime_context_are_separate_slices(self):
         signals = [self.make_signal(i, 0.5) for i in range(3)]
