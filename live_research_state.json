@@ -123805,6 +123805,61 @@
       "rolling_vwap24": 0.2552228465387307,
       "rsi14": 40.34365933649303
     },
+    "GWEIUSD:1796482800": {
+      "adx14": 28.74510521878014,
+      "altname": "GWEIUSD",
+      "bollinger": {
+        "lower": 0.008139970444496747,
+        "middle": 0.008842899999999999,
+        "stddev": 0.0003514647777516262,
+        "upper": 0.009545829555503252
+      },
+      "candle_time": 1796482800,
+      "close": 0.00905,
+      "macd": {
+        "histogram": 2.406523436920155e-05,
+        "histogram_prev": 2.3493063086573868e-05,
+        "line": 1.438891279969233e-05,
+        "signal": -9.67632156950922e-06
+      },
+      "pair": "GWEIUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.008791126927605895,
+      "rsi14": 52.30939505081361
+    },
     "HBARUSD:1796338800": {
       "adx14": 21.181900813736778,
       "altname": "HBARUSD",
@@ -360381,26 +360436,26 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 6552,
+    "candle_board_snapshots": 6553,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-05T16:33:24Z",
+    "last_run_utc": "2026-12-05T16:48:08Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 143,
-    "markets_observed": 143,
-    "new_signals": 0,
-    "pending_pairs_added": 103,
-    "quote_entry_count": 14599,
+    "markets_included": 144,
+    "markets_observed": 144,
+    "new_signals": 2,
+    "pending_pairs_added": 104,
+    "quote_entry_count": 14601,
     "signal_counts": {
       "donchian20_breakout_LONG": 79,
       "donchian20_breakout_SHORT": 741,
       "hourly_impulse_LONG": 2435,
-      "hourly_impulse_SHORT": 3488,
+      "hourly_impulse_SHORT": 3489,
       "rsi_mean_reversion_LONG": 1630,
       "rsi_mean_reversion_SHORT": 101,
-      "trend_continuation_LONG": 902,
+      "trend_continuation_LONG": 903,
       "trend_continuation_SHORT": 5223
     }
   },
@@ -363233,6 +363288,7 @@
     "hourly_impulse:GRASSUSD:1796475600:LONG": true,
     "hourly_impulse:GRASSUSD:1796479200:LONG": true,
     "hourly_impulse:GRASSUSD:1796482800:SHORT": true,
+    "hourly_impulse:GWEIUSD:1796482800:SHORT": true,
     "hourly_impulse:HBARUSD:1796338800:SHORT": true,
     "hourly_impulse:HBARUSD:1796342400:LONG": true,
     "hourly_impulse:HBARUSD:1796346000:SHORT": true,
@@ -370982,6 +371038,7 @@
     "trend_continuation:GRASSUSD:1796475600:SHORT": true,
     "trend_continuation:GRASSUSD:1796479200:SHORT": true,
     "trend_continuation:GRASSUSD:1796482800:SHORT": true,
+    "trend_continuation:GWEIUSD:1796482800:LONG": true,
     "trend_continuation:HBARUSD:1796342400:LONG": true,
     "trend_continuation:HBARUSD:1796346000:LONG": true,
     "trend_continuation:HBARUSD:1796353200:SHORT": true,
@@ -1269082,8 +1269139,88 @@
       "signal_time": 1796482800,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "GWEIUSD",
+      "bars_observed": 0,
+      "base": "GWEI",
+      "detected_utc": "2026-12-05T16:47:03Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.009395,
+      "entry_price": 0.009446721,
+      "entry_reference": 0.009442,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 1.005563,
+      "entry_status": "ENTERED",
+      "entry_time": 1796489223.5070403,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0002508484305002893,
+        "atr_pct": 2.7718058618816497,
+        "close": 0.00905,
+        "ema20": 0.008956452768022713,
+        "ema20_3bars_ago": 0.008948523849636734,
+        "ema50": 0.009016326665550644,
+        "prior20_high": 0.009535,
+        "prior20_low": 0.007507,
+        "relative_volume": 0.8570754886675511,
+        "return_24h_pct": -1.5126782021982699,
+        "return_4h_pct": -0.11037527593819041,
+        "rsi14": 52.30939505081361
+      },
+      "id": "trend_continuation:GWEIUSD:1796482800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "GWEIUSD",
+      "reason": "close above rising EMA20",
+      "signal_close": 0.00905,
+      "signal_time": 1796482800,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "GWEIUSD",
+      "bars_observed": 0,
+      "base": "GWEI",
+      "detected_utc": "2026-12-05T16:47:03Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.009395,
+      "entry_price": 0.009343326,
+      "entry_reference": 0.009348,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 1.005563,
+      "entry_status": "ENTERED",
+      "entry_time": 1796489223.5070403,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0002508484305002893,
+        "atr_pct": 2.7718058618816497,
+        "close": 0.00905,
+        "ema20": 0.008956452768022713,
+        "ema20_3bars_ago": 0.008948523849636734,
+        "ema50": 0.009016326665550644,
+        "prior20_high": 0.009535,
+        "prior20_low": 0.007507,
+        "relative_volume": 0.8570754886675511,
+        "return_24h_pct": -1.5126782021982699,
+        "return_4h_pct": -0.11037527593819041,
+        "rsi14": 52.30939505081361
+      },
+      "id": "hourly_impulse:GWEIUSD:1796482800:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "GWEIUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.00905,
+      "signal_time": 1796482800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-05T16:33:24Z",
+  "updated_utc": "2026-12-05T16:48:08Z",
   "version": 4
 }
