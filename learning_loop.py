@@ -180,7 +180,7 @@ def run():
         history = []
     history.append({
         "generated_utc": result["generated_utc"],
-        "completed_signals_seen": result["completed_signals_seen"],
+        "completed_signals_seen": result["signals_with_completed_markouts"],
         "slice_count": len(result["performance_slices"]),
         "evidence_counts": {
             label: sum(x["evidence"] == label for x in result["performance_slices"])
@@ -193,7 +193,7 @@ def run():
     tmp.write_text(json.dumps(result, indent=2, sort_keys=True))
     tmp.replace(OUT)
     print("LEARNING LOOP:", json.dumps({
-        "completed_signals_seen": result["completed_signals_seen"],
+        "completed_signals_seen": result["signals_with_completed_markouts"],
         "performance_slices": len(result["performance_slices"]),
         "evidence_counts": result["history"][-1]["evidence_counts"],
         "mode": result["mode"],
