@@ -124960,6 +124960,61 @@
       "rolling_vwap24": 0.20274788036153285,
       "rsi14": 25.991418575564055
     },
+    "KASUSD:1796461200": {
+      "adx14": 58.46705347031019,
+      "altname": "KASUSD",
+      "bollinger": {
+        "lower": 0.020476122382178535,
+        "middle": 0.0223115,
+        "stddev": 0.0009176888089107328,
+        "upper": 0.024146877617821468
+      },
+      "candle_time": 1796461200,
+      "close": 0.02133,
+      "macd": {
+        "histogram": 1.5532292419448532e-05,
+        "histogram_prev": 1.914640468319445e-05,
+        "line": -0.0006858242082750307,
+        "signal": -0.0007013565006944792
+      },
+      "pair": "KASUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.02252333340681649,
+      "rsi14": 34.43092018546227
+    },
     "KNTQUSD:1796248800": {
       "adx14": 40.011934544246,
       "altname": "KNTQUSD",
@@ -313576,27 +313631,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 5701,
+    "candle_board_snapshots": 5702,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-05T10:17:53Z",
+    "last_run_utc": "2026-12-05T10:32:43Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 139,
-    "markets_observed": 139,
-    "new_signals": 0,
-    "pending_pairs_added": 99,
-    "quote_entry_count": 12651,
+    "markets_included": 140,
+    "markets_observed": 140,
+    "new_signals": 2,
+    "pending_pairs_added": 100,
+    "quote_entry_count": 12653,
     "signal_counts": {
       "donchian20_breakout_LONG": 69,
       "donchian20_breakout_SHORT": 682,
       "hourly_impulse_LONG": 2173,
-      "hourly_impulse_SHORT": 2980,
+      "hourly_impulse_SHORT": 2981,
       "rsi_mean_reversion_LONG": 1354,
       "rsi_mean_reversion_SHORT": 88,
       "trend_continuation_LONG": 818,
-      "trend_continuation_SHORT": 4487
+      "trend_continuation_SHORT": 4488
     }
   },
   "seen": {
@@ -316383,6 +316438,7 @@
     "hourly_impulse:JUPUSD:1796454000:SHORT": true,
     "hourly_impulse:JUPUSD:1796457600:SHORT": true,
     "hourly_impulse:JUPUSD:1796461200:SHORT": true,
+    "hourly_impulse:KASUSD:1796461200:SHORT": true,
     "hourly_impulse:KNTQUSD:1796248800:SHORT": true,
     "hourly_impulse:KNTQUSD:1796252400:SHORT": true,
     "hourly_impulse:KNTQUSD:1796256000:LONG": true,
@@ -323068,6 +323124,7 @@
     "trend_continuation:JUPUSD:1796454000:SHORT": true,
     "trend_continuation:JUPUSD:1796457600:SHORT": true,
     "trend_continuation:JUPUSD:1796461200:SHORT": true,
+    "trend_continuation:KASUSD:1796461200:SHORT": true,
     "trend_continuation:KNTQUSD:1796252400:SHORT": true,
     "trend_continuation:KNTQUSD:1796256000:SHORT": true,
     "trend_continuation:KNTQUSD:1796259600:SHORT": true,
@@ -1106378,8 +1106435,88 @@
       "signal_time": 1796461200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "KASUSD",
+      "bars_observed": 0,
+      "base": "KAS",
+      "detected_utc": "2026-12-05T10:31:54Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.02068,
+      "entry_price": 0.020639675000000003,
+      "entry_reference": 0.02065,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.290557,
+      "entry_status": "ENTERED",
+      "entry_time": 1796466714.0105028,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0006020385435773625,
+        "atr_pct": 2.822496688126407,
+        "close": 0.02133,
+        "ema20": 0.022273908112653736,
+        "ema20_3bars_ago": 0.02250872766165421,
+        "ema50": 0.0233731259354493,
+        "prior20_high": 0.02459,
+        "prior20_low": 0.02089,
+        "relative_volume": 0.8173466487598705,
+        "return_24h_pct": -10.93945720250522,
+        "return_4h_pct": -0.8828996282527979,
+        "rsi14": 34.43092018546227
+      },
+      "id": "trend_continuation:KASUSD:1796461200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "KASUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.02133,
+      "signal_time": 1796461200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "KASUSD",
+      "bars_observed": 0,
+      "base": "KAS",
+      "detected_utc": "2026-12-05T10:31:54Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.02068,
+      "entry_price": 0.020639675000000003,
+      "entry_reference": 0.02065,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.290557,
+      "entry_status": "ENTERED",
+      "entry_time": 1796466714.0105028,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0006020385435773625,
+        "atr_pct": 2.822496688126407,
+        "close": 0.02133,
+        "ema20": 0.022273908112653736,
+        "ema20_3bars_ago": 0.02250872766165421,
+        "ema50": 0.0233731259354493,
+        "prior20_high": 0.02459,
+        "prior20_low": 0.02089,
+        "relative_volume": 0.8173466487598705,
+        "return_24h_pct": -10.93945720250522,
+        "return_4h_pct": -0.8828996282527979,
+        "rsi14": 34.43092018546227
+      },
+      "id": "hourly_impulse:KASUSD:1796461200:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "KASUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.02133,
+      "signal_time": 1796461200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-05T10:17:53Z",
+  "updated_utc": "2026-12-05T10:32:43Z",
   "version": 4
 }
