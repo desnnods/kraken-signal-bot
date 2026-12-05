@@ -58,17 +58,21 @@ def build_feedback(research, team=None):
     signals = signals if isinstance(signals, list) else []
     context_by_id = _context_index(team)
     buckets = defaultdict(lambda: {"n": 0, "wins": 0, "returns": [], "mfe": [], "mae": []})
-    excluded = {"not_complete": 0, "missing_markout": 0, "legacy_execution": 0}
-    completed = 0
+    excluded = {"no_executable_entry": 0, "missing_markout": 0, "legacy_execution": 0}
+    signals_with_outcomes = 0
 
     for signal in signals:
         if not isinstance(signal, dict):
             continue
-        if signal.get("status") != "COMPLETE":
-            excluded["not_complete"] += 1
-            continue
         markouts = signal.get("markouts")
         markouts = markouts if isinstance(markouts, dict) else {}
+        # A markout is a completed, horizon-specific observation even while the
+        # parent signal remains TRACKING for longer horizons. Requiring the
+        # whole signal to become COMPLETE discarded every valid 1h/4h/24h result.
+        if signal.get("entry_price") is None or signal.get("entry_time") is None:
+            excluded["no_executable_entry"] += 1
+            continue
+        valid_for_signal = False
         context = context_by_id.get(str(signal.get("id")), {})
         regime = context.get("regime", "UNKNOWN")
         agreement = context.get("board_agrees")
@@ -78,7 +82,6 @@ def build_feedback(research, team=None):
         version = str(signal.get("execution_model_version", "legacy"))
         if version == "legacy":
             excluded["legacy_execution"] += 1
-        completed += 1
 
         for horizon in HORIZONS:
             mark = markouts.get(horizon)
@@ -86,6 +89,7 @@ def build_feedback(research, team=None):
             if value is None:
                 excluded["missing_markout"] += 1
                 continue
+            valid_for_signal = True
             # Keep the strategy-level view separate from context-specific slices.
             keys = [
                 (horizon, strategy, direction, "ALL", "ALL", version),
@@ -102,6 +106,8 @@ def build_feedback(research, team=None):
                         row["mfe"].append(mfe)
                     if mae is not None:
                         row["mae"].append(mae)
+        if valid_for_signal:
+            signals_with_outcomes += 1
 
     summaries = []
     for key, row in sorted(buckets.items()):
@@ -152,12 +158,12 @@ def build_feedback(research, team=None):
         "mode": "evidence_gated_feedback_observation_only",
         "source_updated_utc": research.get("updated_utc"),
         "minimum_sample_for_evidence_label": MIN_SAMPLE,
-        "completed_signals_seen": completed,
+        "signals_with_completed_markouts": signals_with_outcomes,
         "excluded_or_missing": excluded,
         "handoffs": handoffs,
         "performance_slices": summaries,
         "guardrails": [
-            "Only COMPLETE signals with recorded net markouts are evaluated.",
+            "Each horizon is evaluated as soon as its executable-quote markout is recorded; the parent signal may remain TRACKING for longer horizons.",
             "Legacy execution-model observations remain visibly versioned and are never silently blended with current fills.",
             "No strategy parameter, filter, signal, position, or paper-account balance is changed.",
             "Small samples are labelled insufficient; confidence intervals are descriptive and not proof of future profitability.",
