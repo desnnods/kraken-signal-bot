@@ -95150,6 +95150,61 @@
       "rolling_vwap24": 0.08678486457551703,
       "rsi14": 37.546396423696166
     },
+    "ESPORTSUSD:1796475600": {
+      "adx14": 52.60273358363641,
+      "altname": "ESPORTSUSD",
+      "bollinger": {
+        "lower": 0.005523683516727969,
+        "middle": 0.0069785,
+        "stddev": 0.0007274082416360154,
+        "upper": 0.008433316483272031
+      },
+      "candle_time": 1796475600,
+      "close": 0.00623,
+      "macd": {
+        "histogram": 4.5508237993487316e-05,
+        "histogram_prev": 5.662885203092734e-05,
+        "line": -0.0006097123194905071,
+        "signal": -0.0006552205574839944
+      },
+      "pair": "ESPORTSUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "NEUTRAL",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.0070996796895413765,
+      "rsi14": 30.56364506703541
+    },
     "ETHFIUSD:1796346000": {
       "adx14": 33.88403354075774,
       "altname": "ETHFIUSD",
@@ -344596,27 +344651,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 6265,
+    "candle_board_snapshots": 6266,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-05T14:32:45Z",
+    "last_run_utc": "2026-12-05T14:48:08Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 141,
-    "markets_observed": 141,
-    "new_signals": 0,
-    "pending_pairs_added": 101,
-    "quote_entry_count": 13979,
+    "markets_included": 142,
+    "markets_observed": 142,
+    "new_signals": 2,
+    "pending_pairs_added": 102,
+    "quote_entry_count": 13981,
     "signal_counts": {
       "donchian20_breakout_LONG": 74,
       "donchian20_breakout_SHORT": 734,
       "hourly_impulse_LONG": 2356,
-      "hourly_impulse_SHORT": 3317,
+      "hourly_impulse_SHORT": 3318,
       "rsi_mean_reversion_LONG": 1549,
       "rsi_mean_reversion_SHORT": 98,
       "trend_continuation_LONG": 878,
-      "trend_continuation_SHORT": 4973
+      "trend_continuation_SHORT": 4974
     }
   },
   "seen": {
@@ -346962,6 +347017,7 @@
     "hourly_impulse:ENAUSD:1796468400:SHORT": true,
     "hourly_impulse:ENAUSD:1796472000:SHORT": true,
     "hourly_impulse:ENAUSD:1796475600:LONG": true,
+    "hourly_impulse:ESPORTSUSD:1796475600:SHORT": true,
     "hourly_impulse:ETHFIUSD:1796349600:SHORT": true,
     "hourly_impulse:ETHFIUSD:1796353200:LONG": true,
     "hourly_impulse:ETHFIUSD:1796356800:SHORT": true,
@@ -354357,6 +354413,7 @@
     "trend_continuation:ENAUSD:1796468400:SHORT": true,
     "trend_continuation:ENAUSD:1796472000:SHORT": true,
     "trend_continuation:ENAUSD:1796475600:SHORT": true,
+    "trend_continuation:ESPORTSUSD:1796475600:SHORT": true,
     "trend_continuation:ETHFIUSD:1796346000:SHORT": true,
     "trend_continuation:ETHFIUSD:1796349600:SHORT": true,
     "trend_continuation:ETHFIUSD:1796353200:SHORT": true,
@@ -1215076,8 +1215133,88 @@
       "signal_time": 1796475600,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ESPORTSUSD",
+      "bars_observed": 0,
+      "base": "ESPORTS",
+      "detected_utc": "2026-12-05T14:47:05Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.006045,
+      "entry_price": 0.006016990000000001,
+      "entry_reference": 0.00602,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.830565,
+      "entry_status": "ENTERED",
+      "entry_time": 1796482025.1347861,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0003614041681030952,
+        "atr_pct": 5.801029985603455,
+        "close": 0.00623,
+        "ema20": 0.007056906598915015,
+        "ema20_3bars_ago": 0.007287317686623697,
+        "ema50": 0.008085426630468082,
+        "prior20_high": 0.00893,
+        "prior20_low": 0.00604,
+        "relative_volume": 4.1120486083378145,
+        "return_24h_pct": -28.06004618937643,
+        "return_4h_pct": -12.376933895921239,
+        "rsi14": 30.56364506703541
+      },
+      "id": "trend_continuation:ESPORTSUSD:1796475600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ESPORTSUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.00623,
+      "signal_time": 1796475600,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "ESPORTSUSD",
+      "bars_observed": 0,
+      "base": "ESPORTS",
+      "detected_utc": "2026-12-05T14:47:05Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.006045,
+      "entry_price": 0.006016990000000001,
+      "entry_reference": 0.00602,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.830565,
+      "entry_status": "ENTERED",
+      "entry_time": 1796482025.1347861,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0003614041681030952,
+        "atr_pct": 5.801029985603455,
+        "close": 0.00623,
+        "ema20": 0.007056906598915015,
+        "ema20_3bars_ago": 0.007287317686623697,
+        "ema50": 0.008085426630468082,
+        "prior20_high": 0.00893,
+        "prior20_low": 0.00604,
+        "relative_volume": 4.1120486083378145,
+        "return_24h_pct": -28.06004618937643,
+        "return_4h_pct": -12.376933895921239,
+        "rsi14": 30.56364506703541
+      },
+      "id": "hourly_impulse:ESPORTSUSD:1796475600:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ESPORTSUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.00623,
+      "signal_time": 1796475600,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-05T14:32:45Z",
+  "updated_utc": "2026-12-05T14:48:08Z",
   "version": 4
 }
