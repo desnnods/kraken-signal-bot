@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "HYPEUSD:1796431500:SHORT",
-      "attempts": 1,
-      "created_at": 1796432502,
-      "last_error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: HYPEUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 59.48\nStop reference: 61.282253\nTarget reference: 55.875495\nRisk distance: 3.03%\n24h change: -3.43%\n24h quote volume: $36,204,873\nRSI: 33.4 | Relative volume: 0.43x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.02%; Fear & Greed 6/100 (Extreme Fear); Cointelegraph: Hyperliquid\u2019s post-quantum technical proposal expected in Q1 2027 (11h old; https://cointelegraph.com/news/hyperliquid-post-quantum-technical-proposal-q1-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound)\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: HYPEUSD:1796431500:SHORT",
-      "status": "PENDING"
-    },
-    {
       "alert_id": "UNIUSD:1796372100:SHORT",
       "attempts": 1,
       "created_at": 1796373088,
@@ -11457,9 +11449,43 @@
       "strength": "STRONG",
       "target": 0.035415758932287135,
       "volume_ratio": 2.6055959232559283
+    },
+    {
+      "altname": "DGAIUSD",
+      "direction": "SHORT",
+      "entry": 0.80307826,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796428800,
+      "exit": 0.8223776830539046,
+      "exit_reason": "STOP",
+      "exit_time": 1796432400,
+      "fees_est": 5.262482702420748,
+      "gross_pnl_est": -24.031808623364462,
+      "last_checked_time": 1796431500,
+      "net_pnl_est": -29.29429132578521,
+      "pair": "DGAIUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI acceptable, not ideal",
+        "strong market liquidity",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quantity": 1245.2086550070474,
+      "quote_volume": 2062265.071022065,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796427900,
+      "stop": 0.8219666997040526,
+      "strength": "VALID",
+      "target": 0.765301380591895,
+      "volume_ratio": 0.8980402845859716
     }
   ],
-  "last_scan_utc": "2026-12-05T01:01:42Z",
+  "last_scan_utc": "2026-12-05T01:16:26Z",
   "last_signal": {
     "AAVEUSD": 1796418976,
     "ADAUSD": 1796418976,
@@ -11551,7 +11577,7 @@
       "entry": 21.6081905,
       "entry_fee": 2.3453124978622606,
       "entry_time": 1796428800,
-      "last_checked_time": 1796431500,
+      "last_checked_time": 1796432400,
       "pair": "VVVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11574,40 +11600,12 @@
       "volume_ratio": 0.3913728355517252
     },
     {
-      "altname": "DGAIUSD",
-      "direction": "SHORT",
-      "entry": 0.80307826,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1796428800,
-      "last_checked_time": 1796431500,
-      "pair": "DGAIUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI acceptable, not ideal",
-        "strong market liquidity",
-        "entry extension acceptable",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 7.0,
-      "quantity": 1245.2086550070474,
-      "quote_volume": 2062265.071022065,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796427900,
-      "stop": 0.8219666997040526,
-      "strength": "VALID",
-      "target": 0.765301380591895,
-      "volume_ratio": 0.8980402845859716
-    },
-    {
       "altname": "ONDOUSD",
       "direction": "SHORT",
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796431500,
+      "last_checked_time": 1796432400,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11635,7 +11633,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796431500,
+      "last_checked_time": 1796432400,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11664,7 +11662,7 @@
       "entry": 2.1319335,
       "entry_fee": 1.3447186872546268,
       "entry_time": 1796431500,
-      "last_checked_time": 1796431500,
+      "last_checked_time": 1796432400,
       "pair": "LIGHTERUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -17471,6 +17469,10 @@
       "distance_pct": -3.474723597935181,
       "entry": 0.80307826,
       "entry_time": 1796428800,
+      "exit": 0.8223776830539046,
+      "exit_reason": "STOP",
+      "exit_time": 1796432400,
+      "net_pnl_est": -29.29429132578521,
       "pair": "DGAIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -17488,7 +17490,7 @@
       "rsi": 31.97185483405893,
       "signal_close": 0.80372,
       "signal_time": 1796427900,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.8219666997040526,
       "strength": "VALID",
       "target_reference": 0.7672266005918947,
