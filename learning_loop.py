@@ -87,7 +87,7 @@ def build_feedback(research, team=None):
     signals = research.get("signals", [])
     signals = signals if isinstance(signals, list) else []
     context_by_id = _context_index(team, research)
-    buckets = defaultdict(lambda: {"n": 0, "wins": 0, "returns": [], "mfe": [], "mae": []})
+    buckets = defaultdict(lambda: {"n": 0, "wins": 0, "returns": [], "clusters": defaultdict(list), "mfe": [], "mae": []})
     excluded = {"no_executable_entry": 0, "missing_markout": 0, "legacy_execution": 0}
     signals_with_outcomes = 0
 
@@ -120,6 +120,11 @@ def build_feedback(research, team=None):
                 excluded["missing_markout"] += 1
                 continue
             valid_for_signal = True
+            try:
+                entry_day = datetime.fromtimestamp(float(signal["entry_time"]), timezone.utc).date().isoformat()
+            except (TypeError, ValueError, OverflowError, OSError):
+                entry_day = "UNKNOWN_DAY"
+            cluster = f'{signal.get("pair") or "UNKNOWN_PAIR"}:{entry_day}'
             # Keep the strategy-level view separate from context-specific slices.
             keys = [
                 (horizon, strategy, direction, "ALL", "ALL", version),
@@ -130,6 +135,7 @@ def build_feedback(research, team=None):
                 row["n"] += 1
                 row["wins"] += int(value > 0)
                 row["returns"].append(value)
+                row["clusters"][cluster].append(value)
                 if horizon == "24":
                     mfe, mae = _number(signal.get("mfe_pct")), _number(signal.get("mae_pct"))
                     if mfe is not None:
@@ -144,14 +150,20 @@ def build_feedback(research, team=None):
         horizon, strategy, direction, regime, agreement, version = key
         values = row["returns"]
         n = len(values)
-        mean = sum(values) / n if n else None
-        variance = sum((x - mean) ** 2 for x in values) / (n - 1) if n > 1 else None
-        se = math.sqrt(variance / n) if variance is not None and n else None
+        cluster_means = [sum(items) / len(items) for items in row["clusters"].values() if items]
+        cluster_n = len(cluster_means)
+        raw_mean = sum(values) / n if n else None
+        # Hourly signals on the same pair/day are strongly dependent. Use
+        # pair-day cluster means for the evidence interval, not every signal
+        # as if it were an independent observation.
+        mean = sum(cluster_means) / cluster_n if cluster_n else None
+        variance = sum((x - mean) ** 2 for x in cluster_means) / (cluster_n - 1) if cluster_n > 1 else None
+        se = math.sqrt(variance / cluster_n) if variance is not None and cluster_n else None
         # Approximate 95% interval; deliberately used only as a conservative
         # evidence label, not as a probability or forecast.
         lower = mean - 1.96 * se if mean is not None and se is not None else None
         upper = mean + 1.96 * se if mean is not None and se is not None else None
-        if n < MIN_SAMPLE:
+        if cluster_n < MIN_SAMPLE:
             verdict = "INSUFFICIENT_SAMPLE"
         elif lower is not None and lower > 0:
             verdict = "POSITIVE_HISTORICAL_EVIDENCE"
@@ -164,6 +176,8 @@ def build_feedback(research, team=None):
             "direction": direction, "regime": regime,
             "candle_board_relation": agreement, "execution_model_version": version,
             "completed_observations": n,
+            "independent_pair_days": cluster_n,
+            "raw_mean_net_return_pct": round(raw_mean, 6) if raw_mean is not None else None,
             "win_rate_pct": round(100 * row["wins"] / n, 2) if n else None,
             "mean_net_return_pct": round(mean, 6) if mean is not None else None,
             "ci95_lower_pct": round(lower, 6) if lower is not None else None,
@@ -196,7 +210,7 @@ def build_feedback(research, team=None):
             "Each horizon is evaluated as soon as its executable-quote markout is recorded; the parent signal may remain TRACKING for longer horizons.",
             "Legacy execution-model observations remain visibly versioned and are never silently blended with current fills.",
             "No strategy parameter, filter, signal, position, or paper-account balance is changed.",
-            "Small samples are labelled insufficient; confidence intervals are descriptive and not proof of future profitability.",
+            "Evidence intervals use pair-day clusters to reduce overlapping-signal dependence; they remain descriptive and are not proof of future profitability.",
             "Market/news context is joined only from the coordinator's signal-time record; missing context remains unresolved.",
         ],
     }
