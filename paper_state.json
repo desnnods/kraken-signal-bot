@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "LIGHTERUSD:1796430600:SHORT",
-      "attempts": 1,
-      "created_at": 1796431574,
-      "delivered_at": "2026-12-05T00:46:15Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: LIGHTERUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 2.124\nStop reference: 2.2349853\nTarget reference: 1.9020294\nRisk distance: 5.23%\n24h change: 3.59%\n24h quote volume: $1,680,627\nRSI: 44.0 | Relative volume: 0.14x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.02%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: LIGHTERUSD:1796430600:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "ZROUSD:1796430600:SHORT",
       "attempts": 1,
       "created_at": 1796431574,
@@ -1598,6 +1590,14 @@
       "created_at": 1796490982,
       "delivered_at": "2026-12-05T17:16:23Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ETHUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 1308.21\nStop reference: 1339.9303\nTarget reference: 1244.7694\nRisk distance: 2.42%\n24h change: -7.45%\n24h quote volume: $289,420,513\nRSI: 44.7 | Relative volume: 0.99x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); Cointelegraph: BlackRock says L2 fee sharing may improve Ether value accrual (28h old; https://cointelegraph.com/news/blackrock-l2-fee-sharing-improve-ether-value-accrual?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound); Cointelegraph: Ethereum\u2019s next post-quantum test puts 65,536 validators on the clock (34h old; https://cointelegraph.com/news/ethereums-next-post-quantum-test-validators-clock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound)\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XETHZUSD:1796490000:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "COMPUSD:1796492700:SHORT",
+      "attempts": 1,
+      "created_at": 1796493714,
+      "delivered_at": "2026-12-05T18:01:54Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: COMPUSD\nDirection: SHORT\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 11.71\nStop reference: 12.101513\nTarget reference: 10.926974\nRisk distance: 3.34%\n24h change: -20.15%\n24h quote volume: $783,556\nRSI: 38.0 | Relative volume: 0.31x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry extension acceptable, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: COMPUSD:1796492700:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -12094,7 +12094,7 @@
       "volume_ratio": 0.4541132011101918
     }
   ],
-  "last_scan_utc": "2026-12-05T17:46:32Z",
+  "last_scan_utc": "2026-12-05T18:01:54Z",
   "last_signal": {
     "AAVEUSD": 1796485578,
     "ADAUSD": 1796487394,
@@ -12111,6 +12111,7 @@
     "BLESSUSD": 1796312768,
     "BNBUSD": 1796487394,
     "CCUSD": 1796462182,
+    "COMPUSD": 1796493714,
     "CRVUSD": 1796485578,
     "DASHUSD": 1796481981,
     "DGAIUSD": 1796469376,
@@ -12190,7 +12191,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796491800,
+      "last_checked_time": 1796492700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12218,7 +12219,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796491800,
+      "last_checked_time": 1796492700,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12242,38 +12243,38 @@
       "volume_ratio": 2.2982742009841353
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "HBARUSD",
-      "base": "HBAR",
-      "change_pct": -1.953657428441613,
-      "created_at": 1796431574,
+      "altname": "COMPUSD",
+      "base": "COMP",
+      "change_pct": -20.150273224043723,
+      "created_at": 1796493714,
       "direction": "SHORT",
-      "distance_pct": -3.6135490105406856,
-      "pair": "HBARUSD",
+      "distance_pct": -3.1491041509195137,
+      "pair": "COMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
-        "strong market liquidity",
+        "minimum liquidity filter passed",
         "entry extension acceptable",
         "strong label withheld: volume/liquidity confirmation missing"
       ],
-      "quality_score": 7.5,
-      "quote_volume": 3861197.311219279,
+      "quality_score": 7.0,
+      "quote_volume": 783555.9693149553,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 37.117973567765034,
-      "signal_close": 0.04319,
-      "signal_time": 1796430600,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.04467319717588123,
+      "rsi": 38.04238142384487,
+      "signal_close": 11.71,
+      "signal_time": 1796492700,
+      "stop": 12.101513057679044,
       "strength": "VALID",
-      "target_reference": 0.040223605648237536,
-      "volume_ratio": 0.6689843871831493
-    },
+      "target_reference": 10.926973884641912,
+      "volume_ratio": 0.3115037406102974
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "SOLUSD",
       "base": "SOL",
@@ -18337,6 +18338,36 @@
       "strength": "VALID",
       "target_reference": 1244.7693655878877,
       "volume_ratio": 0.9925705704363941
+    },
+    {
+      "altname": "COMPUSD",
+      "base": "COMP",
+      "change_pct": -20.150273224043723,
+      "created_at": 1796493714,
+      "direction": "SHORT",
+      "distance_pct": -3.1491041509195137,
+      "pair": "COMPUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry extension acceptable",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.0,
+      "quote_volume": 783555.9693149553,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 38.04238142384487,
+      "signal_close": 11.71,
+      "signal_time": 1796492700,
+      "status": "PENDING",
+      "stop": 12.101513057679044,
+      "strength": "VALID",
+      "target_reference": 10.926973884641912,
+      "volume_ratio": 0.3115037406102974
     }
   ]
 }
