@@ -117480,6 +117480,61 @@
       "rolling_vwap24": 0.007879161410491333,
       "rsi14": 33.16844374400533
     },
+    "MORPHOUSD:1796432400": {
+      "adx14": 27.649002000745327,
+      "altname": "MORPHOUSD",
+      "bollinger": {
+        "lower": 1.4343411993464072,
+        "middle": 1.55564,
+        "stddev": 0.06064940032679633,
+        "upper": 1.6769388006535926
+      },
+      "candle_time": 1796432400,
+      "close": 1.39,
+      "macd": {
+        "histogram": -0.021288186197601852,
+        "histogram_prev": -0.016577199634908404,
+        "line": -0.03211644478831088,
+        "signal": -0.010828258590709029
+      },
+      "pair": "MORPHOUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "SHORT",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "LONG",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 1.541911158314549,
+      "rsi14": 26.771271943842862
+    },
     "NEARUSD:1796241600": {
       "adx14": 27.269026000445617,
       "altname": "NEARUSD",
@@ -171654,6 +171709,61 @@
       },
       "rolling_vwap24": 61.55319279337989,
       "rsi14": 16.748179596354234
+    },
+    "SOMIUSD:1796432400": {
+      "adx14": 26.68273458100409,
+      "altname": "SOMIUSD",
+      "bollinger": {
+        "lower": 0.11419641941392623,
+        "middle": 0.12032499999999999,
+        "stddev": 0.003064290293036874,
+        "upper": 0.12645358058607373
+      },
+      "candle_time": 1796432400,
+      "close": 0.1127,
+      "macd": {
+        "histogram": -0.0009190881540821654,
+        "histogram_prev": -0.0005297181812480224,
+        "line": -0.0002063061318696574,
+        "signal": 0.000712782022212508
+      },
+      "pair": "SOMIUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "LONG",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.12173424511549279,
+      "rsi14": 39.72571077804461
     },
     "SPACEUSD:1796241600": {
       "adx14": 32.666828765335076,
@@ -252691,27 +252801,27 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 4594,
+    "candle_board_snapshots": 4596,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-05T02:17:57Z",
+    "last_run_utc": "2026-12-05T02:33:20Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 131,
-    "markets_observed": 131,
-    "new_signals": 0,
-    "pending_pairs_added": 91,
-    "quote_entry_count": 10229,
+    "markets_included": 133,
+    "markets_observed": 133,
+    "new_signals": 5,
+    "pending_pairs_added": 93,
+    "quote_entry_count": 10234,
     "signal_counts": {
       "donchian20_breakout_LONG": 56,
       "donchian20_breakout_SHORT": 668,
       "hourly_impulse_LONG": 1560,
-      "hourly_impulse_SHORT": 2631,
-      "rsi_mean_reversion_LONG": 1004,
+      "hourly_impulse_SHORT": 2633,
+      "rsi_mean_reversion_LONG": 1005,
       "rsi_mean_reversion_SHORT": 76,
       "trend_continuation_LONG": 719,
-      "trend_continuation_SHORT": 3515
+      "trend_continuation_SHORT": 3517
     }
   },
   "seen": {
@@ -255371,6 +255481,7 @@
     "hourly_impulse:MONUSD:1796425200:LONG": true,
     "hourly_impulse:MONUSD:1796428800:SHORT": true,
     "hourly_impulse:MONUSD:1796432400:LONG": true,
+    "hourly_impulse:MORPHOUSD:1796432400:SHORT": true,
     "hourly_impulse:NEARUSD:1796241600:LONG": true,
     "hourly_impulse:NEARUSD:1796245200:SHORT": true,
     "hourly_impulse:NEARUSD:1796248800:SHORT": true,
@@ -256256,6 +256367,7 @@
     "hourly_impulse:SOLUSD:1796425200:LONG": true,
     "hourly_impulse:SOLUSD:1796428800:SHORT": true,
     "hourly_impulse:SOLUSD:1796432400:SHORT": true,
+    "hourly_impulse:SOMIUSD:1796432400:SHORT": true,
     "hourly_impulse:SPACEUSD:1796241600:SHORT": true,
     "hourly_impulse:SPACEUSD:1796245200:LONG": true,
     "hourly_impulse:SPACEUSD:1796248800:LONG": true,
@@ -258133,6 +258245,7 @@
     "rsi_mean_reversion:MEMEUSD:1796425200:LONG": true,
     "rsi_mean_reversion:MEMEUSD:1796428800:LONG": true,
     "rsi_mean_reversion:MONUSD:1796421600:LONG": true,
+    "rsi_mean_reversion:MORPHOUSD:1796432400:LONG": true,
     "rsi_mean_reversion:NEARUSD:1796241600:SHORT": true,
     "rsi_mean_reversion:NEARUSD:1796310000:SHORT": true,
     "rsi_mean_reversion:NEARUSD:1796428800:LONG": true,
@@ -260687,6 +260800,7 @@
     "trend_continuation:MONUSD:1796425200:SHORT": true,
     "trend_continuation:MONUSD:1796428800:SHORT": true,
     "trend_continuation:MONUSD:1796432400:SHORT": true,
+    "trend_continuation:MORPHOUSD:1796432400:SHORT": true,
     "trend_continuation:NEARUSD:1796241600:LONG": true,
     "trend_continuation:NEARUSD:1796245200:LONG": true,
     "trend_continuation:NEARUSD:1796248800:LONG": true,
@@ -261580,6 +261694,7 @@
     "trend_continuation:SOLUSD:1796425200:SHORT": true,
     "trend_continuation:SOLUSD:1796428800:SHORT": true,
     "trend_continuation:SOLUSD:1796432400:SHORT": true,
+    "trend_continuation:SOMIUSD:1796432400:SHORT": true,
     "trend_continuation:SPACEUSD:1796241600:LONG": true,
     "trend_continuation:SPACEUSD:1796245200:LONG": true,
     "trend_continuation:SPACEUSD:1796248800:LONG": true,
@@ -895604,8 +895719,208 @@
       "signal_time": 1796432400,
       "status": "TRACKING",
       "strategy": "trend_continuation"
+    },
+    {
+      "altname": "SOMIUSD",
+      "bars_observed": 0,
+      "base": "SOMI",
+      "detected_utc": "2026-12-05T02:32:23Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.11069999999999999,
+      "entry_price": 0.11054470000000001,
+      "entry_reference": 0.1106,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.180832,
+      "entry_status": "ENTERED",
+      "entry_time": 1796437943.9561841,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0053264497371332846,
+        "atr_pct": 4.726219819994042,
+        "close": 0.1127,
+        "ema20": 0.1192883832162043,
+        "ema20_3bars_ago": 0.12020558637779097,
+        "ema50": 0.11787008041745084,
+        "prior20_high": 0.141,
+        "prior20_low": 0.1127,
+        "relative_volume": 2.8058781882069375,
+        "return_24h_pct": -5.5322715842414105,
+        "return_4h_pct": -7.395234182415777,
+        "rsi14": 39.72571077804461
+      },
+      "id": "trend_continuation:SOMIUSD:1796432400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SOMIUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 0.1127,
+      "signal_time": 1796432400,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "SOMIUSD",
+      "bars_observed": 0,
+      "base": "SOMI",
+      "detected_utc": "2026-12-05T02:32:23Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 0.11069999999999999,
+      "entry_price": 0.11054470000000001,
+      "entry_reference": 0.1106,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.180832,
+      "entry_status": "ENTERED",
+      "entry_time": 1796437943.9561841,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0053264497371332846,
+        "atr_pct": 4.726219819994042,
+        "close": 0.1127,
+        "ema20": 0.1192883832162043,
+        "ema20_3bars_ago": 0.12020558637779097,
+        "ema50": 0.11787008041745084,
+        "prior20_high": 0.141,
+        "prior20_low": 0.1127,
+        "relative_volume": 2.8058781882069375,
+        "return_24h_pct": -5.5322715842414105,
+        "return_4h_pct": -7.395234182415777,
+        "rsi14": 39.72571077804461
+      },
+      "id": "hourly_impulse:SOMIUSD:1796432400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "SOMIUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 0.1127,
+      "signal_time": 1796432400,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "MORPHOUSD",
+      "bars_observed": 0,
+      "base": "MORPHO",
+      "detected_utc": "2026-12-05T02:32:24Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 1.392555,
+      "entry_price": 1.3893949550000002,
+      "entry_reference": 1.39009,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.354653,
+      "entry_status": "ENTERED",
+      "entry_time": 1796437944.5728366,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.05044495631183547,
+        "atr_pct": 3.629133547614063,
+        "close": 1.39,
+        "ema20": 1.537365766587285,
+        "ema20_3bars_ago": 1.5737206013070195,
+        "ema50": 1.5580989317675202,
+        "prior20_high": 1.63449,
+        "prior20_low": 1.37,
+        "relative_volume": 0.5866430858326992,
+        "return_24h_pct": -14.17951915834188,
+        "return_4h_pct": -10.727474743582333,
+        "rsi14": 26.771271943842862
+      },
+      "id": "trend_continuation:MORPHOUSD:1796432400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "MORPHOUSD",
+      "reason": "close below falling EMA20",
+      "signal_close": 1.39,
+      "signal_time": 1796432400,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "MORPHOUSD",
+      "bars_observed": 0,
+      "base": "MORPHO",
+      "detected_utc": "2026-12-05T02:32:24Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 1.392555,
+      "entry_price": 1.3957175099999999,
+      "entry_reference": 1.39502,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.354653,
+      "entry_status": "ENTERED",
+      "entry_time": 1796437944.5728366,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.05044495631183547,
+        "atr_pct": 3.629133547614063,
+        "close": 1.39,
+        "ema20": 1.537365766587285,
+        "ema20_3bars_ago": 1.5737206013070195,
+        "ema50": 1.5580989317675202,
+        "prior20_high": 1.63449,
+        "prior20_low": 1.37,
+        "relative_volume": 0.5866430858326992,
+        "return_24h_pct": -14.17951915834188,
+        "return_4h_pct": -10.727474743582333,
+        "rsi14": 26.771271943842862
+      },
+      "id": "rsi_mean_reversion:MORPHOUSD:1796432400:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "MORPHOUSD",
+      "reason": "RSI14 <= 30",
+      "signal_close": 1.39,
+      "signal_time": 1796432400,
+      "status": "TRACKING",
+      "strategy": "rsi_mean_reversion"
+    },
+    {
+      "altname": "MORPHOUSD",
+      "bars_observed": 0,
+      "base": "MORPHO",
+      "detected_utc": "2026-12-05T02:32:24Z",
+      "direction": "SHORT",
+      "entry_error": null,
+      "entry_mid_price": 1.392555,
+      "entry_price": 1.3893949550000002,
+      "entry_reference": 1.39009,
+      "entry_reference_source": "kraken_ticker_bid",
+      "entry_spread_pct": 0.354653,
+      "entry_status": "ENTERED",
+      "entry_time": 1796437944.5728366,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.05044495631183547,
+        "atr_pct": 3.629133547614063,
+        "close": 1.39,
+        "ema20": 1.537365766587285,
+        "ema20_3bars_ago": 1.5737206013070195,
+        "ema50": 1.5580989317675202,
+        "prior20_high": 1.63449,
+        "prior20_low": 1.37,
+        "relative_volume": 0.5866430858326992,
+        "return_24h_pct": -14.17951915834188,
+        "return_4h_pct": -10.727474743582333,
+        "rsi14": 26.771271943842862
+      },
+      "id": "hourly_impulse:MORPHOUSD:1796432400:SHORT",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "MORPHOUSD",
+      "reason": "negative candle and lower close",
+      "signal_close": 1.39,
+      "signal_time": 1796432400,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-05T02:17:57Z",
+  "updated_utc": "2026-12-05T02:33:20Z",
   "version": 4
 }
