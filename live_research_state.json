@@ -2145,6 +2145,61 @@
       "rolling_vwap24": 82.07827938202135,
       "rsi14": 13.172758669794263
     },
+    "ACTUSD:1796428800": {
+      "adx14": 39.40478365718888,
+      "altname": "ACTUSD",
+      "bollinger": {
+        "lower": 0.006962327202807067,
+        "middle": 0.0076071,
+        "stddev": 0.00032238639859646684,
+        "upper": 0.008251872797192934
+      },
+      "candle_time": 1796428800,
+      "close": 0.00759,
+      "macd": {
+        "histogram": -5.1032698460308534e-05,
+        "histogram_prev": -4.903589477005688e-05,
+        "line": 0.00018214877367206915,
+        "signal": 0.00023318147213237768
+      },
+      "pair": "ACTUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "LONG",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "SHORT",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "SHORT",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.00774415687022786,
+      "rsi14": 53.14383464186438
+    },
     "ADAUSD:1796252400": {
       "adx14": 28.499899717754655,
       "altname": "ADAUSD",
@@ -245431,22 +245486,22 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 4462,
+    "candle_board_snapshots": 4463,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-05T01:03:20Z",
+    "last_run_utc": "2026-12-05T01:17:55Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 130,
-    "markets_observed": 130,
-    "new_signals": 354,
-    "pending_pairs_added": 90,
-    "quote_entry_count": 9862,
+    "markets_included": 131,
+    "markets_observed": 131,
+    "new_signals": 1,
+    "pending_pairs_added": 91,
+    "quote_entry_count": 9863,
     "signal_counts": {
       "donchian20_breakout_LONG": 56,
       "donchian20_breakout_SHORT": 654,
-      "hourly_impulse_LONG": 1537,
+      "hourly_impulse_LONG": 1538,
       "hourly_impulse_SHORT": 2527,
       "rsi_mean_reversion_LONG": 906,
       "rsi_mean_reversion_SHORT": 76,
@@ -246201,6 +246256,7 @@
     "hourly_impulse:AAVEUSD:1796421600:SHORT": true,
     "hourly_impulse:AAVEUSD:1796425200:SHORT": true,
     "hourly_impulse:AAVEUSD:1796428800:SHORT": true,
+    "hourly_impulse:ACTUSD:1796428800:LONG": true,
     "hourly_impulse:ADAUSD:1796252400:SHORT": true,
     "hourly_impulse:ADAUSD:1796256000:SHORT": true,
     "hourly_impulse:ADAUSD:1796259600:LONG": true,
@@ -867308,8 +867364,48 @@
       "signal_time": 1796428800,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "ACTUSD",
+      "bars_observed": 0,
+      "base": "ACT",
+      "detected_utc": "2026-12-05T01:16:53Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.007883,
+      "entry_price": 0.007924960499999998,
+      "entry_reference": 0.007921,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.96877,
+      "entry_status": "ENTERED",
+      "entry_time": 1796433413.1276143,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0006501735894250298,
+        "atr_pct": 8.566186948946374,
+        "close": 0.00759,
+        "ema20": 0.0074894690378890395,
+        "ema20_3bars_ago": 0.007543482251041025,
+        "ema50": 0.007236476519420731,
+        "prior20_high": 0.01137,
+        "prior20_low": 0.006285,
+        "relative_volume": 0.8819434941905825,
+        "return_24h_pct": 15.842490842490854,
+        "return_4h_pct": -8.01115016361652,
+        "rsi14": 53.14383464186438
+      },
+      "id": "hourly_impulse:ACTUSD:1796428800:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "ACTUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.00759,
+      "signal_time": 1796428800,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-05T01:03:20Z",
+  "updated_utc": "2026-12-05T01:17:55Z",
   "version": 4
 }
