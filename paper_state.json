@@ -11417,7 +11417,7 @@
       "volume_ratio": 2.3014585429505914
     }
   ],
-  "last_scan_utc": "2026-12-05T00:16:10Z",
+  "last_scan_utc": "2026-12-05T00:31:26Z",
   "last_signal": {
     "AAVEUSD": 1796418976,
     "ADAUSD": 1796418976,
@@ -11509,7 +11509,7 @@
       "entry": 21.6081905,
       "entry_fee": 2.3453124978622606,
       "entry_time": 1796428800,
-      "last_checked_time": 1796428800,
+      "last_checked_time": 1796429700,
       "pair": "VVVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11537,7 +11537,7 @@
       "entry": 0.80307826,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796428800,
-      "last_checked_time": 1796428800,
+      "last_checked_time": 1796429700,
       "pair": "DGAIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11558,16 +11558,14 @@
       "strength": "VALID",
       "target": 0.765301380591895,
       "volume_ratio": 0.8980402845859716
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "STRKUSD",
-      "base": "STRK",
-      "change_pct": 0.31162355874105874,
-      "created_at": 1796429770,
       "direction": "LONG",
-      "distance_pct": 0.9545033458800293,
+      "entry": 0.03227612999999999,
+      "entry_fee": 1.3364308300418777,
+      "entry_time": 1796429700,
+      "last_checked_time": 1796429700,
       "pair": "STRKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11580,23 +11578,22 @@
         "entry not excessively extended"
       ],
       "quality_score": 9.0,
+      "quantity": 15925.448859835878,
       "quote_volume": 4508879.650746233,
-      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "rsi": 50.806148452145486,
-      "signal_close": 0.03214,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
       "signal_time": 1796428800,
       "stop": 0.030706315533856422,
       "strength": "STRONG",
-      "target_reference": 0.03500736893228716,
+      "target": 0.035415758932287135,
       "volume_ratio": 2.6055959232559283
     },
     {
       "altname": "ONDOUSD",
-      "base": "ONDO",
-      "change_pct": 0.0,
-      "created_at": 1796429770,
       "direction": "SHORT",
-      "distance_pct": -4.299382154873896,
+      "entry": 0.227316285,
+      "entry_fee": 1.1557817776641237,
+      "entry_time": 1796429700,
+      "last_checked_time": 1796429700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11609,17 +11606,17 @@
         "entry extension acceptable"
       ],
       "quality_score": 8.0,
+      "quantity": 1955.563601383596,
       "quote_volume": 2834668.5189445335,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 30.811842020211955,
-      "signal_close": 0.22743,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796428800,
       "stop": 0.24010032331116107,
       "strength": "STRONG",
-      "target_reference": 0.20208935337767786,
+      "target": 0.20174820837767787,
       "volume_ratio": 2.9946065860481728
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "AEROUSD",
@@ -17779,6 +17776,8 @@
       "created_at": 1796429770,
       "direction": "LONG",
       "distance_pct": 0.9545033458800293,
+      "entry": 0.03227612999999999,
+      "entry_time": 1796429700,
       "pair": "STRKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -17796,7 +17795,7 @@
       "rsi": 50.806148452145486,
       "signal_close": 0.03214,
       "signal_time": 1796428800,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.030706315533856422,
       "strength": "STRONG",
       "target_reference": 0.03500736893228716,
@@ -17809,6 +17808,8 @@
       "created_at": 1796429770,
       "direction": "SHORT",
       "distance_pct": -4.299382154873896,
+      "entry": 0.227316285,
+      "entry_time": 1796429700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -17826,7 +17827,7 @@
       "rsi": 30.811842020211955,
       "signal_close": 0.22743,
       "signal_time": 1796428800,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.24010032331116107,
       "strength": "STRONG",
       "target_reference": 0.20208935337767786,
