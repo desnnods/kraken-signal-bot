@@ -53,6 +53,27 @@ class LearningLoopTests(unittest.TestCase):
         rows = [x for x in result["performance_slices"] if x["horizon_hours"] == 24]
         self.assertEqual({x["execution_model_version"] for x in rows}, {"3", "4"})
 
+    def test_older_signal_recovers_only_same_candle_board_context(self):
+        signal = self.make_signal(7, 0.8)
+        signal.update({"pair": "XBTUSD", "signal_time": 3600})
+        research = {"signals": [signal], "candle_board": {
+            "XBTUSD:3600": {"readings": {
+                "adx_trend_strength": {"bias": "TRENDING"},
+                "ema_trend": {"bias": "LONG"},
+                "macd_momentum": {"bias": "LONG"},
+                "rsi_extremes": {"bias": "SHORT"},
+            }},
+            "XBTUSD:7200": {"readings": {
+                "adx_trend_strength": {"bias": "RANGING"},
+                "ema_trend": {"bias": "SHORT"},
+            }},
+        }}
+        result = build_feedback(research, {})
+        rows = [x for x in result["performance_slices"] if x["horizon_hours"] == 24]
+        contextual = [x for x in rows if x["regime"] != "ALL"]
+        self.assertEqual({x["regime"] for x in contextual}, {"TRENDING_UP"})
+        self.assertEqual({x["candle_board_relation"] for x in contextual}, {"AGREES"})
+
 
 if __name__ == "__main__":
     unittest.main()
