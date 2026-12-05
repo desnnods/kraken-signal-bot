@@ -11789,9 +11789,43 @@
       "strength": "VALID",
       "target": 0.3081842604423144,
       "volume_ratio": 3.2153903836151976
+    },
+    {
+      "altname": "STRKUSD",
+      "direction": "LONG",
+      "entry": 0.03934966499999999,
+      "entry_fee": 1.9160249773287064,
+      "entry_time": 1796467500,
+      "exit": 0.037995743802689205,
+      "exit_reason": "STOP",
+      "exit_time": 1796474700,
+      "fees_est": 3.7661244421687483,
+      "gross_pnl_est": -25.355966341793955,
+      "last_checked_time": 1796473800,
+      "net_pnl_est": -29.122090783962705,
+      "pair": "STRKUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quantity": 18727.800696345552,
+      "quote_volume": 6568482.497854462,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796466600,
+      "stop": 0.03801475117827834,
+      "strength": "STRONG",
+      "target": 0.04201949264344329,
+      "volume_ratio": 2.261243629919049
     }
   ],
-  "last_scan_utc": "2026-12-05T12:46:22Z",
+  "last_scan_utc": "2026-12-05T13:01:48Z",
   "last_signal": {
     "AAVEUSD": 1796473895,
     "ADAUSD": 1796464910,
@@ -11886,7 +11920,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796473800,
+      "last_checked_time": 1796474700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11914,7 +11948,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796473800,
+      "last_checked_time": 1796474700,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11943,7 +11977,7 @@
       "entry": 0.10153074,
       "entry_fee": 1.3577024941828684,
       "entry_time": 1796436900,
-      "last_checked_time": 1796473800,
+      "last_checked_time": 1796474700,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -11966,42 +12000,12 @@
       "volume_ratio": 1.05929981782355
     },
     {
-      "altname": "STRKUSD",
-      "direction": "LONG",
-      "entry": 0.03934966499999999,
-      "entry_fee": 1.9160249773287064,
-      "entry_time": 1796467500,
-      "last_checked_time": 1796473800,
-      "pair": "STRKUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 9.0,
-      "quantity": 18727.800696345552,
-      "quote_volume": 6568482.497854462,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796466600,
-      "stop": 0.03801475117827834,
-      "strength": "STRONG",
-      "target": 0.04201949264344329,
-      "volume_ratio": 2.261243629919049
-    }
-  ],
-  "pending": [
-    {
       "altname": "DRVUSD",
-      "base": "DRV",
-      "change_pct": -11.088407965926095,
-      "created_at": 1796474782,
       "direction": "SHORT",
-      "distance_pct": -4.320809780645905,
+      "entry": 0.308795525,
+      "entry_fee": 2.6,
+      "entry_time": 1796474700,
+      "last_checked_time": 1796474700,
       "pair": "DRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12014,17 +12018,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.0,
+      "quantity": 3238.3888982847143,
       "quote_volume": 1442410.62015241,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 23.122157716299185,
-      "signal_close": 0.30895,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796473800,
       "stop": 0.31484333790767455,
       "strength": "VALID",
-      "target_reference": 0.2971633241846509,
+      "target": 0.29669989918465095,
       "volume_ratio": 2.3447350973391994
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "WLFIUSD",
@@ -17137,6 +17141,10 @@
       "distance_pct": 0.8710217521910735,
       "entry": 0.03934966499999999,
       "entry_time": 1796467500,
+      "exit": 0.037995743802689205,
+      "exit_reason": "STOP",
+      "exit_time": 1796474700,
+      "net_pnl_est": -29.122090783962705,
       "pair": "STRKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -17154,7 +17162,7 @@
       "rsi": 56.788992739387524,
       "signal_close": 0.03944,
       "signal_time": 1796466600,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.03801475117827834,
       "strength": "STRONG",
       "target_reference": 0.04229049764344333,
@@ -18097,6 +18105,8 @@
       "created_at": 1796474782,
       "direction": "SHORT",
       "distance_pct": -4.320809780645905,
+      "entry": 0.308795525,
+      "entry_time": 1796474700,
       "pair": "DRVUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -18114,7 +18124,7 @@
       "rsi": 23.122157716299185,
       "signal_close": 0.30895,
       "signal_time": 1796473800,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.31484333790767455,
       "strength": "VALID",
       "target_reference": 0.2971633241846509,
