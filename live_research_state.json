@@ -242275,6 +242275,61 @@
       "rolling_vwap24": 0.02937019956083507,
       "rsi14": 53.78565443937393
     },
+    "PEAQUSD:1796526000": {
+      "adx14": 22.112013169404406,
+      "altname": "PEAQUSD",
+      "bollinger": {
+        "lower": 0.01777318726083674,
+        "middle": 0.018745,
+        "stddev": 0.00048590636958163,
+        "upper": 0.019716812739163262
+      },
+      "candle_time": 1796526000,
+      "close": 0.01996,
+      "macd": {
+        "histogram": 0.00018253345028848968,
+        "histogram_prev": 0.0001503810861248152,
+        "line": 0.00010688580461547942,
+        "signal": -7.564764567301026e-05
+      },
+      "pair": "PEAQUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "RANGING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "SHORT",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "LONG",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.018616022280015267,
+      "rsi14": 65.78457428510131
+    },
     "PEARLUSD:1796241600": {
       "adx14": 24.881911618778194,
       "altname": "PEARLUSD",
@@ -272524,6 +272579,61 @@
       },
       "rolling_vwap24": 0.08070323209606572,
       "rsi14": 57.2321553306998
+    },
+    "POPCATUSD:1796526000": {
+      "adx14": 31.317018881255233,
+      "altname": "POPCATUSD",
+      "bollinger": {
+        "lower": 0.02033516555684284,
+        "middle": 0.0214865,
+        "stddev": 0.0005756672215785785,
+        "upper": 0.022637834443157156
+      },
+      "candle_time": 1796526000,
+      "close": 0.0225,
+      "macd": {
+        "histogram": 0.0003255121255791219,
+        "histogram_prev": 0.0002868838331373903,
+        "line": -0.000518736004631315,
+        "signal": -0.0008442481302104369
+      },
+      "pair": "POPCATUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "NEUTRAL",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.021563692628035418,
+      "rsi14": 52.13205593877958
     },
     "PORTALUSD:1796364000": {
       "adx14": 48.25772039315354,
@@ -457676,26 +457786,26 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 8321,
+    "candle_board_snapshots": 8323,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-06T04:33:31Z",
+    "last_run_utc": "2026-12-06T04:48:28Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 151,
-    "markets_observed": 151,
-    "new_signals": 0,
-    "pending_pairs_added": 111,
-    "quote_entry_count": 17910,
+    "markets_included": 153,
+    "markets_observed": 153,
+    "new_signals": 5,
+    "pending_pairs_added": 113,
+    "quote_entry_count": 17915,
     "signal_counts": {
-      "donchian20_breakout_LONG": 150,
+      "donchian20_breakout_LONG": 151,
       "donchian20_breakout_SHORT": 760,
-      "hourly_impulse_LONG": 3374,
+      "hourly_impulse_LONG": 3376,
       "hourly_impulse_SHORT": 4075,
       "rsi_mean_reversion_LONG": 1704,
       "rsi_mean_reversion_SHORT": 131,
-      "trend_continuation_LONG": 1493,
+      "trend_continuation_LONG": 1495,
       "trend_continuation_SHORT": 6223
     }
   },
@@ -458154,6 +458264,7 @@
     "donchian20_breakout:PACTUSD:1796511600:LONG": true,
     "donchian20_breakout:PARTIUSD:1796385600:LONG": true,
     "donchian20_breakout:PARTIUSD:1796407200:SHORT": true,
+    "donchian20_breakout:PEAQUSD:1796526000:LONG": true,
     "donchian20_breakout:PEARLUSD:1796245200:SHORT": true,
     "donchian20_breakout:PEARLUSD:1796248800:SHORT": true,
     "donchian20_breakout:PEARLUSD:1796252400:SHORT": true,
@@ -462511,6 +462622,7 @@
     "hourly_impulse:PARTIUSD:1796515200:SHORT": true,
     "hourly_impulse:PARTIUSD:1796518800:LONG": true,
     "hourly_impulse:PARTIUSD:1796526000:LONG": true,
+    "hourly_impulse:PEAQUSD:1796526000:LONG": true,
     "hourly_impulse:PEARLUSD:1796245200:SHORT": true,
     "hourly_impulse:PEARLUSD:1796248800:SHORT": true,
     "hourly_impulse:PEARLUSD:1796252400:SHORT": true,
@@ -463020,6 +463132,7 @@
     "hourly_impulse:PONSUSD:1796518800:LONG": true,
     "hourly_impulse:PONSUSD:1796522400:LONG": true,
     "hourly_impulse:PONSUSD:1796526000:LONG": true,
+    "hourly_impulse:POPCATUSD:1796526000:LONG": true,
     "hourly_impulse:PORTALUSD:1796364000:LONG": true,
     "hourly_impulse:PORTALUSD:1796367600:SHORT": true,
     "hourly_impulse:PORTALUSD:1796371200:LONG": true,
@@ -471967,6 +472080,7 @@
     "trend_continuation:PARTIUSD:1796518800:LONG": true,
     "trend_continuation:PARTIUSD:1796522400:LONG": true,
     "trend_continuation:PARTIUSD:1796526000:LONG": true,
+    "trend_continuation:PEAQUSD:1796526000:LONG": true,
     "trend_continuation:PEARLUSD:1796241600:SHORT": true,
     "trend_continuation:PEARLUSD:1796245200:SHORT": true,
     "trend_continuation:PEARLUSD:1796248800:SHORT": true,
@@ -472466,6 +472580,7 @@
     "trend_continuation:PONSUSD:1796518800:LONG": true,
     "trend_continuation:PONSUSD:1796522400:LONG": true,
     "trend_continuation:PONSUSD:1796526000:LONG": true,
+    "trend_continuation:POPCATUSD:1796526000:LONG": true,
     "trend_continuation:PORTALUSD:1796364000:LONG": true,
     "trend_continuation:PORTALUSD:1796371200:LONG": true,
     "trend_continuation:PORTALUSD:1796374800:SHORT": true,
@@ -1580273,8 +1580388,208 @@
       "signal_time": 1796526000,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "POPCATUSD",
+      "bars_observed": 0,
+      "base": "POPCAT",
+      "detected_utc": "2026-12-06T04:47:14Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.02284,
+      "entry_price": 0.022941464999999998,
+      "entry_reference": 0.02293,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.791209,
+      "entry_status": "ENTERED",
+      "entry_time": 1796532434.9065878,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0005888153617055597,
+        "atr_pct": 2.616957163135821,
+        "close": 0.0225,
+        "ema20": 0.02194404001054006,
+        "ema20_3bars_ago": 0.02185765483854957,
+        "ema50": 0.023504007796264784,
+        "prior20_high": 0.02289,
+        "prior20_low": 0.02028,
+        "relative_volume": 0.007338948450119876,
+        "return_24h_pct": -3.763900769888806,
+        "return_4h_pct": 5.782792665726366,
+        "rsi14": 52.13205593877958
+      },
+      "id": "trend_continuation:POPCATUSD:1796526000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "POPCATUSD",
+      "reason": "close above rising EMA20",
+      "signal_close": 0.0225,
+      "signal_time": 1796526000,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "POPCATUSD",
+      "bars_observed": 0,
+      "base": "POPCAT",
+      "detected_utc": "2026-12-06T04:47:14Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.02284,
+      "entry_price": 0.022941464999999998,
+      "entry_reference": 0.02293,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.791209,
+      "entry_status": "ENTERED",
+      "entry_time": 1796532434.9065878,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0005888153617055597,
+        "atr_pct": 2.616957163135821,
+        "close": 0.0225,
+        "ema20": 0.02194404001054006,
+        "ema20_3bars_ago": 0.02185765483854957,
+        "ema50": 0.023504007796264784,
+        "prior20_high": 0.02289,
+        "prior20_low": 0.02028,
+        "relative_volume": 0.007338948450119876,
+        "return_24h_pct": -3.763900769888806,
+        "return_4h_pct": 5.782792665726366,
+        "rsi14": 52.13205593877958
+      },
+      "id": "hourly_impulse:POPCATUSD:1796526000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "POPCATUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.0225,
+      "signal_time": 1796526000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "PEAQUSD",
+      "bars_observed": 0,
+      "base": "PEAQ",
+      "detected_utc": "2026-12-06T04:47:16Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.020335,
+      "entry_price": 0.020360174999999998,
+      "entry_reference": 0.02035,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.147638,
+      "entry_status": "ENTERED",
+      "entry_time": 1796532436.1824944,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0004675149766484422,
+        "atr_pct": 2.342259402046304,
+        "close": 0.01996,
+        "ema20": 0.018996250207672507,
+        "ema20_3bars_ago": 0.01879010543421127,
+        "ema50": 0.019331502109483728,
+        "prior20_high": 0.01948,
+        "prior20_low": 0.01756,
+        "relative_volume": 1.872964171474127,
+        "return_24h_pct": 7.427341227125939,
+        "return_4h_pct": 5.944798301486198,
+        "rsi14": 65.78457428510131
+      },
+      "id": "trend_continuation:PEAQUSD:1796526000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PEAQUSD",
+      "reason": "close above rising EMA20",
+      "signal_close": 0.01996,
+      "signal_time": 1796526000,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "PEAQUSD",
+      "bars_observed": 0,
+      "base": "PEAQ",
+      "detected_utc": "2026-12-06T04:47:16Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.020335,
+      "entry_price": 0.020360174999999998,
+      "entry_reference": 0.02035,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.147638,
+      "entry_status": "ENTERED",
+      "entry_time": 1796532436.1824944,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0004675149766484422,
+        "atr_pct": 2.342259402046304,
+        "close": 0.01996,
+        "ema20": 0.018996250207672507,
+        "ema20_3bars_ago": 0.01879010543421127,
+        "ema50": 0.019331502109483728,
+        "prior20_high": 0.01948,
+        "prior20_low": 0.01756,
+        "relative_volume": 1.872964171474127,
+        "return_24h_pct": 7.427341227125939,
+        "return_4h_pct": 5.944798301486198,
+        "rsi14": 65.78457428510131
+      },
+      "id": "donchian20_breakout:PEAQUSD:1796526000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PEAQUSD",
+      "reason": "close above prior 20-bar high",
+      "signal_close": 0.01996,
+      "signal_time": 1796526000,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "PEAQUSD",
+      "bars_observed": 0,
+      "base": "PEAQ",
+      "detected_utc": "2026-12-06T04:47:16Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.020335,
+      "entry_price": 0.020360174999999998,
+      "entry_reference": 0.02035,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.147638,
+      "entry_status": "ENTERED",
+      "entry_time": 1796532436.1824944,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0004675149766484422,
+        "atr_pct": 2.342259402046304,
+        "close": 0.01996,
+        "ema20": 0.018996250207672507,
+        "ema20_3bars_ago": 0.01879010543421127,
+        "ema50": 0.019331502109483728,
+        "prior20_high": 0.01948,
+        "prior20_low": 0.01756,
+        "relative_volume": 1.872964171474127,
+        "return_24h_pct": 7.427341227125939,
+        "return_4h_pct": 5.944798301486198,
+        "rsi14": 65.78457428510131
+      },
+      "id": "hourly_impulse:PEAQUSD:1796526000:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "PEAQUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.01996,
+      "signal_time": 1796526000,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-06T04:33:31Z",
+  "updated_utc": "2026-12-06T04:48:28Z",
   "version": 4
 }
