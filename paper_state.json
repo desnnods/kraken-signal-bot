@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "HBARUSD:1796472900:SHORT",
-      "attempts": 1,
-      "created_at": 1796473895,
-      "delivered_at": "2026-12-05T12:31:39Z",
-      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: HBARUSD\nDirection: SHORT\nStrength: STRONG (8.0/9; quality score, not win probability)\nEntry reference: 0.04324\nStop reference: 0.04404221\nTarget reference: 0.041635579\nRisk distance: 1.86%\n24h change: -1.84%\n24h quote volume: $5,149,410\nRSI: 34.0 | Relative volume: 1.31x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, volume at or above recent average, strong market liquidity, entry extension acceptable\nDAILY CONTEXT (not a trading signal): BTC 24h -3.02%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: HBARUSD:1796472900:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "PEPEUSD:1796472900:SHORT",
       "attempts": 1,
       "created_at": 1796473895,
@@ -1598,6 +1590,14 @@
       "created_at": 1796563897,
       "delivered_at": "2026-12-06T13:31:38Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ZROUSD\nDirection: SHORT\nStrength: VALID (8.5/9; quality score, not win probability)\nEntry reference: 0.71\nStop reference: 0.72071267\nTarget reference: 0.68857466\nRisk distance: 1.51%\n24h change: 4.87%\n24h quote volume: $1,125,382\nRSI: 47.8 | Relative volume: 1.81x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ZROUSD:1796562900:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "PAXGUSD:1796564700:LONG",
+      "attempts": 1,
+      "created_at": 1796565710,
+      "delivered_at": "2026-12-06T14:01:50Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PAXGUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 3755.94\nStop reference: 3753.2954\nTarget reference: 3761.2291\nRisk distance: 0.07%\n24h change: 0.20%\n24h quote volume: $2,532,381\nRSI: 56.5 | Relative volume: 0.90x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: PAXGUSD:1796564700:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -12706,7 +12706,7 @@
       "volume_ratio": 1.3900278293818575
     }
   ],
-  "last_scan_utc": "2026-12-06T13:46:28Z",
+  "last_scan_utc": "2026-12-06T14:01:50Z",
   "last_signal": {
     "AAVEUSD": 1796537788,
     "ADAUSD": 1796530583,
@@ -12755,7 +12755,7 @@
     "NIGHTUSD": 1796508104,
     "ONDOUSD": 1796429770,
     "OPUSD": 1796529703,
-    "PAXGUSD": 1796270489,
+    "PAXGUSD": 1796565710,
     "PEARLUSD": 1796431574,
     "PENGUUSD": 1796537788,
     "PEPEUSD": 1796511715,
@@ -12805,7 +12805,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796563800,
+      "last_checked_time": 1796564700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12833,7 +12833,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796563800,
+      "last_checked_time": 1796564700,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12862,7 +12862,7 @@
       "entry": 0.06837417,
       "entry_fee": 0.7366201067898482,
       "entry_time": 1796562900,
-      "last_checked_time": 1796563800,
+      "last_checked_time": 1796564700,
       "pair": "STRKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12890,7 +12890,7 @@
       "entry": 0.12310151999999999,
       "entry_fee": 2.2082712817442967,
       "entry_time": 1796563800,
-      "last_checked_time": 1796563800,
+      "last_checked_time": 1796564700,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12918,7 +12918,7 @@
       "entry": 0.709645,
       "entry_fee": 2.6,
       "entry_time": 1796563800,
-      "last_checked_time": 1796563800,
+      "last_checked_time": 1796564700,
       "pair": "ZROUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12944,36 +12944,6 @@
   ],
   "pending": [],
   "recent_signals": [
-    {
-      "altname": "PEPEUSD",
-      "base": "PEPE",
-      "change_pct": -1.8338727076591121,
-      "created_at": 1796473895,
-      "direction": "SHORT",
-      "distance_pct": -2.0358425998205356,
-      "pair": "PEPEUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "strong market liquidity",
-        "entry extension acceptable"
-      ],
-      "quality_score": 8.5,
-      "quote_volume": 5432107.725833652,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 37.61954232113117,
-      "signal_close": 2.729e-06,
-      "signal_time": 1796472900,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 2.7877525855594603e-06,
-      "strength": "STRONG",
-      "target_reference": 2.6114948288810796e-06,
-      "volume_ratio": 2.053544031461643
-    },
     {
       "altname": "UNIUSD",
       "base": "UNI",
@@ -19079,6 +19049,36 @@
       "strength": "VALID",
       "target_reference": 0.6885746610280983,
       "volume_ratio": 1.8139147362958714
+    },
+    {
+      "altname": "PAXGUSD",
+      "base": "PAXG",
+      "change_pct": 0.1981988710933802,
+      "created_at": 1796565710,
+      "direction": "LONG",
+      "distance_pct": 0.025752809520425097,
+      "pair": "PAXGUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 2532381.466401265,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 56.502867512157664,
+      "signal_close": 3755.94,
+      "signal_time": 1796564700,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 3753.2954330807484,
+      "strength": "VALID",
+      "target_reference": 3761.2291338385035,
+      "volume_ratio": 0.9031717508199535
     }
   ]
 }
