@@ -48,7 +48,7 @@ jobs:
       - name: Run complete regression suite
         run: |
           python -m py_compile bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
-          python -m unittest -v test_bot test_challenge_paper test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
+          python -m unittest -v test_bot test_challenge_paper test_risk_scenarios test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
 
       - name: Run paper scanner
         if: github.ref == 'refs/heads/main'
