@@ -293,6 +293,131 @@ def extend_universe_with_active_pairs(universe, signals):
     return candidates, len(extras)
 
 
+
+MAX_ALERTS_PER_RUN = 5
+MIN_OPPORTUNITY_ALERT_SCORE = 2.0
+MAX_ALERT_AGE_SECONDS = 2 * 3600
+
+
+def opportunity_alert_score(signal):
+    """Rank actionable research discoveries without filtering the research ledger."""
+    features = signal.get("features") or {}
+    direction_sign = 1.0 if signal.get("direction") == "LONG" else -1.0
+    score = 0.0
+    strategy = signal.get("strategy")
+    if strategy == "donchian20_breakout":
+        score += 1.5
+    elif strategy == "trend_continuation":
+        score += 1.0
+    elif strategy == "hourly_impulse":
+        score += 0.5
+    directional_4h = direction_sign * float(features.get("return_4h_pct") or 0.0)
+    directional_24h = direction_sign * float(features.get("return_24h_pct") or 0.0)
+    relative_volume = float(features.get("relative_volume") or 0.0)
+    if directional_4h >= 1.0:
+        score += 1.0
+    if directional_24h >= 3.0:
+        score += 1.0
+    if relative_volume >= 1.25:
+        score += 1.0
+    return round(score, 2)
+
+
+def research_alert_message(signal):
+    features = signal.get("features") or {}
+    entry = float(signal["entry_price"])
+    spread = float(signal.get("entry_spread_pct") or 0.0)
+    return (
+        "RESEARCH OPPORTUNITY — PAPER ONLY, NOT A LIVE ORDER\n"
+        f"Market: {signal.get('altname', signal.get('pair'))}\n"
+        f"Direction: {signal.get('direction')}\n"
+        f"Strategy: {signal.get('strategy')}\n"
+        f"Observed executable entry incl. model slippage: {entry:.8g}\n"
+        f"Observed spread: {spread:.3f}%\n"
+        f"4h move: {float(features.get('return_4h_pct') or 0.0):+.2f}%; "
+        f"24h move: {float(features.get('return_24h_pct') or 0.0):+.2f}%\n"
+        f"Relative volume: {float(features.get('relative_volume') or 0.0):.2f}x\n"
+        f"Reason: {signal.get('reason', 'strategy condition met')}\n"
+        "Research markouts are tracked after costs. No challenge position or live order was opened."
+    )
+
+
+def prepare_research_alerts(state, now_epoch=None):
+    """Queue only fresh, directionally supported discoveries; retain all raw research."""
+    now_epoch = float(time.time() if now_epoch is None else now_epoch)
+    queued = 0
+    for signal in state.get("signals", []):
+        if not isinstance(signal, dict) or signal.get("alert_status") is not None:
+            continue
+        if signal.get("status") == "COMPLETE" or signal.get("entry_price") is None:
+            continue
+        detected = signal.get("detected_utc")
+        try:
+            from datetime import datetime
+            detected_epoch = datetime.fromisoformat(
+                str(detected).replace("Z", "+00:00")
+            ).timestamp()
+        except (TypeError, ValueError, OverflowError):
+            continue
+        age = now_epoch - detected_epoch
+        if age < -300 or age > MAX_ALERT_AGE_SECONDS:
+            signal["alert_status"] = "STALE_NOT_ALERTED"
+            continue
+        score = opportunity_alert_score(signal)
+        signal["alert_score"] = score
+        if score >= MIN_OPPORTUNITY_ALERT_SCORE:
+            signal["alert_status"] = "PENDING"
+            queued += 1
+        else:
+            signal["alert_status"] = "OBSERVATION_ONLY"
+    return queued
+
+
+def dispatch_research_alerts(state):
+    """Send a bounded number of persisted research alerts and retain failed deliveries."""
+    pending = [
+        item for item in state.get("signals", [])
+        if isinstance(item, dict) and item.get("alert_status") == "PENDING"
+        and item.get("entry_price") is not None
+    ]
+    pending.sort(
+        key=lambda item: (
+            float(item.get("alert_score") or 0.0),
+            str(item.get("detected_utc") or ""),
+        ),
+        reverse=True,
+    )
+    sent = 0
+    attempted = 0
+    for signal in pending[:MAX_ALERTS_PER_RUN]:
+        attempts = int(signal.get("alert_attempts", 0))
+        if attempts >= 5:
+            signal["alert_status"] = "DELIVERY_FAILED"
+            continue
+        attempted += 1
+        signal["alert_attempts"] = attempts + 1
+        try:
+            delivered = bot.send_telegram(research_alert_message(signal))
+            if delivered:
+                signal["alert_status"] = "SENT"
+                signal["alert_sent_utc"] = now_utc()
+                signal.pop("alert_last_error", None)
+                sent += 1
+            else:
+                signal["alert_last_error"] = "Telegram not configured; retained for retry."
+        except Exception as exc:
+            signal["alert_last_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
+    return {
+        "queued": len(pending),
+        "attempted": attempted,
+        "sent": sent,
+        "still_pending": sum(
+            item.get("alert_status") == "PENDING"
+            for item in state.get("signals", []) if isinstance(item, dict)
+        ),
+    }
+
+
 def run():
     state = load_state()
     old_limit, old_floor = bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD
@@ -379,14 +504,20 @@ def run():
     for x in state["signals"]:
         key = f'{x["strategy"]}_{x["direction"]}'
         counts[key] = counts.get(key, 0) + 1
+    queued_alerts = prepare_research_alerts(state)
     state["diagnostics"] = {"last_run_utc": now_utc(), "markets_available": len(base_universe), "markets_included": len(universe),
         "pending_pairs_added": pending_pairs_added,
         "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
+        "research_alerts_queued": queued_alerts,
         "errors": errors[:20], "error_count": len(errors),
         "execution_model_version": EXECUTION_MODEL_VERSION,
         "awaiting_entry_count": sum(x.get("entry_price") is None for x in state["signals"] if x.get("status") != "COMPLETE"),
         "quote_entry_count": sum((x.get("entry_reference_source") or "").startswith("kraken_ticker_") for x in state["signals"]),
         "legacy_completed_count": sum(x.get("execution_model_version") == 1 for x in state["signals"])}
+    # Persist observations and queued alerts before contacting Telegram.
+    save_state(state)
+    alert_summary = dispatch_research_alerts(state)
+    state["diagnostics"]["telegram_alerts"] = alert_summary
     save_state(state)
     print("LIVE RESEARCH:", json.dumps(state["diagnostics"], sort_keys=True))
     return state["diagnostics"]
