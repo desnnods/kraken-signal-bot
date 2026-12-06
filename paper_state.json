@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "HYPEUSD:1796461200:SHORT",
-      "attempts": 1,
-      "created_at": 1796462182,
-      "delivered_at": "2026-12-05T09:16:23Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: HYPEUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 58.57\nStop reference: 59.639717\nTarget reference: 56.430566\nRisk distance: 1.83%\n24h change: -4.77%\n24h quote volume: $41,690,715\nRSI: 38.9 | Relative volume: 0.28x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -3.02%; Fear & Greed 6/100 (Extreme Fear); Cointelegraph: Hyperliquid\u2019s post-quantum technical proposal expected in Q1 2027 (19h old; https://cointelegraph.com/news/hyperliquid-post-quantum-technical-proposal-q1-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound)\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: HYPEUSD:1796461200:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "CCUSD:1796461200:SHORT",
       "attempts": 1,
       "created_at": 1796462182,
@@ -1598,6 +1590,14 @@
       "created_at": 1796519785,
       "delivered_at": "2026-12-06T01:16:26Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: DOTUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.5032\nStop reference: 0.51003212\nTarget reference: 0.48953577\nRisk distance: 1.36%\n24h change: -1.12%\n24h quote volume: $1,139,428\nRSI: 48.3 | Relative volume: 0.60x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: DOTUSD:1796518800:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "QNTUSD:1796521500:SHORT",
+      "attempts": 1,
+      "created_at": 1796522511,
+      "delivered_at": "2026-12-06T02:01:51Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: QNTUSD\nDirection: SHORT\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 111.59\nStop reference: 113.02631\nTarget reference: 108.71737\nRisk distance: 1.29%\n24h change: -0.12%\n24h quote volume: $3,378,977\nRSI: 46.9 | Relative volume: 3.32x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: QNTUSD:1796521500:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -12296,9 +12296,43 @@
       "strength": "VALID",
       "target": 0.7365291405879651,
       "volume_ratio": 1.0108062496979946
+    },
+    {
+      "altname": "INJUSD",
+      "direction": "SHORT",
+      "entry": 4.809594000000001,
+      "entry_fee": 2.6,
+      "entry_time": 1796518800,
+      "exit": 4.890469047518031,
+      "exit_reason": "STOP",
+      "exit_time": 1796521500,
+      "fees_est": 5.243719932191133,
+      "gross_pnl_est": -16.815358535051026,
+      "last_checked_time": 1796520600,
+      "net_pnl_est": -22.05907846724216,
+      "pair": "INJUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 207.91775771510027,
+      "quote_volume": 4485580.27603993,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796517900,
+      "stop": 4.888025035000531,
+      "strength": "VALID",
+      "target": 4.652731929998939,
+      "volume_ratio": 0.8878200353955003
     }
   ],
-  "last_scan_utc": "2026-12-06T01:46:32Z",
+  "last_scan_utc": "2026-12-06T02:01:51Z",
   "last_signal": {
     "AAVEUSD": 1796513504,
     "ADAUSD": 1796511715,
@@ -12352,7 +12386,7 @@
     "PEPEUSD": 1796511715,
     "PIEVERSEUSD": 1796296567,
     "PUMPUSD": 1796511715,
-    "QNTUSD": 1796510785,
+    "QNTUSD": 1796522511,
     "RENDERUSD": 1796511715,
     "RIVERUSD": 1796337985,
     "SEIUSD": 1795806290,
@@ -12395,7 +12429,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796520600,
+      "last_checked_time": 1796521500,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12423,7 +12457,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796520600,
+      "last_checked_time": 1796521500,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12452,7 +12486,7 @@
       "entry": 0.042828575,
       "entry_fee": 2.6,
       "entry_time": 1796508000,
-      "last_checked_time": 1796520600,
+      "last_checked_time": 1796521500,
       "pair": "NIGHTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12475,40 +12509,12 @@
       "volume_ratio": 2.0150738004305824
     },
     {
-      "altname": "INJUSD",
-      "direction": "SHORT",
-      "entry": 4.809594000000001,
-      "entry_fee": 2.6,
-      "entry_time": 1796518800,
-      "last_checked_time": 1796520600,
-      "pair": "INJUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 207.91775771510027,
-      "quote_volume": 4485580.27603993,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796517900,
-      "stop": 4.888025035000531,
-      "strength": "VALID",
-      "target": 4.652731929998939,
-      "volume_ratio": 0.8878200353955003
-    },
-    {
       "altname": "DOTUSD",
       "direction": "SHORT",
       "entry": 0.50284845,
       "entry_fee": 2.6,
       "entry_time": 1796519700,
-      "last_checked_time": 1796520600,
+      "last_checked_time": 1796521500,
       "pair": "DOTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -12531,16 +12537,15 @@
       "volume_ratio": 0.5991363600153076
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "CCUSD",
-      "base": "CC",
-      "change_pct": 3.5011618900077535,
-      "created_at": 1796462182,
+      "altname": "QNTUSD",
+      "base": "QNT",
+      "change_pct": -0.11632068718683275,
+      "created_at": 1796522511,
       "direction": "SHORT",
-      "distance_pct": -1.8402805228566195,
-      "pair": "CCUSD",
+      "distance_pct": -0.37316168543610523,
+      "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
@@ -12552,17 +12557,18 @@
         "entry not excessively extended"
       ],
       "quality_score": 9.0,
-      "quote_volume": 2512234.2624480124,
+      "quote_volume": 3378977.4042116385,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 43.11105591714714,
-      "signal_close": 0.06678,
-      "signal_time": 1796461200,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.0680943869192203,
+      "rsi": 46.941263095234824,
+      "signal_close": 111.59,
+      "signal_time": 1796521500,
+      "stop": 113.02631420395258,
       "strength": "STRONG",
-      "target_reference": 0.0641512261615594,
-      "volume_ratio": 11.168250523663117
-    },
+      "target_reference": 108.71737159209485,
+      "volume_ratio": 3.3217926881370095
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "USELESSUSD",
       "base": "USELESS",
@@ -18554,6 +18560,10 @@
       "distance_pct": -0.7733663447724135,
       "entry": 4.809594000000001,
       "entry_time": 1796518800,
+      "exit": 4.890469047518031,
+      "exit_reason": "STOP",
+      "exit_time": 1796521500,
+      "net_pnl_est": -22.05907846724216,
       "pair": "INJUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -18571,7 +18581,7 @@
       "rsi": 47.25558637469975,
       "signal_close": 4.808,
       "signal_time": 1796517900,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 4.888025035000531,
       "strength": "VALID",
       "target_reference": 4.647949929998938,
@@ -18608,6 +18618,36 @@
       "strength": "VALID",
       "target_reference": 0.4895357692439741,
       "volume_ratio": 0.5991363600153076
+    },
+    {
+      "altname": "QNTUSD",
+      "base": "QNT",
+      "change_pct": -0.11632068718683275,
+      "created_at": 1796522511,
+      "direction": "SHORT",
+      "distance_pct": -0.37316168543610523,
+      "pair": "QNTUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quote_volume": 3378977.4042116385,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 46.941263095234824,
+      "signal_close": 111.59,
+      "signal_time": 1796521500,
+      "status": "PENDING",
+      "stop": 113.02631420395258,
+      "strength": "STRONG",
+      "target_reference": 108.71737159209485,
+      "volume_ratio": 3.3217926881370095
     }
   ]
 }
