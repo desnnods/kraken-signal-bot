@@ -338800,6 +338800,61 @@
       "rolling_vwap24": 0.7326177027524282,
       "rsi14": 55.22788965443478
     },
+    "TRACUSD:1796515200": {
+      "adx14": 33.51693217328886,
+      "altname": "TRACUSD",
+      "bollinger": {
+        "lower": 0.18091482238994303,
+        "middle": 0.18929,
+        "stddev": 0.004187588805028498,
+        "upper": 0.197665177610057
+      },
+      "candle_time": 1796515200,
+      "close": 0.2002,
+      "macd": {
+        "histogram": 0.0022351606157721944,
+        "histogram_prev": 0.0016474574481127498,
+        "line": -0.0025117019594935452,
+        "signal": -0.00474686257526574
+      },
+      "pair": "TRACUSD",
+      "readings": {
+        "adx_trend_strength": {
+          "bias": "TRENDING",
+          "detail": "ADX14 regime reading; direction supplied by EMA trend"
+        },
+        "bollinger_reversion": {
+          "bias": "SHORT",
+          "detail": "Close outside 20-period, 2-standard-deviation band"
+        },
+        "candlestick_pattern": {
+          "bias": "NEUTRAL",
+          "detail": "none"
+        },
+        "donchian_breakout": {
+          "bias": "LONG",
+          "detail": "Close outside previous 20-candle range"
+        },
+        "ema_trend": {
+          "bias": "NEUTRAL",
+          "detail": "EMA20/EMA50 alignment"
+        },
+        "macd_momentum": {
+          "bias": "LONG",
+          "detail": "MACD histogram direction and acceleration"
+        },
+        "rsi_extremes": {
+          "bias": "NEUTRAL",
+          "detail": "RSI14 extreme; contrarian interpretation"
+        },
+        "vwap_location": {
+          "bias": "LONG",
+          "detail": "Close relative to rolling 24-candle VWAP"
+        }
+      },
+      "rolling_vwap24": 0.1878053524300268,
+      "rsi14": 56.49182417158164
+    },
     "TREADUSD:1796245200": {
       "adx14": 20.465138230671435,
       "altname": "TREADUSD",
@@ -432761,26 +432816,26 @@
   "created_utc": "2026-12-02T21:30:50Z",
   "diagnostics": {
     "awaiting_entry_count": 0,
-    "candle_board_snapshots": 7868,
+    "candle_board_snapshots": 7869,
     "error_count": 0,
     "errors": [],
     "execution_model_version": 4,
-    "last_run_utc": "2026-12-06T01:33:13Z",
+    "last_run_utc": "2026-12-06T01:48:07Z",
     "legacy_completed_count": 0,
     "markets_available": 40,
-    "markets_included": 149,
-    "markets_observed": 149,
-    "new_signals": 0,
-    "pending_pairs_added": 109,
-    "quote_entry_count": 17079,
+    "markets_included": 150,
+    "markets_observed": 150,
+    "new_signals": 3,
+    "pending_pairs_added": 110,
+    "quote_entry_count": 17082,
     "signal_counts": {
-      "donchian20_breakout_LONG": 118,
+      "donchian20_breakout_LONG": 119,
       "donchian20_breakout_SHORT": 757,
-      "hourly_impulse_LONG": 3124,
+      "hourly_impulse_LONG": 3125,
       "hourly_impulse_SHORT": 3953,
       "rsi_mean_reversion_LONG": 1699,
       "rsi_mean_reversion_SHORT": 124,
-      "trend_continuation_LONG": 1245,
+      "trend_continuation_LONG": 1246,
       "trend_continuation_SHORT": 6059
     }
   },
@@ -433437,6 +433492,7 @@
     "donchian20_breakout:TONUSD:1796418000:SHORT": true,
     "donchian20_breakout:TONUSD:1796421600:SHORT": true,
     "donchian20_breakout:TONUSD:1796497200:LONG": true,
+    "donchian20_breakout:TRACUSD:1796515200:LONG": true,
     "donchian20_breakout:TREADUSD:1796284800:SHORT": true,
     "donchian20_breakout:TREADUSD:1796382000:LONG": true,
     "donchian20_breakout:TREADUSD:1796457600:SHORT": true,
@@ -439135,6 +439191,7 @@
     "hourly_impulse:TONUSD:1796508000:SHORT": true,
     "hourly_impulse:TONUSD:1796511600:LONG": true,
     "hourly_impulse:TONUSD:1796515200:LONG": true,
+    "hourly_impulse:TRACUSD:1796515200:LONG": true,
     "hourly_impulse:TREADUSD:1796245200:LONG": true,
     "hourly_impulse:TREADUSD:1796248800:SHORT": true,
     "hourly_impulse:TREADUSD:1796252400:LONG": true,
@@ -448267,6 +448324,7 @@
     "trend_continuation:TONUSD:1796508000:LONG": true,
     "trend_continuation:TONUSD:1796511600:LONG": true,
     "trend_continuation:TONUSD:1796515200:LONG": true,
+    "trend_continuation:TRACUSD:1796515200:LONG": true,
     "trend_continuation:TREADUSD:1796245200:LONG": true,
     "trend_continuation:TREADUSD:1796248800:LONG": true,
     "trend_continuation:TREADUSD:1796252400:LONG": true,
@@ -1501285,8 +1501343,128 @@
       "signal_time": 1796515200,
       "status": "TRACKING",
       "strategy": "hourly_impulse"
+    },
+    {
+      "altname": "TRACUSD",
+      "bars_observed": 0,
+      "base": "TRAC",
+      "detected_utc": "2026-12-06T01:47:06Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.20575,
+      "entry_price": 0.20600295,
+      "entry_reference": 0.2059,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.145914,
+      "entry_status": "ENTERED",
+      "entry_time": 1796521626.7622194,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0056165213454366005,
+        "atr_pct": 2.8054552175008,
+        "close": 0.2002,
+        "ema20": 0.19176447267775942,
+        "ema20_3bars_ago": 0.19078655510551534,
+        "ema50": 0.20163693399409688,
+        "prior20_high": 0.1947,
+        "prior20_low": 0.1775,
+        "relative_volume": 1.1634359758436927,
+        "return_24h_pct": 8.274743104380743,
+        "return_4h_pct": 4.707112970711291,
+        "rsi14": 56.49182417158164
+      },
+      "id": "trend_continuation:TRACUSD:1796515200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TRACUSD",
+      "reason": "close above rising EMA20",
+      "signal_close": 0.2002,
+      "signal_time": 1796515200,
+      "status": "TRACKING",
+      "strategy": "trend_continuation"
+    },
+    {
+      "altname": "TRACUSD",
+      "bars_observed": 0,
+      "base": "TRAC",
+      "detected_utc": "2026-12-06T01:47:06Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.20575,
+      "entry_price": 0.20600295,
+      "entry_reference": 0.2059,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.145914,
+      "entry_status": "ENTERED",
+      "entry_time": 1796521626.7622194,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0056165213454366005,
+        "atr_pct": 2.8054552175008,
+        "close": 0.2002,
+        "ema20": 0.19176447267775942,
+        "ema20_3bars_ago": 0.19078655510551534,
+        "ema50": 0.20163693399409688,
+        "prior20_high": 0.1947,
+        "prior20_low": 0.1775,
+        "relative_volume": 1.1634359758436927,
+        "return_24h_pct": 8.274743104380743,
+        "return_4h_pct": 4.707112970711291,
+        "rsi14": 56.49182417158164
+      },
+      "id": "donchian20_breakout:TRACUSD:1796515200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TRACUSD",
+      "reason": "close above prior 20-bar high",
+      "signal_close": 0.2002,
+      "signal_time": 1796515200,
+      "status": "TRACKING",
+      "strategy": "donchian20_breakout"
+    },
+    {
+      "altname": "TRACUSD",
+      "bars_observed": 0,
+      "base": "TRAC",
+      "detected_utc": "2026-12-06T01:47:06Z",
+      "direction": "LONG",
+      "entry_error": null,
+      "entry_mid_price": 0.20575,
+      "entry_price": 0.20600295,
+      "entry_reference": 0.2059,
+      "entry_reference_source": "kraken_ticker_ask",
+      "entry_spread_pct": 0.145914,
+      "entry_status": "ENTERED",
+      "entry_time": 1796521626.7622194,
+      "execution_model_version": 4,
+      "features": {
+        "atr14": 0.0056165213454366005,
+        "atr_pct": 2.8054552175008,
+        "close": 0.2002,
+        "ema20": 0.19176447267775942,
+        "ema20_3bars_ago": 0.19078655510551534,
+        "ema50": 0.20163693399409688,
+        "prior20_high": 0.1947,
+        "prior20_low": 0.1775,
+        "relative_volume": 1.1634359758436927,
+        "return_24h_pct": 8.274743104380743,
+        "return_4h_pct": 4.707112970711291,
+        "rsi14": 56.49182417158164
+      },
+      "id": "hourly_impulse:TRACUSD:1796515200:LONG",
+      "mae_pct": 0.0,
+      "markouts": {},
+      "mfe_pct": 0.0,
+      "pair": "TRACUSD",
+      "reason": "positive candle and higher close",
+      "signal_close": 0.2002,
+      "signal_time": 1796515200,
+      "status": "TRACKING",
+      "strategy": "hourly_impulse"
     }
   ],
-  "updated_utc": "2026-12-06T01:33:13Z",
+  "updated_utc": "2026-12-06T01:48:07Z",
   "version": 4
 }
