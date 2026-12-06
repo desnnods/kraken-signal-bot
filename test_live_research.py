@@ -175,5 +175,54 @@ class LiveResearchTests(unittest.TestCase):
         self.assertGreater(signal["mfe_pct"], 0)
         self.assertLess(signal["mae_pct"], 0)
 
+
+    def test_opportunity_alert_score_rewards_directional_strength(self):
+        signal = {
+            "strategy": "trend_continuation", "direction": "LONG",
+            "features": {"return_4h_pct": 2.0, "return_24h_pct": 8.0,
+                         "relative_volume": 1.4},
+        }
+        self.assertEqual(lr.opportunity_alert_score(signal), 4.0)
+
+    def test_opportunity_alert_score_does_not_reward_opposite_move(self):
+        signal = {
+            "strategy": "trend_continuation", "direction": "LONG",
+            "features": {"return_4h_pct": -3.0, "return_24h_pct": -8.0,
+                         "relative_volume": 0.8},
+        }
+        self.assertEqual(lr.opportunity_alert_score(signal), 1.0)
+
+    def test_prepare_research_alerts_queues_fresh_actionable_signal_only(self):
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 6, 15, 0, tzinfo=timezone.utc).timestamp()
+        state = {"signals": [
+            {"id": "fresh", "status": "TRACKING", "entry_price": 1.01,
+             "detected_utc": "2026-12-06T14:59:00Z", "strategy": "trend_continuation",
+             "direction": "LONG", "features": {"return_4h_pct": 2,
+                 "return_24h_pct": 5, "relative_volume": 1.3}},
+            {"id": "stale", "status": "TRACKING", "entry_price": 1.01,
+             "detected_utc": "2026-12-06T12:00:00Z", "strategy": "trend_continuation",
+             "direction": "LONG", "features": {"return_4h_pct": 2,
+                 "return_24h_pct": 5, "relative_volume": 1.3}},
+        ]}
+        queued = lr.prepare_research_alerts(state, now_epoch=now)
+        self.assertEqual(queued, 1)
+        self.assertEqual(state["signals"][0]["alert_status"], "PENDING")
+        self.assertEqual(state["signals"][1]["alert_status"], "STALE_NOT_ALERTED")
+
+    def test_research_alert_dispatch_is_capped_and_marks_delivery(self):
+        state = {"signals": [
+            {"id": str(i), "alert_status": "PENDING", "alert_score": 3,
+             "entry_price": 1.0, "direction": "LONG", "strategy": "trend_continuation",
+             "features": {}, "detected_utc": "2026-12-06T00:00:00Z"}
+            for i in range(lr.MAX_ALERTS_PER_RUN + 2)
+        ]}
+        with patch.object(lr.bot, "send_telegram", return_value=True) as send:
+            result = lr.dispatch_research_alerts(state)
+        self.assertEqual(send.call_count, lr.MAX_ALERTS_PER_RUN)
+        self.assertEqual(result["sent"], lr.MAX_ALERTS_PER_RUN)
+        self.assertEqual(result["still_pending"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()
