@@ -1,10 +1,10 @@
 {
   "excluded_or_missing": {
     "legacy_execution": 0,
-    "missing_markout": 49225,
+    "missing_markout": 49240,
     "no_executable_entry": 0
   },
-  "generated_utc": "2026-12-06T11:18:22.834869+00:00",
+  "generated_utc": "2026-12-06T11:32:56.302229+00:00",
   "guardrails": [
     "Each horizon is evaluated as soon as its executable-quote markout is recorded; the parent signal may remain TRACKING for longer horizons.",
     "Legacy execution-model observations remain visibly versioned and are never silently blended with current fills.",
@@ -2350,6 +2350,17 @@
         "POSITIVE_HISTORICAL_EVIDENCE": 16
       },
       "generated_utc": "2026-12-06T11:18:22.834869+00:00",
+      "slice_count": 258
+    },
+    {
+      "completed_signals_seen": 19300,
+      "evidence_counts": {
+        "INCONCLUSIVE": 34,
+        "INSUFFICIENT_SAMPLE": 120,
+        "NEGATIVE_HISTORICAL_EVIDENCE": 88,
+        "POSITIVE_HISTORICAL_EVIDENCE": 16
+      },
+      "generated_utc": "2026-12-06T11:32:56.302229+00:00",
       "slice_count": 258
     }
   ],
@@ -7260,5 +7271,5 @@
     }
   ],
   "signals_with_completed_markouts": 19300,
-  "source_updated_utc": "2026-12-06T11:18:13Z"
+  "source_updated_utc": "2026-12-06T11:32:48Z"
 }
