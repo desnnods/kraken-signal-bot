@@ -90,6 +90,9 @@ jobs:
 
       - name: Run unrestricted live-signal research
         if: github.ref == 'refs/heads/main'
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python live_research.py
 
       - name: Save independent live-research history
