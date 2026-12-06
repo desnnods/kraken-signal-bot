@@ -77,7 +77,9 @@ The diagram describes the intended information architecture, not a claim that ev
 
 ## The two challenge strategies stay separate
 
-Both shadow accounts start at $10,000 and maintain independent cash/balance, positions, transactions or closed trades, equity history, peak equity and drawdown.
+The legacy hourly momentum and daily relative-strength accounts remain intact, preserving their full history. In addition, three new independent hourly-momentum challenge simulations run on the same observed signals with fixed-dollar initial stop risk of **$35, $50 and $100 per trade** (0.35%, 0.50% and 1.00% of the initial $10,000 balance). Each has its own pending/open/closed trades, balance, equity curve, peak, drawdown and pass/fail status. The $25 tier is not used in this challenge comparison. Position sizing is capped by the existing per-position notional ceiling, so actual stop risk can be lower than the tier amount when that cap binds.
+
+The new ledgers are stored under `momentum_risk_scenarios` in `challenge_paper_state.json`. Legacy `momentum` and `daily_rs` records are not reset or rewritten. All tiers process the same market snapshot and signal rules independently; results must be compared over time after costs, not treated as a forecast or live-trading instruction.
 
 ### A. Hourly momentum-volume
 
