@@ -7,6 +7,7 @@ import bot
 from candle_board import candle_board
 
 STATE_PATH = Path("live_research_state.json")
+LEARNING_FEEDBACK_PATH = Path("learning_feedback_state.json")
 MAX_MARKETS = 40
 MIN_QUOTE_VOLUME = 100_000.0
 FEE_PER_SIDE = 0.0026
@@ -338,13 +339,51 @@ def research_alert_message(signal):
         f"24h move: {float(features.get('return_24h_pct') or 0.0):+.2f}%\n"
         f"Relative volume: {float(features.get('relative_volume') or 0.0):.2f}x\n"
         f"Reason: {signal.get('reason', 'strategy condition met')}\n"
+        f"Learning: {signal.get('learning_priority_note', 'No mature learning evidence; neutral priority.')}\n"
+        "Learning affects alert ordering only; all discoveries remain in the research ledger. "
         "Research markouts are tracked after costs. No challenge position or live order was opened."
     )
 
 
-def prepare_research_alerts(state, now_epoch=None):
-    """Queue only fresh, directionally supported discoveries; retain all raw research."""
+def load_learning_feedback():
+    """Load prior-cycle evidence safely; missing or malformed feedback means no adjustment."""
+    try:
+        value = json.loads(LEARNING_FEEDBACK_PATH.read_text())
+        return value if isinstance(value, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def learning_priority(signal, feedback):
+    """Use mature historical evidence to adjust alert ordering, never discovery."""
+    if not isinstance(feedback, dict) or feedback.get("mode") != "evidence_gated_feedback_observation_only":
+        return 0.0, "No mature learning evidence; neutral priority."
+    if signal.get("execution_model_version") != EXECUTION_MODEL_VERSION:
+        return 0.0, "Execution model differs from current research; neutral priority."
+    for row in feedback.get("performance_slices", []):
+        if not isinstance(row, dict):
+            continue
+        if (row.get("horizon_hours") != 24
+                or row.get("strategy") != signal.get("strategy")
+                or row.get("direction") != signal.get("direction")
+                or row.get("regime") != "ALL"
+                or row.get("candle_board_relation") != "ALL"
+                or row.get("execution_model_version") != EXECUTION_MODEL_VERSION
+                or int(row.get("independent_pair_days") or 0) < 30):
+            continue
+        lower, upper = row.get("ci95_lower_pct"), row.get("ci95_upper_pct")
+        if row.get("evidence") == "POSITIVE_HISTORICAL_EVIDENCE" and lower is not None and float(lower) > 0:
+            return 0.75, "Mature 24h evidence is historically positive for this strategy/direction."
+        if row.get("evidence") == "NEGATIVE_HISTORICAL_EVIDENCE" and upper is not None and float(upper) < 0:
+            return -0.75, "Mature 24h evidence is historically negative for this strategy/direction."
+        return 0.0, "Mature evidence is inconclusive; neutral priority."
+    return 0.0, "Insufficient matching evidence; neutral priority."
+
+
+def prepare_research_alerts(state, now_epoch=None, feedback=None):
+    """Queue fresh discoveries; learning changes alert order only, never discovery."""
     now_epoch = float(time.time() if now_epoch is None else now_epoch)
+    feedback = load_learning_feedback() if feedback is None else feedback
     queued = 0
     for signal in state.get("signals", []):
         if not isinstance(signal, dict) or signal.get("alert_status") is not None:
@@ -364,7 +403,11 @@ def prepare_research_alerts(state, now_epoch=None):
             signal["alert_status"] = "STALE_NOT_ALERTED"
             continue
         score = opportunity_alert_score(signal)
+        adjustment, learning_note = learning_priority(signal, feedback)
         signal["alert_score"] = score
+        signal["learning_priority_adjustment"] = adjustment
+        signal["learning_priority_note"] = learning_note
+        signal["alert_priority_score"] = round(score + adjustment, 2)
         if score >= MIN_OPPORTUNITY_ALERT_SCORE:
             signal["alert_status"] = "PENDING"
             queued += 1
@@ -382,7 +425,7 @@ def dispatch_research_alerts(state):
     ]
     pending.sort(
         key=lambda item: (
-            float(item.get("alert_score") or 0.0),
+            float(item.get("alert_priority_score", item.get("alert_score")) or 0.0),
             str(item.get("detected_utc") or ""),
         ),
         reverse=True,
