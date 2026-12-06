@@ -1,12 +1,12 @@
 {
   "coordination": {
-    "board_agreements": 14692,
-    "board_disagreements": 4717,
+    "board_agreements": 14695,
+    "board_disagreements": 4718,
     "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
-    "linked_discoveries": 21606,
+    "linked_discoveries": 21610,
     "unresolved": 2197
   },
-  "generated_utc": "2026-12-06T16:18:18.167978+00:00",
+  "generated_utc": "2026-12-06T16:33:03.706972+00:00",
   "history": [
     {
       "coordination": {
@@ -34173,6 +34173,94 @@
           }
         }
       }
+    },
+    {
+      "coordination": {
+        "board_agreements": 14695,
+        "board_disagreements": 4718,
+        "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+        "linked_discoveries": 21610,
+        "unresolved": 2197
+      },
+      "generated_utc": "2026-12-06T16:33:03.706972+00:00",
+      "specialists": {
+        "learning_available": true,
+        "markets_with_board": 162,
+        "news_available": true,
+        "regime_counts": {
+          "RANGING": 10,
+          "TRANSITIONAL": 45,
+          "TRENDING_DOWN": 10,
+          "TRENDING_UP": 44,
+          "UNCLEAR": 53
+        },
+        "strategy_direction_stats": {
+          "donchian20_breakout:LONG:exec_v4": {
+            "completed_24h": 77,
+            "mean_net_24h_pct": -6.7381,
+            "positive_24h": 14,
+            "signals": 409,
+            "tracking": 409,
+            "win_rate_24h_pct": 18.18
+          },
+          "donchian20_breakout:SHORT:exec_v4": {
+            "completed_24h": 737,
+            "mean_net_24h_pct": 2.8365,
+            "positive_24h": 426,
+            "signals": 768,
+            "tracking": 768,
+            "win_rate_24h_pct": 57.8
+          },
+          "hourly_impulse:LONG:exec_v4": {
+            "completed_24h": 2419,
+            "mean_net_24h_pct": -5.2258,
+            "positive_24h": 767,
+            "signals": 4388,
+            "tracking": 4388,
+            "win_rate_24h_pct": 31.71
+          },
+          "hourly_impulse:SHORT:exec_v4": {
+            "completed_24h": 3382,
+            "mean_net_24h_pct": 3.6097,
+            "positive_24h": 2033,
+            "signals": 4674,
+            "tracking": 4674,
+            "win_rate_24h_pct": 60.11
+          },
+          "rsi_mean_reversion:LONG:exec_v4": {
+            "completed_24h": 1583,
+            "mean_net_24h_pct": -1.667,
+            "positive_24h": 739,
+            "signals": 1709,
+            "tracking": 1709,
+            "win_rate_24h_pct": 46.68
+          },
+          "rsi_mean_reversion:SHORT:exec_v4": {
+            "completed_24h": 100,
+            "mean_net_24h_pct": 7.2507,
+            "positive_24h": 80,
+            "signals": 204,
+            "tracking": 204,
+            "win_rate_24h_pct": 80.0
+          },
+          "trend_continuation:LONG:exec_v4": {
+            "completed_24h": 891,
+            "mean_net_24h_pct": -7.1248,
+            "positive_24h": 191,
+            "signals": 2838,
+            "tracking": 2838,
+            "win_rate_24h_pct": 21.44
+          },
+          "trend_continuation:SHORT:exec_v4": {
+            "completed_24h": 5097,
+            "mean_net_24h_pct": 3.0557,
+            "positive_24h": 2914,
+            "signals": 6620,
+            "tracking": 6620,
+            "win_rate_24h_pct": 57.17
+          }
+        }
+      }
     }
   ],
   "mode": "paper_research_only",
@@ -35428,6 +35516,33 @@
           },
           "pair": "FLRUSD",
           "regime": "UNCLEAR"
+        },
+        "GALAUSD": {
+          "altname": "GALAUSD",
+          "candle_time": 1796569200,
+          "close": 0.001234,
+          "consensus": {
+            "agreement_ratio": 0.6,
+            "bias": "LONG",
+            "directional_readings": 5,
+            "long_readings": 3,
+            "readings": {
+              "bollinger_reversion": "SHORT",
+              "donchian_breakout": "LONG",
+              "macd_momentum": "LONG",
+              "rsi_extremes": "SHORT",
+              "vwap_location": "LONG"
+            },
+            "short_readings": 2
+          },
+          "indicators": {
+            "adx14": 69.1792544264147,
+            "macd_histogram": 1.3394404473181913e-05,
+            "rsi14": 74.23354817023797,
+            "vwap24": 0.0011369313556460854
+          },
+          "pair": "GALAUSD",
+          "regime": "TRANSITIONAL"
         },
         "GFIUSD": {
           "altname": "GFIUSD",
@@ -38139,10 +38254,10 @@
           "regime": "UNCLEAR"
         }
       },
-      "markets_with_board": 161,
+      "markets_with_board": 162,
       "regime_counts": {
         "RANGING": 10,
-        "TRANSITIONAL": 44,
+        "TRANSITIONAL": 45,
         "TRENDING_DOWN": 10,
         "TRENDING_UP": 44,
         "UNCLEAR": 53
@@ -44497,12 +44612,12 @@
       ]
     },
     "market_intelligence": {
-      "articles": 28,
+      "articles": 10,
       "available": true,
       "fear_greed": {
         "classification": "Extreme Fear",
-        "timestamp": "1796428800",
-        "value": 9
+        "timestamp": "1796515200",
+        "value": 8
       },
       "feed_errors": [
         "CoinDesk: HTTPError: HTTP Error 429: Too Many Requests"
@@ -44557,10 +44672,10 @@
           "direction": "LONG",
           "id": "trend_continuation:XXMRZUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XXMRZUSD",
@@ -44575,10 +44690,10 @@
           "direction": "LONG",
           "id": "donchian20_breakout:XXMRZUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XXMRZUSD",
@@ -44593,10 +44708,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:XXMRZUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XXMRZUSD",
@@ -44611,10 +44726,10 @@
           "direction": "LONG",
           "id": "trend_continuation:PEPEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "PEPEUSD",
@@ -44629,10 +44744,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:PEPEUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "PEPEUSD",
@@ -44647,10 +44762,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:PEPEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "PEPEUSD",
@@ -44665,10 +44780,10 @@
           "direction": "LONG",
           "id": "trend_continuation:XETHZUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XETHZUSD",
@@ -44683,10 +44798,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:XETHZUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XETHZUSD",
@@ -44701,10 +44816,10 @@
           "direction": "LONG",
           "id": "trend_continuation:SOLUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "SOLUSD",
@@ -44719,10 +44834,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:SOLUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "SOLUSD",
@@ -44737,10 +44852,10 @@
           "direction": "LONG",
           "id": "trend_continuation:AKEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "AKEUSD",
@@ -44755,10 +44870,10 @@
           "direction": "SHORT",
           "id": "trend_continuation:EVAAUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "EVAAUSD",
@@ -44773,10 +44888,10 @@
           "direction": "SHORT",
           "id": "hourly_impulse:EVAAUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "EVAAUSD",
@@ -44791,10 +44906,10 @@
           "direction": "LONG",
           "id": "trend_continuation:INJUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "INJUSD",
@@ -44809,10 +44924,10 @@
           "direction": "LONG",
           "id": "donchian20_breakout:INJUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "INJUSD",
@@ -44827,10 +44942,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:INJUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "INJUSD",
@@ -44845,10 +44960,10 @@
           "direction": "LONG",
           "id": "trend_continuation:XDGUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XDGUSD",
@@ -44863,10 +44978,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:XDGUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XDGUSD",
@@ -44881,10 +44996,10 @@
           "direction": "LONG",
           "id": "trend_continuation:WOOUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "WOOUSD",
@@ -44899,10 +45014,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:WOOUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "WOOUSD",
@@ -44917,10 +45032,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:WOOUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "WOOUSD",
@@ -44935,10 +45050,10 @@
           "direction": "LONG",
           "id": "trend_continuation:ARBUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ARBUSD",
@@ -44953,10 +45068,10 @@
           "direction": "SHORT",
           "id": "hourly_impulse:ARBUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ARBUSD",
@@ -44971,10 +45086,10 @@
           "direction": "LONG",
           "id": "trend_continuation:STRKUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "STRKUSD",
@@ -44989,10 +45104,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:STRKUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "STRKUSD",
@@ -45007,10 +45122,10 @@
           "direction": "LONG",
           "id": "trend_continuation:TELUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "TELUSD",
@@ -45025,10 +45140,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:TELUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "TELUSD",
@@ -45043,10 +45158,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:TELUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "TELUSD",
@@ -45061,10 +45176,10 @@
           "direction": "LONG",
           "id": "trend_continuation:BCHUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "BCHUSD",
@@ -45079,10 +45194,10 @@
           "direction": "LONG",
           "id": "donchian20_breakout:BCHUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "BCHUSD",
@@ -45097,10 +45212,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:BCHUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "BCHUSD",
@@ -45115,10 +45230,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:BCHUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "BCHUSD",
@@ -45133,10 +45248,10 @@
           "direction": "LONG",
           "id": "trend_continuation:ESPORTSUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ESPORTSUSD",
@@ -45151,10 +45266,10 @@
           "direction": "LONG",
           "id": "donchian20_breakout:ESPORTSUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ESPORTSUSD",
@@ -45169,10 +45284,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:ESPORTSUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ESPORTSUSD",
@@ -45187,10 +45302,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:ESPORTSUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ESPORTSUSD",
@@ -45205,10 +45320,10 @@
           "direction": "LONG",
           "id": "trend_continuation:RAYUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "RAYUSD",
@@ -45223,10 +45338,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:RAYUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "RAYUSD",
@@ -45241,10 +45356,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:RAYUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "RAYUSD",
@@ -45259,10 +45374,10 @@
           "direction": "LONG",
           "id": "trend_continuation:APTUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "APTUSD",
@@ -45277,10 +45392,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:APTUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "APTUSD",
@@ -45295,10 +45410,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:APTUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "APTUSD",
@@ -45313,10 +45428,10 @@
           "direction": "LONG",
           "id": "trend_continuation:XXRPZUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XXRPZUSD",
@@ -45331,10 +45446,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:XXRPZUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XXRPZUSD",
@@ -45349,10 +45464,10 @@
           "direction": "LONG",
           "id": "trend_continuation:TAOUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "TAOUSD",
@@ -45367,10 +45482,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:TAOUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "TAOUSD",
@@ -45385,10 +45500,10 @@
           "direction": "LONG",
           "id": "trend_continuation:SUIUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "SUIUSD",
@@ -45403,10 +45518,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:SUIUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "SUIUSD",
@@ -45421,10 +45536,10 @@
           "direction": "LONG",
           "id": "trend_continuation:NEARUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "NEARUSD",
@@ -45439,10 +45554,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:NEARUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "NEARUSD",
@@ -45457,10 +45572,10 @@
           "direction": "LONG",
           "id": "trend_continuation:AAVEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "AAVEUSD",
@@ -45475,10 +45590,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:AAVEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "AAVEUSD",
@@ -45493,10 +45608,10 @@
           "direction": "LONG",
           "id": "trend_continuation:UNIUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "UNIUSD",
@@ -45511,10 +45626,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:UNIUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "UNIUSD",
@@ -45529,10 +45644,10 @@
           "direction": "LONG",
           "id": "trend_continuation:HYPEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "HYPEUSD",
@@ -45547,10 +45662,10 @@
           "direction": "SHORT",
           "id": "hourly_impulse:HYPEUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "HYPEUSD",
@@ -45565,10 +45680,10 @@
           "direction": "LONG",
           "id": "trend_continuation:CPOOLUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "CPOOLUSD",
@@ -45583,10 +45698,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:CPOOLUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "CPOOLUSD",
@@ -45601,10 +45716,10 @@
           "direction": "LONG",
           "id": "trend_continuation:KASUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "KASUSD",
@@ -45619,10 +45734,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:KASUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "KASUSD",
@@ -45637,10 +45752,10 @@
           "direction": "LONG",
           "id": "trend_continuation:ADAUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ADAUSD",
@@ -45655,10 +45770,10 @@
           "direction": "LONG",
           "id": "donchian20_breakout:ADAUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ADAUSD",
@@ -45673,10 +45788,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:ADAUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ADAUSD",
@@ -45691,10 +45806,10 @@
           "direction": "LONG",
           "id": "trend_continuation:JUPUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "JUPUSD",
@@ -45709,10 +45824,10 @@
           "direction": "LONG",
           "id": "donchian20_breakout:JUPUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "JUPUSD",
@@ -45727,10 +45842,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:JUPUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "JUPUSD",
@@ -45745,10 +45860,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:JUPUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "JUPUSD",
@@ -45763,10 +45878,10 @@
           "direction": "LONG",
           "id": "trend_continuation:DOGUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "DOGUSD",
@@ -45781,10 +45896,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:DOGUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "DOGUSD",
@@ -45799,10 +45914,10 @@
           "direction": "LONG",
           "id": "trend_continuation:POPCATUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "POPCATUSD",
@@ -45817,10 +45932,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:POPCATUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "POPCATUSD",
@@ -45835,10 +45950,10 @@
           "direction": "LONG",
           "id": "trend_continuation:LINKUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "LINKUSD",
@@ -45853,10 +45968,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:LINKUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "LINKUSD",
@@ -45871,10 +45986,10 @@
           "direction": "LONG",
           "id": "trend_continuation:STXUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "STXUSD",
@@ -45889,10 +46004,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:STXUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "STXUSD",
@@ -45907,10 +46022,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:STXUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "STXUSD",
@@ -45925,10 +46040,10 @@
           "direction": "LONG",
           "id": "trend_continuation:XZECZUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XZECZUSD",
@@ -45943,10 +46058,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:XZECZUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "XZECZUSD",
@@ -45961,10 +46076,10 @@
           "direction": "LONG",
           "id": "trend_continuation:BLESSUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "BLESSUSD",
@@ -45979,10 +46094,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:BLESSUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "BLESSUSD",
@@ -45997,10 +46112,10 @@
           "direction": "LONG",
           "id": "trend_continuation:DRVUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "DRVUSD",
@@ -46015,10 +46130,10 @@
           "direction": "SHORT",
           "id": "hourly_impulse:DRVUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "DRVUSD",
@@ -46033,10 +46148,10 @@
           "direction": "LONG",
           "id": "trend_continuation:ENAUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ENAUSD",
@@ -46051,10 +46166,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:ENAUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ENAUSD",
@@ -46069,10 +46184,10 @@
           "direction": "LONG",
           "id": "trend_continuation:ALGOUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ALGOUSD",
@@ -46087,10 +46202,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:ALGOUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ALGOUSD",
@@ -46105,10 +46220,10 @@
           "direction": "LONG",
           "id": "trend_continuation:PIEVERSEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "PIEVERSEUSD",
@@ -46123,10 +46238,10 @@
           "direction": "LONG",
           "id": "donchian20_breakout:PIEVERSEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "PIEVERSEUSD",
@@ -46141,10 +46256,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:PIEVERSEUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "PIEVERSEUSD",
@@ -46159,10 +46274,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:PIEVERSEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "PIEVERSEUSD",
@@ -46177,10 +46292,10 @@
           "direction": "LONG",
           "id": "trend_continuation:BNBUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "BNBUSD",
@@ -46195,10 +46310,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:BNBUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "BNBUSD",
@@ -46213,10 +46328,10 @@
           "direction": "LONG",
           "id": "trend_continuation:ICNTUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ICNTUSD",
@@ -46231,10 +46346,10 @@
           "direction": "LONG",
           "id": "donchian20_breakout:ICNTUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ICNTUSD",
@@ -46249,10 +46364,10 @@
           "direction": "SHORT",
           "id": "rsi_mean_reversion:ICNTUSD:1796569200:SHORT",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ICNTUSD",
@@ -46267,10 +46382,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:ICNTUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "ICNTUSD",
@@ -46285,10 +46400,10 @@
           "direction": "LONG",
           "id": "trend_continuation:AVAXUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "AVAXUSD",
@@ -46303,10 +46418,10 @@
           "direction": "LONG",
           "id": "hourly_impulse:AVAXUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "AVAXUSD",
@@ -46321,10 +46436,10 @@
           "direction": "LONG",
           "id": "trend_continuation:BILLUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "BILLUSD",
@@ -46339,10 +46454,10 @@
           "direction": "LONG",
           "id": "trend_continuation:MEMEUSD:1796569200:LONG",
           "news": {
-            "context_applies_to_signal": true,
-            "context_as_of_utc": "2026-12-05T16:24:02.474316+00:00",
+            "context_applies_to_signal": false,
             "context_available": true,
             "matching_articles": [],
+            "note": "News snapshot falls outside the signal-time evidence window.",
             "risk_headline_count": 0
           },
           "pair": "MEMEUSD",
@@ -46352,14 +46467,14 @@
           "strategy": "trend_continuation"
         }
       ],
-      "signals": 21606,
+      "signals": 21610,
       "strategy_direction_stats": {
         "donchian20_breakout:LONG:exec_v4": {
           "completed_24h": 77,
           "mean_net_24h_pct": -6.7381,
           "positive_24h": 14,
-          "signals": 408,
-          "tracking": 408,
+          "signals": 409,
+          "tracking": 409,
           "win_rate_24h_pct": 18.18
         },
         "donchian20_breakout:SHORT:exec_v4": {
@@ -46374,8 +46489,8 @@
           "completed_24h": 2419,
           "mean_net_24h_pct": -5.2258,
           "positive_24h": 767,
-          "signals": 4387,
-          "tracking": 4387,
+          "signals": 4388,
+          "tracking": 4388,
           "win_rate_24h_pct": 31.71
         },
         "hourly_impulse:SHORT:exec_v4": {
@@ -46398,16 +46513,16 @@
           "completed_24h": 100,
           "mean_net_24h_pct": 7.2507,
           "positive_24h": 80,
-          "signals": 203,
-          "tracking": 203,
+          "signals": 204,
+          "tracking": 204,
           "win_rate_24h_pct": 80.0
         },
         "trend_continuation:LONG:exec_v4": {
           "completed_24h": 891,
           "mean_net_24h_pct": -7.1248,
           "positive_24h": 191,
-          "signals": 2837,
-          "tracking": 2837,
+          "signals": 2838,
+          "tracking": 2838,
           "win_rate_24h_pct": 21.44
         },
         "trend_continuation:SHORT:exec_v4": {
