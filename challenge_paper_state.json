@@ -16,10 +16,10 @@
       "no_donchian_trend": 16,
       "selected_markets": 3,
       "strategy_qualified_markets": 3,
-      "target_exposure_pct": 0,
+      "target_exposure_pct": 0.0,
       "universe_markets": 21
     },
-    "equity": 9964.908944520597,
+    "equity": 9965.402373521669,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -5012,6 +5012,12 @@
         "equity": 9964.90894452,
         "peak": 10001.23361667,
         "time": 1796560325
+      },
+      {
+        "drawdown_pct": 0.358268,
+        "equity": 9965.40237352,
+        "peak": 10001.23361667,
+        "time": 1796560518
       }
     ],
     "last_signal_day": 1796428800,
@@ -5540,7 +5546,7 @@
         "total_execution_cost": 0.24736703479224098
       }
     ],
-    "equity": 10036.157008351292,
+    "equity": 10033.015020271696,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -10029,6 +10035,12 @@
         "equity": 10036.15700835,
         "peak": 10075.98270924,
         "time": 1796560325
+      },
+      {
+        "drawdown_pct": 0.426437,
+        "equity": 10033.01502027,
+        "peak": 10075.98270924,
+        "time": 1796560518
       }
     ],
     "last_signal": {
@@ -10059,7 +10071,7 @@
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.050042195110615,
         "last_checked_time": 1796554800,
-        "last_price": 1427.48,
+        "last_price": 1437.89,
         "pair": "XETHZUSD",
         "qty": 0.12969585315807342,
         "signal_time": 1796421600,
@@ -10076,7 +10088,7 @@
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.048122153058252,
         "last_checked_time": 1796554800,
-        "last_price": 0.76613,
+        "last_price": 0.76923,
         "pair": "XXRPZUSD",
         "qty": 241.65811299652825,
         "signal_time": 1796421600,
@@ -10093,7 +10105,7 @@
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.052700635455706,
         "last_checked_time": 1796554800,
-        "last_price": 826.29,
+        "last_price": 836.09,
         "pair": "XZECZUSD",
         "qty": 0.10620714648185468,
         "signal_time": 1796432400,
@@ -10105,47 +10117,68 @@
     "pending": [],
     "status": "RUNNING"
   },
-  "updated_utc": "2026-12-06T12:32:05Z",
-  "version": 1,
   "momentum_risk_scenarios": {
+    "risk_100": {
+      "balance": 10000,
+      "closed": [],
+      "equity": 10000.0,
+      "equity_history": [
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10000.0,
+          "peak": 10000.0,
+          "time": 1796560518
+        }
+      ],
+      "last_signal": {},
+      "max_drawdown_pct": 0.0,
+      "open": [],
+      "peak": 10000.0,
+      "pending": [],
+      "risk_usd": 100,
+      "status": "RUNNING"
+    },
     "risk_35": {
       "balance": 10000,
-      "equity": 10000,
-      "peak": 10000,
-      "max_drawdown_pct": 0,
-      "equity_history": [],
-      "status": "RUNNING",
-      "pending": [],
-      "open": [],
       "closed": [],
+      "equity": 10000.0,
+      "equity_history": [
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10000.0,
+          "peak": 10000.0,
+          "time": 1796560518
+        }
+      ],
       "last_signal": {},
-      "risk_usd": 35
+      "max_drawdown_pct": 0.0,
+      "open": [],
+      "peak": 10000.0,
+      "pending": [],
+      "risk_usd": 35,
+      "status": "RUNNING"
     },
     "risk_50": {
       "balance": 10000,
-      "equity": 10000,
-      "peak": 10000,
-      "max_drawdown_pct": 0,
-      "equity_history": [],
-      "status": "RUNNING",
-      "pending": [],
-      "open": [],
       "closed": [],
+      "equity": 10000.0,
+      "equity_history": [
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10000.0,
+          "peak": 10000.0,
+          "time": 1796560518
+        }
+      ],
       "last_signal": {},
-      "risk_usd": 50
-    },
-    "risk_100": {
-      "balance": 10000,
-      "equity": 10000,
-      "peak": 10000,
-      "max_drawdown_pct": 0,
-      "equity_history": [],
-      "status": "RUNNING",
-      "pending": [],
+      "max_drawdown_pct": 0.0,
       "open": [],
-      "closed": [],
-      "last_signal": {},
-      "risk_usd": 100
+      "peak": 10000.0,
+      "pending": [],
+      "risk_usd": 50,
+      "status": "RUNNING"
     }
-  }
+  },
+  "updated_utc": "2026-12-06T12:35:18Z",
+  "version": 1
 }
