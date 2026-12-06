@@ -6,6 +6,19 @@ from unittest.mock import patch
 import live_research as lr
 
 class LiveResearchTests(unittest.TestCase):
+    def test_compact_state_serialization_preserves_every_record(self):
+        state = {
+            "signals": [{"id": "keep-me", "markouts": {"24": {"net_return_pct": 1.25}}}],
+            "seen": {"PAIR": "signal-id"},
+            "candle_board": {"PAIR:123": {"regime": "TRENDING_UP"}},
+            "diagnostics": {"errors": []},
+        }
+        compact = lr.serialize_state(state)
+        self.assertEqual(json.loads(compact), state)
+        self.assertNotIn(": ", compact)
+        self.assertNotIn(", ", compact)
+        self.assertLess(len(compact), len(json.dumps(state, indent=2, sort_keys=True)))
+
     def test_discovery_records_both_directions_without_strength_filter(self):
         bars = []
         for i in range(60):
