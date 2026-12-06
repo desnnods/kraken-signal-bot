@@ -105,10 +105,15 @@ def load_state():
     return state
 
 
+def serialize_state(state):
+    """Serialize the full audit state compactly without dropping any history."""
+    return json.dumps(state, separators=(",", ":"), sort_keys=True)
+
+
 def save_state(state):
     state["updated_utc"] = now_utc()
     tmp = STATE_PATH.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=2, sort_keys=True))
+    tmp.write_text(serialize_state(state))
     tmp.replace(STATE_PATH)
 
 
