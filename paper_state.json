@@ -12977,9 +12977,43 @@
       "strength": "STRONG",
       "target": 0.14221506466172304,
       "volume_ratio": 1.0425965552335126
+    },
+    {
+      "altname": "NEARUSD",
+      "direction": "SHORT",
+      "entry": 2.94982435,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796591700,
+      "exit": 2.8758198256511314,
+      "exit_reason": "TARGET",
+      "exit_time": 1796599800,
+      "fees_est": 5.134771789612808,
+      "gross_pnl_est": 25.087773225842657,
+      "last_checked_time": 1796598900,
+      "net_pnl_est": 19.953001436229847,
+      "pair": "NEARUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 339.0032359045378,
+      "quote_volume": 12390980.778698599,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796590800,
+      "stop": 2.987545207833018,
+      "strength": "VALID",
+      "target": 2.8743826343339647,
+      "volume_ratio": 0.6292238376993625
     }
   ],
-  "last_scan_utc": "2026-12-06T23:31:51Z",
+  "last_scan_utc": "2026-12-06T23:46:25Z",
   "last_signal": {
     "AAVEUSD": 1796598119,
     "ADAUSD": 1796595399,
@@ -13078,7 +13112,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796598900,
+      "last_checked_time": 1796599800,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13106,7 +13140,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796598900,
+      "last_checked_time": 1796599800,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13130,40 +13164,12 @@
       "volume_ratio": 2.2982742009841353
     },
     {
-      "altname": "NEARUSD",
-      "direction": "SHORT",
-      "entry": 2.94982435,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1796591700,
-      "last_checked_time": 1796598900,
-      "pair": "NEARUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 339.0032359045378,
-      "quote_volume": 12390980.778698599,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796590800,
-      "stop": 2.987545207833018,
-      "strength": "VALID",
-      "target": 2.8743826343339647,
-      "volume_ratio": 0.6292238376993625
-    },
-    {
       "altname": "TAOUSD",
       "direction": "SHORT",
       "entry": 156.55258455,
       "entry_fee": 2.6,
       "entry_time": 1796595300,
-      "last_checked_time": 1796598900,
+      "last_checked_time": 1796599800,
       "pair": "TAOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13184,16 +13190,14 @@
       "strength": "VALID",
       "target": 153.73705734738763,
       "volume_ratio": 0.2441064956171169
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "ENAUSD",
-      "base": "ENA",
-      "change_pct": 4.077010192525465,
-      "created_at": 1796599911,
       "direction": "SHORT",
-      "distance_pct": -0.5055636035339988,
+      "entry": 0.09165415,
+      "entry_fee": 2.6,
+      "entry_time": 1796599800,
+      "last_checked_time": 1796599800,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13206,17 +13210,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 10910.580699291848,
       "quote_volume": 2642776.8163077505,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 44.07810900146578,
-      "signal_close": 0.0919,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796598900,
       "stop": 0.09280719343427525,
       "strength": "VALID",
-      "target_reference": 0.0900856131314495,
+      "target": 0.08934806313144951,
       "volume_ratio": 0.2172735569567163
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "INJUSD",
@@ -18426,6 +18430,10 @@
       "distance_pct": -0.5073572940050998,
       "entry": 2.94982435,
       "entry_time": 1796591700,
+      "exit": 2.8758198256511314,
+      "exit_reason": "TARGET",
+      "exit_time": 1796599800,
+      "net_pnl_est": 19.953001436229847,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -18443,7 +18451,7 @@
       "rsi": 46.55659096974934,
       "signal_close": 2.9521,
       "signal_time": 1796590800,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 2.987545207833018,
       "strength": "VALID",
       "target_reference": 2.881209584333965,
@@ -19332,6 +19340,8 @@
       "created_at": 1796599911,
       "direction": "SHORT",
       "distance_pct": -0.5055636035339988,
+      "entry": 0.09165415,
+      "entry_time": 1796599800,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -19349,7 +19359,7 @@
       "rsi": 44.07810900146578,
       "signal_close": 0.0919,
       "signal_time": 1796598900,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.09280719343427525,
       "strength": "VALID",
       "target_reference": 0.0900856131314495,
