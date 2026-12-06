@@ -14,7 +14,9 @@ SLIPPAGE = 0.0002
 MAX_MARKETS = 20
 MAX_POSITIONS = 3
 MAX_NOTIONAL = 1_000.0
-MOMENTUM_RISK_FRACTION = 0.001
+MOMENTUM_RISK_FRACTION = 0.001  # legacy momentum ledger; retained for history
+RISK_SCENARIOS_USD = (35.0, 50.0, 100.0)
+RISK_SCENARIO_KEY = "momentum_risk_scenarios"
 # Release capital from stale hourly breakouts; matches the 96-bar research horizon.
 MAX_HOLDING_HOURS = 96
 DONCHIAN_VOL_TARGET = 0.03
@@ -155,6 +157,14 @@ def fresh_state():
         "daily_rs": {"cash": START, "positions": {}, "status": "RUNNING",
                      "last_signal_day": None, "equity": START, "peak": START,
                      "transactions": [], "equity_history": [], "max_drawdown_pct": 0.0},
+        RISK_SCENARIO_KEY: {
+            f"risk_{int(risk)}": {**{
+                "balance": START, "equity": START, "peak": START,
+                "max_drawdown_pct": 0.0, "equity_history": [],
+                "status": "RUNNING", "pending": [], "open": [],
+                "closed": [], "last_signal": {}, "risk_usd": risk
+            }} for risk in RISK_SCENARIOS_USD
+        },
         "updated_utc": None
     }
 
@@ -169,6 +179,12 @@ def load_state():
     for strategy in ("momentum", "daily_rs"):
         for k, v in default[strategy].items():
             state[strategy].setdefault(k, v)
+    # Add new parallel risk ledgers without touching legacy momentum/daily history.
+    state.setdefault(RISK_SCENARIO_KEY, {})
+    for key, account in default[RISK_SCENARIO_KEY].items():
+        state[RISK_SCENARIO_KEY].setdefault(key, account)
+        for field, value in account.items():
+            state[RISK_SCENARIO_KEY][key].setdefault(field, value)
     return state
 
 
@@ -390,7 +406,7 @@ def update_momentum(account, universe, hourly, fourhour):
         stop = entry-sign*dist
         target = entry+sign*s["target_distance"]
         equity = momentum_equity(account, current_prices)
-        risk = equity*MOMENTUM_RISK_FRACTION
+        risk = min(float(account.get("risk_usd", equity*MOMENTUM_RISK_FRACTION)), equity)
         qty = min(risk/dist, MAX_NOTIONAL/entry)
         if qty > 0 and ((sign==1 and entry>stop) or (sign==-1 and entry<stop)):
             account["open"].append({"pair":s["pair"],"altname":s["altname"],
@@ -605,6 +621,9 @@ def run_shadow():
     held_pairs=set(state["daily_rs"].get("positions", {}))
     held_pairs.update(t["pair"] for t in state["momentum"].get("open", []))
     held_pairs.update(t["pair"] for t in state["momentum"].get("pending", []))
+    for scenario in state.get(RISK_SCENARIO_KEY, {}).values():
+        held_pairs.update(t["pair"] for t in scenario.get("open", []))
+        held_pairs.update(t["pair"] for t in scenario.get("pending", []))
     universe=get_universe(held_pairs)
     hourly, fourhour, daily={}, {}, {}
     for x in universe:
@@ -617,6 +636,9 @@ def run_shadow():
         except Exception as e: print("shadow 1d",p,str(e)[:100])
         time.sleep(0.15)
     new_momentum=update_momentum(state["momentum"],universe,hourly,fourhour)
+    scenario_new = {}
+    for key, account in state[RISK_SCENARIO_KEY].items():
+        scenario_new[key] = update_momentum(account, universe, hourly, fourhour)
     changed_daily=update_daily_rs(state["daily_rs"],universe,daily)
     save_state(state)
     m=state["momentum"]; d=state["daily_rs"]
@@ -644,9 +666,27 @@ def run_shadow():
     if not history or history[-1].get("time") != snapshot["time"]:
         history.append(snapshot)
         d["equity_history"]=history[-5000:]
+    scenario_summary = {}
+    for key, account in state[RISK_SCENARIO_KEY].items():
+        eq = momentum_equity(account, prices)
+        record_momentum_equity(account, eq)
+        if account["status"] == "RUNNING":
+            if eq <= FLOOR:
+                account["status"] = "FAILED"
+                close_momentum_positions(account, prices, "CHALLENGE_FAILURE")
+            elif eq >= TARGET:
+                account["status"] = "PASSED"
+                close_momentum_positions(account, prices, "CHALLENGE_TARGET")
+        scenario_summary[key] = {
+            "risk_usd": account["risk_usd"], "equity": round(eq, 2),
+            "status": account["status"], "open": len(account["open"]),
+            "closed": len(account["closed"]), "new_signals": scenario_new[key],
+            "max_drawdown_pct": round(account.get("max_drawdown_pct", 0.0), 4)
+        }
     save_state(state)
     return {
         "markets":len(universe),"new_momentum":new_momentum,"daily_rebalanced":changed_daily,
+        "risk_scenarios": scenario_summary,
         "momentum_equity":round(meq,2),"momentum_status":m["status"],
         "momentum_open":len(m["open"]),"momentum_closed":len(m["closed"]),
         "daily_equity":round(deq,2),"daily_status":d["status"],
