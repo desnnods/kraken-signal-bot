@@ -1,6 +1,21 @@
 name: Kraken Dynamic Paper Scanner
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/scan.yml'
+      - 'bot.py'
+      - 'challenge_paper.py'
+      - 'signal_quality.py'
+      - 'market_intelligence.py'
+      - 'research_backtest.py'
+      - 'live_research.py'
+      - 'candle_board.py'
+      - 'market_team.py'
+      - 'learning_loop.py'
+      - 'test_*.py'
   push:
     branches:
       - main
@@ -37,7 +52,7 @@ jobs:
       - name: Checkout latest main state
         uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
       - name: Set up Python
