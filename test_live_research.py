@@ -226,3 +226,58 @@ class LiveResearchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_mature_learning_evidence_changes_alert_priority_only(self):
+        signal = {
+            "id": "test", "strategy": "trend_continuation", "direction": "LONG",
+            "execution_model_version": lr.EXECUTION_MODEL_VERSION,
+            "detected_utc": "1970-01-02T03:46:40Z",
+            "features": {"return_4h_pct": 2.0, "return_24h_pct": 8.0,
+                         "relative_volume": 1.4},
+            "entry_price": 100.0, "status": "TRACKING",
+        }
+        feedback = {
+            "mode": "evidence_gated_feedback_observation_only",
+            "performance_slices": [{
+                "horizon_hours": 24, "strategy": "trend_continuation",
+                "direction": "LONG", "regime": "ALL",
+                "candle_board_relation": "ALL",
+                "execution_model_version": lr.EXECUTION_MODEL_VERSION,
+                "independent_pair_days": 35,
+                "ci95_lower_pct": -1.0, "ci95_upper_pct": -0.2,
+                "evidence": "NEGATIVE_HISTORICAL_EVIDENCE",
+            }],
+        }
+        adjustment, note = lr.learning_priority(signal, feedback)
+        self.assertEqual(adjustment, -0.75)
+        self.assertIn("historically negative", note)
+        state = {"signals": [signal]}
+        queued = lr.prepare_research_alerts(state, now_epoch=100000, feedback=feedback)
+        self.assertEqual(queued, 1)
+        self.assertEqual(signal["alert_status"], "PENDING")
+        self.assertEqual(signal["alert_score"], 4.0)
+        self.assertEqual(signal["alert_priority_score"], 3.25)
+
+    def test_learning_priority_requires_mature_current_execution_evidence(self):
+        signal = {
+            "strategy": "trend_continuation", "direction": "LONG",
+            "execution_model_version": lr.EXECUTION_MODEL_VERSION,
+        }
+        base = {
+            "horizon_hours": 24, "strategy": "trend_continuation",
+            "direction": "LONG", "regime": "ALL",
+            "candle_board_relation": "ALL",
+            "execution_model_version": lr.EXECUTION_MODEL_VERSION,
+            "independent_pair_days": 29,
+            "ci95_lower_pct": 0.1, "ci95_upper_pct": 0.5,
+            "evidence": "POSITIVE_HISTORICAL_EVIDENCE",
+        }
+        feedback = {"mode": "evidence_gated_feedback_observation_only",
+                    "performance_slices": [base]}
+        self.assertEqual(lr.learning_priority(signal, feedback)[0], 0.0)
+        base["independent_pair_days"] = 40
+        signal["execution_model_version"] = lr.EXECUTION_MODEL_VERSION - 1
+        self.assertEqual(lr.learning_priority(signal, feedback)[0], 0.0)
+        signal["execution_model_version"] = lr.EXECUTION_MODEL_VERSION
+        self.assertEqual(lr.learning_priority(signal, feedback)[0], 0.75)
