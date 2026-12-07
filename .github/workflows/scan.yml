@@ -1,26 +1,8 @@
 name: Kraken Dynamic Paper Scanner
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/scan.yml'
-      - 'bot.py'
-      - 'market_discovery.py'
-      - 'challenge_paper.py'
-      - 'signal_quality.py'
-      - 'market_intelligence.py'
-      - 'research_backtest.py'
-      - 'live_research.py'
-      - 'candle_board.py'
-      - 'market_team.py'
-      - 'learning_loop.py'
-      - 'test_*.py'
-  schedule:
-    # Hourly cadence protects the monthly Actions allowance; market discovery
-    # still scans the broad Kraken ticker universe on every scheduled cycle.
-    - cron: '8 * * * *'
+  # Temporarily manual-only while the account's Actions allowance is exhausted.
+  # Re-enable push and hourly schedule after the monthly reset.
   workflow_dispatch:
 
 permissions:
