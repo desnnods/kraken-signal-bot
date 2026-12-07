@@ -69,6 +69,14 @@ This is not intended to be a pile of unrelated indicators or several bots compet
 
 The diagram describes the intended information architecture, not a claim that every module currently runs in one synchronous call. The scheduled workflow is the operational orchestrator for broad market discovery, the scanner, paper-account update, independent research and specialist coordination. The market-intelligence producer is a separate module; the coordinator can consume its saved `market_context.json` when available. Keep workflow wiring and data freshness explicit: a missing or stale context file must never be treated as bullish, bearish or neutral evidence.
 
+## Department failure isolation and state safety
+
+The GitHub Actions workflow uses a global regression-test gate, then runs the paper scanner, all-size discovery, market intelligence, live-signal research, specialist coordination and the learning loop as separately reported departments. Once the tests pass, a failure in one department does not automatically prevent the later departments from getting a run.
+
+If a producer fails, its old output is removed from the current runner workspace before downstream consumers execute. This prevents a previous scan's news, discovery or research file from being mistaken for fresh evidence. The repository's saved historical file is not deleted. At the end of the run, one persistence step commits only state files produced by departments that completed successfully. A failed department is still reported as a failed department; the workflow remains failed and sends its normal warning rather than disguising the error as success.
+
+This design is failure isolation, not permission to ignore errors: the regression suite remains a gate, each department's result is visible in the Actions summary, and no failed or stale output is promoted. The workflow remains manual-only while the GitHub Actions monthly allowance is exhausted. All exchange activity remains public-data research and paper simulation only; no live orders are placed.
+
 ## What each compartment is responsible for
 
 | Compartment | Main file(s) | Responsibility | Must not do |
