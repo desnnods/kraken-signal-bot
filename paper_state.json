@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "FETUSD:1796510700:SHORT",
-      "attempts": 1,
-      "created_at": 1796511715,
-      "delivered_at": "2026-12-05T23:02:01Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: FETUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.0945\nStop reference: 0.096071246\nTarget reference: 0.091357508\nRisk distance: 1.66%\n24h change: -3.70%\n24h quote volume: $3,028,306\nRSI: 47.6 | Relative volume: 0.49x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: FETUSD:1796510700:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "ZROUSD:1796510700:SHORT",
       "attempts": 1,
       "created_at": 1796511715,
@@ -1598,6 +1590,14 @@
       "created_at": 1796626915,
       "delivered_at": "2026-12-07T07:01:56Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: DGAIUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.78518\nStop reference: 0.79443013\nTarget reference: 0.76667974\nRisk distance: 1.18%\n24h change: -0.18%\n24h quote volume: $1,985,780\nRSI: 46.1 | Relative volume: 0.75x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: DGAIUSD:1796625900:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "CRVUSD:1796626800:SHORT",
+      "attempts": 1,
+      "created_at": 1796627802,
+      "delivered_at": "2026-12-07T07:16:42Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: CRVUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.12796\nStop reference: 0.12931601\nTarget reference: 0.12524799\nRisk distance: 1.06%\n24h change: -0.30%\n24h quote volume: $792,113\nRSI: 47.5 | Relative volume: 0.24x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: CRVUSD:1796626800:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -13351,7 +13351,7 @@
       "volume_ratio": 0.10719836333265985
     }
   ],
-  "last_scan_utc": "2026-12-07T07:01:55Z",
+  "last_scan_utc": "2026-12-07T07:16:42Z",
   "last_signal": {
     "AAVEUSD": 1796623306,
     "ADAUSD": 1796607995,
@@ -13369,7 +13369,7 @@
     "BNBUSD": 1796607995,
     "CCUSD": 1796552190,
     "COMPUSD": 1796511715,
-    "CRVUSD": 1796616993,
+    "CRVUSD": 1796627802,
     "DASHUSD": 1796597184,
     "DGAIUSD": 1796626915,
     "DOTUSD": 1796596307,
@@ -13450,7 +13450,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796625900,
+      "last_checked_time": 1796626800,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13478,7 +13478,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796625900,
+      "last_checked_time": 1796626800,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13507,7 +13507,7 @@
       "entry": 120.19987000000002,
       "entry_fee": 2.6,
       "entry_time": 1796622300,
-      "last_checked_time": 1796625900,
+      "last_checked_time": 1796626800,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13535,7 +13535,7 @@
       "entry": 35.132425,
       "entry_fee": 2.6,
       "entry_time": 1796625000,
-      "last_checked_time": 1796625900,
+      "last_checked_time": 1796626800,
       "pair": "XLTCZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13556,16 +13556,14 @@
       "strength": "STRONG",
       "target": 34.33971267364268,
       "volume_ratio": 2.2644475896263274
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "XPLUSD",
-      "base": "XPL",
-      "change_pct": 1.451750640478222,
-      "created_at": 1796626915,
       "direction": "SHORT",
-      "distance_pct": -0.8211272407774093,
+      "entry": 0.02374812,
+      "entry_fee": 2.6,
+      "entry_time": 1796626800,
+      "last_checked_time": 1796626800,
       "pair": "XPLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13579,48 +13577,18 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 42108.596385734956,
       "quote_volume": 756070.0537057272,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 45.371384344206795,
-      "signal_close": 0.02372,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796625900,
       "stop": 0.024153580893967398,
       "strength": "VALID",
-      "target_reference": 0.022852838212065206,
+      "target": 0.022937198212065208,
       "volume_ratio": 1.2373693539562975
     }
   ],
+  "pending": [],
   "recent_signals": [
-    {
-      "altname": "AVAXUSD",
-      "base": "AVAX",
-      "change_pct": -2.5952512424075147,
-      "created_at": 1796511715,
-      "direction": "SHORT",
-      "distance_pct": -0.5377059850260437,
-      "pair": "AVAXUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 8.5,
-      "quote_volume": 4531147.95706391,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 47.13483181435381,
-      "signal_close": 5.3,
-      "signal_time": 1796510700,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 5.370000409046321,
-      "strength": "STRONG",
-      "target_reference": 5.159999181907356,
-      "volume_ratio": 1.3196897489466344
-    },
     {
       "altname": "CRVUSD",
       "base": "CRV",
@@ -19687,6 +19655,8 @@
       "created_at": 1796626915,
       "direction": "SHORT",
       "distance_pct": -0.8211272407774093,
+      "entry": 0.02374812,
+      "entry_time": 1796626800,
       "pair": "XPLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -19705,7 +19675,7 @@
       "rsi": 45.371384344206795,
       "signal_close": 0.02372,
       "signal_time": 1796625900,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.024153580893967398,
       "strength": "VALID",
       "target_reference": 0.022852838212065206,
@@ -19770,6 +19740,36 @@
       "strength": "VALID",
       "target_reference": 0.7666797428330736,
       "volume_ratio": 0.7496042270794558
+    },
+    {
+      "altname": "CRVUSD",
+      "base": "CRV",
+      "change_pct": -0.2960885148823533,
+      "created_at": 1796627802,
+      "direction": "SHORT",
+      "distance_pct": -0.3082296678513335,
+      "pair": "CRVUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 7.5,
+      "quote_volume": 792113.2836901608,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 47.45049883669512,
+      "signal_close": 0.12796,
+      "signal_time": 1796626800,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.12931600527879197,
+      "strength": "VALID",
+      "target_reference": 0.125247989442416,
+      "volume_ratio": 0.24128924560884218
     }
   ]
 }
