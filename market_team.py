@@ -15,6 +15,7 @@ RESEARCH = Path("live_research_state.json")
 CONTEXT = Path("market_context.json")
 OUT = Path("market_team_state.json")
 FEEDBACK = Path("learning_feedback_state.json")
+DISCOVERY = Path("market_discovery_state.json")
 MAX_HISTORY = 500
 
 
@@ -167,7 +168,7 @@ def news_context(context, base, signal_time=None):
             "context_as_of_utc": generated}
 
 
-def coordinate(research, context, feedback=None):
+def coordinate(research, context, feedback=None, discovery=None):
     research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
     signals = research.get("signals", [])
@@ -175,6 +176,7 @@ def coordinate(research, context, feedback=None):
     signals = signals if isinstance(signals, list) else []
     context = context if isinstance(context, dict) else {"_read_error": "Invalid context root"}
     feedback = feedback if isinstance(feedback, dict) else {}
+    discovery = discovery if isinstance(discovery, dict) else {}
     by_pair = {}
     by_pair_time = {}
     for item in boards.values():
@@ -268,6 +270,13 @@ def coordinate(research, context, feedback=None):
                 "regime_counts": dict(regime_counts), "markets": by_pair},
             "strategy_lab": {"signals": len(signals), "strategy_direction_stats": stats,
                 "recent_discoveries": discoveries[:100]},
+            "market_discovery": {
+                "available": bool(discovery) and "_read_error" not in discovery,
+                "last_scan_utc": discovery.get("last_scan_utc"),
+                "universe_summary": discovery.get("universe_summary", {}),
+                "latest_observations": ((discovery.get("scans") or [{}])[-1].get("observations", [])[:100] if discovery.get("scans") else []),
+                "note": "Broad all-size observations are evidence for specialist review, not trade approvals."
+            },
             "risk_manager": {"status": "OBSERVATION_ONLY",
                 "note": "Risk checks are not used to suppress discovery; challenge eligibility remains separate."},
             "learning_loop": {"available": bool(feedback) and "_read_error" not in feedback,
@@ -289,7 +298,8 @@ def coordinate(research, context, feedback=None):
 
 def run():
     research, context, feedback = read_json(RESEARCH), read_json(CONTEXT), read_json(FEEDBACK)
-    result = coordinate(research, context, feedback)
+    discovery = read_json(DISCOVERY)
+    result = coordinate(research, context, feedback, discovery)
     old = read_json(OUT)
     history = old.get("history", []) if isinstance(old, dict) else []
     history = history if isinstance(history, list) else []
@@ -300,7 +310,11 @@ def run():
                         "regime_counts": result["specialists"]["candle_analyst"]["regime_counts"],
                         "strategy_direction_stats": result["specialists"]["strategy_lab"]["strategy_direction_stats"],
                         "news_available": result["specialists"]["market_intelligence"]["available"],
+        "market_discovery_available": result["specialists"]["market_discovery"]["available"],
+        "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
                         "learning_available": result["specialists"]["learning_loop"]["available"],
+                        "market_discovery_available": result["specialists"]["market_discovery"]["available"],
+                        "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
                     }})
     result["history"] = history[-MAX_HISTORY:]
     tmp = OUT.with_suffix(".tmp")
