@@ -1,25 +1,25 @@
 {
   "daily_rs": {
-    "cash": 9547.695210536589,
+    "cash": 9539.235631278912,
     "diagnostics": {
       "below_liquidity_floor": 2,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
-      "btc_close": 43027.7,
-      "btc_ema200": 73171.6812613349,
-      "btc_ema50": 66440.13896966525,
-      "eligible_markets": 3,
+      "btc_close": 46385.8,
+      "btc_ema200": 72909.0886440606,
+      "btc_ema50": 65653.69430260548,
+      "eligible_markets": 4,
       "insufficient_history": 0,
       "invalid_volatility": 0,
-      "latest_daily_bar_time": 1796428800,
+      "latest_daily_bar_time": 1796515200,
       "markets_with_daily_data": 21,
-      "no_donchian_trend": 16,
+      "no_donchian_trend": 15,
       "selected_markets": 3,
-      "strategy_qualified_markets": 3,
-      "target_exposure_pct": 0.0,
+      "strategy_qualified_markets": 4,
+      "target_exposure_pct": 4.2923,
       "universe_markets": 21
     },
-    "equity": 9966.488073442817,
+    "equity": 9966.37033745392,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -5318,23 +5318,29 @@
         "equity": 9966.48807344,
         "peak": 10001.23361667,
         "time": 1796600800
+      },
+      {
+        "drawdown_pct": 0.34859,
+        "equity": 9966.37033745,
+        "peak": 10001.23361667,
+        "time": 1796601728
       }
     ],
-    "last_signal_day": 1796428800,
+    "last_signal_day": 1796515200,
     "max_drawdown_pct": 0.39708025795859153,
     "peak": 10001.23361667242,
     "positions": {
       "HBARUSD": {
-        "last_price": 0.05356,
-        "qty": 914.8554517302722
+        "last_price": 0.04989,
+        "qty": 914.8554517302721
       },
       "PAXGUSD": {
-        "last_price": 3748.82,
+        "last_price": 3780.45,
         "qty": 0.08857360219398565
       },
-      "XZECZUSD": {
-        "last_price": 827.12,
-        "qty": 0.04713012232736542
+      "PEPEUSD": {
+        "last_price": 3.519e-06,
+        "qty": 13327913.600013124
       }
     },
     "status": "RUNNING",
@@ -5418,6 +5424,26 @@
         "reason": "daily_rebalance",
         "side": "BUY",
         "time": 1796428800
+      },
+      {
+        "estimated_cost": 0.023095550885057502,
+        "notional": 38.492584808429164,
+        "pair": "XZECZUSD",
+        "price": 816.73,
+        "quantity": 0.04713012232736542,
+        "reason": "daily_rebalance",
+        "side": "SELL",
+        "time": 1796515200
+      },
+      {
+        "estimated_cost": 0.028140556775067712,
+        "notional": 46.90092795844618,
+        "pair": "PEPEUSD",
+        "price": 3.519e-06,
+        "quantity": 13327913.600013124,
+        "reason": "daily_rebalance",
+        "side": "BUY",
+        "time": 1796515200
       }
     ]
   },
@@ -5870,7 +5896,7 @@
         "total_execution_cost": 0.2168084575003879
       }
     ],
-    "equity": 10035.775912104576,
+    "equity": 10036.596447658489,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -10665,6 +10691,12 @@
         "equity": 10035.7759121,
         "peak": 10075.98270924,
         "time": 1796600800
+      },
+      {
+        "drawdown_pct": 0.390893,
+        "equity": 10036.59644766,
+        "peak": 10075.98270924,
+        "time": 1796601728
       }
     ],
     "last_signal": {
@@ -10694,8 +10726,8 @@
         "entry_time": 1796425200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.050042195110615,
-        "last_checked_time": 1796594400,
-        "last_price": 1431.12,
+        "last_checked_time": 1796598000,
+        "last_price": 1428.04,
         "pair": "XETHZUSD",
         "qty": 0.12969585315807342,
         "signal_time": 1796421600,
@@ -10711,8 +10743,8 @@
         "entry_time": 1796436000,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.052700635455706,
-        "last_checked_time": 1796594400,
-        "last_price": 820.69,
+        "last_checked_time": 1796598000,
+        "last_price": 816.73,
         "pair": "XZECZUSD",
         "qty": 0.10620714648185468,
         "signal_time": 1796432400,
@@ -11035,6 +11067,12 @@
           "equity": 10000.0,
           "peak": 10000.0,
           "time": 1796600800
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10000.0,
+          "peak": 10000.0,
+          "time": 1796601728
         }
       ],
       "last_signal": {},
@@ -11355,6 +11393,12 @@
           "equity": 10000.0,
           "peak": 10000.0,
           "time": 1796600800
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10000.0,
+          "peak": 10000.0,
+          "time": 1796601728
         }
       ],
       "last_signal": {},
@@ -11675,6 +11719,12 @@
           "equity": 10000.0,
           "peak": 10000.0,
           "time": 1796600800
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10000.0,
+          "peak": 10000.0,
+          "time": 1796601728
         }
       ],
       "last_signal": {},
@@ -11686,6 +11736,6 @@
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-06T23:46:40Z",
+  "updated_utc": "2026-12-07T00:02:08Z",
   "version": 1
 }

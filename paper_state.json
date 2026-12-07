@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "USELESSUSD:1796497200:SHORT",
-      "attempts": 1,
-      "created_at": 1796498189,
-      "delivered_at": "2026-12-05T19:16:31Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: USELESSUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.07194\nStop reference: 0.07413222\nTarget reference: 0.06755556\nRisk distance: 3.05%\n24h change: 5.27%\n24h quote volume: $1,436,672\nRSI: 49.5 | Relative volume: 0.20x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: USELESSUSD:1796497200:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "ZROUSD:1796497200:SHORT",
       "attempts": 1,
       "created_at": 1796498189,
@@ -1598,6 +1590,14 @@
       "created_at": 1796599911,
       "delivered_at": "2026-12-06T23:31:52Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ENAUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.0919\nStop reference: 0.092807193\nTarget reference: 0.090085613\nRisk distance: 0.99%\n24h change: 4.08%\n24h quote volume: $2,642,777\nRSI: 44.1 | Relative volume: 0.22x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +8.72%; Fear & Greed 8/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ENAUSD:1796598900:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "PAXGUSD:1796600700:LONG",
+      "attempts": 1,
+      "created_at": 1796601717,
+      "delivered_at": "2026-12-07T00:01:57Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PAXGUSD\nDirection: LONG\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 3778.87\nStop reference: 3770.224\nTarget reference: 3796.1619\nRisk distance: 0.23%\n24h change: 0.04%\n24h quote volume: $2,805,446\nRSI: 62.7 | Relative volume: 4.57x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +8.72%; Fear & Greed 8/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: PAXGUSD:1796600700:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -13013,7 +13013,7 @@
       "volume_ratio": 0.6292238376993625
     }
   ],
-  "last_scan_utc": "2026-12-06T23:46:25Z",
+  "last_scan_utc": "2026-12-07T00:01:57Z",
   "last_signal": {
     "AAVEUSD": 1796598119,
     "ADAUSD": 1796595399,
@@ -13062,7 +13062,7 @@
     "NIGHTUSD": 1796593607,
     "ONDOUSD": 1796429770,
     "OPUSD": 1796578307,
-    "PAXGUSD": 1796589990,
+    "PAXGUSD": 1796601717,
     "PEARLUSD": 1796431574,
     "PENGUUSD": 1796597184,
     "PEPEUSD": 1796511715,
@@ -13112,7 +13112,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796599800,
+      "last_checked_time": 1796600700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13140,7 +13140,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796599800,
+      "last_checked_time": 1796600700,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13169,7 +13169,7 @@
       "entry": 156.55258455,
       "entry_fee": 2.6,
       "entry_time": 1796595300,
-      "last_checked_time": 1796599800,
+      "last_checked_time": 1796600700,
       "pair": "TAOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13197,7 +13197,7 @@
       "entry": 0.09165415,
       "entry_fee": 2.6,
       "entry_time": 1796599800,
-      "last_checked_time": 1796599800,
+      "last_checked_time": 1796600700,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13220,38 +13220,38 @@
       "volume_ratio": 0.2172735569567163
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "INJUSD",
-      "base": "INJ",
-      "change_pct": -8.221574344023308,
-      "created_at": 1796499107,
-      "direction": "SHORT",
-      "distance_pct": -0.336338641184739,
-      "pair": "INJUSD",
+      "altname": "PAXGUSD",
+      "base": "PAXG",
+      "change_pct": 0.03572373643820903,
+      "created_at": 1796601717,
+      "direction": "LONG",
+      "distance_pct": 0.21216419630918018,
+      "pair": "PAXGUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
+        "strong relative volume",
         "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
+        "entry not excessively extended"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 6006049.9656125745,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 48.44407872144126,
-      "signal_close": 4.71,
-      "signal_time": 1796498100,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 4.8255080114714195,
-      "strength": "VALID",
-      "target_reference": 4.478983977057161,
-      "volume_ratio": 0.1805820962799011
-    },
+      "quality_score": 9.0,
+      "quote_volume": 2805445.9544605515,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 62.692701064892894,
+      "signal_close": 3778.87,
+      "signal_time": 1796600700,
+      "stop": 3770.224036283177,
+      "strength": "STRONG",
+      "target_reference": 3796.1619274336454,
+      "volume_ratio": 4.566490199200045
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "XDGUSD",
       "base": "XDG",
@@ -19364,6 +19364,36 @@
       "strength": "VALID",
       "target_reference": 0.0900856131314495,
       "volume_ratio": 0.2172735569567163
+    },
+    {
+      "altname": "PAXGUSD",
+      "base": "PAXG",
+      "change_pct": 0.03572373643820903,
+      "created_at": 1796601717,
+      "direction": "LONG",
+      "distance_pct": 0.21216419630918018,
+      "pair": "PAXGUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quote_volume": 2805445.9544605515,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 62.692701064892894,
+      "signal_close": 3778.87,
+      "signal_time": 1796600700,
+      "status": "PENDING",
+      "stop": 3770.224036283177,
+      "strength": "STRONG",
+      "target_reference": 3796.1619274336454,
+      "volume_ratio": 4.566490199200045
     }
   ]
 }
