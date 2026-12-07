@@ -17,7 +17,7 @@ STABLECOIN_BASES = {
     "DAI", "EURC", "EURQ", "USDE", "USDG", "PYUSD", "QCAD", "BRL1",
     "RLUSD", "EUROP", "EURR", "USDR", "USDT", "EURT", "TGBP", "TUSD",
     "USDC", "USDD", "USDQ", "USDS", "UST", "USDP", "EUR", "GBP",
-    "CAD", "AUD", "CHF", "JPY", "XBT", "BTC",
+    "CAD", "AUD", "CHF", "JPY",
 }
 
 
@@ -42,6 +42,7 @@ def load_state():
     state.setdefault("scans", [])
     state.setdefault("markets", {})
     state.setdefault("last_scan_utc", None)
+    state.setdefault("ohlc_cursor", 0)
     return state
 
 
@@ -167,13 +168,32 @@ def analyze_market(candidate, candles):
     }
 
 
+def select_ohlc_markets(universe, state, limit=MAX_OHLC_MARKETS, priority_count=20):
+    """Mix top activity markets with a rotating sample to prevent coverage starvation."""
+    if len(universe) <= limit:
+        state["ohlc_cursor"] = 0
+        return universe[:]
+    priority_count = min(priority_count, limit)
+    priority = universe[:priority_count]
+    rotating_pool = universe[priority_count:]
+    sample_size = limit - priority_count
+    cursor = int(state.get("ohlc_cursor", 0)) % len(rotating_pool)
+    rotating = [
+        rotating_pool[(cursor + offset) % len(rotating_pool)]
+        for offset in range(min(sample_size, len(rotating_pool)))
+    ]
+    state["ohlc_cursor"] = (cursor + sample_size) % len(rotating_pool)
+    priority_pairs = {item["pair"] for item in priority}
+    return priority + [item for item in rotating if item["pair"] not in priority_pairs]
+
+
 def run_discovery():
     state = load_state()
     pairs = kraken("AssetPairs")
     tickers = kraken("Ticker")
     universe = discover_universe(pairs, tickers)
     observations = []
-    selected = universe[:MAX_OHLC_MARKETS]
+    selected = select_ohlc_markets(universe, state)
     for candidate in selected:
         try:
             result = kraken("OHLC", {"pair": candidate["pair"], "interval": OHLC_INTERVAL})
