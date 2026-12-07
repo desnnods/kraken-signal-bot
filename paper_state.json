@@ -13079,9 +13079,43 @@
       "strength": "VALID",
       "target": 153.73705734738763,
       "volume_ratio": 0.2441064956171169
+    },
+    {
+      "altname": "SOLUSD",
+      "direction": "SHORT",
+      "entry": 60.709630000000004,
+      "entry_fee": 2.5999999999999996,
+      "entry_time": 1796605200,
+      "exit": 61.34422598423923,
+      "exit_reason": "STOP",
+      "exit_time": 1796608800,
+      "fees_est": 5.227177723847468,
+      "gross_pnl_est": -10.452970710564799,
+      "last_checked_time": 1796607900,
+      "net_pnl_est": -15.680148434412267,
+      "pair": "SOLUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 16.471851335611827,
+      "quote_volume": 69956606.85884273,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796604300,
+      "stop": 61.31356919963942,
+      "strength": "VALID",
+      "target": 59.50175160072118,
+      "volume_ratio": 0.8329623372623748
     }
   ],
-  "last_scan_utc": "2026-12-07T02:01:58Z",
+  "last_scan_utc": "2026-12-07T02:16:40Z",
   "last_signal": {
     "AAVEUSD": 1796598119,
     "ADAUSD": 1796607995,
@@ -13180,7 +13214,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796607900,
+      "last_checked_time": 1796608800,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13208,7 +13242,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796607900,
+      "last_checked_time": 1796608800,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13237,7 +13271,7 @@
       "entry": 0.09165415,
       "entry_fee": 2.6,
       "entry_time": 1796599800,
-      "last_checked_time": 1796607900,
+      "last_checked_time": 1796608800,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13260,42 +13294,12 @@
       "volume_ratio": 0.2172735569567163
     },
     {
-      "altname": "SOLUSD",
-      "direction": "SHORT",
-      "entry": 60.709630000000004,
-      "entry_fee": 2.5999999999999996,
-      "entry_time": 1796605200,
-      "last_checked_time": 1796607900,
-      "pair": "SOLUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 16.471851335611827,
-      "quote_volume": 69956606.85884273,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796604300,
-      "stop": 61.31356919963942,
-      "strength": "VALID",
-      "target": 59.50175160072118,
-      "volume_ratio": 0.8329623372623748
-    }
-  ],
-  "pending": [
-    {
       "altname": "DGAIUSD",
-      "base": "DGAI",
-      "change_pct": -0.291152276454798,
-      "created_at": 1796608918,
       "direction": "SHORT",
-      "distance_pct": -1.0002026103910995,
+      "entry": 0.78128916,
+      "entry_fee": 2.6,
+      "entry_time": 1796608800,
+      "last_checked_time": 1796608800,
       "pair": "DGAIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13306,17 +13310,17 @@
         "entry not excessively extended"
       ],
       "quality_score": 6.5,
+      "quantity": 1279.935843471833,
       "quote_volume": 1944403.999171121,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 24.917345695890376,
-      "signal_close": 0.78165,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796607900,
       "stop": 0.7949958681227839,
       "strength": "VALID",
-      "target_reference": 0.7549582637544321,
+      "target": 0.7538757437544323,
       "volume_ratio": 0.9461815469783904
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "ETHUSD",
@@ -18969,6 +18973,10 @@
       "distance_pct": -0.8612647033587636,
       "entry": 60.709630000000004,
       "entry_time": 1796605200,
+      "exit": 61.34422598423923,
+      "exit_reason": "STOP",
+      "exit_time": 1796608800,
+      "net_pnl_est": -15.680148434412267,
       "pair": "SOLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -18986,7 +18994,7 @@
       "rsi": 40.6264188978981,
       "signal_close": 60.73,
       "signal_time": 1796604300,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 61.31356919963942,
       "strength": "VALID",
       "target_reference": 59.56286160072115,
@@ -19449,6 +19457,8 @@
       "created_at": 1796608918,
       "direction": "SHORT",
       "distance_pct": -1.0002026103910995,
+      "entry": 0.78128916,
+      "entry_time": 1796608800,
       "pair": "DGAIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -19464,7 +19474,7 @@
       "rsi": 24.917345695890376,
       "signal_close": 0.78165,
       "signal_time": 1796607900,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.7949958681227839,
       "strength": "VALID",
       "target_reference": 0.7549582637544321,
