@@ -13183,7 +13183,7 @@
       "volume_ratio": 0.31799750619973555
     }
   ],
-  "last_scan_utc": "2026-12-07T03:16:37Z",
+  "last_scan_utc": "2026-12-07T03:31:45Z",
   "last_signal": {
     "AAVEUSD": 1796598119,
     "ADAUSD": 1796607995,
@@ -13282,7 +13282,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796612400,
+      "last_checked_time": 1796613300,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13310,7 +13310,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796612400,
+      "last_checked_time": 1796613300,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13339,7 +13339,7 @@
       "entry": 0.78128916,
       "entry_fee": 2.6,
       "entry_time": 1796608800,
-      "last_checked_time": 1796612400,
+      "last_checked_time": 1796613300,
       "pair": "DGAIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13358,16 +13358,14 @@
       "strength": "VALID",
       "target": 0.7538757437544323,
       "volume_ratio": 0.9461815469783904
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "ARBUSD",
-      "base": "ARB",
-      "change_pct": -0.8204193254330083,
-      "created_at": 1796613397,
       "direction": "SHORT",
-      "distance_pct": -0.785849383056604,
+      "entry": 0.1087456,
+      "entry_fee": 2.6,
+      "entry_time": 1796613300,
+      "last_checked_time": 1796613300,
       "pair": "ARBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13380,23 +13378,22 @@
         "entry not excessively extended"
       ],
       "quality_score": 9.0,
+      "quantity": 9195.774357767119,
       "quote_volume": 2103972.014153088,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 38.03509907703814,
-      "signal_close": 0.1087,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796612400,
       "stop": 0.10979204844243894,
       "strength": "STRONG",
-      "target_reference": 0.10651590311512216,
+      "target": 0.10665270311512212,
       "volume_ratio": 3.8550957648741457
     },
     {
       "altname": "HYPEUSD",
-      "base": "HYPE",
-      "change_pct": -0.7210382951450045,
-      "created_at": 1796613397,
       "direction": "SHORT",
-      "distance_pct": -0.393502788073643,
+      "entry": 61.84906000000001,
+      "entry_fee": 2.6,
+      "entry_time": 1796613300,
+      "last_checked_time": 1796613300,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13409,17 +13406,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
+      "quantity": 16.168394475194933,
       "quote_volume": 14472546.947107675,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 46.78720259613218,
-      "signal_close": 61.77,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796612400,
       "stop": 62.55789405782863,
       "strength": "VALID",
-      "target_reference": 60.19421188434274,
+      "target": 60.43139188434276,
       "volume_ratio": 0.1945329611495065
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "COMPUSD",
@@ -19524,6 +19521,8 @@
       "created_at": 1796613397,
       "direction": "SHORT",
       "distance_pct": -0.785849383056604,
+      "entry": 0.1087456,
+      "entry_time": 1796613300,
       "pair": "ARBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -19541,7 +19540,7 @@
       "rsi": 38.03509907703814,
       "signal_close": 0.1087,
       "signal_time": 1796612400,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.10979204844243894,
       "strength": "STRONG",
       "target_reference": 0.10651590311512216,
@@ -19554,6 +19553,8 @@
       "created_at": 1796613397,
       "direction": "SHORT",
       "distance_pct": -0.393502788073643,
+      "entry": 61.84906000000001,
+      "entry_time": 1796613300,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -19571,7 +19572,7 @@
       "rsi": 46.78720259613218,
       "signal_close": 61.77,
       "signal_time": 1796612400,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 62.55789405782863,
       "strength": "VALID",
       "target_reference": 60.19421188434274,
