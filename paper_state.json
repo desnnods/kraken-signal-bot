@@ -1,6 +1,15 @@
 {
   "alert_outbox": [
     {
+      "alert_id": "CSPRUSD:1796654700:SHORT",
+      "attempts": 1,
+      "created_at": 1796655746,
+      "last_error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: CSPRUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.0015407\nStop reference: 0.0015586992\nTarget reference: 0.0015047017\nRisk distance: 1.17%\n24h change: -1.67%\n24h quote volume: $1,684,787\nRSI: 40.8 | Relative volume: 0.00x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: CSPRUSD:1796654700:SHORT",
+      "next_attempt_epoch": 1796656646,
+      "status": "PENDING"
+    },
+    {
       "alert_id": "BNBUSD:1796539500:SHORT",
       "attempts": 1,
       "created_at": 1796540507,
@@ -13590,7 +13599,7 @@
       "volume_ratio": 0.09624334085040424
     }
   ],
-  "last_scan_utc": "2026-12-07T14:47:10Z",
+  "last_scan_utc": "2026-12-07T15:02:26Z",
   "last_signal": {
     "AAVEUSD": 1796648534,
     "ADAUSD": 1796645790,
@@ -13609,7 +13618,7 @@
     "CCUSD": 1796552190,
     "COMPUSD": 1796511715,
     "CRVUSD": 1796648534,
-    "CSPRUSD": 1796641333,
+    "CSPRUSD": 1796655746,
     "DASHUSD": 1796644015,
     "DGAIUSD": 1796653930,
     "DOTUSD": 1796596307,
@@ -13690,7 +13699,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796653800,
+      "last_checked_time": 1796654700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13718,7 +13727,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796653800,
+      "last_checked_time": 1796654700,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13747,7 +13756,7 @@
       "entry": 29.9999925,
       "entry_fee": 2.6,
       "entry_time": 1796643900,
-      "last_checked_time": 1796653800,
+      "last_checked_time": 1796654700,
       "pair": "DASHUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13773,7 +13782,7 @@
       "entry": 2.7660163,
       "entry_fee": 2.6,
       "entry_time": 1796648400,
-      "last_checked_time": 1796653800,
+      "last_checked_time": 1796654700,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13801,7 +13810,7 @@
       "entry": 0.0023178405,
       "entry_fee": 2.6,
       "entry_time": 1796649300,
-      "last_checked_time": 1796653800,
+      "last_checked_time": 1796654700,
       "pair": "PUMPUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13827,36 +13836,6 @@
   ],
   "pending": [],
   "recent_signals": [
-    {
-      "altname": "DGAIUSD",
-      "base": "DGAI",
-      "change_pct": 0.48212133386902334,
-      "created_at": 1796548596,
-      "direction": "SHORT",
-      "distance_pct": -0.10535048593398716,
-      "pair": "DGAIUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 8.5,
-      "quote_volume": 2044872.143215813,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 48.99709033326319,
-      "signal_close": 0.82474,
-      "signal_time": 1796547600,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.8334449771990142,
-      "strength": "STRONG",
-      "target_reference": 0.8073300456019716,
-      "volume_ratio": 1.2528921915173679
-    },
     {
       "altname": "TONUSD",
       "base": "TON",
@@ -20003,6 +19982,34 @@
       "strength": "VALID",
       "target_reference": 3763.325360531423,
       "volume_ratio": 0.7467917056004693
+    },
+    {
+      "altname": "CSPRUSD",
+      "base": "CSPR",
+      "change_pct": -1.6658156752616726,
+      "created_at": 1796655746,
+      "direction": "SHORT",
+      "distance_pct": -0.691093600490943,
+      "pair": "CSPRUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "RSI in preferred momentum zone",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quote_volume": 1684786.66374503,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 40.83937362806932,
+      "signal_close": 0.0015407,
+      "signal_time": 1796654700,
+      "status": "ALERT_ONLY_CAPACITY",
+      "stop": 0.0015586991748224323,
+      "strength": "VALID",
+      "target_reference": 0.0015047016503551358,
+      "volume_ratio": 0.00010119086731408853
     }
   ]
 }

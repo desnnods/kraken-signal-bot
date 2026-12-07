@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9539.235631278912,
     "diagnostics": {
-      "actual_exposure_pct": 4.2645,
+      "actual_exposure_pct": 4.2779,
       "below_liquidity_floor": 2,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 21
     },
-    "equity": 9963.899723543245,
+    "equity": 9965.29885761057,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -5703,6 +5703,12 @@
         "equity": 9963.89972354,
         "peak": 10001.23361667,
         "time": 1796654848
+      },
+      {
+        "drawdown_pct": 0.359303,
+        "equity": 9965.29885761,
+        "peak": 10001.23361667,
+        "time": 1796655764
       }
     ],
     "last_signal_day": 1796515200,
@@ -6323,7 +6329,7 @@
         "total_execution_cost": 1.2041991507154606
       }
     ],
-    "equity": 10033.299275989228,
+    "equity": 10027.085526084782,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -11502,6 +11508,12 @@
         "equity": 10033.29927599,
         "peak": 10075.98270924,
         "time": 1796654848
+      },
+      {
+        "drawdown_pct": 0.485285,
+        "equity": 10027.08552608,
+        "peak": 10075.98270924,
+        "time": 1796655764
       }
     ],
     "last_signal": {
@@ -11532,8 +11544,8 @@
         "entry_time": 1796436000,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.052700635455706,
-        "last_checked_time": 1796648400,
-        "last_price": 767.66,
+        "last_checked_time": 1796652000,
+        "last_price": 776.24,
         "pair": "XZECZUSD",
         "qty": 0.10620714648185468,
         "signal_time": 1796432400,
@@ -11549,8 +11561,8 @@
         "entry_time": 1796648400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.026383796484794,
-        "last_checked_time": 1796648400,
-        "last_price": 58.69,
+        "last_checked_time": 1796652000,
+        "last_price": 59.36,
         "pair": "HYPEUSD",
         "qty": 4.324525230588475,
         "signal_time": 1796644800,
@@ -11566,8 +11578,8 @@
         "entry_time": 1796648400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.029580926636829,
-        "last_checked_time": 1796648400,
-        "last_price": 2.7294,
+        "last_checked_time": 1796652000,
+        "last_price": 2.7566,
         "pair": "NEARUSD",
         "qty": 88.28436282366194,
         "signal_time": 1796644800,
@@ -11632,7 +11644,7 @@
           "total_execution_cost": 1.2361432701288222
         }
       ],
-      "equity": 9954.70319331049,
+      "equity": 9936.080238194038,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -12323,6 +12335,12 @@
           "equity": 9954.70319331,
           "peak": 10001.60331284,
           "time": 1796654848
+        },
+        {
+          "drawdown_pct": 0.655126,
+          "equity": 9936.08023819,
+          "peak": 10001.60331284,
+          "time": 1796655764
         }
       ],
       "last_signal": {
@@ -12342,8 +12360,8 @@
           "entry_time": 1796648400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 39.107981591315436,
-          "last_checked_time": 1796648400,
-          "last_price": 58.69,
+          "last_checked_time": 1796652000,
+          "last_price": 59.36,
           "pair": "HYPEUSD",
           "qty": 16.867841541067595,
           "signal_time": 1796644800,
@@ -12359,28 +12377,34 @@
           "entry_time": 1796648400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 41.07595962695213,
-          "last_checked_time": 1796648400,
-          "last_price": 2.7294,
+          "last_checked_time": 1796652000,
+          "last_price": 2.7566,
           "pair": "NEARUSD",
           "qty": 361.56694377976794,
           "signal_time": 1796644800,
           "stop": 2.879344966505224,
           "target": 2.481726043736939
+        },
+        {
+          "altname": "ZECUSD",
+          "direction": "SHORT",
+          "entry": 778.672516,
+          "entry_execution_cost": 0.6003602161296947,
+          "entry_reference_price": 779.14,
+          "entry_time": 1796652000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 56.89100925762517,
+          "last_checked_time": 1796651999,
+          "last_price": 776.24,
+          "pair": "XZECZUSD",
+          "qty": 1.2842369281722537,
+          "signal_time": 1796648400,
+          "stop": 822.9719813164143,
+          "target": 667.9238527089642
         }
       ],
       "peak": 10001.603312837275,
-      "pending": [
-        {
-          "adx": 12.225724576800912,
-          "altname": "ZECUSD",
-          "direction": "SHORT",
-          "pair": "XZECZUSD",
-          "signal_close": 779.18,
-          "signal_time": 1796648400,
-          "stop_distance": 44.2994653164143,
-          "target_distance": 110.74866329103574
-        }
-      ],
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
@@ -12436,7 +12460,7 @@
           "total_execution_cost": 0.725455369834378
         }
       ],
-      "equity": 9976.757516457308,
+      "equity": 9959.8061126528,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -13127,6 +13151,12 @@
           "equity": 9976.75751646,
           "peak": 10001.60331284,
           "time": 1796654848
+        },
+        {
+          "drawdown_pct": 0.417905,
+          "equity": 9959.80611265,
+          "peak": 10001.60331284,
+          "time": 1796655764
         }
       ],
       "last_signal": {
@@ -13146,8 +13176,8 @@
           "entry_time": 1796648400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.0,
-          "last_checked_time": 1796648400,
-          "last_price": 58.69,
+          "last_checked_time": 1796652000,
+          "last_price": 59.36,
           "pair": "HYPEUSD",
           "qty": 15.096009303340473,
           "signal_time": 1796644800,
@@ -13163,28 +13193,34 @@
           "entry_time": 1796648400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.00000000000004,
-          "last_checked_time": 1796648400,
-          "last_price": 2.7294,
+          "last_checked_time": 1796652000,
+          "last_price": 2.7566,
           "pair": "NEARUSD",
           "qty": 308.0839290724294,
           "signal_time": 1796644800,
           "stop": 2.879344966505224,
           "target": 2.481726043736939
+        },
+        {
+          "altname": "ZECUSD",
+          "direction": "SHORT",
+          "entry": 778.672516,
+          "entry_execution_cost": 0.3693484759496152,
+          "entry_reference_price": 779.14,
+          "entry_time": 1796652000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 34.999999999999986,
+          "last_checked_time": 1796651999,
+          "last_price": 776.24,
+          "pair": "XZECZUSD",
+          "qty": 0.7900772560121947,
+          "signal_time": 1796648400,
+          "stop": 822.9719813164143,
+          "target": 667.9238527089642
         }
       ],
       "peak": 10001.603312837275,
-      "pending": [
-        {
-          "adx": 12.225724576800912,
-          "altname": "ZECUSD",
-          "direction": "SHORT",
-          "pair": "XZECZUSD",
-          "signal_close": 779.18,
-          "signal_time": 1796648400,
-          "stop_distance": 44.2994653164143,
-          "target_distance": 110.74866329103574
-        }
-      ],
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
@@ -13240,7 +13276,7 @@
           "total_execution_cost": 1.0363648140491115
         }
       ],
-      "equity": 9964.444368289285,
+      "equity": 9945.515471691084,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -13931,6 +13967,12 @@
           "equity": 9964.44436829,
           "peak": 10001.60331284,
           "time": 1796654848
+        },
+        {
+          "drawdown_pct": 0.560788,
+          "equity": 9945.51547169,
+          "peak": 10001.60331284,
+          "time": 1796655764
         }
       ],
       "last_signal": {
@@ -13950,8 +13992,8 @@
           "entry_time": 1796648400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 39.107981591315436,
-          "last_checked_time": 1796648400,
-          "last_price": 58.69,
+          "last_checked_time": 1796652000,
+          "last_price": 59.36,
           "pair": "HYPEUSD",
           "qty": 16.867841541067595,
           "signal_time": 1796644800,
@@ -13967,32 +14009,38 @@
           "entry_time": 1796648400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 41.07595962695213,
-          "last_checked_time": 1796648400,
-          "last_price": 2.7294,
+          "last_checked_time": 1796652000,
+          "last_price": 2.7566,
           "pair": "NEARUSD",
           "qty": 361.56694377976794,
           "signal_time": 1796644800,
           "stop": 2.879344966505224,
           "target": 2.481726043736939
+        },
+        {
+          "altname": "ZECUSD",
+          "direction": "SHORT",
+          "entry": 778.672516,
+          "entry_execution_cost": 0.5276406799280217,
+          "entry_reference_price": 779.14,
+          "entry_time": 1796652000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 49.999999999999986,
+          "last_checked_time": 1796651999,
+          "last_price": 776.24,
+          "pair": "XZECZUSD",
+          "qty": 1.1286817943031353,
+          "signal_time": 1796648400,
+          "stop": 822.9719813164143,
+          "target": 667.9238527089642
         }
       ],
       "peak": 10001.603312837275,
-      "pending": [
-        {
-          "adx": 12.225724576800912,
-          "altname": "ZECUSD",
-          "direction": "SHORT",
-          "pair": "XZECZUSD",
-          "signal_close": 779.18,
-          "signal_time": 1796648400,
-          "stop_distance": 44.2994653164143,
-          "target_distance": 110.74866329103574
-        }
-      ],
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-07T14:47:28Z",
+  "updated_utc": "2026-12-07T15:02:44Z",
   "version": 1
 }
