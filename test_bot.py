@@ -63,6 +63,27 @@ class AlertOutboxTests(unittest.TestCase):
         self.assertIn("TimeoutError", state["alert_outbox"][0]["last_error"])
         self.assertGreaterEqual(save.call_count, 2)
 
+    def test_dispatch_caps_attempts_per_run_and_preserves_backlog(self):
+        state = {"alert_outbox": [
+            {"alert_id": str(i), "message": "alert", "status": "PENDING", "attempts": 0}
+            for i in range(12)
+        ]}
+        with patch.object(bot, "send_telegram", return_value=True) as send, patch.object(bot, "save_state"), patch.object(bot.time, "time", return_value=1000):
+            delivered = bot.dispatch_alert_outbox(state)
+        self.assertEqual(delivered, bot.ALERT_OUTBOX_MAX_PER_RUN)
+        self.assertEqual(send.call_count, bot.ALERT_OUTBOX_MAX_PER_RUN)
+        self.assertEqual(sum(x["status"] == "PENDING" for x in state["alert_outbox"]), 7)
+
+    def test_failed_alert_gets_backoff_and_is_not_retried_early(self):
+        state = self.make_state()
+        with patch.object(bot, "send_telegram", side_effect=TimeoutError("network timeout")) as send, patch.object(bot, "save_state"), patch.object(bot.time, "time", return_value=1000):
+            bot.dispatch_alert_outbox(state)
+            bot.dispatch_alert_outbox(state)
+        self.assertEqual(send.call_count, 1)
+        item = state["alert_outbox"][0]
+        self.assertEqual(item["attempts"], 1)
+        self.assertEqual(item["next_attempt_epoch"], 1000 + bot.ALERT_RETRY_BASE_SECONDS)
+
     def test_successful_retry_marks_alert_delivered(self):
         state = self.make_state()
         state["alert_outbox"][0]["attempts"] = 1
