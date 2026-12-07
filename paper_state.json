@@ -1,23 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "FETUSD:1796622300:SHORT",
-      "attempts": 1,
-      "created_at": 1796623306,
-      "last_error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: FETUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.0932\nStop reference: 0.094286793\nTarget reference: 0.091026413\nRisk distance: 1.17%\n24h change: -0.85%\n24h quote volume: $1,849,917\nRSI: 45.5 | Relative volume: 0.89x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: FETUSD:1796622300:SHORT",
-      "next_attempt_epoch": 1796624206,
-      "status": "PENDING"
-    },
-    {
-      "alert_id": "XLTCZUSD:1796510700:SHORT",
-      "attempts": 1,
-      "created_at": 1796511715,
-      "delivered_at": "2026-12-05T23:01:59Z",
-      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: LTCUSD\nDirection: SHORT\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 32.08\nStop reference: 32.565276\nTarget reference: 31.109449\nRisk distance: 1.51%\n24h change: -4.76%\n24h quote volume: $9,109,394\nRSI: 42.9 | Relative volume: 3.32x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XLTCZUSD:1796510700:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "TRXUSD:1796510700:SHORT",
       "attempts": 1,
       "created_at": 1796511715,
@@ -1607,6 +1590,14 @@
       "created_at": 1796623306,
       "delivered_at": "2026-12-07T06:01:46Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: AAVEUSD\nDirection: SHORT\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 86.15\nStop reference: 87.019973\nTarget reference: 84.410054\nRisk distance: 1.01%\n24h change: 0.93%\n24h quote volume: $1,967,181\nRSI: 49.7 | Relative volume: 0.36x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: AAVEUSD:1796622300:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "XLTCZUSD:1796624100:SHORT",
+      "attempts": 1,
+      "created_at": 1796625121,
+      "delivered_at": "2026-12-07T06:32:02Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: LTCUSD\nDirection: SHORT\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 35.1\nStop reference: 35.528781\nTarget reference: 34.242438\nRisk distance: 1.22%\n24h change: 1.27%\n24h quote volume: $11,205,078\nRSI: 49.6 | Relative volume: 2.26x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: XLTCZUSD:1796624100:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -13290,9 +13281,43 @@
       "strength": "STRONG",
       "target": 0.060125309200091424,
       "volume_ratio": 1.761795061881835
+    },
+    {
+      "altname": "ARBUSD",
+      "direction": "SHORT",
+      "entry": 0.1087456,
+      "entry_fee": 2.6,
+      "entry_time": 1796613300,
+      "exit": 0.10985489999999999,
+      "exit_reason": "STOP",
+      "exit_time": 1796624100,
+      "fees_est": 5.226522268487185,
+      "gross_pnl_est": -10.200872495071007,
+      "last_checked_time": 1796623200,
+      "net_pnl_est": -15.42739476355819,
+      "pair": "ARBUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quantity": 9195.774357767119,
+      "quote_volume": 2103972.014153088,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796612400,
+      "stop": 0.10979204844243894,
+      "strength": "STRONG",
+      "target": 0.10665270311512212,
+      "volume_ratio": 3.8550957648741457
     }
   ],
-  "last_scan_utc": "2026-12-07T06:16:27Z",
+  "last_scan_utc": "2026-12-07T06:32:01Z",
   "last_signal": {
     "AAVEUSD": 1796623306,
     "ADAUSD": 1796607995,
@@ -13375,7 +13400,7 @@
     "XDGUSD": 1796607995,
     "XETCZUSD": 1796597184,
     "XETHZUSD": 1796605313,
-    "XLTCZUSD": 1796597184,
+    "XLTCZUSD": 1796625121,
     "XPLUSD": 1796577393,
     "XXLMZUSD": 1796547710,
     "XXMRZUSD": 1796593607,
@@ -13391,7 +13416,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796623200,
+      "last_checked_time": 1796624100,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13419,7 +13444,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796623200,
+      "last_checked_time": 1796624100,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13443,40 +13468,12 @@
       "volume_ratio": 2.2982742009841353
     },
     {
-      "altname": "ARBUSD",
-      "direction": "SHORT",
-      "entry": 0.1087456,
-      "entry_fee": 2.6,
-      "entry_time": 1796613300,
-      "last_checked_time": 1796623200,
-      "pair": "ARBUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong relative volume",
-        "strong market liquidity",
-        "entry not excessively extended"
-      ],
-      "quality_score": 9.0,
-      "quantity": 9195.774357767119,
-      "quote_volume": 2103972.014153088,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796612400,
-      "stop": 0.10979204844243894,
-      "strength": "STRONG",
-      "target": 0.10665270311512212,
-      "volume_ratio": 3.8550957648741457
-    },
-    {
       "altname": "ALGOUSD",
       "direction": "LONG",
       "entry": 0.125012475,
       "entry_fee": 2.6,
       "entry_time": 1796621400,
-      "last_checked_time": 1796623200,
+      "last_checked_time": 1796624100,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13504,7 +13501,7 @@
       "entry": 120.19987000000002,
       "entry_fee": 2.6,
       "entry_time": 1796622300,
-      "last_checked_time": 1796623200,
+      "last_checked_time": 1796624100,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13527,38 +13524,38 @@
       "volume_ratio": 2.0749522156451805
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "FETUSD",
-      "base": "FET",
-      "change_pct": -3.696098562628347,
-      "created_at": 1796511715,
+      "altname": "LTCUSD",
+      "base": "LTC",
+      "change_pct": 1.2687427912341231,
+      "created_at": 1796625121,
       "direction": "SHORT",
-      "distance_pct": -0.44210655579315394,
-      "pair": "FETUSD",
+      "distance_pct": -0.31899559239825276,
+      "pair": "XLTCZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
+        "strong relative volume",
         "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
+        "entry not excessively extended"
       ],
-      "quality_score": 8.0,
-      "quote_volume": 3028306.1778216036,
+      "quality_score": 9.0,
+      "quote_volume": 11205078.281256333,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 47.62458253274947,
-      "signal_close": 0.0945,
-      "signal_time": 1796510700,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 0.0960712459279174,
-      "strength": "VALID",
-      "target_reference": 0.0913575081441652,
-      "volume_ratio": 0.4936499593512232
-    },
+      "rsi": 49.589022622209704,
+      "signal_close": 35.1,
+      "signal_time": 1796624100,
+      "stop": 35.52878116317866,
+      "strength": "STRONG",
+      "target_reference": 34.242437673642684,
+      "volume_ratio": 2.2644475896263274
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "ZROUSD",
       "base": "ZRO",
@@ -19298,6 +19295,10 @@
       "distance_pct": -0.785849383056604,
       "entry": 0.1087456,
       "entry_time": 1796613300,
+      "exit": 0.10985489999999999,
+      "exit_reason": "STOP",
+      "exit_time": 1796624100,
+      "net_pnl_est": -15.42739476355819,
       "pair": "ARBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -19315,7 +19316,7 @@
       "rsi": 38.03509907703814,
       "signal_close": 0.1087,
       "signal_time": 1796612400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.10979204844243894,
       "strength": "STRONG",
       "target_reference": 0.10651590311512216,
@@ -19697,6 +19698,36 @@
       "strength": "VALID",
       "target_reference": 0.09102641319941764,
       "volume_ratio": 0.8890290084625516
+    },
+    {
+      "altname": "LTCUSD",
+      "base": "LTC",
+      "change_pct": 1.2687427912341231,
+      "created_at": 1796625121,
+      "direction": "SHORT",
+      "distance_pct": -0.31899559239825276,
+      "pair": "XLTCZUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quote_volume": 11205078.281256333,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 49.589022622209704,
+      "signal_close": 35.1,
+      "signal_time": 1796624100,
+      "status": "PENDING",
+      "stop": 35.52878116317866,
+      "strength": "STRONG",
+      "target_reference": 34.242437673642684,
+      "volume_ratio": 2.2644475896263274
     }
   ]
 }
