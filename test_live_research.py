@@ -224,5 +224,25 @@ class LiveResearchTests(unittest.TestCase):
         self.assertEqual(result["still_pending"], 2)
 
 
+
+    def test_candle_board_archive_only_stores_signal_candles(self):
+        state = {"candle_board": {"OLD:1": {"pair": "OLD", "candle_time": 1}}}
+        candidate = {"altname": "NEW/USD"}
+        bars = [{"time": 7200, "close": 12.5}]
+        with patch.object(lr, "candle_board", return_value={"readings": {"ema_trend": {"bias": "LONG"}}}) as board:
+            self.assertFalse(lr.store_signal_board_snapshot(state, "NEWUSD", candidate, bars, []))
+            board.assert_not_called()
+            self.assertEqual(set(state["candle_board"]), {"OLD:1"})
+
+            hits = [("trend_continuation", "LONG", "test")]
+            self.assertTrue(lr.store_signal_board_snapshot(state, "NEWUSD", candidate, bars, hits))
+            board.assert_called_once_with(bars)
+
+        self.assertEqual(set(state["candle_board"]), {"OLD:1", "NEWUSD:7200"})
+        saved = state["candle_board"]["NEWUSD:7200"]
+        self.assertEqual(saved["pair"], "NEWUSD")
+        self.assertEqual(saved["altname"], "NEW/USD")
+        self.assertEqual(saved["readings"]["ema_trend"]["bias"], "LONG")
+
 if __name__ == "__main__":
     unittest.main()
