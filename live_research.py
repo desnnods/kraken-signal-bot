@@ -110,6 +110,24 @@ def serialize_state(state):
     return json.dumps(state, separators=(",", ":"), sort_keys=True)
 
 
+def store_signal_board_snapshot(state, pair, candidate, bars, hits):
+    """Keep candle-board context only for candles that produced a research signal.
+
+    The coordinator and learning loop join boards to signals by exact pair/candle.
+    Storing every market's hourly board creates a large redundant archive without
+    adding context to any signal; existing snapshots are left untouched.
+    """
+    if not hits:
+        return False
+    board = candle_board(bars)
+    if not board:
+        return False
+    state.setdefault("candle_board", {})[f"{pair}:{bars[-1]['time']}"] = {
+        "pair": pair, "altname": candidate.get("altname", pair), **board
+    }
+    return True
+
+
 def save_state(state):
     state["updated_utc"] = now_utc()
     tmp = STATE_PATH.with_suffix(".tmp")
@@ -439,14 +457,10 @@ def run():
             f = calc_features(bars)
             if not f:
                 continue
-            # Independent established-strategy readings on the same closed candle.
-            board = candle_board(bars)
-            if board:
-                state["candle_board"][f"{pair}:{bars[-1]['time']}"] = {
-                    "pair": pair, "altname": candidate.get("altname", pair),
-                    **board
-                }
             hits = discover(bars, f)
+            # Preserve the exact-candle indicator context needed to review each
+            # discovery, without archiving boards for markets that had no signal.
+            store_signal_board_snapshot(state, pair, candidate, bars, hits)
             pending = [old for old in state["signals"]
                        if old.get("pair") == pair and old.get("status") != "COMPLETE"
                        and old.get("entry_price") is None]
