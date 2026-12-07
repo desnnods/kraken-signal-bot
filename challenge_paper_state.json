@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9539.235631278912,
     "diagnostics": {
-      "actual_exposure_pct": 4.2568,
+      "actual_exposure_pct": 4.265,
       "below_liquidity_floor": 2,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 21
     },
-    "equity": 9963.09966910445,
+    "equity": 9963.952578202912,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -5397,6 +5397,12 @@
         "equity": 9963.0996691,
         "peak": 10001.23361667,
         "time": 1796611604
+      },
+      {
+        "drawdown_pct": 0.372764,
+        "equity": 9963.9525782,
+        "peak": 10001.23361667,
+        "time": 1796612534
       }
     ],
     "last_signal_day": 1796515200,
@@ -5969,7 +5975,7 @@
         "total_execution_cost": 0.2168084575003879
       }
     ],
-    "equity": 10034.181588559128,
+    "equity": 10027.672504586455,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -10842,6 +10848,12 @@
         "equity": 10034.18158856,
         "peak": 10075.98270924,
         "time": 1796611604
+      },
+      {
+        "drawdown_pct": 0.479459,
+        "equity": 10027.67250459,
+        "peak": 10075.98270924,
+        "time": 1796612534
       }
     ],
     "last_signal": {
@@ -10871,8 +10883,8 @@
         "entry_time": 1796425200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.050042195110615,
-        "last_checked_time": 1796605200,
-        "last_price": 1457.04,
+        "last_checked_time": 1796608800,
+        "last_price": 1470.95,
         "pair": "XETHZUSD",
         "qty": 0.12969585315807342,
         "signal_time": 1796421600,
@@ -10888,35 +10900,41 @@
         "entry_time": 1796436000,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.052700635455706,
-        "last_checked_time": 1796605200,
-        "last_price": 804.04,
+        "last_checked_time": 1796608800,
+        "last_price": 806.23,
         "pair": "XZECZUSD",
         "qty": 0.10620714648185468,
         "signal_time": 1796432400,
         "stop": 910.8118386994292,
         "target": 579.5304382514266
+      },
+      {
+        "altname": "PAXGUSD",
+        "direction": "SHORT",
+        "entry": 3732.579108,
+        "entry_execution_cost": 0.600360216129747,
+        "entry_reference_price": 3734.82,
+        "entry_time": 1796608800,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 6.3982243095342275,
+        "last_checked_time": 1796608799,
+        "last_price": 3747.02,
+        "pair": "PAXGUSD",
+        "qty": 0.2679112675352841,
+        "signal_time": 1796605200,
+        "stop": 3756.460986386065,
+        "target": 3672.8744120348365
       }
     ],
     "peak": 10075.98270924366,
-    "pending": [
-      {
-        "adx": 36.76416891306443,
-        "altname": "PAXGUSD",
-        "direction": "SHORT",
-        "pair": "PAXGUSD",
-        "signal_close": 3735.09,
-        "signal_time": 1796605200,
-        "stop_distance": 23.881878386065356,
-        "target_distance": 59.70469596516339
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
     "risk_100": {
       "balance": 10000,
       "closed": [],
-      "equity": 10000.0,
+      "equity": 9995.528800993332,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -11301,33 +11319,46 @@
           "equity": 10000.0,
           "peak": 10000.0,
           "time": 1796611604
+        },
+        {
+          "drawdown_pct": 0.044712,
+          "equity": 9995.52880099,
+          "peak": 10000.0,
+          "time": 1796612534
         }
       ],
       "last_signal": {
         "PAXGUSD": 1796605200
       },
-      "max_drawdown_pct": 0.0,
-      "open": [],
-      "peak": 10000.0,
-      "pending": [
+      "max_drawdown_pct": 0.0447119900666803,
+      "open": [
         {
-          "adx": 36.76416891306443,
           "altname": "PAXGUSD",
           "direction": "SHORT",
+          "entry": 3732.579108,
+          "entry_execution_cost": 0.600360216129747,
+          "entry_reference_price": 3734.82,
+          "entry_time": 1796608800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 6.3982243095342275,
+          "last_checked_time": 1796608799,
+          "last_price": 3747.02,
           "pair": "PAXGUSD",
-          "signal_close": 3735.09,
+          "qty": 0.2679112675352841,
           "signal_time": 1796605200,
-          "stop_distance": 23.881878386065356,
-          "target_distance": 59.70469596516339
+          "stop": 3756.460986386065,
+          "target": 3672.8744120348365
         }
       ],
+      "peak": 10000.0,
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
     "risk_35": {
       "balance": 10000,
       "closed": [],
-      "equity": 10000.0,
+      "equity": 9995.528800993332,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -11712,33 +11743,46 @@
           "equity": 10000.0,
           "peak": 10000.0,
           "time": 1796611604
+        },
+        {
+          "drawdown_pct": 0.044712,
+          "equity": 9995.52880099,
+          "peak": 10000.0,
+          "time": 1796612534
         }
       ],
       "last_signal": {
         "PAXGUSD": 1796605200
       },
-      "max_drawdown_pct": 0.0,
-      "open": [],
-      "peak": 10000.0,
-      "pending": [
+      "max_drawdown_pct": 0.0447119900666803,
+      "open": [
         {
-          "adx": 36.76416891306443,
           "altname": "PAXGUSD",
           "direction": "SHORT",
+          "entry": 3732.579108,
+          "entry_execution_cost": 0.600360216129747,
+          "entry_reference_price": 3734.82,
+          "entry_time": 1796608800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 6.3982243095342275,
+          "last_checked_time": 1796608799,
+          "last_price": 3747.02,
           "pair": "PAXGUSD",
-          "signal_close": 3735.09,
+          "qty": 0.2679112675352841,
           "signal_time": 1796605200,
-          "stop_distance": 23.881878386065356,
-          "target_distance": 59.70469596516339
+          "stop": 3756.460986386065,
+          "target": 3672.8744120348365
         }
       ],
+      "peak": 10000.0,
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
     "risk_50": {
       "balance": 10000,
       "closed": [],
-      "equity": 10000.0,
+      "equity": 9995.528800993332,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -12123,30 +12167,43 @@
           "equity": 10000.0,
           "peak": 10000.0,
           "time": 1796611604
+        },
+        {
+          "drawdown_pct": 0.044712,
+          "equity": 9995.52880099,
+          "peak": 10000.0,
+          "time": 1796612534
         }
       ],
       "last_signal": {
         "PAXGUSD": 1796605200
       },
-      "max_drawdown_pct": 0.0,
-      "open": [],
-      "peak": 10000.0,
-      "pending": [
+      "max_drawdown_pct": 0.0447119900666803,
+      "open": [
         {
-          "adx": 36.76416891306443,
           "altname": "PAXGUSD",
           "direction": "SHORT",
+          "entry": 3732.579108,
+          "entry_execution_cost": 0.600360216129747,
+          "entry_reference_price": 3734.82,
+          "entry_time": 1796608800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 6.3982243095342275,
+          "last_checked_time": 1796608799,
+          "last_price": 3747.02,
           "pair": "PAXGUSD",
-          "signal_close": 3735.09,
+          "qty": 0.2679112675352841,
           "signal_time": 1796605200,
-          "stop_distance": 23.881878386065356,
-          "target_distance": 59.70469596516339
+          "stop": 3756.460986386065,
+          "target": 3672.8744120348365
         }
       ],
+      "peak": 10000.0,
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-07T02:46:44Z",
+  "updated_utc": "2026-12-07T03:02:14Z",
   "version": 1
 }
