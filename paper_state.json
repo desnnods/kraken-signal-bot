@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "HBARUSD:1796499900:SHORT",
-      "attempts": 1,
-      "created_at": 1796500910,
-      "delivered_at": "2026-12-05T20:01:51Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: HBARUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.04533\nStop reference: 0.046208472\nTarget reference: 0.043573057\nRisk distance: 1.94%\n24h change: 3.07%\n24h quote volume: $6,022,092\nRSI: 50.8 | Relative volume: 0.41x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: HBARUSD:1796499900:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "XPLUSD:1796501700:SHORT",
       "attempts": 1,
       "created_at": 1796502690,
@@ -1598,6 +1590,14 @@
       "created_at": 1796608918,
       "delivered_at": "2026-12-07T02:01:58Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: DGAIUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.78165\nStop reference: 0.79499587\nTarget reference: 0.75495826\nRisk distance: 1.71%\n24h change: -0.29%\n24h quote volume: $1,944,404\nRSI: 24.9 | Relative volume: 0.95x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: DGAIUSD:1796607900:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "ALGOUSD:1796609700:LONG",
+      "attempts": 1,
+      "created_at": 1796610713,
+      "delivered_at": "2026-12-07T02:31:53Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ALGOUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 0.12535\nStop reference: 0.12195892\nTarget reference: 0.13213217\nRisk distance: 2.71%\n24h change: 1.66%\n24h quote volume: $11,436,717\nRSI: 49.8 | Relative volume: 0.32x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: ALGOUSD:1796609700:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -13115,13 +13115,13 @@
       "volume_ratio": 0.8329623372623748
     }
   ],
-  "last_scan_utc": "2026-12-07T02:16:40Z",
+  "last_scan_utc": "2026-12-07T02:31:53Z",
   "last_signal": {
     "AAVEUSD": 1796598119,
     "ADAUSD": 1796607995,
     "AEROUSD": 1796579199,
     "AKEUSD": 1796344305,
-    "ALGOUSD": 1796576524,
+    "ALGOUSD": 1796610713,
     "APEUSD": 1796302901,
     "ARBUSD": 1796602590,
     "ASTERUSD": 1796529703,
@@ -13214,7 +13214,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796608800,
+      "last_checked_time": 1796609700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13242,7 +13242,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796608800,
+      "last_checked_time": 1796609700,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13271,7 +13271,7 @@
       "entry": 0.09165415,
       "entry_fee": 2.6,
       "entry_time": 1796599800,
-      "last_checked_time": 1796608800,
+      "last_checked_time": 1796609700,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13299,7 +13299,7 @@
       "entry": 0.78128916,
       "entry_fee": 2.6,
       "entry_time": 1796608800,
-      "last_checked_time": 1796608800,
+      "last_checked_time": 1796609700,
       "pair": "DGAIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13320,16 +13320,15 @@
       "volume_ratio": 0.9461815469783904
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "ETHUSD",
-      "base": "ETH",
-      "change_pct": -7.079708657460171,
-      "created_at": 1796503580,
-      "direction": "SHORT",
-      "distance_pct": -0.4381787976570529,
-      "pair": "XETHZUSD",
+      "altname": "ALGOUSD",
+      "base": "ALGO",
+      "change_pct": 1.6642430117951301,
+      "created_at": 1796610713,
+      "direction": "LONG",
+      "distance_pct": 0.5626539409571464,
+      "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
@@ -13341,17 +13340,18 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.0,
-      "quote_volume": 286886284.44825923,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 46.31988817759705,
-      "signal_close": 1315.19,
-      "signal_time": 1796502600,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 1341.3954562538424,
+      "quote_volume": 11436716.713607192,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 49.75682586725898,
+      "signal_close": 0.12535,
+      "signal_time": 1796609700,
+      "stop": 0.12195891506065547,
       "strength": "VALID",
-      "target_reference": 1262.7790874923153,
-      "volume_ratio": 0.1677616465443451
-    },
+      "target_reference": 0.13213216987868903,
+      "volume_ratio": 0.31799750619973555
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "NIGHTUSD",
       "base": "NIGHT",
@@ -19479,6 +19479,36 @@
       "strength": "VALID",
       "target_reference": 0.7549582637544321,
       "volume_ratio": 0.9461815469783904
+    },
+    {
+      "altname": "ALGOUSD",
+      "base": "ALGO",
+      "change_pct": 1.6642430117951301,
+      "created_at": 1796610713,
+      "direction": "LONG",
+      "distance_pct": 0.5626539409571464,
+      "pair": "ALGOUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quote_volume": 11436716.713607192,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 49.75682586725898,
+      "signal_close": 0.12535,
+      "signal_time": 1796609700,
+      "status": "PENDING",
+      "stop": 0.12195891506065547,
+      "strength": "VALID",
+      "target_reference": 0.13213216987868903,
+      "volume_ratio": 0.31799750619973555
     }
   ]
 }
