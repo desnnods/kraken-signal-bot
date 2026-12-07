@@ -15,10 +15,18 @@ This is not intended to be a pile of unrelated indicators or several bots compet
                            |
              +-------------+-------------+
              |                           |
-       MARKET SCANNER              MARKET INTELLIGENCE
-       bot.py                      market_intelligence.py
-       prices / volume /            news / macro / broad
-       candidate discovery         market context (context only)
+       MARKET DISCOVERY             MARKET SCANNER
+       market_discovery.py          bot.py
+       all online USD markets       paper signals / existing ledger
+       all sizes / movers /         established setup logic
+       breakout & acceleration
+             |                           |
+             +-------------+-------------+
+                           |
+                    MARKET INTELLIGENCE
+                    market_intelligence.py
+                    news / macro / broad
+                    market context (context only)
              |                           |
              +-------------+-------------+
                            |
@@ -59,13 +67,14 @@ This is not intended to be a pile of unrelated indicators or several bots compet
                  comparisons before promotion
 ```
 
-The diagram describes the intended information architecture, not a claim that every module currently runs in one synchronous call. The scheduled workflow is the operational orchestrator for the scanner, paper-account update, independent research and specialist coordination. The market-intelligence producer is a separate module; the coordinator can consume its saved `market_context.json` when available. Keep workflow wiring and data freshness explicit: a missing or stale context file must never be treated as bullish, bearish or neutral evidence.
+The diagram describes the intended information architecture, not a claim that every module currently runs in one synchronous call. The scheduled workflow is the operational orchestrator for broad market discovery, the scanner, paper-account update, independent research and specialist coordination. The market-intelligence producer is a separate module; the coordinator can consume its saved `market_context.json` when available. Keep workflow wiring and data freshness explicit: a missing or stale context file must never be treated as bullish, bearish or neutral evidence.
 
 ## What each compartment is responsible for
 
 | Compartment | Main file(s) | Responsibility | Must not do |
 |---|---|---|---|
-| Market scanner | `bot.py` | Discover liquid Kraken USD spot markets, calculate scanner setups, maintain the general paper ledger and deliver Telegram alerts. | Place real orders or silently rewrite challenge history. |
+| Market discovery | `market_discovery.py`, `market_discovery_state.json` | Observe all online non-stablecoin Kraken USD markets with usable ticker data, across liquidity tiers; rank activity, inspect a rotating top activity set for 15m breakouts/acceleration, and preserve observations including non-signals. | Reject small markets at discovery, declare an observation a trade signal, or place orders. |
+| Market scanner | `bot.py` | Keep the established setup scanner, general paper ledger and Telegram signal alerts. | Place real orders or silently rewrite challenge history. |
 | Market intelligence | `market_intelligence.py`, `market_context.json` | Summarise relevant crypto, macro and market context from public sources. | Create trade signals or overrule price/volume evidence. |
 | Candle analyst | `candle_board.py` | Calculate transparent readings from completed OHLCV candles. | Pretend indicator agreement is a probability of profit. |
 | Signal-quality scorer | `signal_quality.py` | Explain and prioritise scanner setups using explicit criteria. | Turn a score into a guaranteed win rate. |
@@ -137,7 +146,7 @@ Typical outputs:
 The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, persists paper-account state, runs independent signal research, coordinates the specialist team, then computes and persists evidence-gated learning feedback. The coordinator consumes the previous cycle's feedback, creating a continuous loop across runs. It is scheduled and can also be manually dispatched.
 
 State files are part of the research record:
-- `paper_state.json` — general scanner paper history.
+- `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.\n- `paper_state.json` — general scanner paper history.
 - `challenge_paper_state.json` — the two independent challenge ledgers.
 - `live_research_state.json` — independent discovery observations and markouts.
 - `market_team_state.json` — coordinated specialist snapshots, including the previous cycle's feedback.
@@ -151,8 +160,8 @@ Do not delete, reset, truncate or replace account histories to make performance 
 Run the complete local regression suite:
 
 ```bash
-python -m py_compile bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
-python -m unittest -v test_bot test_challenge_paper test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
+python -m py_compile market_discovery.py bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
+python -m unittest -v test_market_discovery test_bot test_challenge_paper test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
 ```
 
 Changes should be incremental. Add tests for new behavior, preserve existing working scanner behavior and paper history, and verify the corresponding GitHub Actions run succeeds before reporting completion.
@@ -165,5 +174,11 @@ Changes should be incremental. Add tests for new behavior, preserve existing wor
 - News and macro are context, never the primary trading engine.
 - LONG and SHORT discovery may be researched independently; actual product availability, margin rules and shorting costs must be verified before any future live-use discussion.
 - Paper results and historical simulations are not proof of future profitability.
+
+### Broad discovery versus execution decisions
+
+Discovery is intentionally wide: online non-stablecoin USD markets are observed regardless of market size or a hard 24-hour quote-volume minimum. The discovery department tags 15-minute range breaks, volume-backed acceleration and active movers. Low-liquidity markets remain visible in research with an explicit execution caution; they are not automatically approved for a paper entry. The existing scanner and challenge risk controls remain separate decision layers. The discovery state is append-preserving and bounded, and its observations are not counted as trades or profitability.
+
+The discovery job checks up to 60 highest-activity markets for 15-minute OHLCV on each run to stay within practical public-API/runtime limits. Therefore, the ticker universe is broad, while candle-level analysis is a rotating activity-ranked subset—not a claim that every market receives full candle analysis on every cycle.
 
 **North-star objective:** one dependable, auditable research system whose specialised compartments share evidence, challenge each other, and improve independently—then promote only strategies that survive realistic, out-of-sample testing.
