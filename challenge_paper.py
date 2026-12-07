@@ -486,6 +486,17 @@ def daily_liquidation_equity(account, prices):
     )
 
 
+def daily_actual_exposure_pct(account, prices):
+    """Gross marked position value as a percentage of marked account equity."""
+    positions = account.get("positions", {})
+    gross_value = sum(
+        float(pos.get("qty", 0.0)) * float(prices.get(pair, pos.get("last_price", 0.0)))
+        for pair, pos in positions.items()
+    )
+    marked_equity = float(account.get("cash", 0.0)) + gross_value
+    return gross_value / marked_equity * 100.0 if marked_equity > 0 else 0.0
+
+
 def liquidate_daily_positions(account, prices, reason, timestamp=None):
     """Sell all daily holdings and persist the cost-adjusted terminal fills."""
     timestamp = int(time.time()) if timestamp is None else int(timestamp)
@@ -553,8 +564,12 @@ def update_daily_rs(account, universe, daily):
     # Persist rejection counts even when no trade is made; diagnostics never alter signals.
     day=max((bars[-1]["time"] for bars in daily.values() if bars),default=None)
     diagnostics["latest_daily_bar_time"] = day
+    prices={x["pair"]:x["price"] for x in universe}
     if day is None or day==account["last_signal_day"]:
         diagnostics["selected_markets"] = min(len(features), MAX_POSITIONS)
+        diagnostics["actual_exposure_pct"] = round(
+            daily_actual_exposure_pct(account, prices), 4
+        )
         account["diagnostics"] = diagnostics
         return False
     features.sort(key=lambda z:(z[1]["momentum"],z[0]["quote_volume"]),reverse=True)
@@ -568,7 +583,6 @@ def update_daily_rs(account, universe, daily):
         weights={p:w*0.30/total for p,w in weights.items()}
     diagnostics["target_exposure_pct"] = round(sum(weights.values())*100, 4)
     account["diagnostics"] = diagnostics
-    prices={x["pair"]:x["price"] for x in universe}
     equity=account["cash"]+sum(pos["qty"]*prices.get(pair,pos["last_price"])
                               for pair,pos in account["positions"].items())
     current_weights={pair:(pos["qty"]*prices.get(pair,pos["last_price"])/equity)
@@ -612,6 +626,9 @@ def update_daily_rs(account, universe, daily):
     account["last_signal_day"]=day
     account["equity"]=account["cash"]+sum(p["qty"]*prices.get(k,p["last_price"])
                                              for k,p in account["positions"].items())
+    account["diagnostics"]["actual_exposure_pct"] = round(
+        daily_actual_exposure_pct(account, prices), 4
+    )
     account["peak"]=max(account["peak"],account["equity"])
     return True
 
