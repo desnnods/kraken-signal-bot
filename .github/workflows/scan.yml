@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/scan.yml'
       - 'bot.py'
+      - 'market_discovery.py'
       - 'challenge_paper.py'
       - 'signal_quality.py'
       - 'market_intelligence.py'
@@ -47,8 +48,8 @@ jobs:
 
       - name: Run complete regression suite
         run: |
-          python -m py_compile bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
-          python -m unittest -v test_bot test_challenge_paper test_risk_scenarios test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
+          python -m py_compile market_discovery.py bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
+          python -m unittest -v test_market_discovery test_bot test_challenge_paper test_risk_scenarios test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
 
       - name: Run paper scanner
         if: github.ref == 'refs/heads/main'
@@ -85,6 +86,36 @@ jobs:
               sleep 2
             done
             echo "Could not publish paper state after three attempts."
+            exit 1
+          fi
+
+      - name: Run broad all-size market discovery
+        if: github.ref == 'refs/heads/main'
+        run: python market_discovery.py
+
+      - name: Save market discovery history
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f market_discovery_state.json ]; then
+            git add market_discovery_state.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update broad market discovery history"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "Could not rebase market-discovery state on latest main."
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push raced with another main-branch update; retrying ($attempt/3)."
+              sleep 2
+            done
+            echo "Could not publish market-discovery state after three attempts."
             exit 1
           fi
 
