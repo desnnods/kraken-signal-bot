@@ -18,8 +18,9 @@ on:
       - 'learning_loop.py'
       - 'test_*.py'
   schedule:
-    # Offset from the quarter-hour to avoid GitHub's busiest scheduling minutes.
-    - cron: '8,23,38,53 * * * *'
+    # Hourly cadence protects the monthly Actions allowance; market discovery
+    # still scans the broad Kraken ticker universe on every scheduled cycle.
+    - cron: '8 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -47,6 +48,7 @@ jobs:
           python-version: '3.12'
 
       - name: Run complete regression suite
+        if: github.event_name != 'schedule'
         run: |
           python -m py_compile market_discovery.py bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
           python -m unittest -v test_market_discovery test_bot test_challenge_paper test_risk_scenarios test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
