@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "PEPEUSD:1796510700:SHORT",
-      "attempts": 1,
-      "created_at": 1796511715,
-      "delivered_at": "2026-12-05T23:01:57Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: PEPEUSD\nDirection: SHORT\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 2.967e-06\nStop reference: 3.0141264e-06\nTarget reference: 2.8727471e-06\nRisk distance: 1.59%\n24h change: 6.72%\n24h quote volume: $4,808,045\nRSI: 53.0 | Relative volume: 0.83x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: PEPEUSD:1796510700:SHORT",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "LINKUSD:1796510700:SHORT",
       "attempts": 1,
       "created_at": 1796511715,
@@ -1598,6 +1590,14 @@
       "created_at": 1796617917,
       "delivered_at": "2026-12-07T04:31:57Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: SOFIDUSD\nDirection: LONG\nStrength: VALID (7.5/9; quality score, not win probability)\nEntry reference: 0.99974\nStop reference: 0.99971569\nTarget reference: 0.99978861\nRisk distance: 0.00%\n24h change: 0.00%\n24h quote volume: $1,924,750\nRSI: 59.1 | Relative volume: 2.82x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, strong relative volume, minimum liquidity filter passed, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: SOFIDUSD:1796616900:LONG",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "STRKUSD:1796618700:LONG",
+      "attempts": 1,
+      "created_at": 1796619727,
+      "delivered_at": "2026-12-07T05:02:08Z",
+      "message": "STRONG SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: STRKUSD\nDirection: LONG\nStrength: STRONG (9.0/9; quality score, not win probability)\nEntry reference: 0.05574\nStop reference: 0.053319015\nTarget reference: 0.060581969\nRisk distance: 4.34%\n24h change: -4.45%\n24h quote volume: $8,484,415\nRSI: 47.7 | Relative volume: 1.76x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong relative volume, strong market liquidity, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: STRKUSD:1796618700:LONG",
       "status": "DELIVERED"
     }
   ],
@@ -13181,9 +13181,43 @@
       "strength": "VALID",
       "target": 0.1324702698786891,
       "volume_ratio": 0.31799750619973555
+    },
+    {
+      "altname": "HYPEUSD",
+      "direction": "SHORT",
+      "entry": 61.84906000000001,
+      "entry_fee": 2.6,
+      "entry_time": 1796613300,
+      "exit": 62.58917300485754,
+      "exit_reason": "STOP",
+      "exit_time": 1796618700,
+      "fees_est": 5.231112741448772,
+      "gross_pnl_est": -11.966439018758473,
+      "last_checked_time": 1796617800,
+      "net_pnl_est": -17.197551760207247,
+      "pair": "HYPEUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 16.168394475194933,
+      "quote_volume": 14472546.947107675,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796612400,
+      "stop": 62.55789405782863,
+      "strength": "VALID",
+      "target": 60.43139188434276,
+      "volume_ratio": 0.1945329611495065
     }
   ],
-  "last_scan_utc": "2026-12-07T04:46:30Z",
+  "last_scan_utc": "2026-12-07T05:02:07Z",
   "last_signal": {
     "AAVEUSD": 1796598119,
     "ADAUSD": 1796607995,
@@ -13246,7 +13280,7 @@
     "SOFIDUSD": 1796617917,
     "SOLUSD": 1796605313,
     "SPXUSD": 1796330774,
-    "STRKUSD": 1796578307,
+    "STRKUSD": 1796619727,
     "SUIUSD": 1796605313,
     "TAOUSD": 1796611589,
     "TIAUSD": 1796437895,
@@ -13282,7 +13316,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796617800,
+      "last_checked_time": 1796618700,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13310,7 +13344,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796617800,
+      "last_checked_time": 1796618700,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13339,7 +13373,7 @@
       "entry": 0.78128916,
       "entry_fee": 2.6,
       "entry_time": 1796608800,
-      "last_checked_time": 1796617800,
+      "last_checked_time": 1796618700,
       "pair": "DGAIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13365,7 +13399,7 @@
       "entry": 0.1087456,
       "entry_fee": 2.6,
       "entry_time": 1796613300,
-      "last_checked_time": 1796617800,
+      "last_checked_time": 1796618700,
       "pair": "ARBUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13386,66 +13420,40 @@
       "strength": "STRONG",
       "target": 0.10665270311512212,
       "volume_ratio": 3.8550957648741457
-    },
+    }
+  ],
+  "pending": [
     {
-      "altname": "HYPEUSD",
-      "direction": "SHORT",
-      "entry": 61.84906000000001,
-      "entry_fee": 2.6,
-      "entry_time": 1796613300,
-      "last_checked_time": 1796617800,
-      "pair": "HYPEUSD",
+      "altname": "STRKUSD",
+      "base": "STRK",
+      "change_pct": -4.449007529089666,
+      "created_at": 1796619727,
+      "direction": "LONG",
+      "distance_pct": 0.5403497126246182,
+      "pair": "STRKUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
         "RSI in preferred momentum zone",
+        "strong relative volume",
         "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 16.168394475194933,
-      "quote_volume": 14472546.947107675,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796612400,
-      "stop": 62.55789405782863,
-      "strength": "VALID",
-      "target": 60.43139188434276,
-      "volume_ratio": 0.1945329611495065
-    }
-  ],
-  "pending": [],
-  "recent_signals": [
-    {
-      "altname": "WBTCUSD",
-      "base": "WBTC",
-      "change_pct": -5.38537614849024,
-      "created_at": 1796511715,
-      "direction": "SHORT",
-      "distance_pct": -0.9726743604815167,
-      "pair": "WBTCUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "RSI in preferred momentum zone",
-        "minimum liquidity filter passed",
         "entry not excessively extended"
       ],
-      "quality_score": 6.5,
-      "quote_volume": 1048755.719419403,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 43.674315310366765,
-      "signal_close": 42859.1,
-      "signal_time": 1796510700,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 43558.84780613154,
-      "strength": "VALID",
-      "target_reference": 41459.60438773691,
-      "volume_ratio": 0.5839266121169804
-    },
+      "quality_score": 9.0,
+      "quote_volume": 8484415.231221296,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 47.73955553926196,
+      "signal_close": 0.05574,
+      "signal_time": 1796618700,
+      "stop": 0.05331901539995428,
+      "strength": "STRONG",
+      "target_reference": 0.06058196920009143,
+      "volume_ratio": 1.761795061881835
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "LTCUSD",
       "base": "LTC",
@@ -19363,6 +19371,10 @@
       "distance_pct": -0.393502788073643,
       "entry": 61.84906000000001,
       "entry_time": 1796613300,
+      "exit": 62.58917300485754,
+      "exit_reason": "STOP",
+      "exit_time": 1796618700,
+      "net_pnl_est": -17.197551760207247,
       "pair": "HYPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -19380,7 +19392,7 @@
       "rsi": 46.78720259613218,
       "signal_close": 61.77,
       "signal_time": 1796612400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 62.55789405782863,
       "strength": "VALID",
       "target_reference": 60.19421188434274,
@@ -19566,6 +19578,36 @@
       "strength": "VALID",
       "target_reference": 0.9997886127618764,
       "volume_ratio": 2.815393428132016
+    },
+    {
+      "altname": "STRKUSD",
+      "base": "STRK",
+      "change_pct": -4.449007529089666,
+      "created_at": 1796619727,
+      "direction": "LONG",
+      "distance_pct": 0.5403497126246182,
+      "pair": "STRKUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong relative volume",
+        "strong market liquidity",
+        "entry not excessively extended"
+      ],
+      "quality_score": 9.0,
+      "quote_volume": 8484415.231221296,
+      "reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "rsi": 47.73955553926196,
+      "signal_close": 0.05574,
+      "signal_time": 1796618700,
+      "status": "PENDING",
+      "stop": 0.05331901539995428,
+      "strength": "STRONG",
+      "target_reference": 0.06058196920009143,
+      "volume_ratio": 1.761795061881835
     }
   ]
 }
