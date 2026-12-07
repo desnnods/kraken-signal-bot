@@ -1,14 +1,6 @@
 {
   "alert_outbox": [
     {
-      "alert_id": "XZECZUSD:1796499900:LONG",
-      "attempts": 1,
-      "created_at": 1796500910,
-      "delivered_at": "2026-12-05T20:01:51Z",
-      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: ZECUSD\nDirection: LONG\nStrength: VALID (8.0/9; quality score, not win probability)\nEntry reference: 823.25\nStop reference: 795.87908\nTarget reference: 877.99184\nRisk distance: 3.32%\n24h change: -9.62%\n24h quote volume: $100,361,364\nRSI: 56.1 | Relative volume: 0.33x\nWhy: 4h uptrend + 15m price above rising EMA20 + positive 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h -6.31%; Fear & Greed 9/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: XZECZUSD:1796499900:LONG",
-      "status": "DELIVERED"
-    },
-    {
       "alert_id": "HBARUSD:1796499900:SHORT",
       "attempts": 1,
       "created_at": 1796500910,
@@ -1598,6 +1590,14 @@
       "created_at": 1796607995,
       "delivered_at": "2026-12-07T01:46:40Z",
       "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: LINKUSD\nDirection: SHORT\nStrength: VALID (7.0/9; quality score, not win probability)\nEntry reference: 7.52559\nStop reference: 7.5847694\nTarget reference: 7.4072313\nRisk distance: 0.79%\n24h change: -0.39%\n24h quote volume: $10,093,468\nRSI: 47.9 | Relative volume: 0.11x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, RSI in preferred momentum zone, strong market liquidity, entry not excessively extended, strong label withheld: volume/liquidity confirmation missing\nDAILY CONTEXT (not a trading signal): BTC 24h +8.72%; Fear & Greed 8/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nAlert only: paper capacity is full; no paper entry was queued.\nAlert ID: LINKUSD:1796607000:SHORT",
+      "status": "DELIVERED"
+    },
+    {
+      "alert_id": "DGAIUSD:1796607900:SHORT",
+      "attempts": 1,
+      "created_at": 1796608918,
+      "delivered_at": "2026-12-07T02:01:58Z",
+      "message": "VALID SIGNAL \u2014 PAPER ONLY, NOT A LIVE ORDER\nMarket: DGAIUSD\nDirection: SHORT\nStrength: VALID (6.5/9; quality score, not win probability)\nEntry reference: 0.78165\nStop reference: 0.79499587\nTarget reference: 0.75495826\nRisk distance: 1.71%\n24h change: -0.29%\n24h quote volume: $1,944,404\nRSI: 24.9 | Relative volume: 0.95x\nWhy: 4h downtrend + 15m price below falling EMA20 + negative 15m candle\nQuality checks: higher-timeframe trend aligned, price aligned with short-term trend, moving-average slope confirmed, candle direction confirmed, minimum liquidity filter passed, entry not excessively extended\nDAILY CONTEXT (not a trading signal): BTC 24h +0.25%; Fear & Greed 6/100 (Extreme Fear); No fresh coin-specific headline matched in the news feeds\nPaper entry queued for the next closed 15m candle OPEN.\nAlert ID: DGAIUSD:1796607900:SHORT",
       "status": "DELIVERED"
     }
   ],
@@ -13045,9 +13045,43 @@
       "strength": "STRONG",
       "target": 3802.220427433645,
       "volume_ratio": 4.566490199200045
+    },
+    {
+      "altname": "TAOUSD",
+      "direction": "SHORT",
+      "entry": 156.55258455,
+      "entry_fee": 2.6,
+      "entry_time": 1796595300,
+      "exit": 153.81392587606132,
+      "exit_reason": "TARGET",
+      "exit_time": 1796607900,
+      "fees_est": 5.154516799753207,
+      "gross_pnl_est": 17.49353855645871,
+      "last_checked_time": 1796607000,
+      "net_pnl_est": 12.339021756705502,
+      "pair": "TAOUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 6.387630091668135,
+      "quote_volume": 4885517.002372182,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "signal_time": 1796594400,
+      "stop": 157.9603481513062,
+      "strength": "VALID",
+      "target": 153.73705734738763,
+      "volume_ratio": 0.2441064956171169
     }
   ],
-  "last_scan_utc": "2026-12-07T01:57:53Z",
+  "last_scan_utc": "2026-12-07T02:01:58Z",
   "last_signal": {
     "AAVEUSD": 1796598119,
     "ADAUSD": 1796607995,
@@ -13067,7 +13101,7 @@
     "COMPUSD": 1796511715,
     "CRVUSD": 1796592713,
     "DASHUSD": 1796597184,
-    "DGAIUSD": 1796571096,
+    "DGAIUSD": 1796608918,
     "DOTUSD": 1796596307,
     "DRVUSD": 1796512586,
     "ENAUSD": 1796599911,
@@ -13146,7 +13180,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796607000,
+      "last_checked_time": 1796607900,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13174,7 +13208,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796607000,
+      "last_checked_time": 1796607900,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13198,40 +13232,12 @@
       "volume_ratio": 2.2982742009841353
     },
     {
-      "altname": "TAOUSD",
-      "direction": "SHORT",
-      "entry": 156.55258455,
-      "entry_fee": 2.6,
-      "entry_time": 1796595300,
-      "last_checked_time": 1796607000,
-      "pair": "TAOUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 6.387630091668135,
-      "quote_volume": 4885517.002372182,
-      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "signal_time": 1796594400,
-      "stop": 157.9603481513062,
-      "strength": "VALID",
-      "target": 153.73705734738763,
-      "volume_ratio": 0.2441064956171169
-    },
-    {
       "altname": "ENAUSD",
       "direction": "SHORT",
       "entry": 0.09165415,
       "entry_fee": 2.6,
       "entry_time": 1796599800,
-      "last_checked_time": 1796607000,
+      "last_checked_time": 1796607900,
       "pair": "ENAUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13259,7 +13265,7 @@
       "entry": 60.709630000000004,
       "entry_fee": 2.5999999999999996,
       "entry_time": 1796605200,
-      "last_checked_time": 1796607000,
+      "last_checked_time": 1796607900,
       "pair": "SOLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13282,38 +13288,36 @@
       "volume_ratio": 0.8329623372623748
     }
   ],
-  "pending": [],
-  "recent_signals": [
+  "pending": [
     {
-      "altname": "XMRUSD",
-      "base": "XMR",
-      "change_pct": -10.823898027487012,
-      "created_at": 1796503580,
+      "altname": "DGAIUSD",
+      "base": "DGAI",
+      "change_pct": -0.291152276454798,
+      "created_at": 1796608918,
       "direction": "SHORT",
-      "distance_pct": -1.4375936941105516,
-      "pair": "XXMRZUSD",
+      "distance_pct": -1.0002026103910995,
+      "pair": "DGAIUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
         "price aligned with short-term trend",
         "moving-average slope confirmed",
         "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "volume at or above recent average",
-        "strong market liquidity",
+        "minimum liquidity filter passed",
         "entry not excessively extended"
       ],
-      "quality_score": 8.5,
-      "quote_volume": 7851424.966341856,
+      "quality_score": 6.5,
+      "quote_volume": 1944403.999171121,
       "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 44.11084407755066,
-      "signal_close": 249.19,
-      "signal_time": 1796502600,
-      "status": "ALERT_ONLY_CAPACITY",
-      "stop": 255.71576074157898,
-      "strength": "STRONG",
-      "target_reference": 236.13847851684204,
-      "volume_ratio": 1.018872983705059
-    },
+      "rsi": 24.917345695890376,
+      "signal_close": 0.78165,
+      "signal_time": 1796607900,
+      "stop": 0.7949958681227839,
+      "strength": "VALID",
+      "target_reference": 0.7549582637544321,
+      "volume_ratio": 0.9461815469783904
+    }
+  ],
+  "recent_signals": [
     {
       "altname": "ETHUSD",
       "base": "ETH",
@@ -18199,6 +18203,10 @@
       "distance_pct": -0.1705289990677244,
       "entry": 156.55258455,
       "entry_time": 1796595300,
+      "exit": 153.81392587606132,
+      "exit_reason": "TARGET",
+      "exit_time": 1796607900,
+      "net_pnl_est": 12.339021756705502,
       "pair": "TAOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -18216,7 +18224,7 @@
       "rsi": 50.749810637723414,
       "signal_close": 156.5592,
       "signal_time": 1796594400,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 157.9603481513062,
       "strength": "VALID",
       "target_reference": 153.7569036973876,
@@ -19433,6 +19441,34 @@
       "strength": "VALID",
       "target_reference": 7.4072312758916965,
       "volume_ratio": 0.11118445607060119
+    },
+    {
+      "altname": "DGAIUSD",
+      "base": "DGAI",
+      "change_pct": -0.291152276454798,
+      "created_at": 1796608918,
+      "direction": "SHORT",
+      "distance_pct": -1.0002026103910995,
+      "pair": "DGAIUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "minimum liquidity filter passed",
+        "entry not excessively extended"
+      ],
+      "quality_score": 6.5,
+      "quote_volume": 1944403.999171121,
+      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
+      "rsi": 24.917345695890376,
+      "signal_close": 0.78165,
+      "signal_time": 1796607900,
+      "status": "PENDING",
+      "stop": 0.7949958681227839,
+      "strength": "VALID",
+      "target_reference": 0.7549582637544321,
+      "volume_ratio": 0.9461815469783904
     }
   ]
 }
