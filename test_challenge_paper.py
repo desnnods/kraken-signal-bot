@@ -159,6 +159,31 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(diag["selected_markets"], 1)
         self.assertTrue(account.get("transactions", []))
 
+    def test_daily_rs_reports_actual_exposure_on_repeated_candle(self):
+        bars = make_bars(400)
+        day = bars[-1]["time"]
+        account = {
+            "cash": 9000.0,
+            "positions": {"AAAUSD": {"qty": 10.0, "last_price": 100.0}},
+            "status": "RUNNING", "last_signal_day": day,
+            "equity": 10000.0, "peak": 10000.0,
+        }
+        universe = [{"pair": "AAAUSD", "base": "AAA", "price": 100.0,
+                     "quote_volume": 5_000_000.0}]
+        changed = cp.update_daily_rs(account, universe, {"AAAUSD": bars})
+        self.assertFalse(changed)
+        diag = account["diagnostics"]
+        self.assertEqual(diag["target_exposure_pct"], 0.0)
+        self.assertAlmostEqual(diag["actual_exposure_pct"], 10.0)
+
+    def test_daily_actual_exposure_uses_marked_prices_and_equity(self):
+        account = {"cash": 800.0, "positions": {
+            "P": {"qty": 2.0, "last_price": 90.0},
+            "Q": {"qty": 1.0, "last_price": 100.0},
+        }}
+        self.assertAlmostEqual(cp.daily_actual_exposure_pct(
+            account, {"P": 100.0}), 300.0 / 1100.0 * 100.0)
+
     def test_daily_rs_refreshes_diagnostics_without_rebalancing_same_day(self):
         bars = make_bars(400)
         day = bars[-1]["time"]
