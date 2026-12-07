@@ -332,13 +332,29 @@ def send_telegram(message):
     return True
 
 
+ALERT_OUTBOX_MAX_PER_RUN = 5
+ALERT_RETRY_BASE_SECONDS = 15 * 60
+ALERT_RETRY_MAX_SECONDS = 6 * 60 * 60
+
+
 def dispatch_alert_outbox(state):
-    """Retry persisted signal alerts without allowing Telegram to lose paper state."""
+    """Retry a bounded number of due alerts with exponential backoff.
+
+    A Telegram outage must not cause every queued alert to be retried on every
+    scanner run. Unsent alerts remain persisted and are retried oldest-first.
+    """
     delivered = 0
+    attempted = 0
+    now = int(time.time())
     outbox = state.setdefault("alert_outbox", [])
     for item in outbox:
         if item.get("status") == "DELIVERED":
             continue
+        if attempted >= ALERT_OUTBOX_MAX_PER_RUN:
+            break
+        if int(item.get("next_attempt_epoch", 0) or 0) > now:
+            continue
+        attempted += 1
         item["attempts"] = int(item.get("attempts", 0)) + 1
         try:
             confirmed = send_telegram(item["message"])
@@ -346,12 +362,18 @@ def dispatch_alert_outbox(state):
                 item["status"] = "DELIVERED"
                 item["delivered_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 item.pop("last_error", None)
+                item.pop("next_attempt_epoch", None)
                 delivered += 1
             else:
                 item["last_error"] = "Telegram is not configured; alert remains queued."
         except Exception as exc:
             item["last_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
             print(f"WARNING: signal alert {item.get('alert_id')} remains queued: {item['last_error']}")
+        if item.get("status") != "DELIVERED":
+            exponent = max(0, item["attempts"] - 1)
+            delay = min(ALERT_RETRY_BASE_SECONDS * (2 ** min(exponent, 10)),
+                        ALERT_RETRY_MAX_SECONDS)
+            item["next_attempt_epoch"] = now + delay
         save_state(state)
     delivered_items = [x for x in outbox if x.get("status") == "DELIVERED"]
     pending_items = [x for x in outbox if x.get("status") != "DELIVERED"]
