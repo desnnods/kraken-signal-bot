@@ -13315,9 +13315,43 @@
       "strength": "STRONG",
       "target": 0.10665270311512212,
       "volume_ratio": 3.8550957648741457
+    },
+    {
+      "altname": "ALGOUSD",
+      "direction": "LONG",
+      "entry": 0.125012475,
+      "entry_fee": 2.6,
+      "entry_time": 1796621400,
+      "exit": 0.12226780055279542,
+      "exit_reason": "STOP",
+      "exit_time": 1796625000,
+      "fees_est": 5.142916468434595,
+      "gross_pnl_est": -21.955204448232827,
+      "last_checked_time": 1796624100,
+      "net_pnl_est": -27.098120916667423,
+      "pair": "ALGOUSD",
+      "quality_reasons": [
+        "higher-timeframe trend aligned",
+        "price aligned with short-term trend",
+        "moving-average slope confirmed",
+        "candle direction confirmed",
+        "RSI in preferred momentum zone",
+        "strong market liquidity",
+        "entry not excessively extended",
+        "strong label withheld: volume/liquidity confirmation missing"
+      ],
+      "quality_score": 8.0,
+      "quantity": 7999.201679672368,
+      "quote_volume": 11386692.384037156,
+      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
+      "signal_time": 1796620500,
+      "stop": 0.12232896503531307,
+      "strength": "VALID",
+      "target": 0.1303794949293739,
+      "volume_ratio": 0.10719836333265985
     }
   ],
-  "last_scan_utc": "2026-12-07T06:32:01Z",
+  "last_scan_utc": "2026-12-07T06:46:58Z",
   "last_signal": {
     "AAVEUSD": 1796623306,
     "ADAUSD": 1796607995,
@@ -13416,7 +13450,7 @@
       "entry": 0.227316285,
       "entry_fee": 1.1557817776641237,
       "entry_time": 1796429700,
-      "last_checked_time": 1796624100,
+      "last_checked_time": 1796625000,
       "pair": "ONDOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13444,7 +13478,7 @@
       "entry": 1.3767113,
       "entry_fee": 0.9876237182840517,
       "entry_time": 1796431500,
-      "last_checked_time": 1796624100,
+      "last_checked_time": 1796625000,
       "pair": "PEARLUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13468,40 +13502,12 @@
       "volume_ratio": 2.2982742009841353
     },
     {
-      "altname": "ALGOUSD",
-      "direction": "LONG",
-      "entry": 0.125012475,
-      "entry_fee": 2.6,
-      "entry_time": 1796621400,
-      "last_checked_time": 1796624100,
-      "pair": "ALGOUSD",
-      "quality_reasons": [
-        "higher-timeframe trend aligned",
-        "price aligned with short-term trend",
-        "moving-average slope confirmed",
-        "candle direction confirmed",
-        "RSI in preferred momentum zone",
-        "strong market liquidity",
-        "entry not excessively extended",
-        "strong label withheld: volume/liquidity confirmation missing"
-      ],
-      "quality_score": 8.0,
-      "quantity": 7999.201679672368,
-      "quote_volume": 11386692.384037156,
-      "signal_reason": "4h uptrend + 15m price above rising EMA20 + positive 15m candle",
-      "signal_time": 1796620500,
-      "stop": 0.12232896503531307,
-      "strength": "VALID",
-      "target": 0.1303794949293739,
-      "volume_ratio": 0.10719836333265985
-    },
-    {
       "altname": "QNTUSD",
       "direction": "SHORT",
       "entry": 120.19987000000002,
       "entry_fee": 2.6,
       "entry_time": 1796622300,
-      "last_checked_time": 1796624100,
+      "last_checked_time": 1796625000,
       "pair": "QNTUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13522,16 +13528,14 @@
       "strength": "STRONG",
       "target": 117.28886746802736,
       "volume_ratio": 2.0749522156451805
-    }
-  ],
-  "pending": [
+    },
     {
       "altname": "LTCUSD",
-      "base": "LTC",
-      "change_pct": 1.2687427912341231,
-      "created_at": 1796625121,
       "direction": "SHORT",
-      "distance_pct": -0.31899559239825276,
+      "entry": 35.132425,
+      "entry_fee": 2.6,
+      "entry_time": 1796625000,
+      "last_checked_time": 1796625000,
       "pair": "XLTCZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -13544,17 +13548,17 @@
         "entry not excessively extended"
       ],
       "quality_score": 9.0,
+      "quantity": 28.463734000713018,
       "quote_volume": 11205078.281256333,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 49.589022622209704,
-      "signal_close": 35.1,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1796624100,
       "stop": 35.52878116317866,
       "strength": "STRONG",
-      "target_reference": 34.242437673642684,
+      "target": 34.33971267364268,
       "volume_ratio": 2.2644475896263274
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "ZROUSD",
@@ -19584,6 +19588,10 @@
       "distance_pct": 0.9939810265726071,
       "entry": 0.125012475,
       "entry_time": 1796621400,
+      "exit": 0.12226780055279542,
+      "exit_reason": "STOP",
+      "exit_time": 1796625000,
+      "net_pnl_est": -27.098120916667423,
       "pair": "ALGOUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -19601,7 +19609,7 @@
       "rsi": 52.971843836046126,
       "signal_close": 0.12521,
       "signal_time": 1796620500,
-      "status": "OPEN",
+      "status": "CLOSED",
       "stop": 0.12232896503531307,
       "strength": "VALID",
       "target_reference": 0.13097206992937382,
@@ -19706,6 +19714,8 @@
       "created_at": 1796625121,
       "direction": "SHORT",
       "distance_pct": -0.31899559239825276,
+      "entry": 35.132425,
+      "entry_time": 1796625000,
       "pair": "XLTCZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -19723,7 +19733,7 @@
       "rsi": 49.589022622209704,
       "signal_close": 35.1,
       "signal_time": 1796624100,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 35.52878116317866,
       "strength": "STRONG",
       "target_reference": 34.242437673642684,
