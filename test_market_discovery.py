@@ -10,6 +10,7 @@ class BroadUniverseTests(unittest.TestCase):
             "BIGUSD": {"status": "online", "wsname": "BIG/USD", "altname": "BIGUSD"},
             "TINYUSD": {"status": "online", "wsname": "TINY/USD", "altname": "TINYUSD"},
             "USDCUSD": {"status": "online", "wsname": "USDC/USD", "altname": "USDCUSD"},
+            "XBTUSD": {"status": "online", "wsname": "XBT/USD", "altname": "XBTUSD"},
             "OFFUSD": {"status": "offline", "wsname": "OFF/USD", "altname": "OFFUSD"},
         }
         tickers = {
@@ -24,9 +25,27 @@ class BroadUniverseTests(unittest.TestCase):
         }
         rows = discovery.discover_universe(pairs, tickers)
         bases = {row["base"] for row in rows}
-        self.assertEqual(bases, {"BIG", "TINY"})
+        self.assertEqual(bases, {"BIG", "TINY", "XBT"})
         tiny = next(row for row in rows if row["base"] == "TINY")
         self.assertEqual(tiny["liquidity_tier"], "VERY_LOW")
+
+
+    def test_rotating_coverage_reaches_markets_outside_top_activity(self):
+        universe = [
+            {"pair": f"P{i}USD", "activity_score": 100 - i}
+            for i in range(100)
+        ]
+        state = {"ohlc_cursor": 0}
+        first = discovery.select_ohlc_markets(universe, state, limit=20, priority_count=5)
+        second = discovery.select_ohlc_markets(universe, state, limit=20, priority_count=5)
+        self.assertEqual(len(first), 20)
+        self.assertEqual(len(second), 20)
+        self.assertEqual({x["pair"] for x in first[:5]}, {x["pair"] for x in second[:5]})
+        self.assertNotEqual(
+            {x["pair"] for x in first[5:]},
+            {x["pair"] for x in second[5:]},
+        )
+        self.assertTrue(any(x["pair"] == "P20USD" for x in first[5:]))
 
     def test_breakout_and_acceleration_are_observations_not_trade_signals(self):
         candles = []
