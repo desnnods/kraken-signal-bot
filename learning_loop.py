@@ -43,8 +43,13 @@ def _context_index(team, research):
     specialists = team.get("specialists", {})
     strategy = specialists.get("strategy_lab", {}) if isinstance(specialists, dict) else {}
     discoveries = strategy.get("recent_discoveries", []) if isinstance(strategy, dict) else []
+    archive = team.get("signal_context_archive", {})
+    archived_items = list(archive.values()) if isinstance(archive, dict) else []
+    # The archive keeps signal-time context after a card leaves the 100-item
+    # recent-discovery window, so long-horizon markouts can still be attributed.
+    all_discoveries = archived_items + (discoveries if isinstance(discoveries, list) else [])
     result = {}
-    for item in discoveries if isinstance(discoveries, list) else []:
+    for item in all_discoveries:
         if isinstance(item, dict) and item.get("id") is not None:
             market = item.get("market_discovery", {})
             market = market if isinstance(market, dict) else {}
