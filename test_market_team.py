@@ -1,5 +1,5 @@
 import unittest
-from market_team import board_consensus, classify_regime, coordinate, match_market_observation, strategy_statistics
+from market_team import board_consensus, classify_regime, coordinate, match_market_observation, merge_signal_context_archive, strategy_statistics
 
 
 class MarketTeamTests(unittest.TestCase):
@@ -96,6 +96,17 @@ class MarketTeamTests(unittest.TestCase):
         self.assertEqual(result["specialists"]["strategy_lab"]["recent_discoveries"][0]["regime"], "NO_BOARD")
         empty = coordinate([], [])
         self.assertEqual(empty["coordination"]["linked_discoveries"], 0)
+
+    def test_signal_context_archive_retains_older_context(self):
+        old = {"older-signal": {"id": "older-signal", "regime": "RANGING",
+            "market_discovery": {"available": True, "events": ["ACTIVE_MOVER"]}}}
+        merged = merge_signal_context_archive(old, [
+            {"id": "new-signal", "regime": "TRENDING_UP", "board_agrees": True,
+             "market_discovery": {"available": True, "events": ["BREAKOUT_UP"]}}
+        ])
+        self.assertIn("older-signal", merged)
+        self.assertEqual(merged["older-signal"]["market_discovery"]["events"], ["ACTIVE_MOVER"])
+        self.assertIn("new-signal", merged)
 
     def test_market_discovery_links_only_fresh_pre_signal_observations(self):
         from datetime import datetime, timezone
