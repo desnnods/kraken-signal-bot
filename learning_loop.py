@@ -46,7 +46,20 @@ def _context_index(team, research):
     result = {}
     for item in discoveries if isinstance(discoveries, list) else []:
         if isinstance(item, dict) and item.get("id") is not None:
-            result[str(item["id"])] = item
+            market = item.get("market_discovery", {})
+            market = market if isinstance(market, dict) else {}
+            events = market.get("events", []) if market.get("available") else []
+            events = events if isinstance(events, list) else []
+            priority = ("BREAKOUT_UP", "BREAKOUT_DOWN", "ACCELERATION_UP",
+                        "ACCELERATION_DOWN", "ACTIVE_MOVER", "WATCH")
+            market_event = next((name for name in priority if name in events),
+                                "OTHER" if events else "UNAVAILABLE")
+            result[str(item["id"])] = {
+                **item,
+                "market_event": market_event,
+                "liquidity_tier": market.get("liquidity_tier", "UNKNOWN")
+                    if market.get("available") else "UNKNOWN",
+            }
 
     # market_team retains only its 100 newest discovery cards. Recover older
     # context from the immutable board snapshot for the exact signal candle.
@@ -130,6 +143,13 @@ def build_feedback(research, team=None):
                 (horizon, strategy, direction, "ALL", "ALL", version),
                 (horizon, strategy, direction, regime, agreement_key, version),
             ]
+            market_event = context.get("market_event", "UNAVAILABLE")
+            liquidity_tier = context.get("liquidity_tier", "UNKNOWN")
+            if market_event != "UNAVAILABLE":
+                # Keep market-event cohorts separate from the strategy baseline.
+                # They are descriptive and remain subject to the same sample gate.
+                keys.append((horizon, strategy, direction, "ALL", "ALL", version,
+                             market_event, liquidity_tier))
             for key in keys:
                 row = buckets[key]
                 row["n"] += 1
@@ -147,7 +167,8 @@ def build_feedback(research, team=None):
 
     summaries = []
     for key, row in sorted(buckets.items()):
-        horizon, strategy, direction, regime, agreement, version = key
+        horizon, strategy, direction, regime, agreement, version = key[:6]
+        market_event, liquidity_tier = key[6:8] if len(key) > 6 else ("ALL", "ALL")
         values = row["returns"]
         n = len(values)
         cluster_means = [sum(items) / len(items) for items in row["clusters"].values() if items]
@@ -175,6 +196,7 @@ def build_feedback(research, team=None):
             "horizon_hours": int(horizon), "strategy": strategy,
             "direction": direction, "regime": regime,
             "candle_board_relation": agreement, "execution_model_version": version,
+            "market_event": market_event, "liquidity_tier": liquidity_tier,
             "completed_observations": n,
             "independent_pair_days": cluster_n,
             "raw_mean_net_return_pct": round(raw_mean, 6) if raw_mean is not None else None,
@@ -193,6 +215,7 @@ def build_feedback(research, team=None):
     handoffs = {
         "strategy_lab": "Compare strategy and direction slices; retain independent variants.",
         "candle_analyst": "Compare outcomes across contemporaneous regimes and board agreement.",
+        "market_discovery": "Compare completed markouts by pre-signal breakout/acceleration event and observed liquidity tier; never treat an event tag as an order approval.",
         "market_intelligence": "News context is descriptive only; test dated event cohorts separately before attributing edge.",
         "risk_manager": "Use observed MAE, drawdown and execution costs to stress-test sizing; do not infer safety from win rate.",
         "coordinator": "Resolve disagreement using completed evidence; UNKNOWN/UNRESOLVED context stays unknown.",
