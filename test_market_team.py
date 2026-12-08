@@ -34,7 +34,13 @@ class MarketTeamTests(unittest.TestCase):
         stats = strategy_statistics([
             {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
              "execution_model_version": 4,
-             "markouts": {"24": {"net_return_pct": "not-a-number"}}}
+             "markouts": {"24": {"net_return_pct": "not-a-number"}}},
+            {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
+             "execution_model_version": 4,
+             "markouts": {"24": {"net_return_pct": float("nan")}}},
+            {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
+             "execution_model_version": 4,
+             "markouts": {"24": {"net_return_pct": float("inf")}}}
         ])
         row = stats["trend:LONG:exec_v4"]
         self.assertEqual(row["completed_24h"], 0)
