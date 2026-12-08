@@ -237,11 +237,24 @@ def merge_signal_context_archive(previous, discoveries, limit=10000):
     for item in discoveries if isinstance(discoveries, list) else []:
         if not isinstance(item, dict) or item.get("id") is None:
             continue
-        archive[str(item["id"])] = {
+        key = str(item["id"])
+        previous_item = archive.get(key, {})
+        previous_item = previous_item if isinstance(previous_item, dict) else {}
+        market_context = item.get("market_discovery", {})
+        market_context = market_context if isinstance(market_context, dict) else {}
+        previous_market = previous_item.get("market_discovery", {})
+        # A failed/missing department must not erase a valid historical handoff.
+        if (not market_context.get("available")
+                and isinstance(previous_market, dict)
+                and previous_market.get("available")):
+            market_context = previous_market
+        archive[key] = {
             "id": item["id"],
-            "regime": item.get("regime", "UNKNOWN"),
-            "board_agrees": item.get("board_agrees"),
-            "market_discovery": item.get("market_discovery", {}),
+            "regime": item.get("regime") or previous_item.get("regime", "UNKNOWN"),
+            "board_agrees": item.get("board_agrees")
+                if item.get("board_agrees") is not None
+                else previous_item.get("board_agrees"),
+            "market_discovery": market_context,
         }
     # Dict insertion order keeps the newest updated records at the end.
     return dict(list(archive.items())[-max(1, int(limit)):]) 
