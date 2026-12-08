@@ -42,66 +42,9 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python bot.py
 
-      - name: Save paper trading history
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          if [ -f paper_state.json ]; then
-            git add paper_state.json
-          fi
-          if [ -f challenge_paper_state.json ]; then
-            git add challenge_paper_state.json
-          fi
-
-          if ! git diff --cached --quiet; then
-            git commit -m "Update paper trading history"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase paper-state update on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish paper state after three attempts."
-            exit 1
-          fi
-
       - name: Run broad all-size market discovery
         if: github.ref == 'refs/heads/main'
         run: python market_discovery.py
-
-      - name: Save market discovery history
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f market_discovery_state.json ]; then
-            git add market_discovery_state.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update broad market discovery history"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase market-discovery state on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish market-discovery state after three attempts."
-            exit 1
-          fi
 
       - name: Run unrestricted live-signal research
         if: github.ref == 'refs/heads/main'
@@ -110,92 +53,62 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python live_research.py
 
-      - name: Save independent live-research history
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f live_research_state.json ]; then
-            git add live_research_state.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update unrestricted live research history"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase live-research state on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish live-research state after three attempts."
-            exit 1
-          fi
-
-
       - name: Coordinate specialist analysis
         if: github.ref == 'refs/heads/main'
         run: python market_team.py
-
-      - name: Save coordinated market-team history
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f market_team_state.json ]; then
-            git add market_team_state.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update coordinated market-team history"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase market-team state on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish market-team state after three attempts."
-            exit 1
-          fi
 
       - name: Run evidence-gated specialist learning loop
         if: github.ref == 'refs/heads/main'
         run: python learning_loop.py
 
-      - name: Save specialist learning feedback
-        if: github.ref == 'refs/heads/main'
+      # Persist all generated ledgers together. always() preserves completed
+      # modules' output if a later department fails, without several pushes
+      # and rebases in the same workflow run.
+      - name: Save all paper and research state in one commit
+        if: always() && github.ref == 'refs/heads/main'
         run: |
+          if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+            echo "Repository checkout unavailable; no state files can be saved."
+            exit 0
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f learning_feedback_state.json ]; then
-            git add learning_feedback_state.json
+
+          for file in \
+            paper_state.json \
+            challenge_paper_state.json \
+            market_discovery_state.json \
+            live_research_state.json \
+            market_team_state.json \
+            learning_feedback_state.json
+          do
+            if [ -f "$file" ]; then
+              git add "$file"
+            fi
+          done
+
+          if git diff --cached --quiet; then
+            echo "No paper or research state changes to save."
+            exit 0
           fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update evidence-gated specialist learning feedback"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase learning feedback on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish learning feedback after three attempts."
-            exit 1
-          fi
+
+          git commit -m "Update Atlas paper and research state"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "Could not rebase Atlas state update on latest main."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "All generated paper and research state saved."
+              exit 0
+            fi
+            echo "Push raced with another main-branch update; retrying ($attempt/3)."
+            sleep 2
+          done
+          echo "Could not publish Atlas state after three attempts."
+          exit 1
 
       # bot.py sends a best-effort heartbeat after persisting paper state.
       # Do not send a second curl heartbeat here: a Telegram timeout must not
