@@ -62,12 +62,13 @@ class LearningLoopTests(unittest.TestCase):
 
     def test_market_discovery_events_flow_into_separate_learning_cohorts(self):
         signal = self.make_signal(1, 0.8)
-        team = {"specialists": {"strategy_lab": {"recent_discoveries": [{
+        # The signal has aged out of recent_discoveries but remains archived.
+        team = {"signal_context_archive": {"s1": {
             "id": "s1", "regime": "TRENDING_UP", "board_agrees": True,
             "market_discovery": {"available": True,
                 "events": ["BREAKOUT_UP", "ACCELERATION_UP"],
                 "liquidity_tier": "MEDIUM"},
-        }]}}}
+        }}}
         result = build_feedback({"signals": [signal]}, team)
         event_rows = [row for row in result["performance_slices"]
                       if row["market_event"] == "BREAKOUT_UP"]
