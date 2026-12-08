@@ -1,5 +1,5 @@
 import unittest
-from market_team import board_consensus, classify_regime, coordinate, strategy_statistics
+from market_team import board_consensus, classify_regime, coordinate, match_market_observation, strategy_statistics
 
 
 class MarketTeamTests(unittest.TestCase):
@@ -96,6 +96,50 @@ class MarketTeamTests(unittest.TestCase):
         self.assertEqual(result["specialists"]["strategy_lab"]["recent_discoveries"][0]["regime"], "NO_BOARD")
         empty = coordinate([], [])
         self.assertEqual(empty["coordination"]["linked_discoveries"], 0)
+
+    def test_market_discovery_links_only_fresh_pre_signal_observations(self):
+        from datetime import datetime, timezone
+        detected = 5000
+        discovery = {"markets": {"XBTUSD": [
+            {"pair": "XBTUSD", "candle_time": 2700, "observed_at_epoch": 4000,
+             "events": ["ACTIVE_MOVER"], "liquidity_tier": "HIGH"},
+            {"pair": "XBTUSD", "candle_time": 3600, "observed_at_epoch": 4510,
+             "events": ["BREAKOUT_UP", "ACCELERATION_UP"],
+             "return_1h_pct": 2.1, "volume_ratio_15m": 2.0,
+             "liquidity_tier": "MEDIUM"},
+            # Candle is not closed at detection time.
+            {"pair": "XBTUSD", "candle_time": 4500, "observed_at_epoch": 4600,
+             "events": ["BREAKOUT_DOWN"]},
+            # Scan itself happened after signal detection.
+            {"pair": "XBTUSD", "candle_time": 3600, "observed_at_epoch": 5010,
+             "events": ["BREAKOUT_DOWN"]},
+            {"pair": "ETHUSD", "candle_time": 3600, "observed_at_epoch": 4510,
+             "events": ["BREAKOUT_DOWN"]},
+        ]}}
+        result = match_market_observation(discovery, "XBTUSD", detected)
+        self.assertTrue(result["available"])
+        self.assertEqual(result["events"], ["BREAKOUT_UP", "ACCELERATION_UP"])
+        self.assertEqual(result["observed_at_epoch"], 4510)
+        self.assertEqual(result["age_seconds_at_detection"], 490)
+
+        signal = {"id": "s1", "pair": "XBTUSD", "base": "XBT",
+                  "strategy": "trend", "direction": "LONG", "signal_time": 3600,
+                  "detected_utc": datetime.fromtimestamp(detected, timezone.utc).isoformat()}
+        coordinated = coordinate({"signals": [signal]}, {}, discovery=discovery)
+        linked = coordinated["specialists"]["strategy_lab"]["recent_discoveries"][0]
+        self.assertEqual(linked["market_discovery"]["events"], ["BREAKOUT_UP", "ACCELERATION_UP"])
+
+    def test_market_discovery_context_rejects_future_and_stale_observations(self):
+        future = {"markets": {"XBTUSD": [
+            {"pair": "XBTUSD", "candle_time": 3600, "observed_at_epoch": 5001,
+             "events": ["BREAKOUT_UP"]}
+        ]}}
+        self.assertFalse(match_market_observation(future, "XBTUSD", 5000)["available"])
+        stale = {"markets": {"XBTUSD": [
+            {"pair": "XBTUSD", "candle_time": 0, "observed_at_epoch": 1000,
+             "events": ["BREAKOUT_UP"]}
+        ]}}
+        self.assertFalse(match_market_observation(stale, "XBTUSD", 5000)["available"])
 
     def test_coordinator_links_specialists(self):
         research = {"candle_board": {"x": {"pair": "XXBTZUSD", "altname": "XBTUSD",
