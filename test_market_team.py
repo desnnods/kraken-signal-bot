@@ -128,6 +128,8 @@ class MarketTeamTests(unittest.TestCase):
         coordinated = coordinate({"signals": [signal]}, {}, discovery=discovery)
         linked = coordinated["specialists"]["strategy_lab"]["recent_discoveries"][0]
         self.assertEqual(linked["market_discovery"]["events"], ["BREAKOUT_UP", "ACCELERATION_UP"])
+        self.assertEqual(coordinated["coordination"]["market_observation_links"], 1)
+        self.assertEqual(coordinated["coordination"]["market_event_links"], 1)
 
     def test_market_discovery_context_rejects_future_and_stale_observations(self):
         future = {"markets": {"XBTUSD": [
