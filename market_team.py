@@ -168,6 +168,69 @@ def news_context(context, base, signal_time=None):
             "context_as_of_utc": generated}
 
 
+def match_market_observation(discovery, pair, detected_time, max_age_seconds=3600):
+    """Attach the newest already-observed, fully closed 15m market event to a signal.
+
+    Both the observation timestamp and candle close must precede signal detection.
+    This prevents a later scan's market snapshot from leaking into historical context.
+    """
+    if not pair or detected_time is None or not isinstance(discovery, dict):
+        return {"available": False, "reason": "NO_MATCHING_SIGNAL_TIME"}
+    try:
+        detected_epoch = float(detected_time)
+    except (TypeError, ValueError, OverflowError):
+        return {"available": False, "reason": "INVALID_SIGNAL_TIME"}
+
+    markets = discovery.get("markets", {})
+    history = markets.get(pair, []) if isinstance(markets, dict) else []
+    observations = list(history) if isinstance(history, list) else []
+    # Older state files may have scan history but no per-market index.
+    if not observations:
+        scans = discovery.get("scans", [])
+        for scan in scans if isinstance(scans, list) else []:
+            if not isinstance(scan, dict):
+                continue
+            rows = scan.get("observations", [])
+            for item in rows if isinstance(rows, list) else []:
+                if isinstance(item, dict) and item.get("pair") == pair:
+                    observations.append(item)
+
+    eligible = []
+    for item in observations:
+        if not isinstance(item, dict) or item.get("pair") != pair:
+            continue
+        try:
+            observed = float(item["observed_at_epoch"])
+            candle_open = float(item["candle_time"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+        # Kraken 15m OHLC timestamps identify candle opens. Do not use a candle
+        # until its full interval has elapsed, or a scan from after signal detection.
+        if candle_open + 900 > detected_epoch or observed > detected_epoch:
+            continue
+        age = detected_epoch - observed
+        if age < 0 or age > max_age_seconds:
+            continue
+        eligible.append((observed, item, age))
+
+    if not eligible:
+        return {"available": False, "reason": "NO_FRESH_PRE_SIGNAL_OBSERVATION"}
+    observed, item, age = max(eligible, key=lambda row: row[0])
+    return {
+        "available": True,
+        "observed_at_epoch": observed,
+        "candle_time": item.get("candle_time"),
+        "age_seconds_at_detection": int(age),
+        "events": item.get("events", []),
+        "return_1h_pct": item.get("return_1h_pct"),
+        "return_4h_pct": item.get("return_4h_pct"),
+        "volume_ratio_15m": item.get("volume_ratio_15m"),
+        "liquidity_tier": item.get("liquidity_tier"),
+        "quote_volume_24h_usd": item.get("quote_volume_24h_usd"),
+        "execution_note": item.get("execution_note"),
+    }
+
+
 def coordinate(research, context, feedback=None, discovery=None):
     research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
@@ -245,6 +308,7 @@ def coordinate(research, context, feedback=None, discovery=None):
             "status": signal.get("status"),
             "board_agrees": agreement,
             "regime": board.get("regime") if board else "NO_BOARD",
+            "market_discovery": match_market_observation(discovery, pair, detected_time),
             "news": news_context(context, signal.get("base", ""), detected_time),
         })
     def discovery_sort_time(item):
@@ -310,11 +374,13 @@ def run():
                         "regime_counts": result["specialists"]["candle_analyst"]["regime_counts"],
                         "strategy_direction_stats": result["specialists"]["strategy_lab"]["strategy_direction_stats"],
                         "news_available": result["specialists"]["market_intelligence"]["available"],
-        "market_discovery_available": result["specialists"]["market_discovery"]["available"],
-        "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
-                        "learning_available": result["specialists"]["learning_loop"]["available"],
                         "market_discovery_available": result["specialists"]["market_discovery"]["available"],
                         "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
+                        "signals_with_market_context": sum(
+                            item.get("market_discovery", {}).get("available", False)
+                            for item in result["specialists"]["strategy_lab"]["recent_discoveries"]
+                        ),
+                        "learning_available": result["specialists"]["learning_loop"]["available"],
                     }})
     result["history"] = history[-MAX_HISTORY:]
     tmp = OUT.with_suffix(".tmp")
