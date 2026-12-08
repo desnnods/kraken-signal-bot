@@ -60,6 +60,23 @@ class LearningLoopTests(unittest.TestCase):
         self.assertEqual({x["regime"] for x in rows}, {"ALL", "TRENDING_UP"})
         self.assertIn("AGREES", {x["candle_board_relation"] for x in rows})
 
+    def test_market_discovery_events_flow_into_separate_learning_cohorts(self):
+        signal = self.make_signal(1, 0.8)
+        team = {"specialists": {"strategy_lab": {"recent_discoveries": [{
+            "id": "s1", "regime": "TRENDING_UP", "board_agrees": True,
+            "market_discovery": {"available": True,
+                "events": ["BREAKOUT_UP", "ACCELERATION_UP"],
+                "liquidity_tier": "MEDIUM"},
+        }]}}}
+        result = build_feedback({"signals": [signal]}, team)
+        event_rows = [row for row in result["performance_slices"]
+                      if row["market_event"] == "BREAKOUT_UP"]
+        self.assertEqual({row["liquidity_tier"] for row in event_rows}, {"MEDIUM"})
+        self.assertEqual({row["horizon_hours"] for row in event_rows}, {1, 24})
+        # The baseline strategy cohorts remain present and are not overwritten.
+        self.assertTrue(any(row["market_event"] == "ALL"
+                            for row in result["performance_slices"]))
+
     def test_execution_versions_remain_separate(self):
         signals = [self.make_signal(1, 1, version=3), self.make_signal(2, 1, version=4)]
         result = build_feedback({"signals": signals})
