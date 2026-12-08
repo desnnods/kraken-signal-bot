@@ -231,6 +231,22 @@ def match_market_observation(discovery, pair, detected_time, max_age_seconds=360
     }
 
 
+def merge_signal_context_archive(previous, discoveries, limit=10000):
+    """Retain compact signal-time specialist context for later outcome learning."""
+    archive = dict(previous) if isinstance(previous, dict) else {}
+    for item in discoveries if isinstance(discoveries, list) else []:
+        if not isinstance(item, dict) or item.get("id") is None:
+            continue
+        archive[str(item["id"])] = {
+            "id": item["id"],
+            "regime": item.get("regime", "UNKNOWN"),
+            "board_agrees": item.get("board_agrees"),
+            "market_discovery": item.get("market_discovery", {}),
+        }
+    # Dict insertion order keeps the newest updated records at the end.
+    return dict(list(archive.items())[-max(1, int(limit)):]) 
+
+
 def coordinate(research, context, feedback=None, discovery=None):
     research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
@@ -373,6 +389,10 @@ def run():
     old = read_json(OUT)
     history = old.get("history", []) if isinstance(old, dict) else []
     history = history if isinstance(history, list) else []
+    result["signal_context_archive"] = merge_signal_context_archive(
+        old.get("signal_context_archive", {}) if isinstance(old, dict) else {},
+        result["specialists"]["strategy_lab"]["recent_discoveries"],
+    )
     history.append({"generated_utc": result["generated_utc"],
                     "coordination": result["coordination"],
                     "specialists": {
