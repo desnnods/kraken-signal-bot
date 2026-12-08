@@ -7,6 +7,7 @@ challenge account. Scores are descriptive agreement counts, not probabilities.
 """
 from __future__ import annotations
 import json
+import math
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -89,7 +90,7 @@ def strategy_statistics(signals):
                 value = float(mark["net_return_pct"])
             except (TypeError, ValueError, OverflowError):
                 value = None
-            if value is not None:
+            if value is not None and math.isfinite(value):
                 row["completed_24h"] += 1
                 row["net_returns_24h"].append(value)
                 row["positive_24h"] += value > 0
@@ -310,11 +311,9 @@ def run():
                         "regime_counts": result["specialists"]["candle_analyst"]["regime_counts"],
                         "strategy_direction_stats": result["specialists"]["strategy_lab"]["strategy_direction_stats"],
                         "news_available": result["specialists"]["market_intelligence"]["available"],
-        "market_discovery_available": result["specialists"]["market_discovery"]["available"],
-        "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
-                        "learning_available": result["specialists"]["learning_loop"]["available"],
                         "market_discovery_available": result["specialists"]["market_discovery"]["available"],
                         "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
+                        "learning_available": result["specialists"]["learning_loop"]["available"],
                     }})
     result["history"] = history[-MAX_HISTORY:]
     tmp = OUT.with_suffix(".tmp")
