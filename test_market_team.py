@@ -108,6 +108,20 @@ class MarketTeamTests(unittest.TestCase):
         self.assertEqual(merged["older-signal"]["market_discovery"]["events"], ["ACTIVE_MOVER"])
         self.assertIn("new-signal", merged)
 
+    def test_failed_department_does_not_erase_archived_market_context(self):
+        old = {"signal-1": {"id": "signal-1", "regime": "TRENDING_UP",
+            "board_agrees": True,
+            "market_discovery": {"available": True, "events": ["BREAKOUT_UP"]}}}
+        merged = merge_signal_context_archive(old, [{
+            "id": "signal-1", "regime": "NO_BOARD", "board_agrees": None,
+            "market_discovery": {"available": False,
+                                 "reason": "NO_FRESH_PRE_SIGNAL_OBSERVATION"},
+        }])
+        self.assertTrue(merged["signal-1"]["market_discovery"]["available"])
+        self.assertEqual(merged["signal-1"]["market_discovery"]["events"], ["BREAKOUT_UP"])
+        self.assertEqual(merged["signal-1"]["regime"], "TRENDING_UP")
+        self.assertTrue(merged["signal-1"]["board_agrees"])
+
     def test_market_discovery_links_only_fresh_pre_signal_observations(self):
         from datetime import datetime, timezone
         detected = 5000
