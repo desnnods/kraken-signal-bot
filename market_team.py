@@ -355,7 +355,13 @@ def coordinate(research, context, feedback=None, discovery=None):
             "board_agreements": sum(x["board_agrees"] is True for x in discoveries),
             "board_disagreements": sum(x["board_agrees"] is False for x in discoveries),
             "unresolved": sum(x["board_agrees"] is None for x in discoveries),
-            "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+            "market_observation_links": sum(
+                x.get("market_discovery", {}).get("available", False) for x in discoveries
+            ),
+            "market_event_links": sum(
+                bool(x.get("market_discovery", {}).get("events")) for x in discoveries
+            ),
+            "interpretation": "Department context links are descriptive, time-aligned evidence, not trade approvals.",
         },
     }
 
