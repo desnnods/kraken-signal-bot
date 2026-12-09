@@ -35,6 +35,15 @@ jobs:
           python -m py_compile market_discovery.py bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
           python -m unittest -v test_market_discovery test_bot test_challenge_paper test_risk_scenarios test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
 
+      # Refresh dated market/news context before specialist coordination.
+      # The producer is context-only and never creates or approves trade signals.
+      - name: Run market intelligence
+        if: github.ref == 'refs/heads/main'
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python market_intelligence.py
+
       - name: Run paper scanner
         if: github.ref == 'refs/heads/main'
         env:
@@ -79,6 +88,7 @@ jobs:
             paper_state.json \
             challenge_paper_state.json \
             market_discovery_state.json \
+            market_context.json \
             live_research_state.json \
             market_team_state.json \
             learning_feedback_state.json
