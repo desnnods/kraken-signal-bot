@@ -536,6 +536,12 @@ def main():
     OUT.write_text(json.dumps(context, indent=2, ensure_ascii=False))
     message = make_brief(context)
     print(message)
+    # The workflow may refresh this context on every scan. Keep the research
+    # feed current without flooding Telegram with repeated full briefings.
+    notify = os.getenv("ATLAS_INTEL_TELEGRAM", "1").strip().lower() in {"1", "true", "yes", "on"}
+    if not notify:
+        print("Telegram market briefing disabled by ATLAS_INTEL_TELEGRAM; dated context was saved.")
+        return
     try:
         telegram(message[:3900])
     except Exception as exc:
