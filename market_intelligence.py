@@ -440,6 +440,10 @@ def fear_greed():
         return {"unavailable": f"{type(exc).__name__}: {exc}"}
 
 
+def telegram_notifications_enabled():
+    return os.getenv("ATLAS_INTEL_TELEGRAM", "1").strip().lower() in {"1", "true", "yes", "on"}
+
+
 def telegram(message):
     token, chat = os.getenv("TG_TOKEN", "").strip(), os.getenv("TG_CHAT_ID", "").strip()
     if not token or not chat:
@@ -538,7 +542,7 @@ def main():
     print(message)
     # The workflow may refresh this context on every scan. Keep the research
     # feed current without flooding Telegram with repeated full briefings.
-    notify = os.getenv("ATLAS_INTEL_TELEGRAM", "1").strip().lower() in {"1", "true", "yes", "on"}
+    notify = telegram_notifications_enabled()
     if not notify:
         print("Telegram market briefing disabled by ATLAS_INTEL_TELEGRAM; dated context was saved.")
         return
