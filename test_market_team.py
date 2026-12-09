@@ -121,6 +121,17 @@ class MarketTeamTests(unittest.TestCase):
         self.assertEqual(risk["daily_relative_strength"]["open_positions"], 1)
         self.assertEqual(risk["risk_tiers"]["risk_100"]["risk_usd_per_trade"], 100)
 
+    def test_malformed_challenge_collections_do_not_crash_or_fake_counts(self):
+        result = coordinate({}, {}, challenge={
+            "momentum_risk_scenarios": {
+                "risk_35": {"open": "not-a-list", "pending": 7, "closed": None}
+            }
+        })
+        tier = result["specialists"]["risk_manager"]["risk_tiers"]["risk_35"]
+        self.assertEqual(tier["open_positions"], 0)
+        self.assertEqual(tier["pending_entries"], 0)
+        self.assertEqual(tier["closed_trades"], 0)
+
     def test_coordinator_links_specialists(self):
         research = {"candle_board": {"x": {"pair": "XXBTZUSD", "altname": "XBTUSD",
             "candle_time": 100, "close": 100,
