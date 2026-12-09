@@ -187,14 +187,19 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
             equity = round(float(equity), 2) if equity is not None else None
         except (TypeError, ValueError, OverflowError):
             equity = None
+        def safe_count(value):
+            try:
+                return len(value) if value is not None else 0
+            except TypeError:
+                return 0
         return {
             "available": True,
             "status": account.get("status", "UNKNOWN"),
             "equity_usd": equity,
             "max_drawdown_pct": account.get("max_drawdown_pct"),
-            "open_positions": len(account.get("open", account.get("positions", {})) or {}),
-            "pending_entries": len(account.get("pending", []) or []),
-            "closed_trades": len(account.get("closed", []) or []),
+            "open_positions": safe_count(account.get("open", account.get("positions", {}))),
+            "pending_entries": safe_count(account.get("pending", [])),
+            "closed_trades": safe_count(account.get("closed", [])),
             "risk_usd_per_trade": account.get("risk_usd"),
         }
     risk_scenarios = challenge.get("momentum_risk_scenarios", {})
