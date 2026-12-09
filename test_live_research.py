@@ -217,7 +217,7 @@ class LiveResearchTests(unittest.TestCase):
              "features": {}, "detected_utc": "2026-12-06T00:00:00Z"}
             for i in range(lr.MAX_ALERTS_PER_RUN + 2)
         ]}
-        now = 1796603400  # 2026-12-06 00:30 UTC
+        now = 1796517000  # 2026-12-06 00:30 UTC
         with patch.object(lr.bot, "send_telegram", return_value=True) as send:
             result = lr.dispatch_research_alerts(state, now_epoch=now)
         self.assertEqual(send.call_count, lr.MAX_ALERTS_PER_RUN)
@@ -233,7 +233,7 @@ class LiveResearchTests(unittest.TestCase):
              "entry_price": 1.0, "alert_attempts": 0,
              "detected_utc": "2026-12-06T00:00:00Z"},
         ]}
-        now = 1796603400  # 2026-12-06 00:30 UTC
+        now = 1796517000  # 2026-12-06 00:30 UTC
         with patch.object(lr.bot, "send_telegram", return_value=True) as send:
             result = lr.dispatch_research_alerts(state, now_epoch=now)
         self.assertEqual(send.call_count, 1)
@@ -252,7 +252,7 @@ class LiveResearchTests(unittest.TestCase):
              "entry_price": 1.0, "alert_attempts": 0,
              "detected_utc": "2026-12-06T00:00:00Z"},
         ]}
-        now = 1796603400  # 2026-12-06 00:30 UTC
+        now = 1796517000  # 2026-12-06 00:30 UTC
         with patch.object(lr.bot, "send_telegram", return_value=True) as send:
             result = lr.dispatch_research_alerts(state, now_epoch=now)
         self.assertEqual(send.call_count, 1)
