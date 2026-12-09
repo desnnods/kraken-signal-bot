@@ -60,6 +60,29 @@ class LearningLoopTests(unittest.TestCase):
         self.assertEqual({x["regime"] for x in rows}, {"ALL", "TRENDING_UP"})
         self.assertIn("AGREES", {x["candle_board_relation"] for x in rows})
 
+    def test_challenge_risk_tiers_flow_into_read_only_learning_feedback(self):
+        team = {"specialists": {"risk_manager": {
+            "available": True,
+            "updated_utc": "2026-12-09T12:00:00Z",
+            "risk_tiers": {
+                "risk_35": {"risk_usd_per_trade": 35, "status": "RUNNING",
+                            "equity_usd": 10100, "max_drawdown_pct": 0.8,
+                            "open_positions": 1, "pending_entries": 0, "closed_trades": 4},
+                "risk_50": {"risk_usd_per_trade": 50, "status": "RUNNING",
+                            "equity_usd": 10050, "max_drawdown_pct": 1.4,
+                            "open_positions": 1, "pending_entries": 0, "closed_trades": 4},
+                "risk_100": {"risk_usd_per_trade": 100, "status": "FAILED",
+                             "equity_usd": 9700, "max_drawdown_pct": 3.0,
+                             "open_positions": 0, "pending_entries": 0, "closed_trades": 4},
+            },
+        }}}
+        result = build_feedback({"signals": []}, team)
+        review = result["challenge_risk_review"]
+        self.assertTrue(review["available"])
+        self.assertEqual(set(review["risk_tiers"]), {"risk_35", "risk_50", "risk_100"})
+        self.assertEqual(review["risk_tiers"]["risk_100"]["status"], "FAILED")
+        self.assertIn("never changes risk sizing", " ".join(result["guardrails"]))
+
     def test_execution_versions_remain_separate(self):
         signals = [self.make_signal(1, 1, version=3), self.make_signal(2, 1, version=4)]
         result = build_feedback({"signals": signals})
