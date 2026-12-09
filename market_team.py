@@ -196,9 +196,15 @@ def build_department_handoffs(feedback):
             return (0, 0)
 
     ranked = sorted(rows, key=sort_key, reverse=True)
+    def independent_days(row):
+        try:
+            return int(row.get("independent_pair_days") or 0)
+        except (TypeError, ValueError, OverflowError):
+            return 0
+
     robust = [row for row in ranked
               if row.get("evidence") in ("POSITIVE_HISTORICAL_EVIDENCE", "NEGATIVE_HISTORICAL_EVIDENCE")
-              and (row.get("independent_pair_days") or 0) >= minimum]
+              and independent_days(row) >= minimum]
     watch = [row for row in ranked if row not in robust]
     all_rows = [compact(row) for row in ranked[:20]]
     robust_rows = [compact(row) for row in robust[:20]]
@@ -330,6 +336,12 @@ def coordinate(research, context, feedback=None, discovery=None):
     discoveries.sort(key=discovery_sort_time, reverse=True)
     stats = strategy_statistics(signals)
     department_handoffs = build_department_handoffs(feedback)
+    department_handoffs["market_intelligence"]["context_available"] = bool(context) and "_read_error" not in context
+    department_handoffs["market_intelligence"]["context_as_of_utc"] = context.get("generated_utc")
+    discovery_scans = discovery.get("scans", []) if isinstance(discovery.get("scans"), list) else []
+    latest_observations = discovery_scans[-1].get("observations", []) if discovery_scans and isinstance(discovery_scans[-1], dict) else []
+    department_handoffs["market_discovery"]["latest_observation_count"] = len(latest_observations) if isinstance(latest_observations, list) else 0
+    department_handoffs["market_discovery"]["latest_observations"] = latest_observations[:20] if isinstance(latest_observations, list) else []
     regime_counts = defaultdict(int)
     for board in by_pair.values():
         regime_counts[board["regime"]] += 1
