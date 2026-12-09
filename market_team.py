@@ -16,6 +16,7 @@ CONTEXT = Path("market_context.json")
 OUT = Path("market_team_state.json")
 FEEDBACK = Path("learning_feedback_state.json")
 DISCOVERY = Path("market_discovery_state.json")
+CHALLENGE = Path("challenge_paper_state.json")
 MAX_HISTORY = 500
 
 
@@ -168,7 +169,7 @@ def news_context(context, base, signal_time=None):
             "context_as_of_utc": generated}
 
 
-def coordinate(research, context, feedback=None, discovery=None):
+def coordinate(research, context, feedback=None, discovery=None, challenge=None):
     research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
     signals = research.get("signals", [])
@@ -177,6 +178,35 @@ def coordinate(research, context, feedback=None, discovery=None):
     context = context if isinstance(context, dict) else {"_read_error": "Invalid context root"}
     feedback = feedback if isinstance(feedback, dict) else {}
     discovery = discovery if isinstance(discovery, dict) else {}
+    challenge = challenge if isinstance(challenge, dict) else {}
+    def account_view(account):
+        if not isinstance(account, dict):
+            return {"available": False}
+        equity = account.get("equity", account.get("balance", account.get("cash")))
+        try:
+            equity = round(float(equity), 2) if equity is not None else None
+        except (TypeError, ValueError, OverflowError):
+            equity = None
+        return {
+            "available": True,
+            "status": account.get("status", "UNKNOWN"),
+            "equity_usd": equity,
+            "max_drawdown_pct": account.get("max_drawdown_pct"),
+            "open_positions": len(account.get("open", account.get("positions", {})) or {}),
+            "pending_entries": len(account.get("pending", []) or []),
+            "closed_trades": len(account.get("closed", []) or []),
+            "risk_usd_per_trade": account.get("risk_usd"),
+        }
+    risk_scenarios = challenge.get("momentum_risk_scenarios", {})
+    risk_scenarios = risk_scenarios if isinstance(risk_scenarios, dict) else {}
+    challenge_view = {
+        "available": bool(challenge) and "_read_error" not in challenge,
+        "updated_utc": challenge.get("updated_utc"),
+        "risk_tiers": {name: account_view(account) for name, account in risk_scenarios.items()},
+        "legacy_momentum": account_view(challenge.get("momentum")),
+        "daily_relative_strength": account_view(challenge.get("daily_rs")),
+        "note": "Independent paper challenge ledgers only; not live account performance or a trade command.",
+    }
     by_pair = {}
     by_pair_time = {}
     for item in boards.values():
@@ -277,8 +307,8 @@ def coordinate(research, context, feedback=None, discovery=None):
                 "latest_observations": ((discovery.get("scans") or [{}])[-1].get("observations", [])[:100] if discovery.get("scans") else []),
                 "note": "Broad all-size observations are evidence for specialist review, not trade approvals."
             },
-            "risk_manager": {"status": "OBSERVATION_ONLY",
-                "note": "Risk checks are not used to suppress discovery; challenge eligibility remains separate."},
+            "risk_manager": {"status": "OBSERVATION_ONLY", **challenge_view,
+                "note": "Risk checks are not used to suppress discovery. Compare all independent challenge tiers, equity and drawdown; never infer safety from win rate or automatically change sizing."},
             "learning_loop": {"available": bool(feedback) and "_read_error" not in feedback,
                 "mode": feedback.get("mode", "NO_FEEDBACK_YET"),
                 "minimum_sample": feedback.get("minimum_sample_for_evidence_label"),
@@ -298,8 +328,8 @@ def coordinate(research, context, feedback=None, discovery=None):
 
 def run():
     research, context, feedback = read_json(RESEARCH), read_json(CONTEXT), read_json(FEEDBACK)
-    discovery = read_json(DISCOVERY)
-    result = coordinate(research, context, feedback, discovery)
+    discovery, challenge = read_json(DISCOVERY), read_json(CHALLENGE)
+    result = coordinate(research, context, feedback, discovery, challenge)
     old = read_json(OUT)
     history = old.get("history", []) if isinstance(old, dict) else []
     history = history if isinstance(history, list) else []
@@ -313,6 +343,8 @@ def run():
         "market_discovery_available": result["specialists"]["market_discovery"]["available"],
         "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
                         "learning_available": result["specialists"]["learning_loop"]["available"],
+                        "challenge_available": result["specialists"]["risk_manager"]["available"],
+                        "challenge_risk_tiers": result["specialists"]["risk_manager"]["risk_tiers"],
                         "market_discovery_available": result["specialists"]["market_discovery"]["available"],
                         "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
                     }})
