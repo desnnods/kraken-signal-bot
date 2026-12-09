@@ -94,6 +94,12 @@ class MarketIntelligenceTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertIn("Job Openings", rows[0]["title"])
 
+    def test_telegram_briefing_can_be_disabled_without_disabling_context(self):
+        with patch.dict("os.environ", {"ATLAS_INTEL_TELEGRAM": "0"}):
+            self.assertFalse(mi.telegram_notifications_enabled())
+        with patch.dict("os.environ", {"ATLAS_INTEL_TELEGRAM": "true"}):
+            self.assertTrue(mi.telegram_notifications_enabled())
+
     def test_sponsored_content_is_flagged(self):
         article = {"title": "Commissioned: project announces partnership", "summary": "", "source": "test", "url": "https://example.com", "published": ""}
         tagged = mi.classify(article)
