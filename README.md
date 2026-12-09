@@ -146,7 +146,8 @@ Typical outputs:
 The GitHub Actions workflow `.github/workflows/scan.yml` is temporarily manual-dispatch-only while the GitHub Actions allowance is exhausted. When run on `main`, it executes the regression suite, refreshes dated market intelligence, runs the paper scanner and broad discovery, and records independent forward research. `market_team.py` builds current signal-time context, computes a same-cycle learning review from completed executable-quote markouts, and routes structured evidence packets to strategy, candle, intelligence, discovery and risk specialists. `learning_loop.py` then persists the evidence summary and audit history. This removes the old one-scan delay in department visibility while keeping the feedback record for future cycles.
 
 State files are part of the research record:
-- `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.\n- `paper_state.json` — general scanner paper history.
+- `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.
+- `paper_state.json` — general scanner paper history.
 - `challenge_paper_state.json` — the two independent challenge ledgers.
 - `live_research_state.json` — independent discovery observations and markouts.
 - `market_team_state.json` — coordinated specialist snapshots and same-cycle structured learning handoffs for each department.
