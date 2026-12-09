@@ -188,10 +188,7 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
         except (TypeError, ValueError, OverflowError):
             equity = None
         def safe_count(value):
-            try:
-                return len(value) if value is not None else 0
-            except TypeError:
-                return 0
+            return len(value) if isinstance(value, (list, dict, tuple, set)) else 0
         return {
             "available": True,
             "status": account.get("status", "UNKNOWN"),
