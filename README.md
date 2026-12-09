@@ -67,7 +67,7 @@ This is not intended to be a pile of unrelated indicators or several bots compet
                  comparisons before promotion
 ```
 
-The diagram describes the intended information architecture, not a claim that every module currently runs in one synchronous call. The scheduled workflow is the operational orchestrator for broad market discovery, the scanner, paper-account update, independent research and specialist coordination. The market-intelligence producer is a separate module; the coordinator can consume its saved `market_context.json` when available. Keep workflow wiring and data freshness explicit: a missing or stale context file must never be treated as bullish, bearish or neutral evidence.
+The workflow is the operational orchestrator. It refreshes dated market intelligence, runs the scanner and broad discovery, records independent forward research, then coordinates current candle/market context with current markouts. The coordinator builds a same-cycle evidence review and routes structured handoffs to each specialist. The learning loop then persists the same evidence summary for audit and the next cycle. Missing or stale context remains explicitly unresolved.
 
 ## What each compartment is responsible for
 
@@ -149,8 +149,8 @@ State files are part of the research record:
 - `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.\n- `paper_state.json` — general scanner paper history.
 - `challenge_paper_state.json` — the two independent challenge ledgers.
 - `live_research_state.json` — independent discovery observations and markouts.
-- `market_team_state.json` — coordinated specialist snapshots, including the previous cycle's feedback.
-- `learning_feedback_state.json` — completed-markout performance slices and evidence-gated department handoffs.
+- `market_team_state.json` — coordinated specialist snapshots and same-cycle structured learning handoffs for each department.
+- `learning_feedback_state.json` — completed-markout performance slices, evidence labels and auditable department handoffs.
 - `market_context.json` — saved market/news context when generated.
 
 Do not delete, reset, truncate or replace account histories to make performance look better. Any schema migration must preserve old records, be tested against legacy state and be safely recoverable. A successful manual Actions run does not prove that scheduled runs are reliable; monitor event type, cadence, job steps, state timestamps and commit/push outcomes separately.
