@@ -110,6 +110,7 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          ATLAS_INTEL_TELEGRAM: "0"
         run: python market_intelligence.py
 
       - name: Save market intelligence context
