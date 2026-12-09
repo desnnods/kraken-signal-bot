@@ -103,6 +103,41 @@ jobs:
             exit 1
           fi
 
+      # Refresh context before new research/coordinator snapshots. The module
+      # writes an explicit dated context file and treats feed outages as warnings.
+      - name: Refresh market and news intelligence
+        if: github.ref == 'refs/heads/main'
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python market_intelligence.py
+
+      - name: Save market intelligence context
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f market_context.json ]; then
+            git add market_context.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update dated market intelligence context"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "Could not rebase market-context update on latest main."
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push raced with another main-branch update; retrying ($attempt/3)."
+              sleep 2
+            done
+            echo "Could not publish market context after three attempts."
+            exit 1
+          fi
+
       - name: Run unrestricted live-signal research
         if: github.ref == 'refs/heads/main'
         env:
@@ -136,6 +171,37 @@ jobs:
             exit 1
           fi
 
+      # These are the actual independent $10k shadow challenge ledgers.
+      # Run them explicitly; they are not updated by bot.py.
+      - name: Update $10k challenge paper accounts
+        if: github.ref == 'refs/heads/main'
+        run: python challenge_paper.py
+
+      - name: Save $10k challenge account history
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f challenge_paper_state.json ]; then
+            git add challenge_paper_state.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update independent $10k challenge simulations"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "Could not rebase challenge-account state on latest main."
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push raced with another main-branch update; retrying ($attempt/3)."
+              sleep 2
+            done
+            echo "Could not publish challenge-account state after three attempts."
+            exit 1
+          fi
 
       - name: Coordinate specialist analysis
         if: github.ref == 'refs/heads/main'
