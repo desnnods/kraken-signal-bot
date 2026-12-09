@@ -217,11 +217,49 @@ class LiveResearchTests(unittest.TestCase):
              "features": {}, "detected_utc": "2026-12-06T00:00:00Z"}
             for i in range(lr.MAX_ALERTS_PER_RUN + 2)
         ]}
+        now = 1796603400  # 2026-12-06 00:30 UTC
         with patch.object(lr.bot, "send_telegram", return_value=True) as send:
-            result = lr.dispatch_research_alerts(state)
+            result = lr.dispatch_research_alerts(state, now_epoch=now)
         self.assertEqual(send.call_count, lr.MAX_ALERTS_PER_RUN)
         self.assertEqual(result["sent"], lr.MAX_ALERTS_PER_RUN)
         self.assertEqual(result["still_pending"], 2)
+
+    def test_dispatch_expires_stale_backlog_without_deleting_research(self):
+        state = {"signals": [
+            {"id": "stale", "alert_status": "PENDING", "alert_score": 99,
+             "entry_price": 1.0, "alert_attempts": 0,
+             "detected_utc": "2026-12-05T00:00:00Z"},
+            {"id": "fresh", "alert_status": "PENDING", "alert_score": 2,
+             "entry_price": 1.0, "alert_attempts": 0,
+             "detected_utc": "2026-12-06T00:00:00Z"},
+        ]}
+        now = 1796603400  # 2026-12-06 00:30 UTC
+        with patch.object(lr.bot, "send_telegram", return_value=True) as send:
+            result = lr.dispatch_research_alerts(state, now_epoch=now)
+        self.assertEqual(send.call_count, 1)
+        self.assertEqual(state["signals"][0]["alert_status"], "STALE_PENDING")
+        self.assertEqual(state["signals"][1]["alert_status"], "SENT")
+        self.assertEqual(result["stale"], 1)
+        self.assertEqual(result["still_pending"], 0)
+        self.assertEqual(len(state["signals"]), 2)
+
+    def test_dispatch_marks_exhausted_alerts_without_starving_fresh_ones(self):
+        state = {"signals": [
+            {"id": "exhausted", "alert_status": "PENDING", "alert_score": 99,
+             "entry_price": 1.0, "alert_attempts": 5,
+             "detected_utc": "2026-12-06T00:00:00Z"},
+            {"id": "fresh", "alert_status": "PENDING", "alert_score": 2,
+             "entry_price": 1.0, "alert_attempts": 0,
+             "detected_utc": "2026-12-06T00:00:00Z"},
+        ]}
+        now = 1796603400  # 2026-12-06 00:30 UTC
+        with patch.object(lr.bot, "send_telegram", return_value=True) as send:
+            result = lr.dispatch_research_alerts(state, now_epoch=now)
+        self.assertEqual(send.call_count, 1)
+        self.assertEqual(state["signals"][0]["alert_status"], "DELIVERY_FAILED")
+        self.assertEqual(state["signals"][1]["alert_status"], "SENT")
+        self.assertEqual(result["exhausted"], 1)
+        self.assertEqual(result["still_pending"], 0)
 
 
 if __name__ == "__main__":
