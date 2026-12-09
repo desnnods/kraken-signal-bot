@@ -143,7 +143,7 @@ Typical outputs:
 
 ## Automation and state preservation
 
-The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, persists paper-account state, runs independent signal research, coordinates the specialist team, then computes and persists evidence-gated learning feedback. The coordinator consumes the previous cycle's feedback, creating a continuous loop across runs. It is scheduled and can also be manually dispatched.
+The GitHub Actions workflow `.github/workflows/scan.yml` is temporarily manual-dispatch-only while the GitHub Actions allowance is exhausted. When run on `main`, it executes the regression suite, refreshes dated market intelligence, runs the paper scanner and broad discovery, and records independent forward research. `market_team.py` builds current signal-time context, computes a same-cycle learning review from completed executable-quote markouts, and routes structured evidence packets to strategy, candle, intelligence, discovery and risk specialists. `learning_loop.py` then persists the evidence summary and audit history. This removes the old one-scan delay in department visibility while keeping the feedback record for future cycles.
 
 State files are part of the research record:
 - `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.\n- `paper_state.json` — general scanner paper history.
