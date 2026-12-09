@@ -169,6 +169,80 @@ def news_context(context, base, signal_time=None):
             "context_as_of_utc": generated}
 
 
+
+def build_department_handoffs(feedback):
+    """Turn validated learning slices into small, structured packets for every team."""
+    feedback = feedback if isinstance(feedback, dict) else {}
+    rows = feedback.get("performance_slices", [])
+    rows = [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+    try:
+        minimum = max(1, int(feedback.get("minimum_sample_for_evidence_label", 30)))
+    except (TypeError, ValueError, OverflowError):
+        minimum = 30
+
+    def compact(row):
+        fields = ("horizon_hours", "strategy", "direction", "regime",
+                  "candle_board_relation", "execution_model_version",
+                  "completed_observations", "independent_pair_days",
+                  "win_rate_pct", "mean_net_return_pct", "ci95_lower_pct",
+                  "ci95_upper_pct", "mean_mfe_pct", "mean_mae_pct", "evidence", "action")
+        return {key: row.get(key) for key in fields if key in row}
+
+    def sort_key(row):
+        try:
+            return (int(row.get("independent_pair_days") or 0),
+                    int(row.get("completed_observations") or 0))
+        except (TypeError, ValueError, OverflowError):
+            return (0, 0)
+
+    ranked = sorted(rows, key=sort_key, reverse=True)
+    robust = [row for row in ranked
+              if row.get("evidence") in ("POSITIVE_HISTORICAL_EVIDENCE", "NEGATIVE_HISTORICAL_EVIDENCE")
+              and (row.get("independent_pair_days") or 0) >= minimum]
+    watch = [row for row in ranked if row not in robust]
+    all_rows = [compact(row) for row in ranked[:20]]
+    robust_rows = [compact(row) for row in robust[:20]]
+    watch_rows = [compact(row) for row in watch[:20]]
+
+    return {
+        "strategy_lab": {
+            "purpose": "Compare strategy and LONG/SHORT evidence without merging strategy identities.",
+            "validated_slices": robust_rows, "watchlist": watch_rows,
+        },
+        "candle_analyst": {
+            "purpose": "Compare outcome slices by contemporaneous regime and candle-board agreement.",
+            "validated_slices": [compact(row) for row in robust
+                if row.get("regime") not in (None, "ALL")][:20],
+            "watchlist": [compact(row) for row in watch
+                if row.get("regime") not in (None, "ALL")][:20],
+        },
+        "market_intelligence": {
+            "purpose": "Supply dated event cohorts for later testing; do not infer news causality from return slices.",
+            "context_available": None,
+            "instruction": "Keep news context time-aligned; test event-linked cohorts separately before attribution.",
+        },
+        "market_discovery": {
+            "purpose": "Keep untraded movers and missed opportunities visible alongside executed-signal outcomes.",
+            "instruction": "Do not interpret a missing markout as a losing trade or hide an untraded discovery.",
+            "signal_outcome_slices": all_rows,
+        },
+        "risk_manager": {
+            "purpose": "Review downside, MAE, drawdown and execution costs, not win rate alone.",
+            "validated_negative_slices": [compact(row) for row in robust
+                if row.get("evidence") == "NEGATIVE_HISTORICAL_EVIDENCE"][:20],
+            "watchlist": watch_rows,
+            "instruction": "No sizing or challenge rule changes from this observational handoff.",
+        },
+        "coordinator": {
+            "purpose": "Compare specialist evidence and preserve disagreement and uncertainty.",
+            "validated_slice_count": len(robust),
+            "watchlist_slice_count": len(watch),
+            "minimum_independent_pair_days": minimum,
+            "validated_slices": robust_rows,
+            "watchlist": watch_rows,
+        },
+    }
+
 def coordinate(research, context, feedback=None, discovery=None):
     research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
@@ -255,6 +329,7 @@ def coordinate(research, context, feedback=None, discovery=None):
             return 0.0
     discoveries.sort(key=discovery_sort_time, reverse=True)
     stats = strategy_statistics(signals)
+    department_handoffs = build_department_handoffs(feedback)
     regime_counts = defaultdict(int)
     for board in by_pair.values():
         regime_counts[board["regime"]] += 1
@@ -266,20 +341,20 @@ def coordinate(research, context, feedback=None, discovery=None):
                 "articles": len(context.get("articles", [])),
                 "fear_greed": context.get("fear_greed", {}),
                 "macro_events": context.get("macro_calendar", []),
-                "feed_errors": context.get("feed_errors", [])},
+                "feed_errors": context.get("feed_errors", []),\n                "learning_handoff": department_handoffs["market_intelligence"]},
             "candle_analyst": {"markets_with_board": len(by_pair),
-                "regime_counts": dict(regime_counts), "markets": by_pair},
+                "regime_counts": dict(regime_counts), "markets": by_pair,\n                "learning_handoff": department_handoffs["candle_analyst"]},
             "strategy_lab": {"signals": len(signals), "strategy_direction_stats": stats,
-                "recent_discoveries": discoveries[:100]},
+                "recent_discoveries": discoveries[:100],\n                "learning_handoff": department_handoffs["strategy_lab"]},
             "market_discovery": {
                 "available": bool(discovery) and "_read_error" not in discovery,
                 "last_scan_utc": discovery.get("last_scan_utc"),
                 "universe_summary": discovery.get("universe_summary", {}),
                 "latest_observations": ((discovery.get("scans") or [{}])[-1].get("observations", [])[:100] if discovery.get("scans") else []),
-                "note": "Broad all-size observations are evidence for specialist review, not trade approvals."
+                "note": "Broad all-size observations are evidence for specialist review, not trade approvals.",\n                "learning_handoff": department_handoffs["market_discovery"]
             },
             "risk_manager": {"status": "OBSERVATION_ONLY",
-                "note": "Risk checks are not used to suppress discovery; challenge eligibility remains separate."},
+                "note": "Risk checks are not used to suppress discovery; challenge eligibility remains separate.",\n                "learning_handoff": department_handoffs["risk_manager"]},
             "learning_loop": {"available": bool(feedback) and "_read_error" not in feedback,
                 "mode": feedback.get("mode", "NO_FEEDBACK_YET"),
                 "minimum_sample": feedback.get("minimum_sample_for_evidence_label"),
@@ -292,7 +367,7 @@ def coordinate(research, context, feedback=None, discovery=None):
             "board_agreements": sum(x["board_agrees"] is True for x in discoveries),
             "board_disagreements": sum(x["board_agrees"] is False for x in discoveries),
             "unresolved": sum(x["board_agrees"] is None for x in discoveries),
-            "interpretation": "Agreement is descriptive context, not a probability or trade approval.",
+            "learning_review": {"validated_slices": len(department_handoffs["coordinator"]["validated_slices"]),\n                "watchlist_slices": len(department_handoffs["coordinator"]["watchlist"]),\n                "feedback_source_utc": feedback.get("generated_utc")},\n            "interpretation": "Agreement and historical learning evidence are descriptive, not probabilities or trade approvals.",
         },
     }
 
@@ -300,8 +375,7 @@ def coordinate(research, context, feedback=None, discovery=None):
 def run():
     research, context, feedback = read_json(RESEARCH), read_json(CONTEXT), read_json(FEEDBACK)
     discovery = read_json(DISCOVERY)
-    result = coordinate(research, context, feedback, discovery)
-    old = read_json(OUT)
+    # Build current-cycle context first, then score current markouts against it.\n    # The final coordinator output gives every specialist its own structured packet.\n    preliminary = coordinate(research, context, feedback, discovery)\n    try:\n        from learning_loop import build_feedback\n        current_feedback = build_feedback(research, preliminary)\n    except (ImportError, TypeError, ValueError) as exc:\n        current_feedback = dict(feedback) if isinstance(feedback, dict) else {}\n        current_feedback["same_cycle_feedback_error"] = f"{type(exc).__name__}: {exc}"\n    result = coordinate(research, context, current_feedback, discovery)\n    old = read_json(OUT)
     history = old.get("history", []) if isinstance(old, dict) else []
     history = history if isinstance(history, list) else []
     history.append({"generated_utc": result["generated_utc"],
