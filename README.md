@@ -67,7 +67,7 @@ This is not intended to be a pile of unrelated indicators or several bots compet
                  comparisons before promotion
 ```
 
-The diagram describes the intended information architecture, not a claim that every module currently runs in one synchronous call. The scheduled workflow is the operational orchestrator for broad market discovery, the scanner, paper-account update, independent research and specialist coordination. The market-intelligence producer is a separate module; the coordinator can consume its saved `market_context.json` when available. Keep workflow wiring and data freshness explicit: a missing or stale context file must never be treated as bullish, bearish or neutral evidence.
+The diagram describes the information architecture, not a claim that every module runs in one synchronous call. The GitHub workflow orchestrates the scanner, broad discovery, dated market-intelligence refresh, unrestricted research, independent $10k challenge simulations, specialist coordination and the evidence-feedback loop. Market context is refreshed and persisted before research is coordinated. Missing, failed or stale context must never be treated as bullish, bearish or neutral evidence.
 
 ## What each compartment is responsible for
 
@@ -143,7 +143,7 @@ Typical outputs:
 
 ## Automation and state preservation
 
-The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, persists paper-account state, runs independent signal research, coordinates the specialist team, then computes and persists evidence-gated learning feedback. The coordinator consumes the previous cycle's feedback, creating a continuous loop across runs. It is scheduled and can also be manually dispatched.
+The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, broad discovery, market/news intelligence, unrestricted signal research and the independent $10k challenge simulations. It persists each state file before specialist coordination, then computes and persists evidence-gated learning feedback. The coordinator consumes the previous cycle's feedback; the next cycle feeds newly completed outcomes back into specialist review. The workflow is currently **manual-dispatch only** because the GitHub Actions allowance is exhausted; the hourly schedule remains paused until the allowance resets and the workflow is validated again.
 
 State files are part of the research record:
 - `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.\n- `paper_state.json` — general scanner paper history.
