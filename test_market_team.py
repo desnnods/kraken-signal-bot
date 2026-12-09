@@ -1,5 +1,5 @@
 import unittest
-from market_team import board_consensus, classify_regime, coordinate, strategy_statistics
+from market_team import board_consensus, classify_regime, coordinate, strategy_statistics, build_department_handoffs
 
 
 class MarketTeamTests(unittest.TestCase):
@@ -115,6 +115,52 @@ class MarketTeamTests(unittest.TestCase):
         self.assertEqual(result["specialists"]["candle_analyst"]["markets_with_board"], 1)
         self.assertTrue(result["specialists"]["strategy_lab"]["recent_discoveries"][0]["board_agrees"])
         self.assertEqual(result["coordination"]["board_agreements"], 1)
+
+
+    def test_learning_feedback_is_routed_to_each_specialist(self):
+        feedback = {
+            "generated_utc": "2026-12-09T00:00:00+00:00",
+            "minimum_sample_for_evidence_label": 30,
+            "performance_slices": [
+                {"horizon_hours": 24, "strategy": "trend", "direction": "SHORT",
+                 "regime": "TRENDING_DOWN", "candle_board_relation": "AGREES",
+                 "execution_model_version": "4", "completed_observations": 90,
+                 "independent_pair_days": 35, "mean_net_return_pct": 1.4,
+                 "evidence": "POSITIVE_HISTORICAL_EVIDENCE", "action": "OBSERVE_ONLY"},
+                {"horizon_hours": 24, "strategy": "trend", "direction": "LONG",
+                 "regime": "TRENDING_UP", "candle_board_relation": "DISAGREES",
+                 "execution_model_version": "4", "completed_observations": 80,
+                 "independent_pair_days": 32, "mean_net_return_pct": -1.1,
+                 "evidence": "NEGATIVE_HISTORICAL_EVIDENCE", "action": "OBSERVE_ONLY"},
+                {"horizon_hours": 24, "strategy": "new_setup", "direction": "LONG",
+                 "regime": "RANGING", "candle_board_relation": "UNRESOLVED",
+                 "execution_model_version": "4", "completed_observations": 4,
+                 "independent_pair_days": 2, "mean_net_return_pct": 0.3,
+                 "evidence": "INSUFFICIENT_SAMPLE", "action": "OBSERVE_ONLY"},
+            ],
+        }
+        result = coordinate({"signals": []}, {}, feedback)
+        specialists = result["specialists"]
+        for name in ("strategy_lab", "candle_analyst", "market_intelligence",
+                     "market_discovery", "risk_manager"):
+            self.assertIn("learning_handoff", specialists[name])
+        self.assertEqual(len(specialists["strategy_lab"]["learning_handoff"]["validated_slices"]), 2)
+        self.assertEqual(len(specialists["strategy_lab"]["learning_handoff"]["watchlist"]), 1)
+        self.assertEqual(len(specialists["risk_manager"]["learning_handoff"]["validated_negative_slices"]), 1)
+        self.assertEqual(result["coordination"]["learning_review"]["validated_slices"], 2)
+
+    def test_small_samples_never_enter_validated_department_handoffs(self):
+        packets = build_department_handoffs({
+            "minimum_sample_for_evidence_label": 30,
+            "performance_slices": [{
+                "evidence": "POSITIVE_HISTORICAL_EVIDENCE",
+                "independent_pair_days": 4,
+                "completed_observations": 100,
+                "strategy": "trend", "direction": "LONG", "horizon_hours": 24,
+            }],
+        })
+        self.assertEqual(packets["coordinator"]["validated_slices"], [])
+        self.assertEqual(len(packets["coordinator"]["watchlist"]), 1)
 
 
 if __name__ == "__main__":
