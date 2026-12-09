@@ -97,6 +97,30 @@ class MarketTeamTests(unittest.TestCase):
         empty = coordinate([], [])
         self.assertEqual(empty["coordination"]["linked_discoveries"], 0)
 
+    def test_coordinator_receives_all_independent_challenge_risk_tiers(self):
+        challenge = {
+            "updated_utc": "2026-12-09T12:00:00Z",
+            "momentum_risk_scenarios": {
+                "risk_35": {"risk_usd": 35, "equity": 10120, "status": "RUNNING",
+                            "max_drawdown_pct": 1.2, "open": [{}], "pending": [], "closed": [{}]},
+                "risk_50": {"risk_usd": 50, "equity": 9950, "status": "RUNNING",
+                            "max_drawdown_pct": 2.0, "open": [], "pending": [{}], "closed": [{}]},
+                "risk_100": {"risk_usd": 100, "equity": 9700, "status": "FAILED",
+                             "max_drawdown_pct": 3.0, "open": [], "pending": [], "closed": [{}]},
+            },
+            "momentum": {"balance": 10010, "status": "RUNNING", "open": [], "closed": []},
+            "daily_rs": {"equity": 10030, "status": "RUNNING", "positions": {"XBTUSD": {} }},
+        }
+        result = coordinate({}, {}, challenge=challenge)
+        risk = result["specialists"]["risk_manager"]
+        self.assertTrue(risk["available"])
+        self.assertEqual(set(risk["risk_tiers"]), {"risk_35", "risk_50", "risk_100"})
+        self.assertEqual(risk["risk_tiers"]["risk_35"]["equity_usd"], 10120.0)
+        self.assertEqual(risk["risk_tiers"]["risk_50"]["pending_entries"], 1)
+        self.assertEqual(risk["risk_tiers"]["risk_100"]["status"], "FAILED")
+        self.assertEqual(risk["daily_relative_strength"]["open_positions"], 1)
+        self.assertEqual(risk["risk_tiers"]["risk_100"]["risk_usd_per_trade"], 100)
+
     def test_coordinator_links_specialists(self):
         research = {"candle_board": {"x": {"pair": "XXBTZUSD", "altname": "XBTUSD",
             "candle_time": 100, "close": 100,
