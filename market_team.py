@@ -341,20 +341,25 @@ def coordinate(research, context, feedback=None, discovery=None):
                 "articles": len(context.get("articles", [])),
                 "fear_greed": context.get("fear_greed", {}),
                 "macro_events": context.get("macro_calendar", []),
-                "feed_errors": context.get("feed_errors", []),\n                "learning_handoff": department_handoffs["market_intelligence"]},
+                "feed_errors": context.get("feed_errors", []),
+                "learning_handoff": department_handoffs["market_intelligence"]},
             "candle_analyst": {"markets_with_board": len(by_pair),
-                "regime_counts": dict(regime_counts), "markets": by_pair,\n                "learning_handoff": department_handoffs["candle_analyst"]},
+                "regime_counts": dict(regime_counts), "markets": by_pair,
+                "learning_handoff": department_handoffs["candle_analyst"]},
             "strategy_lab": {"signals": len(signals), "strategy_direction_stats": stats,
-                "recent_discoveries": discoveries[:100],\n                "learning_handoff": department_handoffs["strategy_lab"]},
+                "recent_discoveries": discoveries[:100],
+                "learning_handoff": department_handoffs["strategy_lab"]},
             "market_discovery": {
                 "available": bool(discovery) and "_read_error" not in discovery,
                 "last_scan_utc": discovery.get("last_scan_utc"),
                 "universe_summary": discovery.get("universe_summary", {}),
                 "latest_observations": ((discovery.get("scans") or [{}])[-1].get("observations", [])[:100] if discovery.get("scans") else []),
-                "note": "Broad all-size observations are evidence for specialist review, not trade approvals.",\n                "learning_handoff": department_handoffs["market_discovery"]
+                "note": "Broad all-size observations are evidence for specialist review, not trade approvals.",
+                "learning_handoff": department_handoffs["market_discovery"]
             },
             "risk_manager": {"status": "OBSERVATION_ONLY",
-                "note": "Risk checks are not used to suppress discovery; challenge eligibility remains separate.",\n                "learning_handoff": department_handoffs["risk_manager"]},
+                "note": "Risk checks are not used to suppress discovery; challenge eligibility remains separate.",
+                "learning_handoff": department_handoffs["risk_manager"]},
             "learning_loop": {"available": bool(feedback) and "_read_error" not in feedback,
                 "mode": feedback.get("mode", "NO_FEEDBACK_YET"),
                 "minimum_sample": feedback.get("minimum_sample_for_evidence_label"),
@@ -367,7 +372,10 @@ def coordinate(research, context, feedback=None, discovery=None):
             "board_agreements": sum(x["board_agrees"] is True for x in discoveries),
             "board_disagreements": sum(x["board_agrees"] is False for x in discoveries),
             "unresolved": sum(x["board_agrees"] is None for x in discoveries),
-            "learning_review": {"validated_slices": len(department_handoffs["coordinator"]["validated_slices"]),\n                "watchlist_slices": len(department_handoffs["coordinator"]["watchlist"]),\n                "feedback_source_utc": feedback.get("generated_utc")},\n            "interpretation": "Agreement and historical learning evidence are descriptive, not probabilities or trade approvals.",
+            "learning_review": {"validated_slices": len(department_handoffs["coordinator"]["validated_slices"]),
+                "watchlist_slices": len(department_handoffs["coordinator"]["watchlist"]),
+                "feedback_source_utc": feedback.get("generated_utc")},
+            "interpretation": "Agreement and historical learning evidence are descriptive, not probabilities or trade approvals.",
         },
     }
 
@@ -375,7 +383,17 @@ def coordinate(research, context, feedback=None, discovery=None):
 def run():
     research, context, feedback = read_json(RESEARCH), read_json(CONTEXT), read_json(FEEDBACK)
     discovery = read_json(DISCOVERY)
-    # Build current-cycle context first, then score current markouts against it.\n    # The final coordinator output gives every specialist its own structured packet.\n    preliminary = coordinate(research, context, feedback, discovery)\n    try:\n        from learning_loop import build_feedback\n        current_feedback = build_feedback(research, preliminary)\n    except (ImportError, TypeError, ValueError) as exc:\n        current_feedback = dict(feedback) if isinstance(feedback, dict) else {}\n        current_feedback["same_cycle_feedback_error"] = f"{type(exc).__name__}: {exc}"\n    result = coordinate(research, context, current_feedback, discovery)\n    old = read_json(OUT)
+    # Build current-cycle context first, then score current markouts against it.
+    # The final coordinator output gives every specialist its own structured packet.
+    preliminary = coordinate(research, context, feedback, discovery)
+    try:
+        from learning_loop import build_feedback
+        current_feedback = build_feedback(research, preliminary)
+    except (ImportError, TypeError, ValueError) as exc:
+        current_feedback = dict(feedback) if isinstance(feedback, dict) else {}
+        current_feedback["same_cycle_feedback_error"] = f"{type(exc).__name__}: {exc}"
+    result = coordinate(research, context, current_feedback, discovery)
+    old = read_json(OUT)
     history = old.get("history", []) if isinstance(old, dict) else []
     history = history if isinstance(history, list) else []
     history.append({"generated_utc": result["generated_utc"],
