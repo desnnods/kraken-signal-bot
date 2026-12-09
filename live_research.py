@@ -373,13 +373,33 @@ def prepare_research_alerts(state, now_epoch=None):
     return queued
 
 
-def dispatch_research_alerts(state):
-    """Send a bounded number of persisted research alerts and retain failed deliveries."""
-    pending = [
-        item for item in state.get("signals", [])
-        if isinstance(item, dict) and item.get("alert_status") == "PENDING"
-        and item.get("entry_price") is not None
-    ]
+def dispatch_research_alerts(state, now_epoch=None):
+    """Send fresh alerts only; age out stale backlog without deleting research."""
+    now_epoch = float(time.time() if now_epoch is None else now_epoch)
+    pending = []
+    stale = 0
+    exhausted = 0
+    from datetime import datetime
+    for item in state.get("signals", []):
+        if (not isinstance(item, dict) or item.get("alert_status") != "PENDING"
+                or item.get("entry_price") is None):
+            continue
+        detected = item.get("detected_utc")
+        try:
+            detected_epoch = datetime.fromisoformat(
+                str(detected).replace("Z", "+00:00")
+            ).timestamp()
+        except (TypeError, ValueError, OverflowError):
+            detected_epoch = None
+        if detected_epoch is not None and now_epoch - detected_epoch > MAX_ALERT_AGE_SECONDS:
+            item["alert_status"] = "STALE_PENDING"
+            stale += 1
+            continue
+        if int(item.get("alert_attempts", 0)) >= 5:
+            item["alert_status"] = "DELIVERY_FAILED"
+            exhausted += 1
+            continue
+        pending.append(item)
     pending.sort(
         key=lambda item: (
             float(item.get("alert_score") or 0.0),
@@ -390,12 +410,8 @@ def dispatch_research_alerts(state):
     sent = 0
     attempted = 0
     for signal in pending[:MAX_ALERTS_PER_RUN]:
-        attempts = int(signal.get("alert_attempts", 0))
-        if attempts >= 5:
-            signal["alert_status"] = "DELIVERY_FAILED"
-            continue
+        signal["alert_attempts"] = int(signal.get("alert_attempts", 0)) + 1
         attempted += 1
-        signal["alert_attempts"] = attempts + 1
         try:
             delivered = bot.send_telegram(research_alert_message(signal))
             if delivered:
@@ -408,9 +424,11 @@ def dispatch_research_alerts(state):
         except Exception as exc:
             signal["alert_last_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
     return {
-        "queued": len(pending),
+        "queued": len(pending) + stale + exhausted,
         "attempted": attempted,
         "sent": sent,
+        "stale": stale,
+        "exhausted": exhausted,
         "still_pending": sum(
             item.get("alert_status") == "PENDING"
             for item in state.get("signals", []) if isinstance(item, dict)
