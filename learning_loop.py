@@ -190,11 +190,34 @@ def build_feedback(research, team=None):
 
     # Department-level handoffs are deliberately recommendations for further
     # testing, never automatic parameter changes or signal suppression.
+    specialists = team.get("specialists", {})
+    specialists = specialists if isinstance(specialists, dict) else {}
+    risk_manager = specialists.get("risk_manager", {})
+    risk_manager = risk_manager if isinstance(risk_manager, dict) else {}
+    risk_tiers = risk_manager.get("risk_tiers", {})
+    risk_tiers = risk_tiers if isinstance(risk_tiers, dict) else {}
+    challenge_risk_review = {
+        "available": bool(risk_manager.get("available")),
+        "updated_utc": risk_manager.get("updated_utc"),
+        "risk_tiers": {
+            name: {
+                "risk_usd_per_trade": account.get("risk_usd_per_trade"),
+                "status": account.get("status"),
+                "equity_usd": account.get("equity_usd"),
+                "max_drawdown_pct": account.get("max_drawdown_pct"),
+                "open_positions": account.get("open_positions"),
+                "pending_entries": account.get("pending_entries"),
+                "closed_trades": account.get("closed_trades"),
+            }
+            for name, account in risk_tiers.items() if isinstance(account, dict)
+        },
+        "interpretation": "Parallel paper challenge outcomes are a risk comparison, not live performance or permission to change sizing.",
+    }
     handoffs = {
         "strategy_lab": "Compare strategy and direction slices; retain independent variants.",
         "candle_analyst": "Compare outcomes across contemporaneous regimes and board agreement.",
         "market_intelligence": "News context is descriptive only; test dated event cohorts separately before attributing edge.",
-        "risk_manager": "Use observed MAE, drawdown and execution costs to stress-test sizing; do not infer safety from win rate.",
+        "risk_manager": "Review MAE, drawdown and execution costs alongside matched $35/$50/$100 challenge outcomes; never select sizing from a short sample.",
         "coordinator": "Resolve disagreement using completed evidence; UNKNOWN/UNRESOLVED context stays unknown.",
     }
     return {
@@ -206,12 +229,14 @@ def build_feedback(research, team=None):
         "excluded_or_missing": excluded,
         "handoffs": handoffs,
         "performance_slices": summaries,
+        "challenge_risk_review": challenge_risk_review,
         "guardrails": [
             "Each horizon is evaluated as soon as its executable-quote markout is recorded; the parent signal may remain TRACKING for longer horizons.",
             "Legacy execution-model observations remain visibly versioned and are never silently blended with current fills.",
             "No strategy parameter, filter, signal, position, or paper-account balance is changed.",
             "Evidence intervals use pair-day clusters to reduce overlapping-signal dependence; they remain descriptive and are not proof of future profitability.",
             "Market/news context is joined only from the coordinator's signal-time record; missing context remains unresolved.",
+            "Challenge risk-tier summaries are read-only evidence; the learning loop never changes risk sizing or challenge ledgers.",
         ],
     }
 
