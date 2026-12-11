@@ -332,10 +332,17 @@ def extend_universe_with_discovery(universe, discovery_state, now_epoch=None):
             continue
         fresh.append(item)
 
+    def numeric(value):
+        try:
+            number = float(value)
+            return number if math.isfinite(number) else 0.0
+        except (TypeError, ValueError, OverflowError):
+            return 0.0
+
     fresh.sort(
         key=lambda item: (
-            float(item.get("activity_score") or 0.0),
-            float(item.get("quote_volume_24h_usd") or 0.0),
+            numeric(item.get("activity_score")),
+            numeric(item.get("quote_volume_24h_usd")),
         ),
         reverse=True,
     )
@@ -601,6 +608,7 @@ def run():
     queued_alerts = prepare_research_alerts(state)
     state["diagnostics"] = {"last_run_utc": now_utc(), "markets_available": len(base_universe), "markets_included": len(universe),
         "pending_pairs_added": pending_pairs_added,
+        "discovery_candidates_added": discovery_added,
         "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
         "research_alerts_queued": queued_alerts,
         "errors": errors[:20], "error_count": len(errors),
