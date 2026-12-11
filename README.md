@@ -67,7 +67,7 @@ This is not intended to be a pile of unrelated indicators or several bots compet
                  comparisons before promotion
 ```
 
-The diagram describes the information architecture, not a claim that every module runs in one synchronous call. The GitHub workflow orchestrates the scanner, broad discovery, dated market-intelligence refresh, unrestricted research, independent $10k challenge simulations, specialist coordination and the evidence-feedback loop. Market context is refreshed and persisted before research is coordinated. Missing, failed or stale context must never be treated as bullish, bearish or neutral evidence.
+The diagram describes the information architecture, not a claim that every module runs in one synchronous call. The GitHub workflow orchestrates the scanner, broad discovery, dated market-intelligence refresh, unrestricted research, independent $10k challenge simulations, specialist coordination and the evidence-feedback loop. The scanner updates only `paper_state.json`; `challenge_paper.py` is the sole owner of `challenge_paper_state.json` and is run exactly once by its dedicated workflow step. Market context is refreshed and persisted before research is coordinated. Missing, failed or stale context must never be treated as bullish, bearish or neutral evidence.
 
 ## What each compartment is responsible for
 
