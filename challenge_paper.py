@@ -413,7 +413,11 @@ def close_momentum_positions(account, prices, reason, exit_time=None):
             "spread_slippage_execution_cost": entry_cost + exit_cost,
             "commission_estimate": commission_total,
             "total_execution_cost": entry_cost + exit_cost + commission_total,
-            "execution_cost_model": "spread_slippage_plus_commission_v2" if commission_rate else "legacy_spread_plus_slippage_only",
+            "execution_cost_model": trade.get("execution_cost_model") or (
+                "spread_slippage_plus_commission_v2"
+                if commission_rate or entry_commission
+                else "legacy_spread_plus_slippage_only"
+            ),
             "exit": exit_price, "exit_time": exit_time,
             "exit_reason": reason, "gross_pnl": pnl, "net_pnl": net_pnl
         })
