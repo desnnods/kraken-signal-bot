@@ -202,7 +202,7 @@ class ChallengePaperTests(unittest.TestCase):
             "P": {"qty": 100.0, "last_price": 112.04}}}
         net_equity = cp.daily_liquidation_equity(account, {"P": 112.04})
         self.assertLess(net_equity, 11204.0)
-        self.assertGreater(net_equity, 11200.0 - 10.0)
+        self.assertAlmostEqual(net_equity, 11204.0 * (1 - cp.SPREAD - cp.SLIPPAGE - cp.COMMISSION_PER_SIDE))
 
     def test_daily_terminal_liquidation_records_sell_fill_and_cost(self):
         account = {"cash": 9000.0, "positions": {
@@ -210,9 +210,10 @@ class ChallengePaperTests(unittest.TestCase):
         cp.liquidate_daily_positions(account, {"P": 100.0},
                                      "CHALLENGE_TARGET", timestamp=123)
         self.assertEqual(account["positions"], {})
-        self.assertAlmostEqual(account["cash"], 9999.4)
+        self.assertAlmostEqual(account["cash"], 9996.8)
         self.assertEqual(account["transactions"][-1]["reason"], "CHALLENGE_TARGET")
-        self.assertAlmostEqual(account["transactions"][-1]["estimated_cost"], 0.6)
+        self.assertAlmostEqual(account["transactions"][-1]["estimated_cost"], 3.2)
+        self.assertAlmostEqual(account["transactions"][-1]["commission_estimate"], 2.6)
 
     def test_daily_terminal_liquidation_records_every_position(self):
         account = {
@@ -229,10 +230,10 @@ class ChallengePaperTests(unittest.TestCase):
         self.assertEqual(account["positions"], {})
         self.assertEqual({x["pair"] for x in account["transactions"]}, {"P1", "P2"})
         self.assertEqual(len(account["transactions"]), 2)
-        self.assertAlmostEqual(account["cash"], 8000.0 + 220.0*0.9994 + 150.0*0.9994)
+        self.assertAlmostEqual(account["cash"], 8000.0 + 220.0*0.9968 + 150.0*0.9968)
         by_pair = {x["pair"]: x for x in account["transactions"]}
-        self.assertAlmostEqual(by_pair["P1"]["estimated_cost"], 220.0*0.0006)
-        self.assertAlmostEqual(by_pair["P2"]["estimated_cost"], 150.0*0.0006)
+        self.assertAlmostEqual(by_pair["P1"]["estimated_cost"], 220.0*0.0032)
+        self.assertAlmostEqual(by_pair["P2"]["estimated_cost"], 150.0*0.0032)
 
     def test_daily_terminal_liquidation_handles_no_positions(self):
         account = {"cash": 9700.0, "positions": {}, "transactions": []}
@@ -261,6 +262,23 @@ class ChallengePaperTests(unittest.TestCase):
             + account["closed"][0]["exit_execution_cost"],
         )
         self.assertAlmostEqual(account["balance"], 120.0*(1-cp.SPREAD-cp.SLIPPAGE)-100.0+10000.0)
+
+    def test_new_momentum_trade_commission_is_included_in_net_pnl_and_cost_ledger(self):
+        account = {"balance": 10000.0, "open": [{
+            "pair": "P", "direction": "LONG", "entry": 100.0, "qty": 2.0,
+            "entry_execution_cost": 0.12,
+            "commission_per_side": cp.COMMISSION_PER_SIDE,
+            "entry_commission_est": 100.0 * 2.0 * cp.COMMISSION_PER_SIDE,
+            "stop": 90.0, "target": 150.0,
+        }], "pending": [], "closed": []}
+        cp.close_momentum_positions(account, {"P": 110.0}, "TEST", exit_time=456)
+        trade = account["closed"][0]
+        expected_commission = (100.0 * 2.0 + trade["exit"] * 2.0) * cp.COMMISSION_PER_SIDE
+        self.assertAlmostEqual(trade["commission_estimate"], expected_commission)
+        self.assertAlmostEqual(trade["net_pnl"], trade["gross_pnl"] - expected_commission)
+        self.assertAlmostEqual(trade["total_execution_cost"],
+                               trade["spread_slippage_execution_cost"] + expected_commission)
+        self.assertAlmostEqual(account["balance"], 10000.0 + trade["net_pnl"])
 
     def test_momentum_time_exit_closes_stale_long_at_completed_close(self):
         account = {"balance": 10000.0, "open": [{
