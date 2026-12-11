@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Two isolated Kraken Funded-style shadow accounts. Public data only; never places orders."""
 from __future__ import annotations
-import json, math, statistics, time, urllib.parse, urllib.request
+import json, math, os, statistics, time, urllib.parse, urllib.request
 from pathlib import Path
 
 API = "https://api.kraken.com/0/public/"
@@ -11,6 +11,11 @@ TARGET = 11_200.0
 FLOOR = 9_700.0
 SPREAD = 0.0004
 SLIPPAGE = 0.0002
+# Conservative placeholder aligned with the other Atlas research modules.
+# Override with the account's verified Kraken fee tier when known.
+COMMISSION_PER_SIDE = float(os.getenv("ATLAS_COMMISSION_PER_SIDE", "0.0026"))
+if not math.isfinite(COMMISSION_PER_SIDE) or not 0.0 <= COMMISSION_PER_SIDE <= 0.05:
+    raise ValueError("ATLAS_COMMISSION_PER_SIDE must be between 0 and 0.05.")
 MAX_MARKETS = 20
 MAX_POSITIONS = 3
 MAX_NOTIONAL = 1_000.0
@@ -150,6 +155,12 @@ def adx(bars, period=14):
 def fresh_state():
     return {
         "version": 1,
+        "execution_cost_config": {
+            "version": 2, "spread_per_side": SPREAD,
+            "slippage_per_side": SLIPPAGE,
+            "commission_per_side": COMMISSION_PER_SIDE,
+            "commission_source": "configurable_placeholder_not_verified_account_tier",
+        },
         "momentum": {"balance": START, "equity": START, "peak": START,
                      "max_drawdown_pct": 0.0, "equity_history": [],
                      "status": "RUNNING", "pending": [], "open": [],
@@ -176,6 +187,9 @@ def load_state():
     default = fresh_state()
     for k, v in default.items():
         state.setdefault(k, v)
+    # New cost assumptions apply only to new entries. Existing trades and
+    # closed history retain their recorded execution model and are not rewritten.
+    state.setdefault("execution_cost_config", default["execution_cost_config"])
     for strategy in ("momentum", "daily_rs"):
         for k, v in default[strategy].items():
             state[strategy].setdefault(k, v)
@@ -311,17 +325,24 @@ def manage_momentum(account, data, prices):
         entry_ref = entry_reference_price(trade)
         entry_cost = entry_execution_cost(trade)
         exit_cost = abs(exitp-raw)*trade["qty"]
-        account["balance"] += pnl
+        commission_rate = float(trade.get("commission_per_side", 0.0) or 0.0)
+        entry_commission = float(trade.get("entry_commission_est", 0.0) or 0.0)
+        exit_commission = exitp * trade["qty"] * commission_rate
+        commission_total = entry_commission + exit_commission
+        net_pnl = pnl - commission_total
+        account["balance"] += net_pnl
         account["closed"].append({
             **trade,
             "entry_reference_price": entry_ref,
             "entry_execution_cost": entry_cost,
             "exit_reference_price": raw,
             "exit_execution_cost": exit_cost,
-            "total_execution_cost": entry_cost + exit_cost,
-            "execution_cost_model": "spread_plus_slippage_only",
+            "spread_slippage_execution_cost": entry_cost + exit_cost,
+            "commission_estimate": commission_total,
+            "total_execution_cost": entry_cost + exit_cost + commission_total,
+            "execution_cost_model": "spread_slippage_plus_commission_v2" if commission_rate else "legacy_spread_plus_slippage_only",
             "exit": exitp, "exit_time": xt,
-            "exit_reason": reason, "net_pnl": pnl
+            "exit_reason": reason, "gross_pnl": pnl, "net_pnl": net_pnl
         })
     account["open"] = still
 
@@ -336,7 +357,11 @@ def momentum_equity(account, prices):
             p = float(p)
             sign = 1 if t["direction"]=="LONG" else -1
             mark = p*(1-SPREAD-SLIPPAGE) if sign==1 else p*(1+SPREAD+SLIPPAGE)
-            unreal += (mark-t["entry"])*t["qty"]*sign
+            commission_rate = float(t.get("commission_per_side", 0.0) or 0.0)
+            entry_commission = float(t.get("entry_commission_est", 0.0) or 0.0)
+            estimated_exit_commission = mark * t["qty"] * commission_rate
+            unreal += ((mark-t["entry"])*t["qty"]*sign
+                       - entry_commission - estimated_exit_commission)
     return account["balance"] + unreal
 
 
@@ -368,7 +393,12 @@ def close_momentum_positions(account, prices, reason, exit_time=None):
         entry_ref = entry_reference_price(trade)
         entry_cost = entry_execution_cost(trade)
         exit_cost = abs(exit_price-price)*trade["qty"]
-        account["balance"] += pnl
+        commission_rate = float(trade.get("commission_per_side", 0.0) or 0.0)
+        entry_commission = float(trade.get("entry_commission_est", 0.0) or 0.0)
+        exit_commission = exit_price * trade["qty"] * commission_rate
+        commission_total = entry_commission + exit_commission
+        net_pnl = pnl - commission_total
+        account["balance"] += net_pnl
         # Keep the complete closed-trade ledger and its round-trip cost audit.
         account.setdefault("closed", []).append({
             **trade,
@@ -376,10 +406,12 @@ def close_momentum_positions(account, prices, reason, exit_time=None):
             "entry_execution_cost": entry_cost,
             "exit_reference_price": price,
             "exit_execution_cost": exit_cost,
-            "total_execution_cost": entry_cost + exit_cost,
-            "execution_cost_model": "spread_plus_slippage_only",
+            "spread_slippage_execution_cost": entry_cost + exit_cost,
+            "commission_estimate": commission_total,
+            "total_execution_cost": entry_cost + exit_cost + commission_total,
+            "execution_cost_model": "spread_slippage_plus_commission_v2" if commission_rate else "legacy_spread_plus_slippage_only",
             "exit": exit_price, "exit_time": exit_time,
-            "exit_reason": reason, "net_pnl": pnl
+            "exit_reason": reason, "gross_pnl": pnl, "net_pnl": net_pnl
         })
     account["open"] = []
     account["pending"] = []
@@ -413,8 +445,10 @@ def update_momentum(account, universe, hourly, fourhour):
                 "direction":s["direction"],"signal_time":s["signal_time"],
                 "entry_time":nxt["time"],"entry":entry,"entry_reference_price":entry_reference,
                 "entry_execution_cost":abs(entry-entry_reference)*qty,
+                "commission_per_side":COMMISSION_PER_SIDE,
+                "entry_commission_est":entry*qty*COMMISSION_PER_SIDE,
+                "execution_cost_model":"spread_slippage_plus_commission_v2",
                 "initial_stop_risk_usd":abs(entry-stop)*qty,
-                "execution_cost_model":"spread_plus_slippage_only",
                 "stop":stop,"target":target,"qty":qty,
                 "last_price":current_prices.get(s["pair"], entry),
                 "last_checked_time":nxt["time"]-1})
@@ -481,7 +515,8 @@ def daily_features(bars):
 def daily_liquidation_equity(account, prices):
     """Equity after estimated costs to liquidate every held daily position."""
     return account["cash"] + sum(
-        pos["qty"] * prices.get(pair, pos["last_price"]) * (1-SPREAD-SLIPPAGE)
+        pos["qty"] * prices.get(pair, pos["last_price"])
+        * (1-SPREAD-SLIPPAGE-COMMISSION_PER_SIDE)
         for pair, pos in account.get("positions", {}).items()
     )
 
@@ -503,12 +538,16 @@ def liquidate_daily_positions(account, prices, reason, timestamp=None):
     for pair, pos in list(account.get("positions", {}).items()):
         price = prices.get(pair, pos["last_price"])
         notional = pos["qty"] * price
-        cost = notional * (SPREAD+SLIPPAGE)
+        spread_slippage_cost = notional * (SPREAD+SLIPPAGE)
+        commission = notional * COMMISSION_PER_SIDE
+        cost = spread_slippage_cost + commission
         account["cash"] += notional - cost
         # Keep the complete transaction ledger; it is the daily strategy execution history.
         account.setdefault("transactions", []).append({
             "time": timestamp, "pair": pair, "side": "SELL",
             "quantity": pos["qty"], "price": price, "notional": notional,
+            "spread_slippage_cost": spread_slippage_cost,
+            "commission_estimate": commission,
             "estimated_cost": cost, "reason": reason
         })
     account["positions"] = {}
@@ -614,8 +653,10 @@ def update_daily_rs(account, universe, daily):
                 "time": day, "pair": pair,
                 "side": "BUY" if delta > 0 else "SELL",
                 "quantity": abs(delta/price), "price": price,
-                "notional": abs(delta), "estimated_cost": cost,
-                "reason": "daily_rebalance"
+                "notional": abs(delta),
+                "spread_slippage_cost": spread_slippage_cost,
+                "commission_estimate": commission,
+                "estimated_cost": cost, "reason": "daily_rebalance"
             })
         account["cash"]-=delta+cost
         new_qty=pos["qty"]+delta/price
