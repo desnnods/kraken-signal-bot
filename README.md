@@ -102,7 +102,7 @@ These strategies are **not blended into one signal**. The coordinator may compar
 
 ## Research discipline and promotion gates
 
-The system must learn from both winners and losers. Do not remove inconvenient trades, force a minimum number of entries, or optimise to a tiny sample.
+The system must learn from both winners and losers. Do not remove inconvenient trades, force a minimum number of entries, or optimise to a tiny sample. Fresh observations from the all-size discovery department are now added to the independent research universe (up to 60 additional candidates, with a two-hour freshness limit). This includes low/very-low-liquidity markets for observation and markouts; alerts label their liquidity tier and execution caution. This handoff does not relax the general scanner or $10k challenge eligibility rules.
 
 Every meaningful strategy comparison should report:
 
@@ -143,10 +143,11 @@ Typical outputs:
 
 ## Automation and state preservation
 
-The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, broad discovery, market/news intelligence, unrestricted signal research and the independent $10k challenge simulations. It persists each state file before specialist coordination, then computes and persists evidence-gated learning feedback. The coordinator consumes the previous cycle's feedback; the next cycle feeds newly completed outcomes and challenge-tier risk comparisons back into specialist review. The scanner workflow refreshes and saves news context without sending a full Telegram digest on every scan, avoiding repeated briefing spam. The workflow is currently **manual-dispatch only** because the GitHub Actions allowance is exhausted; the hourly schedule remains paused until the allowance resets and the workflow is validated again.
+The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, broad discovery, market/news intelligence, unrestricted signal research and the independent $10k challenge simulations. It persists each state file before specialist coordination, then computes and persists evidence-gated learning feedback. The coordinator builds a same-cycle evidence review from current completed markouts, routes read-only handoffs to the strategy, candle, intelligence, discovery and risk specialists, and archives signal-time discovery context for later outcomes. The learning loop adds separate event/liquidity cohorts while preserving baseline strategy slices. The next cycle retains these evidence summaries for audit; no parameters, filters or risk sizing change automatically. The scanner workflow refreshes and saves news context without sending a full Telegram digest on every scan, avoiding repeated briefing spam. The workflow is currently **manual-dispatch only** because the GitHub Actions allowance is exhausted; the hourly schedule remains paused until the allowance resets and the workflow is validated again. Department jobs report failures independently, quarantine stale outputs in the runner workspace, and commit only state files from successful departments in one final persistence step. The general scanner and challenge simulator run separately; the challenge ledger advances exactly once per workflow run.
 
 State files are part of the research record:
-- `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.\n- `paper_state.json` — general scanner paper history.
+- `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.
+- `paper_state.json` — general scanner paper history.
 - `challenge_paper_state.json` — the two independent challenge ledgers.
 - `live_research_state.json` — independent discovery observations and markouts.
 - `market_team_state.json` — coordinated specialist snapshots, including the previous cycle's feedback.
