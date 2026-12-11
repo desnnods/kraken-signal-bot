@@ -169,6 +169,53 @@ def news_context(context, base, signal_time=None):
             "context_as_of_utc": generated}
 
 
+
+def market_discovery_context(discovery, pair, detected_time):
+    """Attach only completed discovery observations available by signal detection."""
+    if not pair or detected_time is None or not isinstance(discovery, dict):
+        return {"available": False, "events": [], "market_event": "UNAVAILABLE",
+                "liquidity_tier": "UNKNOWN"}
+    try:
+        detected_epoch = float(detected_time)
+    except (TypeError, ValueError, OverflowError):
+        return {"available": False, "events": [], "market_event": "UNAVAILABLE",
+                "liquidity_tier": "UNKNOWN"}
+    markets = discovery.get("markets", {})
+    history = markets.get(str(pair), []) if isinstance(markets, dict) else []
+    if not isinstance(history, list):
+        history = []
+    eligible = []
+    for item in history:
+        if not isinstance(item, dict):
+            continue
+        try:
+            observed = float(item.get("observed_at_epoch"))
+            candle_end = float(item.get("candle_time")) + 15 * 60
+        except (TypeError, ValueError, OverflowError):
+            continue
+        age = detected_epoch - observed
+        if age < -60 or age > 2 * 3600 or candle_end > detected_epoch:
+            continue
+        eligible.append((observed, item))
+    if not eligible:
+        return {"available": False, "events": [], "market_event": "UNAVAILABLE",
+                "liquidity_tier": "UNKNOWN"}
+    eligible.sort(key=lambda row: row[0], reverse=True)
+    observed, item = eligible[0]
+    events = item.get("events", [])
+    events = [str(x) for x in events] if isinstance(events, list) else []
+    priority = ("BREAKOUT_UP", "BREAKOUT_DOWN", "ACCELERATION_UP",
+                "ACCELERATION_DOWN", "ACTIVE_MOVER", "WATCH")
+    market_event = next((name for name in priority if name in events), "OTHER")
+    return {
+        "available": True, "events": events, "market_event": market_event,
+        "liquidity_tier": item.get("liquidity_tier", "UNKNOWN"),
+        "observed_at_epoch": observed, "candle_time": item.get("candle_time"),
+        "change_24h_pct": item.get("change_24h_pct"),
+        "quote_volume_24h_usd": item.get("quote_volume_24h_usd"),
+    }
+
+
 def coordinate(research, context, feedback=None, discovery=None, challenge=None):
     research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
@@ -278,6 +325,7 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
             "board_agrees": agreement,
             "regime": board.get("regime") if board else "NO_BOARD",
             "news": news_context(context, signal.get("base", ""), detected_time),
+            "market_discovery": market_discovery_context(discovery, pair, detected_time),
         })
     def discovery_sort_time(item):
         try:
@@ -333,6 +381,20 @@ def run():
     discovery, challenge = read_json(DISCOVERY), read_json(CHALLENGE)
     result = coordinate(research, context, feedback, discovery, challenge)
     old = read_json(OUT)
+    # Keep signal-time discovery context beyond the short recent-card window so
+    # later markouts can be attributed without look-ahead or history loss.
+    archive = old.get("signal_context_archive", {}) if isinstance(old, dict) else {}
+    archive = archive if isinstance(archive, dict) else {}
+    for item in result["specialists"]["strategy_lab"]["recent_discoveries"]:
+        signal_id = item.get("id")
+        if signal_id is not None:
+            archive[str(signal_id)] = item
+    if len(archive) > 25000:
+        ordered = sorted(archive.items(), key=lambda pair: float(
+            pair[1].get("signal_time") or 0
+        ) if isinstance(pair[1], dict) else 0.0)
+        archive = dict(ordered[-25000:])
+    result["signal_context_archive"] = archive
     history = old.get("history", []) if isinstance(old, dict) else []
     history = history if isinstance(history, list) else []
     history.append({"generated_utc": result["generated_utc"],
