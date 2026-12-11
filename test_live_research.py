@@ -262,5 +262,43 @@ class LiveResearchTests(unittest.TestCase):
         self.assertEqual(result["still_pending"], 0)
 
 
+    def test_fresh_low_liquidity_discovery_observation_enters_research_universe(self):
+        base = [{"pair": "XBTUSD", "altname": "XBTUSD"}]
+        state = {"scans": [{"observations": [{
+            "pair": "SMALLUSD", "altname": "SMALLUSD", "base": "SMALL",
+            "close": 0.25, "quote_volume_24h_usd": 12000,
+            "change_24h_pct": 18.0, "activity_score": 8.5,
+            "liquidity_tier": "VERY_LOW", "events": ["ACCELERATION_UP"],
+            "observed_at_epoch": 1000,
+        }]}]}
+        result, added = lr.extend_universe_with_discovery(base, state, now_epoch=1100)
+        self.assertEqual(added, 1)
+        self.assertEqual({x["pair"] for x in result}, {"XBTUSD", "SMALLUSD"})
+        candidate = next(x for x in result if x["pair"] == "SMALLUSD")
+        self.assertTrue(candidate["discovery_candidate"])
+        self.assertEqual(candidate["liquidity_tier"], "VERY_LOW")
+        self.assertEqual(candidate["discovery_events"], ["ACCELERATION_UP"])
+        self.assertEqual(candidate["quote_volume"], 12000)
+
+    def test_stale_discovery_observations_are_not_added(self):
+        state = {"scans": [{"observations": [{
+            "pair": "STALEUSD", "observed_at_epoch": 1000,
+            "activity_score": 99, "quote_volume_24h_usd": 10000000,
+        }]}]}
+        result, added = lr.extend_universe_with_discovery([], state, now_epoch=1000 + 3*3600)
+        self.assertEqual(added, 0)
+        self.assertEqual(result, [])
+
+    def test_discovery_handoff_does_not_duplicate_existing_candidates(self):
+        base = [{"pair": "SMALLUSD", "altname": "SMALLUSD"}]
+        state = {"scans": [{"observations": [{
+            "pair": "SMALLUSD", "observed_at_epoch": 1000,
+            "activity_score": 99, "quote_volume_24h_usd": 10000000,
+        }]}]}
+        result, added = lr.extend_universe_with_discovery(base, state, now_epoch=1000)
+        self.assertEqual(added, 0)
+        self.assertEqual(len(result), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
