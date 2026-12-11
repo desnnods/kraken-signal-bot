@@ -1,5 +1,5 @@
 import unittest
-from market_team import board_consensus, classify_regime, coordinate, strategy_statistics
+from market_team import board_consensus, classify_regime, coordinate, strategy_statistics, market_discovery_context
 
 
 class MarketTeamTests(unittest.TestCase):
@@ -148,12 +148,12 @@ class MarketTeamTests(unittest.TestCase):
 
     def test_market_discovery_context_rejects_future_or_incomplete_observations(self):
         discovery = {"markets": {"PAIR": [
-            {"observed_at_epoch": 1000, "candle_time": 900,
+            {"observed_at_epoch": 1800, "candle_time": 800,
              "events": ["ACCELERATION_UP"], "liquidity_tier": "LOW"},
-            {"observed_at_epoch": 1200, "candle_time": 1100,
+            {"observed_at_epoch": 2200, "candle_time": 1500,
              "events": ["BREAKOUT_UP"], "liquidity_tier": "HIGH"},
         ]}}
-        result = market_discovery_context(discovery, "PAIR", 1100)
+        result = market_discovery_context(discovery, "PAIR", 2000)
         self.assertTrue(result["available"])
         self.assertEqual(result["market_event"], "ACCELERATION_UP")
         self.assertEqual(result["liquidity_tier"], "LOW")
