@@ -9,6 +9,9 @@ from candle_board import candle_board
 STATE_PATH = Path("live_research_state.json")
 MAX_MARKETS = 40
 MIN_QUOTE_VOLUME = 100_000.0
+DISCOVERY_STATE_PATH = Path("market_discovery_state.json")
+MAX_DISCOVERY_CANDIDATES = 60
+DISCOVERY_MAX_AGE_SECONDS = 2 * 3600
 FEE_PER_SIDE = 0.0026
 SLIPPAGE_PER_SIDE = 0.0005
 HORIZONS = (1, 4, 24, 72, 168)
@@ -293,6 +296,70 @@ def extend_universe_with_active_pairs(universe, signals):
     return candidates, len(extras)
 
 
+def extend_universe_with_discovery(universe, discovery_state, now_epoch=None):
+    """Add fresh all-size discovery observations to the research-only universe.
+
+    This deliberately does not relax the scanner or challenge execution filters.
+    Low-liquidity candidates are measured for research and tagged for review.
+    """
+    now_epoch = float(time.time() if now_epoch is None else now_epoch)
+    candidates = list(universe)
+    included = {
+        str(item.get("pair")) for item in candidates
+        if isinstance(item, dict) and item.get("pair")
+    }
+    scans = discovery_state.get("scans", []) if isinstance(discovery_state, dict) else []
+    if not isinstance(scans, list) or not scans:
+        return candidates, 0
+    latest = scans[-1]
+    observations = latest.get("observations", []) if isinstance(latest, dict) else []
+    if not isinstance(observations, list):
+        return candidates, 0
+
+    fresh = []
+    for item in observations:
+        if not isinstance(item, dict) or not item.get("pair"):
+            continue
+        pair = str(item["pair"])
+        if pair in included:
+            continue
+        try:
+            observed = float(item.get("observed_at_epoch"))
+            age = now_epoch - observed
+            if age < -300 or age > DISCOVERY_MAX_AGE_SECONDS:
+                continue
+        except (TypeError, ValueError, OverflowError):
+            continue
+        fresh.append(item)
+
+    fresh.sort(
+        key=lambda item: (
+            float(item.get("activity_score") or 0.0),
+            float(item.get("quote_volume_24h_usd") or 0.0),
+        ),
+        reverse=True,
+    )
+    added = 0
+    for item in fresh[:MAX_DISCOVERY_CANDIDATES]:
+        pair = str(item["pair"])
+        candidates.append({
+            "pair": pair,
+            "altname": item.get("altname") or pair,
+            "base": item.get("base") or "",
+            "last": item.get("close"),
+            "quote_volume": float(item.get("quote_volume_24h_usd") or 0.0),
+            "change_pct": float(item.get("change_24h_pct") or 0.0),
+            "discovery_candidate": True,
+            "discovery_events": list(item.get("events") or []),
+            "liquidity_tier": item.get("liquidity_tier", "UNKNOWN"),
+            "discovery_observed_at_epoch": item.get("observed_at_epoch"),
+            "pending_research_pair": True,
+        })
+        included.add(pair)
+        added += 1
+    return candidates, added
+
+
 
 MAX_ALERTS_PER_RUN = 5
 MIN_OPPORTUNITY_ALERT_SCORE = 2.0
@@ -445,6 +512,15 @@ def run():
     finally:
         bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD = old_limit, old_floor
     universe, pending_pairs_added = extend_universe_with_active_pairs(base_universe, state["signals"])
+    discovery_added = 0
+    if DISCOVERY_STATE_PATH.exists():
+        try:
+            discovery_state = json.loads(DISCOVERY_STATE_PATH.read_text())
+            universe, discovery_added = extend_universe_with_discovery(
+                universe, discovery_state
+            )
+        except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+            print("Market-discovery handoff unavailable:", type(exc).__name__, str(exc)[:160])
 
     observed, added, errors = 0, 0, []
     for candidate in universe:
