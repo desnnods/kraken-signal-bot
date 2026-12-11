@@ -146,5 +146,31 @@ class MarketTeamTests(unittest.TestCase):
         self.assertEqual(result["coordination"]["board_agreements"], 1)
 
 
+    def test_market_discovery_context_rejects_future_or_incomplete_observations(self):
+        discovery = {"markets": {"PAIR": [
+            {"observed_at_epoch": 1000, "candle_time": 900,
+             "events": ["ACCELERATION_UP"], "liquidity_tier": "LOW"},
+            {"observed_at_epoch": 1200, "candle_time": 1100,
+             "events": ["BREAKOUT_UP"], "liquidity_tier": "HIGH"},
+        ]}}
+        result = market_discovery_context(discovery, "PAIR", 1100)
+        self.assertTrue(result["available"])
+        self.assertEqual(result["market_event"], "ACCELERATION_UP")
+        self.assertEqual(result["liquidity_tier"], "LOW")
+
+    def test_invalid_non_finite_markouts_are_not_counted_as_completed(self):
+        stats = strategy_statistics([
+            {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
+             "execution_model_version": 4,
+             "markouts": {"24": {"net_return_pct": float("nan")}}},
+            {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
+             "execution_model_version": 4,
+             "markouts": {"24": {"net_return_pct": float("inf")}}},
+        ])
+        row = stats["trend:LONG:exec_v4"]
+        self.assertEqual(row["completed_24h"], 0)
+        self.assertIsNone(row["mean_net_24h_pct"])
+
+
 if __name__ == "__main__":
     unittest.main()
