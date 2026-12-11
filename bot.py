@@ -706,15 +706,9 @@ def main():
     save_state(state)
     alerts_delivered = dispatch_alert_outbox(state)
 
-    shadow_note = "SHADOW CHALLENGE: not run"
-    try:
-        from challenge_paper import run_shadow
-        shadow = run_shadow()
-        shadow_note = shadow["summary"]
-        print(shadow_note)
-    except Exception as exc:
-        shadow_note = f"SHADOW CHALLENGE ERROR: {type(exc).__name__}: {str(exc)[:160]}"
-        print(shadow_note)
+    # The challenge ledgers have one owner: the dedicated workflow step
+    # running challenge_paper.py. Do not advance them from the signal scanner.
+    shadow_note = "Challenge ledgers are updated by the separate workflow department."
 
     wins = sum(1 for t in state["closed"] if t["net_pnl_est"] > 0)
     losses = len(state["closed"]) - wins

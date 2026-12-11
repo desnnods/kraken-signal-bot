@@ -30,243 +30,196 @@ jobs:
           python-version: '3.12'
 
       - name: Run complete regression suite
+        id: tests
         if: github.event_name != 'schedule'
         run: |
           python -m py_compile market_discovery.py bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
           python -m unittest -v test_market_discovery test_bot test_challenge_paper test_risk_scenarios test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
 
-      - name: Run paper scanner
+      # A department failure is recorded but does not prevent independent
+      # departments from running. Failed producers have their stale output
+      # removed from this workspace before downstream consumers start.
+
+      - name: Run general paper scanner
+        id: paper_scan
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python bot.py
 
-      - name: Save paper trading history
+      # The challenge simulator is a separate department and runs exactly once.
+      - name: Update independent $10k challenge ledgers
+        id: challenge_paper
         if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        continue-on-error: true
+        run: python challenge_paper.py
 
-          if [ -f paper_state.json ]; then
-            git add paper_state.json
-          fi
-          if [ -f challenge_paper_state.json ]; then
-            git add challenge_paper_state.json
-          fi
-
-          if ! git diff --cached --quiet; then
-            git commit -m "Update paper trading history"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase paper-state update on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish paper state after three attempts."
-            exit 1
-          fi
+      - name: Quarantine stale challenge output after failure
+        if: always() && github.ref == 'refs/heads/main' && steps.challenge_paper.outcome != 'success'
+        run: rm -f challenge_paper_state.json
 
       - name: Run broad all-size market discovery
+        id: market_discovery
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true
         run: python market_discovery.py
 
-      - name: Save market discovery history
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f market_discovery_state.json ]; then
-            git add market_discovery_state.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update broad market discovery history"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase market-discovery state on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish market-discovery state after three attempts."
-            exit 1
-          fi
+      - name: Quarantine stale market-discovery output after failure
+        if: always() && github.ref == 'refs/heads/main' && steps.market_discovery.outcome != 'success'
+        run: rm -f market_discovery_state.json
 
-      # Refresh context before new research/coordinator snapshots. The module
-      # writes an explicit dated context file and treats feed outages as warnings.
-      - name: Refresh market and news intelligence
+      - name: Refresh news, macro and market intelligence
+        id: market_intelligence
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          ATLAS_INTEL_TELEGRAM: "0"
         run: python market_intelligence.py
 
-      - name: Save market intelligence context
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f market_context.json ]; then
-            git add market_context.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update dated market intelligence context"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase market-context update on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish market context after three attempts."
-            exit 1
-          fi
+      - name: Quarantine stale market-intelligence output after failure
+        if: always() && github.ref == 'refs/heads/main' && steps.market_intelligence.outcome != 'success'
+        run: rm -f market_context.json
 
       - name: Run unrestricted live-signal research
+        id: live_research
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python live_research.py
 
-      - name: Save independent live-research history
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f live_research_state.json ]; then
-            git add live_research_state.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update unrestricted live research history"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase live-research state on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish live-research state after three attempts."
-            exit 1
-          fi
-
-      # These are the actual independent $10k shadow challenge ledgers.
-      # Run them explicitly; they are not updated by bot.py.
-      - name: Update $10k challenge paper accounts
-        if: github.ref == 'refs/heads/main'
-        run: python challenge_paper.py
-
-      - name: Save $10k challenge account history
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f challenge_paper_state.json ]; then
-            git add challenge_paper_state.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update independent $10k challenge simulations"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase challenge-account state on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish challenge-account state after three attempts."
-            exit 1
-          fi
+      - name: Quarantine stale live-research output after failure
+        if: always() && github.ref == 'refs/heads/main' && steps.live_research.outcome != 'success'
+        run: rm -f live_research_state.json
 
       - name: Coordinate specialist analysis
+        id: market_team
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true
         run: python market_team.py
 
-      - name: Save coordinated market-team history
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f market_team_state.json ]; then
-            git add market_team_state.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update coordinated market-team history"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase market-team state on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish market-team state after three attempts."
-            exit 1
-          fi
+      - name: Quarantine stale market-team output after failure
+        if: always() && github.ref == 'refs/heads/main' && steps.market_team.outcome != 'success'
+        run: rm -f market_team_state.json
 
       - name: Run evidence-gated specialist learning loop
+        id: learning_loop
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true
         run: python learning_loop.py
 
-      - name: Save specialist learning feedback
-        if: github.ref == 'refs/heads/main'
+      - name: Quarantine stale learning output after failure
+        if: always() && github.ref == 'refs/heads/main' && steps.learning_loop.outcome != 'success'
+        run: rm -f learning_feedback_state.json
+
+      # Persist all successful department outputs together. This avoids
+      # repeated commits/rebases between departments and never publishes a
+      # failed department's partial or stale output.
+      - name: Save successful department outputs
+        id: persist_successful_outputs
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          PAPER_SCAN: ${{ steps.paper_scan.outcome }}
+          CHALLENGE_PAPER: ${{ steps.challenge_paper.outcome }}
+          MARKET_DISCOVERY: ${{ steps.market_discovery.outcome }}
+          MARKET_INTELLIGENCE: ${{ steps.market_intelligence.outcome }}
+          LIVE_RESEARCH: ${{ steps.live_research.outcome }}
+          MARKET_TEAM: ${{ steps.market_team.outcome }}
+          LEARNING_LOOP: ${{ steps.learning_loop.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f learning_feedback_state.json ]; then
-            git add learning_feedback_state.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update evidence-gated specialist learning feedback"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "Could not rebase learning feedback on latest main."
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Push raced with another main-branch update; retrying ($attempt/3)."
-              sleep 2
-            done
-            echo "Could not publish learning feedback after three attempts."
-            exit 1
+
+          stage_if_success() {
+            status="$1"
+            shift
+            if [ "$status" = "success" ]; then
+              for path in "$@"; do
+                if [ -f "$path" ]; then
+                  git add -- "$path"
+                fi
+              done
+            fi
+          }
+
+          stage_if_success "$PAPER_SCAN" paper_state.json
+          stage_if_success "$CHALLENGE_PAPER" challenge_paper_state.json
+          stage_if_success "$MARKET_DISCOVERY" market_discovery_state.json
+          stage_if_success "$MARKET_INTELLIGENCE" market_context.json
+          stage_if_success "$LIVE_RESEARCH" live_research_state.json
+          stage_if_success "$MARKET_TEAM" market_team_state.json
+          stage_if_success "$LEARNING_LOOP" learning_feedback_state.json
+
+          if git diff --cached --quiet; then
+            echo "No successful department state changed."
+            exit 0
           fi
 
-      # bot.py sends a best-effort heartbeat after persisting paper state.
-      # Do not send a second curl heartbeat here: a Telegram timeout must not
-      # turn a successful market scan into a failed GitHub Actions run.
+          git commit -m "Update successful Atlas department states"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Could not safely rebase the combined Atlas state update."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "State push raced or failed; retrying ($attempt/3)."
+            sleep 2
+          done
+          echo "Could not publish successful department states after three attempts."
+          exit 1
+
+      - name: Report department outcomes
+        if: always()
+        env:
+          TESTS: ${{ steps.tests.outcome }}
+          PAPER_SCAN: ${{ steps.paper_scan.outcome }}
+          CHALLENGE_PAPER: ${{ steps.challenge_paper.outcome }}
+          MARKET_DISCOVERY: ${{ steps.market_discovery.outcome }}
+          MARKET_INTELLIGENCE: ${{ steps.market_intelligence.outcome }}
+          LIVE_RESEARCH: ${{ steps.live_research.outcome }}
+          MARKET_TEAM: ${{ steps.market_team.outcome }}
+          LEARNING_LOOP: ${{ steps.learning_loop.outcome }}
+          PERSIST: ${{ steps.persist_successful_outputs.outcome }}
+        run: |
+          {
+            echo "## Project Atlas department report"
+            echo ""
+            echo "| Department | Result |"
+            echo "|---|---|"
+            echo "| Regression tests | ${TESTS:-skipped} |"
+            echo "| General paper scanner | ${PAPER_SCAN:-skipped} |"
+            echo "| 10k challenge ledgers | ${CHALLENGE_PAPER:-skipped} |"
+            echo "| All-size market discovery | ${MARKET_DISCOVERY:-skipped} |"
+            echo "| News and macro intelligence | ${MARKET_INTELLIGENCE:-skipped} |"
+            echo "| Live-signal research | ${LIVE_RESEARCH:-skipped} |"
+            echo "| Specialist coordination | ${MARKET_TEAM:-skipped} |"
+            echo "| Learning loop | ${LEARNING_LOOP:-skipped} |"
+            echo "| Save successful outputs | ${PERSIST:-skipped} |"
+            echo ""
+            echo "A failed producer's old output is quarantined for this run, so downstream departments cannot mistake stale context for fresh data."
+            echo "Only outputs from successful departments are committed. This workflow remains paper-only."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          failed=0
+          for result in "$TESTS" "$PAPER_SCAN" "$CHALLENGE_PAPER" "$MARKET_DISCOVERY" "$MARKET_INTELLIGENCE" "$LIVE_RESEARCH" "$MARKET_TEAM" "$LEARNING_LOOP" "$PERSIST"; do
+            if [ "$result" = "failure" ] || [ "$result" = "cancelled" ]; then
+              failed=1
+            fi
+          done
+
+          if [ "$failed" -ne 0 ]; then
+            echo "One or more Atlas departments or state persistence steps failed. See the table above."
+            exit 1
+          fi
 
       - name: Notify Telegram if scanner fails
         if: failure() && github.ref == 'refs/heads/main'
@@ -278,6 +231,6 @@ jobs:
             curl --max-time 10 --fail --silent --show-error \
               --request POST \
               --data-urlencode "chat_id=$TG_CHAT_ID" \
-              --data-urlencode "text=WARNING: Kraken paper scanner workflow failed. Check GitHub Actions for the error." \
+              --data-urlencode "text=WARNING: Kraken paper scanner workflow failed. Check the Project Atlas department report in GitHub Actions." \
               "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" || echo "Telegram failure notification could not be delivered."
           fi

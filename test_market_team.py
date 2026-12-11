@@ -1,5 +1,5 @@
 import unittest
-from market_team import board_consensus, classify_regime, coordinate, strategy_statistics
+from market_team import board_consensus, classify_regime, coordinate, strategy_statistics, market_discovery_context, build_department_handoffs
 
 
 class MarketTeamTests(unittest.TestCase):
@@ -144,6 +144,74 @@ class MarketTeamTests(unittest.TestCase):
         self.assertEqual(result["specialists"]["candle_analyst"]["markets_with_board"], 1)
         self.assertTrue(result["specialists"]["strategy_lab"]["recent_discoveries"][0]["board_agrees"])
         self.assertEqual(result["coordination"]["board_agreements"], 1)
+
+
+    def test_market_discovery_context_rejects_future_or_incomplete_observations(self):
+        discovery = {"markets": {"PAIR": [
+            {"observed_at_epoch": 1800, "candle_time": 800,
+             "events": ["ACCELERATION_UP"], "liquidity_tier": "LOW"},
+            {"observed_at_epoch": 2200, "candle_time": 1500,
+             "events": ["BREAKOUT_UP"], "liquidity_tier": "HIGH"},
+        ]}}
+        result = market_discovery_context(discovery, "PAIR", 2000)
+        self.assertTrue(result["available"])
+        self.assertEqual(result["market_event"], "ACCELERATION_UP")
+        self.assertEqual(result["liquidity_tier"], "LOW")
+
+    def test_learning_feedback_is_routed_to_all_specialists(self):
+        feedback = {
+            "generated_utc": "2026-12-11T00:00:00Z",
+            "minimum_sample_for_evidence_label": 30,
+            "performance_slices": [
+                {"horizon_hours": 24, "strategy": "trend", "direction": "SHORT",
+                 "regime": "TRENDING_DOWN", "candle_board_relation": "AGREES",
+                 "execution_model_version": "4", "completed_observations": 90,
+                 "independent_pair_days": 35, "mean_net_return_pct": 1.4,
+                 "evidence": "POSITIVE_HISTORICAL_EVIDENCE", "action": "OBSERVE_ONLY"},
+                {"horizon_hours": 24, "strategy": "trend", "direction": "LONG",
+                 "regime": "TRENDING_UP", "candle_board_relation": "DISAGREES",
+                 "execution_model_version": "4", "completed_observations": 80,
+                 "independent_pair_days": 32, "mean_net_return_pct": -1.1,
+                 "evidence": "NEGATIVE_HISTORICAL_EVIDENCE", "action": "OBSERVE_ONLY"},
+                {"horizon_hours": 24, "strategy": "new", "direction": "LONG",
+                 "regime": "RANGING", "candle_board_relation": "UNRESOLVED",
+                 "execution_model_version": "4", "completed_observations": 4,
+                 "independent_pair_days": 2, "mean_net_return_pct": 0.3,
+                 "evidence": "INSUFFICIENT_SAMPLE", "action": "OBSERVE_ONLY"},
+            ],
+        }
+        packets = build_department_handoffs(feedback)
+        for name in ("strategy_lab", "candle_analyst", "market_intelligence",
+                     "market_discovery", "risk_manager", "coordinator"):
+            self.assertIn("purpose", packets[name])
+        self.assertEqual(len(packets["strategy_lab"]["validated_slices"]), 2)
+        self.assertEqual(len(packets["strategy_lab"]["watchlist"]), 1)
+        self.assertEqual(len(packets["risk_manager"]["validated_negative_slices"]), 1)
+
+    def test_coordinator_routes_learning_packets_and_same_cycle_summary(self):
+        result = coordinate({"signals": []}, {}, {
+            "generated_utc": "2026-12-11T00:00:00Z",
+            "minimum_sample_for_evidence_label": 30,
+            "performance_slices": [],
+        })
+        specialists = result["specialists"]
+        for name in ("strategy_lab", "candle_analyst", "market_intelligence",
+                     "market_discovery", "risk_manager"):
+            self.assertIn("learning_handoff", specialists[name])
+        self.assertEqual(result["coordination"]["learning_review"]["validated_slices"], 0)
+
+    def test_invalid_non_finite_markouts_are_not_counted_as_completed(self):
+        stats = strategy_statistics([
+            {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
+             "execution_model_version": 4,
+             "markouts": {"24": {"net_return_pct": float("nan")}}},
+            {"strategy": "trend", "direction": "LONG", "status": "COMPLETE",
+             "execution_model_version": 4,
+             "markouts": {"24": {"net_return_pct": float("inf")}}},
+        ])
+        row = stats["trend:LONG:exec_v4"]
+        self.assertEqual(row["completed_24h"], 0)
+        self.assertIsNone(row["mean_net_24h_pct"])
 
 
 if __name__ == "__main__":

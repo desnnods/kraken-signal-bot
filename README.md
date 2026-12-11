@@ -67,7 +67,7 @@ This is not intended to be a pile of unrelated indicators or several bots compet
                  comparisons before promotion
 ```
 
-The diagram describes the information architecture, not a claim that every module runs in one synchronous call. The GitHub workflow orchestrates the scanner, broad discovery, dated market-intelligence refresh, unrestricted research, independent $10k challenge simulations, specialist coordination and the evidence-feedback loop. Market context is refreshed and persisted before research is coordinated. Missing, failed or stale context must never be treated as bullish, bearish or neutral evidence.
+The diagram describes the information architecture, not a claim that every module runs in one synchronous call. The GitHub workflow orchestrates the scanner, broad discovery, dated market-intelligence refresh, unrestricted research, independent $10k challenge simulations, specialist coordination and the evidence-feedback loop. The scanner updates only `paper_state.json`; `challenge_paper.py` is the sole owner of `challenge_paper_state.json` and is run exactly once by its dedicated workflow step. Market context is refreshed and persisted before research is coordinated. Missing, failed or stale context must never be treated as bullish, bearish or neutral evidence.
 
 ## What each compartment is responsible for
 
@@ -86,7 +86,7 @@ The diagram describes the information architecture, not a claim that every modul
 
 ## The two challenge strategies stay separate
 
-The legacy hourly momentum and daily relative-strength accounts remain intact, preserving their full history. In addition, three new independent hourly-momentum challenge simulations run on the same observed signals with fixed-dollar initial stop risk of **$35, $50 and $100 per trade** (0.35%, 0.50% and 1.00% of the initial $10,000 balance). Each has its own pending/open/closed trades, balance, equity curve, peak, drawdown and pass/fail status. The $25 tier is not used in this challenge comparison. Position sizing is capped by the existing per-position notional ceiling, so actual stop risk can be lower than the tier amount when that cap binds.
+The legacy hourly momentum and daily relative-strength accounts remain intact, preserving their full history. New challenge fills account for commission separately from spread and slippage; legacy open trades without a recorded commission model retain their original cost treatment. In addition, three new independent hourly-momentum challenge simulations run on the same observed signals with fixed-dollar initial stop risk of **$35, $50 and $100 per trade** (0.35%, 0.50% and 1.00% of the initial $10,000 balance). Each has its own pending/open/closed trades, balance, equity curve, peak, drawdown and pass/fail status. The $25 tier is not used in this challenge comparison. Position sizing is capped by the existing per-position notional ceiling, so actual stop risk can be lower than the tier amount when that cap binds.
 
 The new ledgers are stored under `momentum_risk_scenarios` in `challenge_paper_state.json`. Legacy `momentum` and `daily_rs` records are not reset or rewritten. All tiers process the same market snapshot and signal rules independently; results must be compared over time after costs, not treated as a forecast or live-trading instruction.
 
@@ -102,7 +102,7 @@ These strategies are **not blended into one signal**. The coordinator may compar
 
 ## Research discipline and promotion gates
 
-The system must learn from both winners and losers. Do not remove inconvenient trades, force a minimum number of entries, or optimise to a tiny sample.
+The system must learn from both winners and losers. Do not remove inconvenient trades, force a minimum number of entries, or optimise to a tiny sample. Fresh observations from the all-size discovery department are now added to the independent research universe (up to 60 additional candidates, with a two-hour freshness limit). This includes low/very-low-liquidity markets for observation and markouts; alerts label their liquidity tier and execution caution. This handoff does not relax the general scanner or $10k challenge eligibility rules.
 
 Every meaningful strategy comparison should report:
 
@@ -135,7 +135,7 @@ python research_backtest.py --data-dir ./Kraken_OHLCVT --pairs XBTUSD,ETHUSD,SOL
 
 The runner includes fixed, interpretable trend-breakout, trend-pullback, range-mean-reversion and hourly momentum-volume candidates, including a live-threshold-matched momentum variant. It reports held-out and fixed-parameter walk-forward results. See the script and generated report for the exact versioned assumptions.
 
-The current historical research model uses 4 bps spread plus 2 bps slippage per side and reports separate commission sensitivity scenarios. Those are model assumptions, not a verified statement of the user's exchange fee tier. The challenge simulator's fill accounting and the historical research model are distinct; do not describe challenge P&L as fully commission-adjusted until the challenge ledger explicitly accounts for commission. Preserve old records and make any accounting-model change versioned and auditable.
+The current historical research model uses 4 bps spread plus 2 bps slippage per side and reports separate commission sensitivity scenarios. Those are model assumptions, not a verified statement of the user's exchange fee tier. The challenge simulator now records spread, slippage and commission separately. Its configurable commission defaults to 26 bps per side as a conservative placeholder aligned with the other Atlas research assumptions; set `ATLAS_COMMISSION_PER_SIDE` to the verified account fee rate before interpreting the results as account-specific. New momentum entries carry their cost-model version, while existing open/closed trade records are not rewritten. Daily rebalances and liquidation estimates include the configured commission. Preserve old records and make any accounting-model change versioned and auditable.
 
 Typical outputs:
 - `research_results/report.json`: aggregate, in-sample, out-of-sample, directional and walk-forward metrics.
@@ -143,10 +143,11 @@ Typical outputs:
 
 ## Automation and state preservation
 
-The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, broad discovery, market/news intelligence, unrestricted signal research and the independent $10k challenge simulations. It persists each state file before specialist coordination, then computes and persists evidence-gated learning feedback. The coordinator consumes the previous cycle's feedback; the next cycle feeds newly completed outcomes and challenge-tier risk comparisons back into specialist review. The scanner workflow refreshes and saves news context without sending a full Telegram digest on every scan, avoiding repeated briefing spam. The workflow is currently **manual-dispatch only** because the GitHub Actions allowance is exhausted; the hourly schedule remains paused until the allowance resets and the workflow is validated again.
+The GitHub Actions workflow `.github/workflows/scan.yml` runs the regression suite and, on the main branch, runs the paper scanner, broad discovery, market/news intelligence, unrestricted signal research and the independent $10k challenge simulations. It keeps successful department outputs in the runner workspace, coordinates them in the same scan cycle, then commits only successful state files together in one final persistence step. The coordinator builds a same-cycle evidence review from current completed markouts, routes read-only handoffs to the strategy, candle, intelligence, discovery and risk specialists, and archives signal-time discovery context for later outcomes. The learning loop adds separate event/liquidity cohorts while preserving baseline strategy slices. The next cycle retains these evidence summaries for audit; no parameters, filters or risk sizing change automatically. The scanner workflow refreshes and saves news context without sending a full Telegram digest on every scan, avoiding repeated briefing spam. The workflow is currently **manual-dispatch only** because the GitHub Actions allowance is exhausted; the hourly schedule remains paused until the allowance resets and the workflow is validated again. Department jobs report failures independently, quarantine stale outputs in the runner workspace, and commit only state files from successful departments in one final persistence step. The general scanner and challenge simulator run separately; the challenge ledger advances exactly once per workflow run.
 
 State files are part of the research record:
-- `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.\n- `paper_state.json` — general scanner paper history.
+- `market_discovery_state.json` — broad all-size market observations, event tags and per-market discovery history.
+- `paper_state.json` — general scanner paper history.
 - `challenge_paper_state.json` — the two independent challenge ledgers.
 - `live_research_state.json` — independent discovery observations and markouts.
 - `market_team_state.json` — coordinated specialist snapshots, including the previous cycle's feedback.

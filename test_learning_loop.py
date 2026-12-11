@@ -111,5 +111,28 @@ class LearningLoopTests(unittest.TestCase):
         self.assertEqual({x["candle_board_relation"] for x in contextual}, {"AGREES"})
 
 
+    def test_discovery_event_and_liquidity_are_separate_learning_cohorts(self):
+        signal = self.make_signal(9, 0.7)
+        signal["id"] = "archived-event"
+        team = {"signal_context_archive": {
+            "archived-event": {
+                "id": "archived-event", "regime": "TRENDING_UP",
+                "board_agrees": True,
+                "market_discovery": {
+                    "available": True, "events": ["ACCELERATION_UP"],
+                    "liquidity_tier": "LOW",
+                },
+            }
+        }}
+        result = build_feedback({"signals": [signal]}, team)
+        rows = [x for x in result["performance_slices"]
+                if x["horizon_hours"] == 24]
+        event_rows = [x for x in rows if x["market_event"] != "ALL"]
+        self.assertEqual(len(event_rows), 1)
+        self.assertEqual(event_rows[0]["market_event"], "ACCELERATION_UP")
+        self.assertEqual(event_rows[0]["liquidity_tier"], "LOW")
+        self.assertEqual(event_rows[0]["action"], "OBSERVE_ONLY")
+
+
 if __name__ == "__main__":
     unittest.main()

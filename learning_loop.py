@@ -43,10 +43,26 @@ def _context_index(team, research):
     specialists = team.get("specialists", {})
     strategy = specialists.get("strategy_lab", {}) if isinstance(specialists, dict) else {}
     discoveries = strategy.get("recent_discoveries", []) if isinstance(strategy, dict) else []
+    archive = team.get("signal_context_archive", {})
+    archived_items = list(archive.values()) if isinstance(archive, dict) else []
+    all_discoveries = archived_items + (discoveries if isinstance(discoveries, list) else [])
     result = {}
-    for item in discoveries if isinstance(discoveries, list) else []:
+    for item in all_discoveries:
         if isinstance(item, dict) and item.get("id") is not None:
-            result[str(item["id"])] = item
+            market = item.get("market_discovery", {})
+            market = market if isinstance(market, dict) else {}
+            events = market.get("events", []) if market.get("available") else []
+            events = events if isinstance(events, list) else []
+            priority = ("BREAKOUT_UP", "BREAKOUT_DOWN", "ACCELERATION_UP",
+                        "ACCELERATION_DOWN", "ACTIVE_MOVER", "WATCH")
+            market_event = next((name for name in priority if name in events),
+                                "OTHER" if events else "UNAVAILABLE")
+            result[str(item["id"])] = {
+                **item,
+                "market_event": market_event,
+                "liquidity_tier": market.get("liquidity_tier", "UNKNOWN")
+                    if market.get("available") else "UNKNOWN",
+            }
 
     # market_team retains only its 100 newest discovery cards. Recover older
     # context from the immutable board snapshot for the exact signal candle.
@@ -126,10 +142,16 @@ def build_feedback(research, team=None):
                 entry_day = "UNKNOWN_DAY"
             cluster = f'{signal.get("pair") or "UNKNOWN_PAIR"}:{entry_day}'
             # Keep the strategy-level view separate from context-specific slices.
+            market_event = context.get("market_event", "UNAVAILABLE")
+            liquidity_tier = context.get("liquidity_tier", "UNKNOWN")
             keys = [
-                (horizon, strategy, direction, "ALL", "ALL", version),
-                (horizon, strategy, direction, regime, agreement_key, version),
+                (horizon, strategy, direction, "ALL", "ALL", version, "ALL", "ALL"),
+                (horizon, strategy, direction, regime, agreement_key, version, "ALL", "ALL"),
             ]
+            if market_event != "UNAVAILABLE":
+                # Keep event/liquidity cohorts separate from baseline outcomes.
+                keys.append((horizon, strategy, direction, "ALL", "ALL", version,
+                             market_event, liquidity_tier))
             for key in keys:
                 row = buckets[key]
                 row["n"] += 1
@@ -147,7 +169,7 @@ def build_feedback(research, team=None):
 
     summaries = []
     for key, row in sorted(buckets.items()):
-        horizon, strategy, direction, regime, agreement, version = key
+        horizon, strategy, direction, regime, agreement, version, market_event, liquidity_tier = key
         values = row["returns"]
         n = len(values)
         cluster_means = [sum(items) / len(items) for items in row["clusters"].values() if items]
@@ -175,6 +197,7 @@ def build_feedback(research, team=None):
             "horizon_hours": int(horizon), "strategy": strategy,
             "direction": direction, "regime": regime,
             "candle_board_relation": agreement, "execution_model_version": version,
+            "market_event": market_event, "liquidity_tier": liquidity_tier,
             "completed_observations": n,
             "independent_pair_days": cluster_n,
             "raw_mean_net_return_pct": round(raw_mean, 6) if raw_mean is not None else None,
