@@ -189,7 +189,7 @@ def load_state():
         state.setdefault(k, v)
     # New cost assumptions apply only to new entries. Existing trades and
     # closed history retain their recorded execution model and are not rewritten.
-    state.setdefault("execution_cost_config", default["execution_cost_config"])
+    state["execution_cost_config"] = default["execution_cost_config"]
     for strategy in ("momentum", "daily_rs"):
         for k, v in default[strategy].items():
             state[strategy].setdefault(k, v)
@@ -340,7 +340,11 @@ def manage_momentum(account, data, prices):
             "spread_slippage_execution_cost": entry_cost + exit_cost,
             "commission_estimate": commission_total,
             "total_execution_cost": entry_cost + exit_cost + commission_total,
-            "execution_cost_model": "spread_slippage_plus_commission_v2" if commission_rate else "legacy_spread_plus_slippage_only",
+            "execution_cost_model": trade.get("execution_cost_model") or (
+                "spread_slippage_plus_commission_v2"
+                if commission_rate or entry_commission
+                else "legacy_spread_plus_slippage_only"
+            ),
             "exit": exitp, "exit_time": xt,
             "exit_reason": reason, "gross_pnl": pnl, "net_pnl": net_pnl
         })
