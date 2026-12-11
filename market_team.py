@@ -289,6 +289,7 @@ def build_department_handoffs(feedback):
             "instruction": "No sizing or challenge rule changes from this observational handoff.",
         },
         "coordinator": {
+            "purpose": "Preserve agreement, disagreement and evidence uncertainty across specialist views.",
             "validated_slice_count": len(robust),
             "watchlist_slice_count": len(watch),
             "minimum_independent_pair_days": minimum,
