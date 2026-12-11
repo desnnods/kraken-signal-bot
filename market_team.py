@@ -7,6 +7,7 @@ challenge account. Scores are descriptive agreement counts, not probabilities.
 """
 from __future__ import annotations
 import json
+import math
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -90,7 +91,7 @@ def strategy_statistics(signals):
                 value = float(mark["net_return_pct"])
             except (TypeError, ValueError, OverflowError):
                 value = None
-            if value is not None:
+            if value is not None and math.isfinite(value):
                 row["completed_24h"] += 1
                 row["net_returns_24h"].append(value)
                 row["positive_24h"] += value > 0
@@ -390,9 +391,13 @@ def run():
         if signal_id is not None:
             archive[str(signal_id)] = item
     if len(archive) > 25000:
-        ordered = sorted(archive.items(), key=lambda pair: float(
-            pair[1].get("signal_time") or 0
-        ) if isinstance(pair[1], dict) else 0.0)
+        def archive_time(entry):
+            try:
+                value = float(entry[1].get("signal_time") or 0) if isinstance(entry[1], dict) else 0.0
+                return value if math.isfinite(value) else 0.0
+            except (TypeError, ValueError, OverflowError):
+                return 0.0
+        ordered = sorted(archive.items(), key=archive_time)
         archive = dict(ordered[-25000:])
     result["signal_context_archive"] = archive
     history = old.get("history", []) if isinstance(old, dict) else []
@@ -404,13 +409,11 @@ def run():
                         "regime_counts": result["specialists"]["candle_analyst"]["regime_counts"],
                         "strategy_direction_stats": result["specialists"]["strategy_lab"]["strategy_direction_stats"],
                         "news_available": result["specialists"]["market_intelligence"]["available"],
-        "market_discovery_available": result["specialists"]["market_discovery"]["available"],
-        "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
+                        "market_discovery_available": result["specialists"]["market_discovery"]["available"],
+                        "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
                         "learning_available": result["specialists"]["learning_loop"]["available"],
                         "challenge_available": result["specialists"]["risk_manager"]["available"],
                         "challenge_risk_tiers": result["specialists"]["risk_manager"]["risk_tiers"],
-                        "market_discovery_available": result["specialists"]["market_discovery"]["available"],
-                        "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
                     }})
     result["history"] = history[-MAX_HISTORY:]
     tmp = OUT.with_suffix(".tmp")
