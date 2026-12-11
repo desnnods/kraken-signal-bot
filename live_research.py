@@ -411,7 +411,11 @@ def research_alert_message(signal):
         f"4h move: {float(features.get('return_4h_pct') or 0.0):+.2f}%; "
         f"24h move: {float(features.get('return_24h_pct') or 0.0):+.2f}%\n"
         f"Relative volume: {float(features.get('relative_volume') or 0.0):.2f}x\n"
-        f"Reason: {signal.get('reason', 'strategy condition met')}\n"
+        f"Discovery events: {', '.join(signal.get('discovery_events', [])) or 'not tagged'}\n"
+        f"Liquidity tier: {signal.get('liquidity_tier', 'UNKNOWN')}\n"
+        + ("Execution caution: low/very-low liquidity; spread and slippage may be severe.\n"
+           if signal.get('liquidity_tier') in ('LOW', 'VERY_LOW') else "")
+        + f"Reason: {signal.get('reason', 'strategy condition met')}\n"
         "Research markouts are tracked after costs. No challenge position or live order was opened."
     )
 
@@ -574,7 +578,11 @@ def run():
                     "direction": direction, "signal_time": bars[-1]["time"],
                     "detected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(observed_epoch)),
                     "signal_close": bars[-1]["close"], "reason": reason,
-                    "features": f, "entry_reference": None, "entry_mid_price": None, "entry_price": None,
+                    "features": f,
+                    "discovery_candidate": bool(candidate.get("discovery_candidate")),
+                    "discovery_events": candidate.get("discovery_events", []),
+                    "liquidity_tier": candidate.get("liquidity_tier", "UNKNOWN"),
+                    "entry_reference": None, "entry_mid_price": None, "entry_price": None,
                     "entry_time": None, "entry_status": "AWAITING_EXECUTABLE_QUOTE",
                     "entry_error": quote_error,
                     "entry_reference_source": None,
