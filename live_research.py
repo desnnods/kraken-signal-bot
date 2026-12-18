@@ -2,6 +2,7 @@
 """Independent, unrestricted Kraken live-signal discovery. Public data only; no orders."""
 from __future__ import annotations
 import json, math, time
+from collections import defaultdict
 from pathlib import Path
 import bot
 from candle_board import candle_board
@@ -118,16 +119,7 @@ def save_state(state):
 
 
 def hourly_bars(pair, count=220):
-    result = bot.kraken("OHLC", {"pair": pair, "interval": 60})
-    key = next((k for k in result if k != "last"), None)
-    if not key:
-        return [], None
-    rows = result[key]
-    closed = rows[:-1]  # never use Kraken's still-forming candle as a signal candle
-    bars = [{"time": int(r[0]), "open": float(r[1]), "high": float(r[2]),
-             "low": float(r[3]), "close": float(r[4]), "volume": float(r[6])}
-            for r in closed[-count:]]
-    return bars
+    return bot.closed_ohlc(pair, 60, count)
 
 
 def calc_features(bars):
@@ -328,7 +320,7 @@ def research_alert_message(signal):
     entry = float(signal["entry_price"])
     spread = float(signal.get("entry_spread_pct") or 0.0)
     return (
-        "RESEARCH OPPORTUNITY — PAPER ONLY, NOT A LIVE ORDER\n"
+        "A.T.L.A.S. RESEARCH OPPORTUNITY — PAPER ONLY, NOT A LIVE ORDER\n"
         f"Market: {signal.get('altname', signal.get('pair'))}\n"
         f"Direction: {signal.get('direction')}\n"
         f"Strategy: {signal.get('strategy')}\n"
@@ -438,13 +430,14 @@ def dispatch_research_alerts(state, now_epoch=None):
 
 def run():
     state = load_state()
-    old_limit, old_floor = bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD
-    bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD = MAX_MARKETS, MIN_QUOTE_VOLUME
-    try:
-        base_universe = bot.get_universe()
-    finally:
-        bot.MAX_CANDIDATES, bot.MIN_24H_QUOTE_VOLUME_USD = old_limit, old_floor
+    base_universe = bot.get_universe(max_candidates=MAX_MARKETS, min_quote_volume=MIN_QUOTE_VOLUME)
     universe, pending_pairs_added = extend_universe_with_active_pairs(base_universe, state["signals"])
+    # Index active observations once rather than searching the entire, growing
+    # historical ledger twice for every market.
+    active_by_pair = defaultdict(list)
+    for signal in state["signals"]:
+        if signal.get("status") != "COMPLETE":
+            active_by_pair[signal.get("pair")].append(signal)
 
     observed, added, errors = 0, 0, []
     for candidate in universe:
@@ -458,16 +451,17 @@ def run():
             if not f:
                 continue
             # Independent established-strategy readings on the same closed candle.
-            board = candle_board(bars)
+            board = candle_board(bars, shared_features=f)
             if board:
                 state["candle_board"][f"{pair}:{bars[-1]['time']}"] = {
                     "pair": pair, "altname": candidate.get("altname", pair),
                     **board
                 }
-            hits = discover(bars, f)
-            pending = [old for old in state["signals"]
-                       if old.get("pair") == pair and old.get("status") != "COMPLETE"
-                       and old.get("entry_price") is None]
+            hits = [(strategy, direction, reason, f"{strategy}:{pair}:{bars[-1]['time']}:{direction}")
+                    for strategy, direction, reason in discover(bars, f)]
+            hits = [hit for hit in hits if hit[3] not in state["seen"]]
+            active = active_by_pair.get(pair, [])
+            pending = [old for old in active if old.get("entry_price") is None]
             quote, quote_error = None, None
             if pending or hits:
                 try:
@@ -477,13 +471,11 @@ def run():
                     quote_error = f"{candidate.get('altname', pair)} ticker: {type(exc).__name__}: {str(exc)[:120]}"
                     errors.append(quote_error)
             observed_epoch = time.time()
-            for old in state["signals"]:
-                if old.get("pair") == pair and old.get("status") != "COMPLETE":
-                    if old.get("entry_price") is None and quote:
-                        enter_at_quote(old, quote, observed_epoch)
-                    update_outcome(old, bars)
-            for strategy, direction, reason in hits:
-                sid = f"{strategy}:{pair}:{bars[-1]['time']}:{direction}"
+            for old in active:
+                if old.get("entry_price") is None and quote:
+                    enter_at_quote(old, quote, observed_epoch)
+                update_outcome(old, bars)
+            for strategy, direction, reason, sid in hits:
                 if sid in state["seen"]:
                     continue
                 signal = {"id": sid, "strategy": strategy, "pair": pair,
@@ -508,16 +500,9 @@ def run():
             errors.append(f"{candidate.get('altname', pair)}: {type(exc).__name__}: {str(exc)[:120]}")
         time.sleep(0.20)
 
-    # Keep all unfinished records; cap only the oldest completed records to bound state size.
-    if len(state["signals"]) > 25000:
-        active = [x for x in state["signals"] if x["status"] != "COMPLETE"]
-        done = [x for x in state["signals"] if x["status"] == "COMPLETE"]
-        state["signals"] = done[-(25000-len(active)):] + active
-        state["seen"] = {x["id"]: True for x in state["signals"]}
-    # Retain recent candle-board snapshots independently from the signal ledger.
-    if len(state["candle_board"]) > 12000:
-        ordered = sorted(state["candle_board"].items(), key=lambda item: item[1]["candle_time"])
-        state["candle_board"] = dict(ordered[-12000:])
+    # Preserve the full research record; no silent truncation of completed
+    # observations or matching candle-board snapshots. A separate verified
+    # archive migration is needed before the repository file size ceiling.
     counts = {}
     for x in state["signals"]:
         key = f'{x["strategy"]}_{x["direction"]}'
@@ -536,6 +521,13 @@ def run():
     save_state(state)
     alert_summary = dispatch_research_alerts(state)
     state["diagnostics"]["telegram_alerts"] = alert_summary
+    state["diagnostics"]["history_retention"] = "append_preserving"
+    try:
+        state_bytes = STATE_PATH.stat().st_size
+    except OSError:
+        state_bytes = 0
+    if state_bytes >= 80_000_000:
+        print(f"WARNING: A.T.L.A.S. research history is {state_bytes:,} bytes; archive migration required before further growth.")
     save_state(state)
     print("LIVE RESEARCH:", json.dumps(state["diagnostics"], sort_keys=True))
     return state["diagnostics"]

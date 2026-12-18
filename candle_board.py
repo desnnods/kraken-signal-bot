@@ -5,38 +5,7 @@ All calculations use completed OHLCV candles only.
 """
 from __future__ import annotations
 from math import sqrt
-
-
-def ema(values, period):
-    if len(values) < period:
-        return []
-    alpha = 2.0 / (period + 1.0)
-    out = [None] * (period - 1)
-    current = sum(values[:period]) / period
-    out.append(current)
-    for value in values[period:]:
-        current = alpha * value + (1 - alpha) * current
-        out.append(current)
-    return out
-
-
-def rsi(values, period=14):
-    if len(values) <= period:
-        return None
-    changes = [values[i] - values[i-1] for i in range(1, len(values))]
-    gains = [max(x, 0) for x in changes]
-    losses = [max(-x, 0) for x in changes]
-    ag, al = sum(gains[:period])/period, sum(losses[:period])/period
-    for i in range(period, len(changes)):
-        ag = (ag*(period-1)+gains[i])/period
-        al = (al*(period-1)+losses[i])/period
-    if al == 0 and ag == 0:
-        return 50.0
-    if al == 0:
-        return 100.0
-    if ag == 0:
-        return 0.0
-    return 100 - 100/(1 + ag/al)
+from atlas_common import ema, rsi
 
 
 def macd(values):
@@ -123,14 +92,18 @@ def candle_pattern(previous, current):
     return "none"
 
 
-def candle_board(bars):
+def candle_board(bars, *, shared_features=None):
     """Return separate strategy readings for the latest fully closed candle."""
     if len(bars)<55:
         return None
     closes=[b["close"] for b in bars]
     last, prev=bars[-1],bars[-2]
-    e20,e50=ema(closes,20),ema(closes,50)
-    r=rsi(closes)
+    # Optional values already calculated from the exact same closed bars.
+    if shared_features is not None:
+        e20, e50, r = (shared_features["ema20"], shared_features["ema50"],
+                       shared_features["rsi14"])
+    else:
+        e20, e50, r = ema(closes,20)[-1], ema(closes,50)[-1], rsi(closes)
     m=macd(closes)
     bb=bollinger(closes)
     vw=rolling_vwap(bars)
@@ -140,7 +113,7 @@ def candle_board(bars):
     low=min(x["low"] for x in prior)
     close=last["close"]
     readings={}
-    readings["ema_trend"]={"bias":"LONG" if close>e20[-1] and e20[-1]>e50[-1] else "SHORT" if close<e20[-1] and e20[-1]<e50[-1] else "NEUTRAL",
+    readings["ema_trend"]={"bias":"LONG" if close>e20 and e20>e50 else "SHORT" if close<e20 and e20<e50 else "NEUTRAL",
         "detail":"EMA20/EMA50 alignment"}
     readings["macd_momentum"]={"bias":"LONG" if m and m["histogram"]>0 and m["histogram"]>m["histogram_prev"] else "SHORT" if m and m["histogram"]<0 and m["histogram"]<m["histogram_prev"] else "NEUTRAL",
         "detail":"MACD histogram direction and acceleration"}
@@ -154,8 +127,9 @@ def candle_board(bars):
         "detail":"RSI14 extreme; contrarian interpretation"}
     readings["adx_trend_strength"]={"bias":"UNKNOWN" if strength is None else "TRENDING" if strength>=25 else "RANGING",
         "detail":"ADX14 regime reading; direction supplied by EMA trend"}
-    readings["candlestick_pattern"]={"bias":"LONG" if candle_pattern(prev,last) in ("bullish_engulfing","bullish_pin_bar") else "SHORT" if candle_pattern(prev,last) in ("bearish_engulfing","bearish_pin_bar") else "NEUTRAL",
-        "detail":candle_pattern(prev,last)}
+    pattern = candle_pattern(prev,last)
+    readings["candlestick_pattern"]={"bias":"LONG" if pattern in ("bullish_engulfing","bullish_pin_bar") else "SHORT" if pattern in ("bearish_engulfing","bearish_pin_bar") else "NEUTRAL",
+        "detail":pattern}
     return {"candle_time":last["time"],"close":close,"rsi14":r,
         "adx14":strength,"macd":m,"bollinger":bb,"rolling_vwap24":vw,
         "readings":readings}

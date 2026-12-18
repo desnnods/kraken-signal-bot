@@ -12,6 +12,7 @@ import math
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from market_team import classify_regime, board_consensus
 
 RESEARCH = Path("live_research_state.json")
 TEAM = Path("market_team_state.json")
@@ -64,16 +65,10 @@ def _context_index(team, research):
                 board = None
             if not isinstance(board, dict):
                 continue
-            readings = board.get("readings", {})
-            readings = readings if isinstance(readings, dict) else {}
-            def bias(name):
-                row = readings.get(name, {})
-                return row.get("bias", "NEUTRAL") if isinstance(row, dict) else "NEUTRAL"
-            adx, trend, macd = bias("adx_trend_strength"), bias("ema_trend"), bias("macd_momentum")
-            regime = ("TRENDING_UP" if trend == "LONG" else "TRENDING_DOWN") if adx == "TRENDING" and trend in ("LONG", "SHORT") else "RANGING" if adx == "RANGING" else "UNCLEAR" if adx == "UNKNOWN" or (trend == "NEUTRAL" and macd == "NEUTRAL") else "TRANSITIONAL"
-            directional = [row.get("bias") for row in readings.values() if isinstance(row, dict) and row.get("bias") in ("LONG", "SHORT")]
-            longs, shorts = directional.count("LONG"), directional.count("SHORT")
-            board_bias = "LONG" if longs > shorts else "SHORT" if shorts > longs else None
+            # Reuse the coordinator's exact regime and consensus definitions.
+            regime = classify_regime(board.get("readings", {}))
+            bias = board_consensus(board)["bias"]
+            board_bias = bias if bias in ("LONG", "SHORT") else None
             result[key] = {"regime": regime,
                            "board_agrees": board_bias == signal.get("direction") if board_bias else None,
                            "context_source": "same_candle_board_snapshot"}

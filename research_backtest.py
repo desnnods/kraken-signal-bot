@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
+from atlas_common import ema_padded, stop_fill_price
 
 # Conservative paper execution model: 4 bps spread + 2 bps slippage per side.
 # No separate commission is assumed in this funded-style research model.
@@ -59,15 +60,6 @@ def execution_price(price: float, direction: str, side: str) -> float:
     else:
         raise ValueError("side must be entry or exit")
     return price * factor
-
-
-def stop_fill_price(direction: str, candle_open: float, stop: float) -> float:
-    """Model adverse gaps through stops at the candle open, not the stop level."""
-    if direction == "LONG" and candle_open < stop:
-        return candle_open
-    if direction == "SHORT" and candle_open > stop:
-        return candle_open
-    return stop
 
 
 @dataclass
@@ -136,11 +128,7 @@ def resample(candles:list[Candle],width:int)->list[Candle]:
     return out
 
 def ema(v:list[float],p:int):
-    o=[None]*len(v)
-    if len(v)<p:return o
-    x=sum(v[:p])/p;o[p-1]=x;a=2/(p+1)
-    for i in range(p,len(v)): x=v[i]*a+x*(1-a);o[i]=x
-    return o
+    return ema_padded(v, p)
 
 def rsi(v:list[float],p:int=14):
     o=[None]*len(v)
@@ -349,7 +337,6 @@ def portfolio_filter(trades):
 
 def discover_files(d):
     return sorted(p for p in d.rglob("*.csv") if p.stem.endswith(("_15","-15")) or p.stem.endswith("15"))
-
 
 
 def daily_rs_donchian(closes: list[float], lookbacks=(5, 10, 20, 30, 60, 90)) -> float:

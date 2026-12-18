@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Two isolated Kraken Funded-style shadow accounts. Public data only; never places orders."""
 from __future__ import annotations
-import json, math, statistics, time, urllib.parse, urllib.request
+import json, math, statistics, time
 from pathlib import Path
+from atlas_market import public_market, closed_candles
+from atlas_common import ema_padded as ema, atr, stop_fill_price
 
-API = "https://api.kraken.com/0/public/"
 STATE_PATH = Path("challenge_paper_state.json")
 START = 10_000.0
 TARGET = 11_200.0
@@ -23,15 +24,6 @@ DONCHIAN_VOL_TARGET = 0.03
 DONCHIAN_REBALANCE_THRESHOLD = 0.20
 DONCHIAN_VOLUME_FLOOR = 750_000.0
 DONCHIAN_LOOKBACKS = (5, 10, 20, 30, 60, 90)
-
-
-def stop_fill_price(direction, candle_open, stop):
-    """Use the adverse candle open when a stop is gapped through."""
-    if direction == "LONG" and candle_open < stop:
-        return candle_open
-    if direction == "SHORT" and candle_open > stop:
-        return candle_open
-    return stop
 
 
 def execution_fill_price(reference_price, direction, side):
@@ -64,53 +56,11 @@ def entry_execution_cost(trade):
 
 
 def api(endpoint, params=None):
-    url = API + endpoint
-    if params:
-        url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "KrakenChallengeShadow/1.0"})
-    with urllib.request.urlopen(req, timeout=25) as response:
-        payload = json.loads(response.read().decode())
-    if payload.get("error"):
-        raise RuntimeError("; ".join(payload["error"]))
-    return payload["result"]
+    return public_market(endpoint, params)
 
 
 def candles(pair, interval, count=720):
-    result = api("OHLC", {"pair": pair, "interval": interval})
-    key = next((k for k in result if k != "last"), None)
-    if not key:
-        return []
-    out = []
-    for r in result[key][:-1][-count:]:
-        out.append({"time": int(r[0]), "open": float(r[1]), "high": float(r[2]),
-                    "low": float(r[3]), "close": float(r[4]), "volume": float(r[6])})
-    return out
-
-
-def ema(values, period):
-    if len(values) < period:
-        return [None] * len(values)
-    out = [None] * (period - 1)
-    v = sum(values[:period]) / period
-    out.append(v)
-    alpha = 2.0 / (period + 1)
-    for x in values[period:]:
-        v = alpha * x + (1 - alpha) * v
-        out.append(v)
-    return out
-
-
-def atr(bars, period=14):
-    if len(bars) <= period:
-        return None
-    tr = []
-    for i in range(1, len(bars)):
-        b, p = bars[i], bars[i-1]
-        tr.append(max(b["high"]-b["low"], abs(b["high"]-p["close"]), abs(b["low"]-p["close"])))
-    v = sum(tr[:period]) / period
-    for x in tr[period:]:
-        v = (v * (period-1) + x) / period
-    return v
+    return closed_candles(api("OHLC", {"pair": pair, "interval": interval}), count)
 
 
 def adx(bars, period=14):
@@ -385,9 +335,10 @@ def close_momentum_positions(account, prices, reason, exit_time=None):
     account["pending"] = []
 
 
-def update_momentum(account, universe, hourly, fourhour):
+def update_momentum(account, universe, hourly, fourhour, signal_cache=None):
     if account["status"] != "RUNNING":
         return 0
+    signal_cache = {} if signal_cache is None else signal_cache
     current_prices = {x["pair"]: x["price"] for x in universe}
     manage_momentum(account, hourly, current_prices)
     open_pairs = {t["pair"] for t in account["open"]}
@@ -426,7 +377,9 @@ def update_momentum(account, universe, hourly, fourhour):
             pair=x["pair"]
             if pair in open_pairs or pair in pending_pairs or pair not in hourly or pair not in fourhour:
                 continue
-            sig=momentum_signal(hourly[pair],fourhour[pair])
+            if pair not in signal_cache:
+                signal_cache[pair] = momentum_signal(hourly[pair], fourhour[pair])
+            sig = signal_cache[pair]
             if not sig or account["last_signal"].get(pair)==sig["signal_time"]:
                 continue
             account["pending"].append({**sig,"pair":pair,"altname":x["altname"]})
@@ -652,10 +605,12 @@ def run_shadow():
         try: daily[p]=candles(p,1440,500)
         except Exception as e: print("shadow 1d",p,str(e)[:100])
         time.sleep(0.15)
-    new_momentum=update_momentum(state["momentum"],universe,hourly,fourhour)
+    # Share only pure strategy calculations; account fills and balances stay independent.
+    signal_cache = {}
+    new_momentum=update_momentum(state["momentum"],universe,hourly,fourhour,signal_cache)
     scenario_new = {}
     for key, account in state[RISK_SCENARIO_KEY].items():
-        scenario_new[key] = update_momentum(account, universe, hourly, fourhour)
+        scenario_new[key] = update_momentum(account, universe, hourly, fourhour, signal_cache)
     changed_daily=update_daily_rs(state["daily_rs"],universe,daily)
     save_state(state)
     m=state["momentum"]; d=state["daily_rs"]
@@ -708,7 +663,7 @@ def run_shadow():
         "momentum_open":len(m["open"]),"momentum_closed":len(m["closed"]),
         "daily_equity":round(deq,2),"daily_status":d["status"],
         "daily_positions":len(d["positions"]),
-        "summary":(f"SHADOW CHALLENGE — Momentum/volume: ${meq:,.2f} ({m['status']}, "
+        "summary":(f"A.T.L.A.S. SHADOW CHALLENGE — Momentum/volume: ${meq:,.2f} ({m['status']}, "
                    f"{len(m['open'])} open); Daily relative strength: ${deq:,.2f} "
                    f"({d['status']}, {len(d['positions'])} positions). "
                    f"Both are simulated only; no orders sent.")
