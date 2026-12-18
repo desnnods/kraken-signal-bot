@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "project": "A.T.L.A.S.",
+  "record_type": "historical_ledger_baseline",
+  "recorded_date_utc": "2026-12-18",
+  "fresh_paper_test": false,
+  "source": {
+    "repository": "desnnods/kraken-signal-bot",
+    "path": "challenge_paper_state.json",
+    "blob_sha": "6d6c2430430ee6869ac15649a191a77a214d9aba",
+    "ledger_updated_utc": "2026-12-07T15:17:06Z"
+  },
+  "notes": [
+    "Snapshot of historical simulated account state, not new trades or an independent backtest.",
+    "Scanner has been paused because GitHub Actions minutes were exhausted; fresh candles and executions were not verified for this baseline.",
+    "The existing reported net_pnl and equity do not necessarily include separate exchange commissions; the risk-tier executions explicitly model spread plus slippage only.",
+    "Risk tiers share signals and must not be interpreted as statistically independent trials. No pass probability or profitability conclusion is supported by this sample.",
+    "All original state files and trade histories are preserved unchanged."
+  ],
+  "accounts": {
+    "momentum": {
+      "status": "RUNNING",
+      "starting_equity_usd": 10000,
+      "recorded_equity_usd": 10025.164682901506,
+      "change_from_start_usd": 25.16468290150624,
+      "recorded_max_drawdown_pct": 0.9666272935661873,
+      "closed_trades": 22,
+      "wins": 7,
+      "losses": 15,
+      "breakeven": 0,
+      "recorded_closed_pnl_usd": 22.71526145187876,
+      "open_positions": 3,
+      "pending_positions": 0
+    },
+    "daily_rs": {
+      "status": "RUNNING",
+      "starting_equity_usd": 10000,
+      "recorded_equity_usd": 9965.30751507181,
+      "change_from_start_usd": -34.692484928189515,
+      "recorded_max_drawdown_pct": 0.4050217234769666,
+      "transactions": 10,
+      "open_positions": 3
+    },
+    "risk_100": {
+      "status": "RUNNING",
+      "starting_equity_usd": 10000,
+      "recorded_equity_usd": 9926.180236379729,
+      "change_from_start_usd": -73.81976362027126,
+      "recorded_max_drawdown_pct": 0.7541098571739868,
+      "closed_trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "breakeven": 0,
+      "recorded_closed_pnl_usd": -67.27626962991717,
+      "open_positions": 3,
+      "pending_positions": 0
+    },
+    "risk_35": {
+      "status": "RUNNING",
+      "starting_equity_usd": 10000,
+      "recorded_equity_usd": 9951.94283566814,
+      "change_from_start_usd": -48.057164331859894,
+      "recorded_max_drawdown_pct": 0.49652516317453055,
+      "closed_trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "breakeven": 0,
+      "recorded_closed_pnl_usd": -42.37518522902167,
+      "open_positions": 3,
+      "pending_positions": 0
+    },
+    "risk_50": {
+      "status": "RUNNING",
+      "starting_equity_usd": 10000,
+      "recorded_equity_usd": 9936.045059645554,
+      "change_from_start_usd": -63.95494035444608,
+      "recorded_max_drawdown_pct": 0.6554774383780577,
+      "closed_trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "breakeven": 0,
+      "recorded_closed_pnl_usd": -57.53509465112239,
+      "open_positions": 3,
+      "pending_positions": 0
+    }
+  }
+}
