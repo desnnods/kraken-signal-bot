@@ -214,3 +214,28 @@ The discovery job checks up to 60 markets for 15-minute OHLCV per run: the 20 hi
 
 **North-star objective:** one dependable, auditable research system whose specialised compartments share evidence, challenge each other, and improve independently—then promote only strategies that survive realistic, out-of-sample testing.
 
+
+## Extensible cross-department learning (experimental)
+
+`atlas_learning.py` adds a versioned feature-adapter registry shared by the
+learning loop. Its initial adapters cover strategy, individual indicators,
+market/news, discovery/liquidity and execution risk. A new named versioned
+adapter can supply categorical point-in-time evidence without changing the
+scoring engine. It receives a copy of allowlisted inputs, not future markouts.
+The scanner freezes healthy, timestamp-checked news/discovery context on new
+signals; existing signals are not rewritten to fill missing historical context.
+Market discovery snapshots must be at most one hour old; news must be at most
+36 hours old and have no reported feed errors. Missing coverage remains missing.
+
+The existing learning feedback now also includes cross-department cohorts
+separated by strategy, direction and 1/4/24h horizon, with wins, losses,
+coverage, and matched pair-day differences averaged across UTC days. Only
+version-4 modeled markouts whose recorded exit time satisfies the horizon are
+used. Candidate labels are descriptive development hypotheses (at least 100
+observations and 30 paired dates), not evidence of independent trials,
+statistical significance, validated profitability, or permission to trade.
+The coordinator receives this feedback on the next cycle. Future Quant Tree
+outputs may join via their own versioned, causally recorded adapter; no model
+training or validation is implied by this interface. The strategy evolution
+lab must freeze and evaluate hypotheses independently before any promotion.
+Existing state and discovery rules remain intact. No live execution.
