@@ -320,6 +320,7 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
                 "minimum_sample": feedback.get("minimum_sample_for_evidence_label"),
                 "performance_slices": feedback.get("performance_slices", []),
                 "handoffs": feedback.get("handoffs", {}),
+                "cross_department_learning": feedback.get("cross_department_learning", {}),
                 "guardrails": feedback.get("guardrails", [])},
         },
         "coordination": {
