@@ -1,0 +1,22 @@
+{
+  "record_type": "no_new_validation",
+  "checked_utc": "2026-12-18T14:56:41Z",
+  "source_ledger_sha": "6d6c2430430ee6869ac15649a191a77a214d9aba",
+  "runner_sha": "28b256ade0dd3166c8e76cd927eeb617ae745181",
+  "workflow_sha": "59e2987cbe01d709ebe9f0c7ac6002fd1e22d143",
+  "market_context": {
+    "source": "https://bitcointousd.com/bitcoin-price-history",
+    "timestamp_utc": "2026-12-18T13:15:00Z",
+    "reported_kraken_btc_usd": 44028,
+    "not_execution_data": true
+  },
+  "blockers": [
+    "Direct Kraken OHLC request in execution environment failed DNS resolution; web endpoint returned no usable candle payload in search output",
+    "Workflow remains manual-only due to quota",
+    "Existing backtest defaults to $10 risk, not the requested tier comparison"
+  ],
+  "new_trades": 0,
+  "validation_performed": false,
+  "metrics": null,
+  "original_ledgers_modified": false
+}
