@@ -87,7 +87,10 @@ def walk_forward(rows, windows, min_samples=100):
                     rank=expected/max(risk,1e-12)/row.hours,actual_net=actual))
             results.append(dict(direction=direction,test_start=b,test_end=c,
                 train_count=len(train),calibration_count=len(cal),test_count=len(test),
-                brier=brier_score_loss(labels(test),probs),predictions=predictions))
+                brier=brier_score_loss(labels(test),probs),
+                baseline_probability=statistics.mean(labels(cal)),
+                baseline_brier=statistics.mean((y-statistics.mean(labels(cal)))**2 for y in labels(test)),
+                predictions=predictions))
     return results
 
 def risk_replay(net_r, risk, trailing=False):
