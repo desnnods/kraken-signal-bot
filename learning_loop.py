@@ -13,6 +13,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from market_team import classify_regime, board_consensus
+from atlas_learning import summarize as cross_department_learning
 
 RESEARCH = Path("live_research_state.json")
 TEAM = Path("market_team_state.json")
@@ -224,6 +225,7 @@ def build_feedback(research, team=None):
         "excluded_or_missing": excluded,
         "handoffs": handoffs,
         "performance_slices": summaries,
+        "cross_department_learning": cross_department_learning(research),
         "challenge_risk_review": challenge_risk_review,
         "guardrails": [
             "Each horizon is evaluated as soon as its executable-quote markout is recorded; the parent signal may remain TRACKING for longer horizons.",
