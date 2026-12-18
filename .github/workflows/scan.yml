@@ -1,4 +1,4 @@
-name: Kraken Dynamic Paper Scanner
+name: A.T.L.A.S. — Paper Scanner
 
 on:
   # Temporarily manual-only while the account's Actions allowance is exhausted.
@@ -32,8 +32,8 @@ jobs:
       - name: Run complete regression suite
         if: github.event_name != 'schedule'
         run: |
-          python -m py_compile market_discovery.py bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
-          python -m unittest -v test_market_discovery test_bot test_challenge_paper test_risk_scenarios test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
+          python -m py_compile *.py
+          python -m unittest discover -v
 
       - name: Run paper scanner
         if: github.ref == 'refs/heads/main'
@@ -51,10 +51,6 @@ jobs:
           if [ -f paper_state.json ]; then
             git add paper_state.json
           fi
-          if [ -f challenge_paper_state.json ]; then
-            git add challenge_paper_state.json
-          fi
-
           if ! git diff --cached --quiet; then
             git commit -m "Update paper trading history"
             for attempt in 1 2 3; do
@@ -278,6 +274,6 @@ jobs:
             curl --max-time 10 --fail --silent --show-error \
               --request POST \
               --data-urlencode "chat_id=$TG_CHAT_ID" \
-              --data-urlencode "text=WARNING: Kraken paper scanner workflow failed. Check GitHub Actions for the error." \
+              --data-urlencode "text=WARNING: A.T.L.A.S. paper scanner workflow failed. Check GitHub Actions for the error." \
               "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" || echo "Telegram failure notification could not be delivered."
           fi

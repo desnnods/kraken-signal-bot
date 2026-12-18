@@ -1,4 +1,4 @@
-# Kraken Signal Bot — Integrated Research & Paper-Trading System
+# A.T.L.A.S. — Integrated Trading Research & Paper-Trading System
 
 ## Mission
 
@@ -11,7 +11,10 @@ This is not intended to be a pile of unrelated indicators or several bots compet
 ## System map: one pipeline, specialised compartments
 
 ```text
-                 PUBLIC KRAKEN MARKET DATA
+                PUBLIC KRAKEN MARKET DATA
+                           |
+                   SHARED DATA CLIENT
+                    atlas_market.py
                            |
              +-------------+-------------+
              |                           |
@@ -68,6 +71,34 @@ This is not intended to be a pile of unrelated indicators or several bots compet
 ```
 
 The diagram describes the information architecture, not a claim that every module runs in one synchronous call. The GitHub workflow orchestrates the scanner, broad discovery, dated market-intelligence refresh, unrestricted research, independent $10k challenge simulations, specialist coordination and the evidence-feedback loop. Market context is refreshed and persisted before research is coordinated. Missing, failed or stale context must never be treated as bullish, bearish or neutral evidence.
+
+## Shared infrastructure and cleanup
+
+A.T.L.A.S. (paper research only) shares public Kraken metadata and identical
+closed-candle requests within a GitHub Actions job through `atlas_market.py`.
+Asset metadata may be reused for 10 minutes; matching OHLC queries may be reused
+for up to five minutes only while the same candle is forming. All tickers and
+executable bid/ask quotes are fetched fresh. Each strategy retains its original
+market universe, candle resolution, lookbacks, thresholds and execution rules.
+For local runs the cache is opt-in via `ATLAS_MARKET_CACHE_DIR`; set
+`ATLAS_MARKET_CACHE_DISABLE=1` to bypass it.
+
+The common EMA, latest RSI, latest ATR and adverse stop-gap calculations live
+in `atlas_common.py`. ADX variants and other intentionally different
+historical/strategy computations are kept separate. The candle board reuses
+EMA and RSI from its exact same closed bars, and the legacy momentum account and
+three risk tiers reuse pure signal computations without sharing positions,
+sizing, outcomes or equity.
+
+The scanner no longer calls the challenge simulator internally. The workflow
+runs each once, in distinct stages. A silent news refresh can reuse healthy
+context generated within the past ten minutes; daily briefings still refresh.
+Only the 100 displayed coordinator discoveries receive news annotations.
+The live research ledger indexes unfinished observations once per cycle.
+It no longer silently truncates completed research or matching board snapshots.
+No current state file is modified by this code cleanup. The large JSON archive
+still requires a tested, lossless migration before the repository file size
+ceiling; the scanner warns at 80,000,000 bytes.
 
 ## What each compartment is responsible for
 
@@ -160,8 +191,8 @@ Do not delete, reset, truncate or replace account histories to make performance 
 Run the complete local regression suite:
 
 ```bash
-python -m py_compile market_discovery.py bot.py challenge_paper.py live_research.py candle_board.py market_intelligence.py market_team.py learning_loop.py research_backtest.py signal_quality.py test_*.py
-python -m unittest -v test_market_discovery test_bot test_challenge_paper test_live_research test_candle_board test_market_intelligence test_market_team test_learning_loop test_research_backtest test_signal_quality
+python -m py_compile *.py
+python -m unittest discover -v
 ```
 
 Changes should be incremental. Add tests for new behavior, preserve existing working scanner behavior and paper history, and verify the corresponding GitHub Actions run succeeds before reporting completion.
@@ -182,3 +213,4 @@ Discovery is intentionally wide: online non-stablecoin USD markets are observed 
 The discovery job checks up to 60 markets for 15-minute OHLCV per run: the 20 highest-activity markets plus a rotating sample of 40 from the remaining universe. This keeps active leaders under continuous observation while progressively covering smaller and less-active markets. The ticker universe is broad, but this is not a claim that every market receives candle-level analysis on every cycle.
 
 **North-star objective:** one dependable, auditable research system whose specialised compartments share evidence, challenge each other, and improve independently—then promote only strategies that survive realistic, out-of-sample testing.
+

@@ -3,11 +3,9 @@
 import json
 import math
 import time
-import urllib.parse
-import urllib.request
 from pathlib import Path
+from atlas_market import public_market, closed_candles
 
-API = "https://api.kraken.com/0/public/"
 STATE_PATH = Path("market_discovery_state.json")
 MAX_OHLC_MARKETS = 60
 OHLC_INTERVAL = 15
@@ -22,16 +20,7 @@ STABLECOIN_BASES = {
 
 
 def kraken(endpoint, params=None):
-    url = API + endpoint
-    if params:
-        url += "?" + urllib.parse.urlencode(params)
-    request = urllib.request.Request(url, headers={"User-Agent": "AtlasMarketDiscovery/1.0"})
-    with urllib.request.urlopen(request, timeout=25) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    errors = payload.get("error") or []
-    if errors:
-        raise RuntimeError("; ".join(errors))
-    return payload["result"]
+    return public_market(endpoint, params)
 
 
 def load_state():
@@ -108,20 +97,7 @@ def discover_universe(pairs, tickers):
 
 
 def parse_closed_ohlc(result, count=80):
-    key = next((name for name in result if name != "last"), None)
-    if not key:
-        return []
-    candles = []
-    for row in result[key][:-1][-count:]:
-        try:
-            candles.append({
-                "time": int(row[0]), "open": float(row[1]),
-                "high": float(row[2]), "low": float(row[3]),
-                "close": float(row[4]), "volume": float(row[6]),
-            })
-        except (TypeError, ValueError, IndexError):
-            continue
-    return candles
+    return closed_candles(result, count, skip_bad_rows=True)
 
 
 def analyze_market(candidate, candles):

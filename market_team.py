@@ -277,7 +277,8 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
             "status": signal.get("status"),
             "board_agrees": agreement,
             "regime": board.get("regime") if board else "NO_BOARD",
-            "news": news_context(context, signal.get("base", ""), detected_time),
+            "_news_base": signal.get("base", ""),
+            "_news_time": detected_time,
         })
     def discovery_sort_time(item):
         try:
@@ -285,6 +286,9 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
         except (TypeError, ValueError, OverflowError):
             return 0.0
     discoveries.sort(key=discovery_sort_time, reverse=True)
+    recent_discoveries = discoveries[:100]
+    for item in recent_discoveries:
+        item["news"] = news_context(context, item.pop("_news_base"), item.pop("_news_time"))
     stats = strategy_statistics(signals)
     regime_counts = defaultdict(int)
     for board in by_pair.values():
@@ -301,7 +305,7 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
             "candle_analyst": {"markets_with_board": len(by_pair),
                 "regime_counts": dict(regime_counts), "markets": by_pair},
             "strategy_lab": {"signals": len(signals), "strategy_direction_stats": stats,
-                "recent_discoveries": discoveries[:100]},
+                "recent_discoveries": recent_discoveries},
             "market_discovery": {
                 "available": bool(discovery) and "_read_error" not in discovery,
                 "last_scan_utc": discovery.get("last_scan_utc"),
@@ -342,8 +346,6 @@ def run():
                         "regime_counts": result["specialists"]["candle_analyst"]["regime_counts"],
                         "strategy_direction_stats": result["specialists"]["strategy_lab"]["strategy_direction_stats"],
                         "news_available": result["specialists"]["market_intelligence"]["available"],
-        "market_discovery_available": result["specialists"]["market_discovery"]["available"],
-        "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
                         "learning_available": result["specialists"]["learning_loop"]["available"],
                         "challenge_available": result["specialists"]["risk_manager"]["available"],
                         "challenge_risk_tiers": result["specialists"]["risk_manager"]["risk_tiers"],
