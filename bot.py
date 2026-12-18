@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Kraken Dynamic Paper Signal Bot V2
+A.T.L.A.S. — Paper Signal Scanner
 Public Kraken market data only. Never places orders and never needs Kraken API keys.
 
 Scans liquid USD spot markets every run and paper-tests LONG and SHORT signals.
@@ -17,13 +17,13 @@ import urllib.request
 from pathlib import Path
 
 from signal_quality import score_signal
+from atlas_market import public_market, closed_candles
+from atlas_common import ema, rsi, atr, stop_fill_price
 
-API = "https://api.kraken.com/0/public/"
 STATE_PATH = Path("paper_state.json")
 
 # Research settings. These are starting parameters, not proven profitable.
 MAX_CANDIDATES = 50
-MAX_NEW_SIGNALS_PER_SCAN = 5
 MIN_24H_QUOTE_VOLUME_USD = 750_000
 RISK_USD = 25.0
 MAX_POSITION_NOTIONAL_USD = 1_000.0
@@ -49,75 +49,13 @@ EXCLUDED_BASES = STABLECOIN_BASES | {
 
 
 def kraken(endpoint, params=None):
-    url = API + endpoint
-    if params:
-        url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(
-        url, headers={"User-Agent": "KrakenDynamicPaperBot/2.0"}
-    )
-    with urllib.request.urlopen(req, timeout=25) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    errors = payload.get("error") or []
-    if errors:
-        raise RuntimeError("; ".join(errors))
-    return payload["result"]
+    return public_market(endpoint, params)
 
 
 def clean_asset_code(code):
     if len(code) > 3 and code[0] in ("X", "Z"):
         return code[1:]
     return code
-
-
-def ema(values, period):
-    if len(values) < period:
-        return []
-    alpha = 2.0 / (period + 1.0)
-    result = [None] * (period - 1)
-    current = sum(values[:period]) / period
-    result.append(current)
-    for value in values[period:]:
-        current = alpha * value + (1.0 - alpha) * current
-        result.append(current)
-    return result
-
-
-def rsi(values, period=14):
-    if len(values) <= period:
-        return None
-    changes = [values[i] - values[i - 1] for i in range(1, len(values))]
-    gains = [max(x, 0.0) for x in changes]
-    losses = [max(-x, 0.0) for x in changes]
-    avg_gain = sum(gains[:period]) / period
-    avg_loss = sum(losses[:period]) / period
-    for i in range(period, len(changes)):
-        avg_gain = (avg_gain * (period - 1) + gains[i]) / period
-        avg_loss = (avg_loss * (period - 1) + losses[i]) / period
-    if avg_loss == 0 and avg_gain == 0:
-        return 50.0
-    if avg_loss == 0:
-        return 100.0
-    if avg_gain == 0:
-        return 0.0
-    rs = avg_gain / avg_loss
-    return 100.0 - 100.0 / (1.0 + rs)
-
-
-def atr(candles, period=14):
-    if len(candles) <= period:
-        return None
-    ranges = []
-    for i in range(1, len(candles)):
-        cur, prev = candles[i], candles[i - 1]
-        ranges.append(max(
-            cur["high"] - cur["low"],
-            abs(cur["high"] - prev["close"]),
-            abs(cur["low"] - prev["close"])
-        ))
-    value = sum(ranges[:period]) / period
-    for item in ranges[period:]:
-        value = (value * (period - 1) + item) / period
-    return value
 
 
 def load_state():
@@ -148,8 +86,10 @@ def save_state(state):
     tmp.replace(STATE_PATH)
 
 
-def get_universe():
+def get_universe(*, max_candidates=None, min_quote_volume=None):
     """Rebuild a rotating list of liquid USD markets on every scan."""
+    max_candidates = MAX_CANDIDATES if max_candidates is None else max_candidates
+    min_quote_volume = MIN_24H_QUOTE_VOLUME_USD if min_quote_volume is None else min_quote_volume
     pairs = kraken("AssetPairs")
     tickers = kraken("Ticker")
     ranked = []
@@ -189,7 +129,7 @@ def get_universe():
         except (KeyError, TypeError, ValueError, IndexError, ZeroDivisionError):
             continue
 
-        if last <= 0 or quote_volume < MIN_24H_QUOTE_VOLUME_USD:
+        if last <= 0 or quote_volume < min_quote_volume:
             continue
 
         # Liquidity first; both positive and negative movers can rank highly.
@@ -205,23 +145,11 @@ def get_universe():
         })
 
     ranked.sort(key=lambda x: (x["score"], x["quote_volume"]), reverse=True)
-    return ranked[:MAX_CANDIDATES]
+    return ranked[:max_candidates]
 
 
 def closed_ohlc(pair, interval, count=120):
-    result = kraken("OHLC", {"pair": pair, "interval": interval})
-    key = next((k for k in result if k != "last"), None)
-    if not key:
-        return []
-    rows = result[key][:-1]  # ignore the still-forming candle
-    candles = []
-    for row in rows[-count:]:
-        candles.append({
-            "time": int(row[0]), "open": float(row[1]),
-            "high": float(row[2]), "low": float(row[3]),
-            "close": float(row[4]), "volume": float(row[6])
-        })
-    return candles
+    return closed_candles(kraken("OHLC", {"pair": pair, "interval": interval}), count)
 
 
 def find_setup(candidate, h1, h4):
@@ -522,15 +450,6 @@ def activate_pending(state, candles_by_pair):
     state["pending"] = remaining
 
 
-def stop_fill_price(direction, candle_open, stop):
-    """Use the adverse candle open when a stop is gapped through."""
-    if direction == "LONG" and candle_open < stop:
-        return candle_open
-    if direction == "SHORT" and candle_open > stop:
-        return candle_open
-    return stop
-
-
 def manage_open(state, candles_by_pair):
     still_open = []
     for trade in state["open"]:
@@ -706,15 +625,8 @@ def main():
     save_state(state)
     alerts_delivered = dispatch_alert_outbox(state)
 
-    shadow_note = "SHADOW CHALLENGE: not run"
-    try:
-        from challenge_paper import run_shadow
-        shadow = run_shadow()
-        shadow_note = shadow["summary"]
-        print(shadow_note)
-    except Exception as exc:
-        shadow_note = f"SHADOW CHALLENGE ERROR: {type(exc).__name__}: {str(exc)[:160]}"
-        print(shadow_note)
+    # The scanner owns only its own ledger. The workflow invokes challenge_paper.py
+    # once in a dedicated stage; never run it a second time from here.
 
     wins = sum(1 for t in state["closed"] if t["net_pnl_est"] > 0)
     losses = len(state["closed"]) - wins
@@ -729,7 +641,7 @@ def main():
 
     # One concise Telegram heartbeat on every successful scan.
     heartbeat = (
-        "KRAKEN PAPER SCAN COMPLETE\n"
+        "A.T.L.A.S. PAPER SCAN COMPLETE\n"
         f"Time (UTC): {state['last_scan_utc']}\n"
         f"Liquid markets scanned: {len(universe)}\n"
         f"Markets analysed: {analysed}\n"
@@ -743,7 +655,7 @@ def main():
             "Signals this scan: " + ", ".join(new_signal_names)
             if new_signal_names else "No new qualifying signal this scan."
         )
-        + "\n" + shadow_note
+        + "\nIndependent challenge accounts update in their separate stage."
     )
     try:
         send_telegram(heartbeat)

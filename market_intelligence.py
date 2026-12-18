@@ -459,7 +459,7 @@ def telegram(message):
 
 
 def make_brief(context):
-    lines = ["DAILY MARKET INTELLIGENCE — CONTEXT ONLY",
+    lines = ["A.T.L.A.S. DAILY MARKET INTELLIGENCE — CONTEXT ONLY",
              context["generated_utc"], "",
              "MARKET SNAPSHOT (Kraken public spot; not a forecast)"]
     for pair, row in context["market"].items():
@@ -496,7 +496,35 @@ def make_brief(context):
     return "\n".join(lines)
 
 
+def fresh_context_for_silent_refresh(path, now=None):
+    """Reuse a healthy recent context only for silent, near-duplicate refreshes."""
+    if not path.exists():
+        return False
+    try:
+        context = json.loads(path.read_text())
+        if not isinstance(context, dict) or context.get("feed_errors") != []:
+            return False
+        if (not isinstance(context.get("market"), dict) or not context["market"]
+                or not isinstance(context.get("fear_greed"), dict)
+                or "value" not in context["fear_greed"]
+                or not isinstance(context.get("macro_calendar"), list)
+                or not isinstance(context.get("articles"), list)
+                or any(not isinstance(event, dict) or "unavailable" in event
+                       for event in context["macro_calendar"])):
+            return False
+        timestamp = datetime.fromisoformat(context["generated_utc"].replace("Z", "+00:00"))
+        if timestamp.tzinfo is None:
+            return False
+        now = now or datetime.now(timezone.utc)
+        return 0 <= (now - timestamp).total_seconds() <= 600
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return False
+
+
 def main():
+    if not telegram_notifications_enabled() and fresh_context_for_silent_refresh(OUT):
+        print("A.T.L.A.S. recent healthy market context reused (silent refresh only).")
+        return
     all_articles, errors = [], []
     for source, url in FEEDS:
         rows, error = parse_feed(source, url)
