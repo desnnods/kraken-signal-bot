@@ -182,3 +182,15 @@ Discovery is intentionally wide: online non-stablecoin USD markets are observed 
 The discovery job checks up to 60 markets for 15-minute OHLCV per run: the 20 highest-activity markets plus a rotating sample of 40 from the remaining universe. This keeps active leaders under continuous observation while progressively covering smaller and less-active markets. The ticker universe is broad, but this is not a claim that every market receives candle-level analysis on every cycle.
 
 **North-star objective:** one dependable, auditable research system whose specialised compartments share evidence, challenge each other, and improve independently—then promote only strategies that survive realistic, out-of-sample testing.
+
+
+### Isolated strategy evolution lab
+
+The optional `strategy_evolution.py` lab reads version-4 research markouts,
+creates bounded strategy-policy variants from a development window, freezes
+candidates, and screens them on a separate forward window with explicit
+cost stress, coverage and temporal consistency gates. It does not change any
+scanner, signals, risk thresholds or historical challenge state. See
+[STRATEGY_EVOLUTION.md](STRATEGY_EVOLUTION.md) for the protocol and local commands.
+Run `python -m unittest -v test_strategy_evolution` for its dedicated tests.
+ATLAS still requires real-data validation; no policy is promoted automatically.

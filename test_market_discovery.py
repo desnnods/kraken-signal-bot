@@ -20,6 +20,8 @@ class BroadUniverseTests(unittest.TestCase):
                         "h": ["0.011", "0.012"], "l": ["0.008", "0.007"]},
             "USDCUSD": {"c": ["1"], "v": ["1000000", "1000000"], "o": "1",
                         "h": ["1", "1.01"], "l": ["1", "0.99"]},
+            "XBTUSD": {"c": ["100"], "v": ["1000", "1000"], "o": "98",
+                       "h": ["102", "103"], "l": ["97", "96"]},
             "OFFUSD": {"c": ["1"], "v": ["1000", "1000"], "o": "1",
                        "h": ["1", "1.1"], "l": ["1", "0.9"]},
         }
@@ -45,7 +47,8 @@ class BroadUniverseTests(unittest.TestCase):
             {x["pair"] for x in first[5:]},
             {x["pair"] for x in second[5:]},
         )
-        self.assertTrue(any(x["pair"] == "P20USD" for x in first[5:]))
+        self.assertEqual({x["pair"] for x in first[5:]}, {f"P{i}USD" for i in range(5, 20)})
+        self.assertEqual({x["pair"] for x in second[5:]}, {f"P{i}USD" for i in range(20, 35)})
 
     def test_breakout_and_acceleration_are_observations_not_trade_signals(self):
         candles = []
