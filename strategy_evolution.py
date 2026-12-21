@@ -317,13 +317,18 @@ def validate(state, manifest):
     source_fresh(state, body["end"])
     data = {h: extract(state, h, body["validation_start"], body["end"]) for h in {p.horizon for p in policies}}
     results = [independent_screen(p, data[p.horizon], body["trials"]) for p in policies]
+    prospective = (utc_time(body["created_utc"]) <= body["validation_start"]
+                   and utc_time(body["source_updated_utc"]) <= body["validation_start"])
+    if not prospective:
+        for result in results:
+            result["reasons"].append("manifest not frozen before validation window")
+            result["status"] = "REJECTED_OR_INSUFFICIENT"
     return {"version": VERSION, "mode": "paper_research_only",
             "manifest_sha256": manifest["manifest_sha256"],
             "start": body["validation_start"], "end": body["end"],
             "source_updated_utc": state.get("updated_utc"),
             "created_utc": datetime.now(timezone.utc).isoformat(),
-            "prospective_manifest_timestamp": (utc_time(body["created_utc"]) <= body["validation_start"]
-                                                and utc_time(body["source_updated_utc"]) <= body["validation_start"]),
+            "prospective_manifest_timestamp": prospective,
             "results": results, "status": "SCREEN_COMPLETE" if results else "NO_FINALISTS",
             "limitations": ["Opportunity utility, not portfolio return or challenge pass probability.",
                             "Modelled spreads, fees and slippage, not actual fills; financing excluded.",
