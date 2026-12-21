@@ -52,11 +52,17 @@ class EvolutionTests(unittest.TestCase):
         self.assertTrue(original["finalists"])
         self.assertGreater(original["trials"], len(e.STRATEGIES)*len(e.DIRECTIONS)*len(e.HORIZONS))
 
-    def test_independent_screen_can_pass_clear_synthetic_edge(self):
+    def test_retrospective_manifest_cannot_pass_even_clear_synthetic_edge(self):
         frozen = propose(self.data)
         result = e.validate(self.data, frozen)
         self.assertTrue(result["results"])
-        self.assertTrue(any(r["status"] == "PASSES_RESEARCH_SCREEN" for r in result["results"]))
+        self.assertTrue(all(r["status"] == "REJECTED_OR_INSUFFICIENT" for r in result["results"]))
+        self.assertTrue(all("manifest not frozen before validation window" in r["reasons"]
+                            for r in result["results"]))
+        policy = e.Policy(**next(r["policy"] for r in frozen["candidates"] if r["id"] == frozen["finalists"][0]))
+        rows = e.extract(self.data, policy.horizon, VALIDATION_START, END)
+        self.assertEqual(e.independent_screen(policy, rows, frozen["trials"])["status"],
+                         "PASSES_RESEARCH_SCREEN")
         self.assertEqual({r["id"] for r in result["results"]}, set(frozen["finalists"]))
         self.assertFalse(result["prospective_manifest_timestamp"])
 
