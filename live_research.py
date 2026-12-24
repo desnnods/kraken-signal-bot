@@ -6,6 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 import bot
 from candle_board import candle_board
+from atlas_learning import capture_context, read_context
 
 STATE_PATH = Path("live_research_state.json")
 MAX_MARKETS = 40
@@ -430,6 +431,8 @@ def dispatch_research_alerts(state, now_epoch=None):
 
 def run():
     state = load_state()
+    news_snapshot = read_context("market_context.json")
+    discovery_snapshot = read_context("market_discovery_state.json")
     base_universe = bot.get_universe(max_candidates=MAX_MARKETS, min_quote_volume=MIN_QUOTE_VOLUME)
     universe, pending_pairs_added = extend_universe_with_active_pairs(base_universe, state["signals"])
     # Index active observations once rather than searching the entire, growing
@@ -490,6 +493,12 @@ def run():
                     "execution_model_version": EXECUTION_MODEL_VERSION,
                     "markouts": {}, "mfe_pct": 0.0, "mae_pct": 0.0,
                     "bars_observed": 0, "status": "TRACKING"}
+                try:
+                    signal["learning_context"] = capture_context(
+                        pair, signal["base"], observed_epoch, news_snapshot, discovery_snapshot)
+                except Exception as exc:
+                    # Research context must never suppress an existing discovery.
+                    signal["learning_context"] = {"capture_error": type(exc).__name__}
                 if quote:
                     enter_at_quote(signal, quote, observed_epoch)
                     update_outcome(signal, bars)

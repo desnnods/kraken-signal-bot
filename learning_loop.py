@@ -13,6 +13,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from market_team import classify_regime, board_consensus
+from atlas_learning import summarize as cross_department_learning, epoch as parse_epoch
+from learning_experiments import advance as advance_experiments
 
 RESEARCH = Path("live_research_state.json")
 TEAM = Path("market_team_state.json")
@@ -85,6 +87,9 @@ def build_feedback(research, team=None):
     buckets = defaultdict(lambda: {"n": 0, "wins": 0, "returns": [], "clusters": defaultdict(list), "mfe": [], "mae": []})
     excluded = {"no_executable_entry": 0, "missing_markout": 0, "legacy_execution": 0}
     signals_with_outcomes = 0
+    source_time = parse_epoch(research.get("updated_utc"))
+    completeness = {"pending": 0, "processing_grace": 0, "overdue": 0,
+                    "unknown_timing": 0, "completed": 0}
 
     for signal in signals:
         if not isinstance(signal, dict):
@@ -113,7 +118,17 @@ def build_feedback(research, team=None):
             value = _number(mark.get("net_return_pct")) if isinstance(mark, dict) else None
             if value is None:
                 excluded["missing_markout"] += 1
+                entry_time = parse_epoch(signal.get("entry_time"))
+                if source_time is None or entry_time is None or source_time < entry_time:
+                    completeness["unknown_timing"] += 1
+                elif source_time < entry_time + int(horizon) * 3600:
+                    completeness["pending"] += 1
+                elif source_time <= entry_time + (int(horizon) + 2) * 3600:
+                    completeness["processing_grace"] += 1
+                else:
+                    completeness["overdue"] += 1
                 continue
+            completeness["completed"] += 1
             valid_for_signal = True
             try:
                 entry_day = datetime.fromtimestamp(float(signal["entry_time"]), timezone.utc).date().isoformat()
@@ -222,8 +237,10 @@ def build_feedback(research, team=None):
         "minimum_sample_for_evidence_label": MIN_SAMPLE,
         "signals_with_completed_markouts": signals_with_outcomes,
         "excluded_or_missing": excluded,
+        "outcome_completeness": completeness,
         "handoffs": handoffs,
         "performance_slices": summaries,
+        "cross_department_learning": cross_department_learning(research),
         "challenge_risk_review": challenge_risk_review,
         "guardrails": [
             "Each horizon is evaluated as soon as its executable-quote markout is recorded; the parent signal may remain TRACKING for longer horizons.",
@@ -237,8 +254,17 @@ def build_feedback(research, team=None):
 
 
 def run():
-    result = build_feedback(read_json(RESEARCH), read_json(TEAM))
+    research = read_json(RESEARCH)
+    result = build_feedback(research, read_json(TEAM))
     old = read_json(OUT)
+    if "_read_error" in old:
+        raise ValueError("Existing learning feedback is unreadable; refusing to overwrite archive")
+    try:
+        result["experiments"] = advance_experiments(research, old.get("experiments"))
+    except Exception as exc:
+        # Keep scanning/feedback operational and retain existing immutable rounds.
+        result["experiments"] = old.get("experiments")
+        result["experiment_error"] = f"{type(exc).__name__}: {str(exc)[:240]}"
     history = old.get("history", []) if isinstance(old, dict) else []
     if not isinstance(history, list):
         history = []
@@ -261,6 +287,8 @@ def run():
         "performance_slices": len(result["performance_slices"]),
         "evidence_counts": result["history"][-1]["evidence_counts"],
         "mode": result["mode"],
+        "experiment_status": (result.get("experiments") or {}).get("status"),
+        "experiment_error": result.get("experiment_error"),
     }, sort_keys=True))
     return result
 
