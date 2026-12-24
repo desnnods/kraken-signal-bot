@@ -1,26 +1,26 @@
 {
   "daily_rs": {
-    "cash": 9527.634859224847,
+    "cash": 9574.864461185261,
     "diagnostics": {
-      "actual_exposure_pct": 4.2176,
+      "actual_exposure_pct": 3.755,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
-      "btc_close": 47965.6,
-      "btc_ema200": 69068.77271034294,
-      "btc_ema50": 56571.90366099967,
+      "btc_close": 47004.6,
+      "btc_ema200": 68851.5332735727,
+      "btc_ema50": 56196.715280322715,
       "eligible_markets": 15,
       "insufficient_history": 0,
       "invalid_volatility": 0,
-      "latest_daily_bar_time": 1797897600,
+      "latest_daily_bar_time": 1797984000,
       "markets_with_daily_data": 21,
       "no_donchian_trend": 6,
       "selected_markets": 3,
       "strategy_qualified_markets": 15,
-      "target_exposure_pct": 0.0,
+      "target_exposure_pct": 3.7676,
       "universe_markets": 21
     },
-    "equity": 9946.911917603458,
+    "equity": 9948.20439741238,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -5727,23 +5727,29 @@
         "equity": 9946.9119176,
         "peak": 10001.23361667,
         "time": 1798067043
+      },
+      {
+        "drawdown_pct": 0.530227,
+        "equity": 9948.20439741,
+        "peak": 10001.23361667,
+        "time": 1798070651
       }
     ],
-    "last_signal_day": 1797897600,
+    "last_signal_day": 1797984000,
     "max_drawdown_pct": 0.5431499868016818,
     "peak": 10001.23361667242,
     "positions": {
       "ALGOUSD": {
-        "last_price": 0.10886,
+        "last_price": 0.10857,
         "qty": 828.1289753747061
       },
-      "ENAUSD": {
-        "last_price": 0.1273,
-        "qty": 937.8670293792271
+      "STRKUSD": {
+        "last_price": 0.05526,
+        "qty": 645.6582743147661
       },
-      "PEPEUSD": {
-        "last_price": 3.909e-06,
-        "qty": 54704383.55452439
+      "VVVUSD": {
+        "last_price": 32.414,
+        "qty": 7.650244819425434
       }
     },
     "status": "RUNNING",
@@ -5897,6 +5903,46 @@
         "reason": "daily_rebalance",
         "side": "BUY",
         "time": 1797897600
+      },
+      {
+        "estimated_cost": 0.021407445743180386,
+        "notional": 35.679076238633975,
+        "pair": "STRKUSD",
+        "price": 0.05526,
+        "quantity": 645.6582743147661,
+        "reason": "daily_rebalance",
+        "side": "BUY",
+        "time": 1797984000
+      },
+      {
+        "estimated_cost": 0.14878502134611363,
+        "notional": 247.97503557685602,
+        "pair": "VVVUSD",
+        "price": 32.414,
+        "quantity": 7.650244819425434,
+        "reason": "daily_rebalance",
+        "side": "BUY",
+        "time": 1797984000
+      },
+      {
+        "estimated_cost": 0.12768003121625995,
+        "notional": 212.8000520270999,
+        "pair": "PEPEUSD",
+        "price": 3.89e-06,
+        "quantity": 54704383.55452439,
+        "reason": "daily_rebalance",
+        "side": "SELL",
+        "time": 1797984000
+      },
+      {
+        "estimated_cost": 0.07107156348635783,
+        "notional": 118.45260581059638,
+        "pair": "ENAUSD",
+        "price": 0.1263,
+        "quantity": 937.8670293792271,
+        "reason": "daily_rebalance",
+        "side": "SELL",
+        "time": 1797984000
       }
     ]
   },
@@ -11672,6 +11718,12 @@
         "equity": 10032.61034951,
         "peak": 10075.98270924,
         "time": 1798067043
+      },
+      {
+        "drawdown_pct": 0.430453,
+        "equity": 10032.61034951,
+        "peak": 10075.98270924,
+        "time": 1798070651
       }
     ],
     "last_signal": {
@@ -12537,6 +12589,12 @@
           "equity": 10059.26700235,
           "peak": 10059.26700235,
           "time": 1798067043
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10059.26700235,
+          "peak": 10059.26700235,
+          "time": 1798070651
         }
       ],
       "last_signal": {
@@ -13391,6 +13449,12 @@
           "equity": 10026.8519853,
           "peak": 10026.8519853,
           "time": 1798067043
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10026.8519853,
+          "peak": 10026.8519853,
+          "time": 1798070651
         }
       ],
       "last_signal": {
@@ -14245,6 +14309,12 @@
           "equity": 10051.84299358,
           "peak": 10051.84299358,
           "time": 1798067043
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10051.84299358,
+          "peak": 10051.84299358,
+          "time": 1798070651
         }
       ],
       "last_signal": {
@@ -14261,6 +14331,6 @@
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-23T23:04:03Z",
+  "updated_utc": "2026-12-24T00:04:11Z",
   "version": 1
 }
