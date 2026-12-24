@@ -54,6 +54,13 @@ def load_state():
         state["signals"] = [item for item in state["signals"] if isinstance(item, dict)]
     if not isinstance(state.get("seen"), dict):
         state["seen"] = {}
+    # The persisted seen index may omit entries derivable from signal IDs.
+    # Preserve unusual and orphaned entries: they may represent old discoveries
+    # no longer in the ledger. Rebuild only missing entries.
+    for signal in state["signals"]:
+        sid = signal.get("id")
+        if isinstance(sid, str) and sid:
+            state["seen"].setdefault(sid, True)
     if not isinstance(state.get("candle_board"), dict):
         state["invalid_candle_board_payload"] = state.get("candle_board")
         state["candle_board"] = {}
@@ -112,10 +119,33 @@ def serialize_state(state):
     return json.dumps(state, separators=(",", ":"), sort_keys=True)
 
 
+def storage_snapshot(state):
+    """Omit only reconstructable index entries; never remove a trade or board."""
+    seen = state.get("seen", {})
+    ids = {s["id"] for s in state.get("signals", [])
+           if isinstance(s, dict) and isinstance(s.get("id"), str) and s["id"]}
+    # A non-boolean or false value, or an orphaned ID, is not provably redundant.
+    keep = {key: value for key, value in seen.items()
+            if key not in ids or value is not True}
+    snapshot = dict(state)
+    snapshot["seen"] = keep
+    # Marker for external readers; loaders rebuild the same membership.
+    snapshot["seen_storage"] = "derived_from_signals_plus_exceptions_v1"
+    return snapshot, len(seen) - len(keep)
+
+
 def save_state(state):
     state["updated_utc"] = now_utc()
+    snapshot, removed = storage_snapshot(state)
+    state["diagnostics"]["storage_hygiene"] = {
+        "policy": "lossless_derived_index_v1",
+        "redundant_index_entries_omitted": removed,
+        "retained_index_exceptions": len(snapshot["seen"]),
+        "signal_records_preserved": len(state["signals"]),
+        "candle_board_records_preserved": len(state["candle_board"]),
+    }
     tmp = STATE_PATH.with_suffix(".tmp")
-    tmp.write_text(serialize_state(state))
+    tmp.write_text(serialize_state(snapshot))
     tmp.replace(STATE_PATH)
 
 

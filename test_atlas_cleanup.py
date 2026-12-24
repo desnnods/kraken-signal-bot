@@ -159,9 +159,13 @@ class ConsolidationTests(unittest.TestCase):
             with patch.object(research,"STATE_PATH",path), patch.object(research,"load_state",return_value=state), patch.object(bot,"get_universe",return_value=[]):
                 research.run()
             saved=json.loads(path.read_text())
+            with patch.object(research,"STATE_PATH",path):
+                restored=research.load_state()
         self.assertEqual(len(saved["signals"]),25001)
         self.assertEqual(len(saved["candle_board"]),12001)
-        self.assertIn("0",saved["seen"])
+        self.assertEqual(saved["seen"], {})
+        self.assertIn("0",restored["seen"])
+        self.assertEqual(len(restored["seen"]),25001)
 
     def test_duplicate_research_signal_does_not_fetch_unneeded_quote(self):
         bars=synthetic_bars()

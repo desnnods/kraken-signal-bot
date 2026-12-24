@@ -19,6 +19,42 @@ class LiveResearchTests(unittest.TestCase):
         self.assertNotIn(", ", compact)
         self.assertLess(len(compact), len(json.dumps(state, indent=2, sort_keys=True)))
 
+    def test_storage_index_compaction_round_trip_preserves_all_evidence(self):
+        state = lr.fresh_state()
+        state["signals"] = [
+            {"id": "keep", "markouts": {"24": {"net_return_pct": -1}}},
+            {"id": "special", "status": "TRACKING"},
+            {"id": "keep", "different": True},  # conflict must remain for audit
+        ]
+        state["seen"] = {"keep": True, "special": False, "orphan": True}
+        state["candle_board"] = {"pair:1": {"regime": "RANGING"}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            with patch.object(lr, "STATE_PATH", path):
+                lr.save_state(state)
+                saved = json.loads(path.read_text())
+                loaded = lr.load_state()
+                lr.save_state(loaded)
+                again = json.loads(path.read_text())
+        self.assertEqual(saved["seen"], {"special": False, "orphan": True})
+        self.assertEqual(loaded["seen"], state["seen"])
+        self.assertEqual(saved["signals"], state["signals"])
+        self.assertEqual(saved["candle_board"], state["candle_board"])
+        self.assertEqual(again["seen"], saved["seen"])
+        self.assertEqual(again["signals"], saved["signals"])
+        self.assertEqual(saved["diagnostics"]["storage_hygiene"]["redundant_index_entries_omitted"], 1)
+
+    def test_storage_compaction_saves_space_and_keeps_nonboolean_values(self):
+        state = lr.fresh_state()
+        state["signals"] = [{"id": f"strategy:PAIR:{i}:LONG"} for i in range(1000)]
+        state["seen"] = {s["id"]: True for s in state["signals"]}
+        state["seen"]["strategy:PAIR:0:LONG"] = 1
+        snapshot, removed = lr.storage_snapshot(state)
+        self.assertEqual(removed, 999)
+        self.assertEqual(snapshot["seen"], {"strategy:PAIR:0:LONG": 1})
+        self.assertEqual(len(state["seen"]), 1000)
+        self.assertLess(len(lr.serialize_state(snapshot)), len(lr.serialize_state(state)))
+
     def test_discovery_records_both_directions_without_strength_filter(self):
         bars = []
         for i in range(60):
@@ -155,7 +191,7 @@ class LiveResearchTests(unittest.TestCase):
         self.assertEqual(len(loaded["signals"]), 1)
         self.assertEqual(loaded["signals"][0]["id"], "valid")
         self.assertEqual(loaded["invalid_signal_records"], [None])
-        self.assertEqual(loaded["seen"], {})
+        self.assertEqual(loaded["seen"], {"valid": True})
         self.assertEqual(loaded["candle_board"], {})
         self.assertIsInstance(loaded["config"], dict)
 

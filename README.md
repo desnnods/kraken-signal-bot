@@ -276,3 +276,17 @@ New strategy mutations must improve both the broad benchmark and their matched
 unchanged parent in development and forward validation. Archived v1 experiment
 rules remain frozen. No historical trades are rewritten; eligible evidence
 counts may decrease as invalid observations are excluded.
+
+
+### Storage hygiene
+
+On each live research save, the persistence layer omits only Boolean-true
+duplicate-discovery index entries whose IDs are independently retained in
+the signal ledger. Loading reconstructs those entries; orphaned keys and
+noncanonical values are retained. The `seen_storage` marker distinguishes
+the compact disk representation from the reconstructed in-memory index.
+The diagnostics record how many redundant index entries were omitted and
+how many signal and board records were preserved. All trades, conflicting
+and duplicate observations, board snapshots and learning outcomes remain
+unchanged. This is a conservative first storage optimization, not a
+migration to archival partitions; the file-size warning remains active.
