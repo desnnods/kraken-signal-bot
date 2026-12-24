@@ -9,8 +9,8 @@ class LearningLoopTests(unittest.TestCase):
             "id": f"s{i}", "strategy": "hourly_impulse", "direction": "LONG",
             "status": status, "entry_price": 10.0, "entry_time": 1000.0 + i * 86400,
             "pair": f"PAIR{i}", "execution_model_version": version,
-            "markouts": {"1": {"net_return_pct": value},
-                         "24": {"net_return_pct": value}},
+            "markouts": {"1": {"net_return_pct": value, "exit_time": 1000.0 + i * 86400 + 3600},
+                         "24": {"net_return_pct": value, "exit_time": 1000.0 + i * 86400 + 86400}},
             "mfe_pct": 1.2, "mae_pct": -0.5,
         }
 
@@ -43,6 +43,8 @@ class LearningLoopTests(unittest.TestCase):
         for signal in signals:
             signal["pair"] = "SAMEPAIR"
             signal["entry_time"] = 1700000000
+            for h, row in signal["markouts"].items():
+                row["exit_time"] = signal["entry_time"] + int(h) * 3600
         result = build_feedback({"signals": signals})
         rows = [x for x in result["performance_slices"] if x["horizon_hours"] == 24]
         self.assertTrue(all(x["completed_observations"] == 40 for x in rows))

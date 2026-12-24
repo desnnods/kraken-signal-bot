@@ -17,7 +17,8 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "atlas-evolution-v1"
+VERSION = "atlas-evolution-v2"
+LEGACY_VERSION = "atlas-evolution-v1"
 EXECUTION_VERSION = "4"
 HORIZONS = (1, 4, 24)
 STRATEGIES = ("trend_continuation", "donchian20_breakout",
@@ -225,8 +226,17 @@ def propose(state, start, cutoff, validation_start, end):
             reasons.append("nonpositive stressed utility")
         if (report["stress_delta_pct"] or 0) <= 0:
             reasons.append("does not improve matched baseline")
+        parent_report = None
+        if parent is not None:
+            # A broad benchmark can flatter a mutation just because another
+            # strategy loses. Also require improvement over its actual parent.
+            matched = [r for r in data[p.horizon] if (r.strategy, r.direction) == (p.strategy, p.direction)]
+            parent_report, _ = metrics(p, matched)
+            if (parent_report["stress_delta_pct"] or 0) <= 0:
+                reasons.append("does not improve unchanged parent")
         records[p.id] = {"id": p.id, "policy": asdict(p), "generation": generation,
-                         "parent": parent, "development": report, "reasons": reasons}
+                         "parent": parent, "development": report, "parent_development": parent_report,
+                         "reasons": reasons}
     def ranked():
         return sorted((r for r in records.values() if not r["reasons"]),
                       key=lambda r: (-r["development"]["stress_delta_pct"], r["id"]))
@@ -259,7 +269,7 @@ def propose(state, start, cutoff, validation_start, end):
 def load_frozen(manifest):
     body = dict(manifest)
     key = body.pop("manifest_sha256", None)
-    if key != digest(body) or body.get("version") != VERSION:
+    if key != digest(body) or body.get("version") not in (VERSION, LEGACY_VERSION):
         raise ValueError("manifest hash or version mismatch")
     if not body["start"] < body["cutoff"] <= body["validation_start"] < body["end"]:
         raise ValueError("invalid manifest period")
@@ -317,13 +327,24 @@ def validate(state, manifest):
     source_fresh(state, body["end"])
     data = {h: extract(state, h, body["validation_start"], body["end"]) for h in {p.horizon for p in policies}}
     results = [independent_screen(p, data[p.horizon], body["trials"]) for p in policies]
+    if body["version"] == VERSION:
+        for p, result in zip(policies, results):
+            if p.rule == "all":
+                continue
+            parent_rows = [r for r in data[p.horizon]
+                           if (r.strategy, r.direction) == (p.strategy, p.direction)]
+            parent = independent_screen(p, parent_rows, body["trials"])
+            result["unchanged_parent_screen"] = parent
+            if parent["status"] != "PASSES_RESEARCH_SCREEN":
+                result["reasons"].append("did not pass unchanged-parent screen")
+                result["status"] = "REJECTED_OR_INSUFFICIENT"
     prospective = (utc_time(body["created_utc"]) <= body["validation_start"]
                    and utc_time(body["source_updated_utc"]) <= body["validation_start"])
     if not prospective:
         for result in results:
             result["reasons"].append("manifest not frozen before validation window")
             result["status"] = "REJECTED_OR_INSUFFICIENT"
-    return {"version": VERSION, "mode": "paper_research_only",
+    return {"version": body["version"], "mode": "paper_research_only",
             "manifest_sha256": manifest["manifest_sha256"],
             "start": body["validation_start"], "end": body["end"],
             "source_updated_utc": state.get("updated_utc"),

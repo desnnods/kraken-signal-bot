@@ -9,11 +9,11 @@ from __future__ import annotations
 
 import json
 import math
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from market_team import classify_regime, board_consensus
-from atlas_learning import summarize as cross_department_learning, epoch as parse_epoch
+from atlas_learning import summarize as cross_department_learning, epoch as parse_epoch, timed_markout
 from learning_experiments import advance as advance_experiments
 
 RESEARCH = Path("live_research_state.json")
@@ -87,12 +87,18 @@ def build_feedback(research, team=None):
     buckets = defaultdict(lambda: {"n": 0, "wins": 0, "returns": [], "clusters": defaultdict(list), "mfe": [], "mae": []})
     excluded = {"no_executable_entry": 0, "missing_markout": 0, "legacy_execution": 0}
     signals_with_outcomes = 0
+    ids = Counter(str(s["id"]) for s in signals if isinstance(s, dict) and s.get("id") is not None)
+    excluded["duplicate_or_missing_signal_id"] = 0
+    excluded["invalid_markout_timing"] = 0
     source_time = parse_epoch(research.get("updated_utc"))
     completeness = {"pending": 0, "processing_grace": 0, "overdue": 0,
                     "unknown_timing": 0, "completed": 0}
 
     for signal in signals:
         if not isinstance(signal, dict):
+            continue
+        if signal.get("id") is None or ids[str(signal["id"])] != 1:
+            excluded["duplicate_or_missing_signal_id"] += 1
             continue
         markouts = signal.get("markouts")
         markouts = markouts if isinstance(markouts, dict) else {}
@@ -115,7 +121,10 @@ def build_feedback(research, team=None):
 
         for horizon in HORIZONS:
             mark = markouts.get(horizon)
-            value = _number(mark.get("net_return_pct")) if isinstance(mark, dict) else None
+            raw_value = _number(mark.get("net_return_pct")) if isinstance(mark, dict) else None
+            value = timed_markout(mark, parse_epoch(signal.get("entry_time")), int(horizon), source_time)
+            if raw_value is not None and value is None:
+                excluded["invalid_markout_timing"] += 1
             if value is None:
                 excluded["missing_markout"] += 1
                 entry_time = parse_epoch(signal.get("entry_time"))
@@ -147,7 +156,10 @@ def build_feedback(research, team=None):
                 row["returns"].append(value)
                 row["clusters"][cluster].append(value)
                 if horizon == "24":
-                    mfe, mae = _number(signal.get("mfe_pct")), _number(signal.get("mae_pct"))
+                    # Whole-signal excursions can include days after the 24h outcome.
+                    # Never backfill horizon-specific risk from a later path.
+                    mfe = _number(mark.get("mfe_pct")) if mark.get("path_coverage") == "CONTIGUOUS_FULL_CANDLES" else None
+                    mae = _number(mark.get("mae_pct")) if mark.get("path_coverage") == "CONTIGUOUS_FULL_CANDLES" else None
                     if mfe is not None:
                         row["mfe"].append(mfe)
                     if mae is not None:
@@ -192,6 +204,8 @@ def build_feedback(research, team=None):
             "mean_net_return_pct": round(mean, 6) if mean is not None else None,
             "ci95_lower_pct": round(lower, 6) if lower is not None else None,
             "ci95_upper_pct": round(upper, 6) if upper is not None else None,
+            "mfe_observations": len(row["mfe"]),
+            "mae_observations": len(row["mae"]),
             "mean_mfe_pct": round(sum(row["mfe"]) / len(row["mfe"]), 6) if row["mfe"] else None,
             "mean_mae_pct": round(sum(row["mae"]) / len(row["mae"]), 6) if row["mae"] else None,
             "evidence": verdict,
@@ -246,6 +260,8 @@ def build_feedback(research, team=None):
             "Each horizon is evaluated as soon as its executable-quote markout is recorded; the parent signal may remain TRACKING for longer horizons.",
             "Legacy execution-model observations remain visibly versioned and are never silently blended with current fills.",
             "No strategy parameter, filter, signal, position, or paper-account balance is changed.",
+            "Duplicate IDs and absent, future, premature or too-late markout timestamps are excluded from learning; the original research ledger is preserved.",
+            "24h MFE/MAE is measured only from a contiguous full-candle path through its own exit; older lifetime excursions are not reused.",
             "Evidence intervals use pair-day clusters to reduce overlapping-signal dependence; they remain descriptive and are not proof of future profitability.",
             "Market/news context is joined only from the coordinator's signal-time record; missing context remains unresolved.",
             "Challenge risk-tier summaries are read-only evidence; the learning loop never changes risk sizing or challenge ledgers.",
@@ -255,6 +271,9 @@ def build_feedback(research, team=None):
 
 def run():
     research = read_json(RESEARCH)
+    if ("_read_error" in research or not isinstance(research.get("signals"), list)
+            or parse_epoch(research.get("updated_utc")) is None):
+        raise ValueError("Research input missing or invalid; previous learning feedback preserved")
     result = build_feedback(research, read_json(TEAM))
     old = read_json(OUT)
     if "_read_error" in old:

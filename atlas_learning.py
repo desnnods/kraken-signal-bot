@@ -12,6 +12,7 @@ from pathlib import Path
 
 HORIZONS = (1, 4, 24)
 VERSION = 1
+MAX_MARKOUT_DELAY_HOURS = 2
 
 
 def number(value):
@@ -32,6 +33,20 @@ def epoch(value):
         except (ValueError, OverflowError, OSError):
             return None
     return number(value)
+
+
+def timed_markout(mark, entry, horizon, source=None):
+    """Reject missing timestamps, impossible and late outcomes; never repair history."""
+    if not isinstance(mark, dict) or entry is None:
+        return None
+    value, exit_at = number(mark.get("net_return_pct")), epoch(mark.get("exit_time"))
+    if value is None or exit_at is None:
+        return None
+    if not entry + horizon * 3600 <= exit_at <= entry + (horizon + MAX_MARKOUT_DELAY_HOURS) * 3600:
+        return None
+    if source is not None and exit_at > source:
+        return None
+    return value
 
 
 def obj(value):
@@ -187,6 +202,7 @@ def summarize(research, adapters=None):
     coverage = {name: {"eligible_signals": 0, "observed_signals": 0,
                        "adapter_errors": 0} for name in adapters}
     completed = 0
+    source_time = epoch(obj(research).get("updated_utc"))
     for s in signals:
         entry, signal_time = epoch(s.get("entry_time")), epoch(s.get("signal_time"))
         price = number(s.get("entry_price"))
@@ -201,8 +217,8 @@ def summarize(research, adapters=None):
         outcomes = {}
         for h in HORIZONS:
             mark = obj(obj(s.get("markouts")).get(str(h)))
-            value, exit_at = number(mark.get("net_return_pct")), epoch(mark.get("exit_time"))
-            if value is not None and exit_at is not None and exit_at >= entry + h * 3600:
+            value = timed_markout(mark, entry, h, source_time)
+            if value is not None:
                 outcomes[h] = value
         if not outcomes:
             continue

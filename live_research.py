@@ -6,7 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 import bot
 from candle_board import candle_board
-from atlas_learning import capture_context, read_context
+from atlas_learning import capture_context, read_context, MAX_MARKOUT_DELAY_HOURS
 
 STATE_PATH = Path("live_research_state.json")
 MAX_MARKETS = 40
@@ -223,12 +223,30 @@ def update_outcome(signal, bars):
     if not future:
         return
     horizon_bars = {}
+    # Precompute path extrema once; a gap means no defensible full-path MFE/MAE.
+    running_mfe, running_mae = 0.0, 0.0
+    expected = first_full_hour
+    contiguous = True
+    path_extrema = {}
+    for b in future:
+        contiguous = contiguous and b["time"] == expected
+        expected = b["time"] + 3600
+        high, low = (b["high"], b["low"]) if signal["direction"] == "LONG" else (b["low"], b["high"])
+        running_mfe = max(running_mfe, signed_return(entry, high, signal["direction"]) * 100)
+        running_mae = min(running_mae, signed_return(entry, low, signal["direction"]) * 100)
+        if contiguous:
+            path_extrema[b["time"]] = (round(running_mfe, 6), round(running_mae, 6))
     for h in HORIZONS:
         target_close = entry_time + h * 3600
         bar = next((b for b in future if b["time"] + 3600 >= target_close), None)
         if bar is not None:
             horizon_bars[h] = bar
             if str(h) not in signal.setdefault("markouts", {}):
+                if bar["time"] + 3600 > target_close + MAX_MARKOUT_DELAY_HOURS * 3600:
+                    signal.setdefault("markout_gaps", {}).setdefault(str(h), {
+                        "reason": "first_available_close_too_late",
+                        "observed_close_time": bar["time"] + 3600})
+                    continue
                 spread_fraction = max(0.0, float(signal.get("entry_spread_pct", 0.0))) / 100.0
                 half_spread = spread_fraction / 2.0
                 # OHLC close is not a historical bid/ask quote. Apply the observed
@@ -246,6 +264,9 @@ def update_outcome(signal, bars):
                     "actual_elapsed_hours": round((bar["time"] + 3600 - entry_time) / 3600, 4),
                     "gross_return_pct": round(gross * 100, 6),
                     "net_return_pct": round(net * 100, 6),
+                    "path_coverage": "CONTIGUOUS_FULL_CANDLES" if bar["time"] in path_extrema else "INCOMPLETE",
+                    "mfe_pct": path_extrema[bar["time"]][0] if bar["time"] in path_extrema else None,
+                    "mae_pct": path_extrema[bar["time"]][1] if bar["time"] in path_extrema else None,
                 }
     longest_bar = horizon_bars.get(max(HORIZONS))
     measured = [b for b in future if b["time"] <= longest_bar["time"]] if longest_bar else future

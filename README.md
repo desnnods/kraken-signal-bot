@@ -263,3 +263,16 @@ within a two-hour processing grace, overdue, or unknown timing. These are
 diagnostics relative to the source state timestamp, not claims that a missing
 observation can be reconstructed. Legacy research records are unchanged.
 Quant Tree predictions are not yet integrated into this experiment lifecycle.
+
+
+### Evidence integrity audit (2026-12-24)
+
+Late, premature, duplicate-ID and future-dated outcomes are excluded from
+learning summaries; delayed observations beyond the two-hour tolerance are
+recorded as gaps rather than assigned to an incorrect horizon. New horizon
+excursions use contiguous fully closed candles only; unknown legacy excursions
+remain unknown. Invalid research inputs cannot replace previous feedback.
+New strategy mutations must improve both the broad benchmark and their matched
+unchanged parent in development and forward validation. Archived v1 experiment
+rules remain frozen. No historical trades are rewritten; eligible evidence
+counts may decrease as invalid observations are excluded.

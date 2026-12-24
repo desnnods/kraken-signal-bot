@@ -115,3 +115,12 @@ through the repository file connector; no actual forward profitability claim
 has been made. The most recent saved feedback read during development was
 dated December 7 and reported 28,250 signals with at least one markout.
 Real-data comparison is the next required step.
+
+
+### Version 2: unchanged-parent comparison
+
+New mutation candidates must also beat the unchanged parent strategy's
+matched opportunity benchmark, both in development and frozen forward
+validation. Passing against an unrelated broad benchmark alone is insufficient.
+Version 1 manifests retain their original validation rules rather than being
+silently altered. Results across versions are not directly interchangeable.
