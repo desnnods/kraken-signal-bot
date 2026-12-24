@@ -1,5 +1,5 @@
 {
-  "last_scan_utc": "2026-12-24T18:02:16Z",
+  "last_scan_utc": "2026-12-24T19:02:08Z",
   "markets": {
     "AAVEUSD": [
       {
@@ -201,6 +201,30 @@
         "return_1h_pct": -0.34885210328434724,
         "return_4h_pct": 1.2377431281144435,
         "volume_ratio_15m": 0.5722726421837244
+      },
+      {
+        "activity_score": 3.900310897219965,
+        "altname": "ADAUSD",
+        "base": "ADA",
+        "candle_time": 1798137900,
+        "change_24h_pct": 1.8220624931339024,
+        "close": 0.129822,
+        "events": [
+          "WATCH"
+        ],
+        "execution_note": "CHECK_SPREAD_AND_SLIPPAGE",
+        "is_trade_signal": false,
+        "last": 0.12976,
+        "liquidity_tier": "MEDIUM",
+        "observed_at_epoch": 1798138928,
+        "pair": "ADAUSD",
+        "prior_20_candle_high": 0.134384,
+        "prior_20_candle_low": 0.129267,
+        "quote_volume_24h_usd": 2332513.89232501,
+        "range_24h_pct": 6.4984467127369605,
+        "return_1h_pct": -1.3443168605755895,
+        "return_4h_pct": -1.2046725771469924,
+        "volume_ratio_15m": 0.7043432368033534
       }
     ],
     "ADIUSD": [
@@ -45731,7 +45755,7 @@
       }
     ]
   },
-  "ohlc_cursor": 258,
+  "ohlc_cursor": 0,
   "scans": [
     {
       "generated_utc": "2026-12-07T13:11:41Z",
@@ -90652,14 +90676,45 @@
       ],
       "ohlc_markets_checked": 60,
       "online_usd_markets": 602
+    },
+    {
+      "generated_utc": "2026-12-24T19:02:08Z",
+      "observations": [
+        {
+          "activity_score": 3.900310897219965,
+          "altname": "ADAUSD",
+          "base": "ADA",
+          "candle_time": 1798137900,
+          "change_24h_pct": 1.8220624931339024,
+          "close": 0.129822,
+          "events": [
+            "WATCH"
+          ],
+          "execution_note": "CHECK_SPREAD_AND_SLIPPAGE",
+          "is_trade_signal": false,
+          "last": 0.12976,
+          "liquidity_tier": "MEDIUM",
+          "observed_at_epoch": 1798138928,
+          "pair": "ADAUSD",
+          "prior_20_candle_high": 0.134384,
+          "prior_20_candle_low": 0.129267,
+          "quote_volume_24h_usd": 2332513.89232501,
+          "range_24h_pct": 6.4984467127369605,
+          "return_1h_pct": -1.3443168605755895,
+          "return_4h_pct": -1.2046725771469924,
+          "volume_ratio_15m": 0.7043432368033534
+        }
+      ],
+      "ohlc_markets_checked": 1,
+      "online_usd_markets": 1
     }
   ],
   "schema_version": 1,
   "universe_summary": {
-    "high_liquidity": 9,
-    "low_liquidity": 131,
-    "medium_liquidity": 36,
-    "online_usd_markets": 602,
-    "very_low_liquidity": 426
+    "high_liquidity": 0,
+    "low_liquidity": 0,
+    "medium_liquidity": 1,
+    "online_usd_markets": 1,
+    "very_low_liquidity": 0
   }
 }
