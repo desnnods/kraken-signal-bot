@@ -2,25 +2,25 @@
   "daily_rs": {
     "cash": 9529.182743251004,
     "diagnostics": {
-      "actual_exposure_pct": 4.392,
+      "actual_exposure_pct": 4.3656,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
       "btc_close": 49183.0,
       "btc_ema200": 68658.53534849585,
       "btc_ema50": 55921.66762067742,
-      "eligible_markets": 18,
+      "eligible_markets": 17,
       "insufficient_history": 0,
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1798070400,
-      "markets_with_daily_data": 23,
+      "markets_with_daily_data": 22,
       "no_donchian_trend": 5,
       "selected_markets": 3,
-      "strategy_qualified_markets": 18,
-      "target_exposure_pct": 4.296,
-      "universe_markets": 23
+      "strategy_qualified_markets": 17,
+      "target_exposure_pct": 0.0,
+      "universe_markets": 22
     },
-    "equity": 9966.66800442491,
+    "equity": 9963.914262849954,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -5877,6 +5877,12 @@
         "equity": 9966.66800442,
         "peak": 10001.23361667,
         "time": 1798157063
+      },
+      {
+        "drawdown_pct": 0.373148,
+        "equity": 9963.91426285,
+        "peak": 10001.23361667,
+        "time": 1798160690
       }
     ],
     "last_signal_day": 1798070400,
@@ -6693,7 +6699,7 @@
         "total_execution_cost": 0.3489716948733469
       }
     ],
-    "equity": 10074.16309695107,
+    "equity": 10075.085764163296,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -12046,6 +12052,12 @@
         "equity": 10074.16309695,
         "peak": 10075.98270924,
         "time": 1798157063
+      },
+      {
+        "drawdown_pct": 0.008902,
+        "equity": 10075.08576416,
+        "peak": 10075.98270924,
+        "time": 1798160690
       }
     ],
     "last_signal": {
@@ -12078,8 +12090,8 @@
         "entry_time": 1798084800,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.032610349511984,
-        "last_checked_time": 1798153200,
-        "last_price": 0.66331,
+        "last_checked_time": 1798156800,
+        "last_price": 0.6682,
         "pair": "DGAIUSD",
         "qty": 338.620617565303,
         "signal_time": 1798081200,
@@ -12095,28 +12107,34 @@
         "entry_time": 1798099200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.03058555940235,
-        "last_checked_time": 1798153200,
-        "last_price": 33.508,
+        "last_checked_time": 1798156800,
+        "last_price": 33.44,
         "pair": "VVVUSD",
         "qty": 9.00268160093655,
         "signal_time": 1798095600,
         "stop": 32.388912268900945,
         "target": 36.28853362774763
+      },
+      {
+        "altname": "PUMPUSD",
+        "direction": "LONG",
+        "entry": 0.0031859104,
+        "entry_execution_cost": 0.15183792782979727,
+        "entry_reference_price": 0.003184,
+        "entry_time": 1798156800,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 10.07189443357882,
+        "last_checked_time": 1798156799,
+        "last_price": 0.003228,
+        "pair": "PUMPUSD",
+        "qty": 79479.65233973318,
+        "signal_time": 1798153200,
+        "stop": 0.003059187469827547,
+        "target": 0.0035027177254311316
       }
     ],
     "peak": 10075.98270924366,
-    "pending": [
-      {
-        "adx": 53.133168169721145,
-        "altname": "PUMPUSD",
-        "direction": "LONG",
-        "pair": "PUMPUSD",
-        "signal_close": 0.003181,
-        "signal_time": 1798153200,
-        "stop_distance": 0.00012672293017245277,
-        "target_distance": 0.0003168073254311319
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
@@ -12268,7 +12286,7 @@
           "total_execution_cost": 1.2537120527776486
         }
       ],
-      "equity": 10217.780118351495,
+      "equity": 10221.495165589988,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -13133,6 +13151,12 @@
           "equity": 10217.78011835,
           "peak": 10217.78011835,
           "time": 1798157063
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10221.49516559,
+          "peak": 10221.49516559,
+          "time": 1798160690
         }
       ],
       "last_signal": {
@@ -13155,8 +13179,8 @@
           "entry_time": 1798084800,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 41.537410728540635,
-          "last_checked_time": 1798153200,
-          "last_price": 0.66331,
+          "last_checked_time": 1798156800,
+          "last_price": 0.6682,
           "pair": "DGAIUSD",
           "qty": 1401.9704925195524,
           "signal_time": 1798081200,
@@ -13172,28 +13196,34 @@
           "entry_time": 1798099200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 33.25596348725581,
-          "last_checked_time": 1798153200,
-          "last_price": 33.508,
+          "last_checked_time": 1798156800,
+          "last_price": 33.44,
           "pair": "VVVUSD",
           "qty": 29.847993303590766,
           "signal_time": 1798095600,
           "stop": 32.388912268900945,
           "target": 36.28853362774763
-        }
-      ],
-      "peak": 10217.780118351495,
-      "pending": [
+        },
         {
-          "adx": 53.133168169721145,
           "altname": "PUMPUSD",
           "direction": "LONG",
+          "entry": 0.0031859104,
+          "entry_execution_cost": 0.5996402158703633,
+          "entry_reference_price": 0.003184,
+          "entry_time": 1798156800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 39.776049625392055,
+          "last_checked_time": 1798156799,
+          "last_price": 0.003228,
           "pair": "PUMPUSD",
-          "signal_close": 0.003181,
+          "qty": 313882.02254526684,
           "signal_time": 1798153200,
-          "stop_distance": 0.00012672293017245277,
-          "target_distance": 0.0003168073254311319
+          "stop": 0.003059187469827547,
+          "target": 0.0035027177254311316
         }
       ],
+      "peak": 10221.495165589988,
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
@@ -13345,7 +13375,7 @@
           "total_execution_cost": 1.2172673712498963
         }
       ],
-      "equity": 10171.825897751016,
+      "equity": 10175.107258659229,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -14210,6 +14240,12 @@
           "equity": 10171.82589775,
           "peak": 10171.82589775,
           "time": 1798157063
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10175.10725866,
+          "peak": 10175.10725866,
+          "time": 1798160690
         }
       ],
       "last_signal": {
@@ -14232,8 +14268,8 @@
           "entry_time": 1798084800,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 34.99999999999999,
-          "last_checked_time": 1798153200,
-          "last_price": 0.66331,
+          "last_checked_time": 1798156800,
+          "last_price": 0.6682,
           "pair": "DGAIUSD",
           "qty": 1181.3198362041546,
           "signal_time": 1798081200,
@@ -14249,28 +14285,34 @@
           "entry_time": 1798099200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 33.25596348725581,
-          "last_checked_time": 1798153200,
-          "last_price": 33.508,
+          "last_checked_time": 1798156800,
+          "last_price": 33.44,
           "pair": "VVVUSD",
           "qty": 29.847993303590766,
           "signal_time": 1798095600,
           "stop": 32.388912268900945,
           "target": 36.28853362774763
-        }
-      ],
-      "peak": 10171.825897751016,
-      "pending": [
+        },
         {
-          "adx": 53.133168169721145,
           "altname": "PUMPUSD",
           "direction": "LONG",
+          "entry": 0.0031859104,
+          "entry_execution_cost": 0.5276393144397338,
+          "entry_reference_price": 0.003184,
+          "entry_time": 1798156800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 34.99999999999996,
+          "last_checked_time": 1798156799,
+          "last_price": 0.003228,
           "pair": "PUMPUSD",
-          "signal_close": 0.003181,
+          "qty": 276193.10847981286,
           "signal_time": 1798153200,
-          "stop_distance": 0.00012672293017245277,
-          "target_distance": 0.0003168073254311319
+          "stop": 0.003059187469827547,
+          "target": 0.0035027177254311316
         }
       ],
+      "peak": 10175.107258659229,
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
@@ -14422,7 +14464,7 @@
           "total_execution_cost": 1.2537120527776486
         }
       ],
-      "equity": 10210.35610957682,
+      "equity": 10214.071156815313,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -15287,6 +15329,12 @@
           "equity": 10210.35610958,
           "peak": 10210.35610958,
           "time": 1798157063
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10214.07115682,
+          "peak": 10214.07115682,
+          "time": 1798160690
         }
       ],
       "last_signal": {
@@ -15309,8 +15357,8 @@
           "entry_time": 1798084800,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 41.537410728540635,
-          "last_checked_time": 1798153200,
-          "last_price": 0.66331,
+          "last_checked_time": 1798156800,
+          "last_price": 0.6682,
           "pair": "DGAIUSD",
           "qty": 1401.9704925195524,
           "signal_time": 1798081200,
@@ -15326,32 +15374,38 @@
           "entry_time": 1798099200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 33.25596348725581,
-          "last_checked_time": 1798153200,
-          "last_price": 33.508,
+          "last_checked_time": 1798156800,
+          "last_price": 33.44,
           "pair": "VVVUSD",
           "qty": 29.847993303590766,
           "signal_time": 1798095600,
           "stop": 32.388912268900945,
           "target": 36.28853362774763
-        }
-      ],
-      "peak": 10210.35610957682,
-      "pending": [
+        },
         {
-          "adx": 53.133168169721145,
           "altname": "PUMPUSD",
           "direction": "LONG",
+          "entry": 0.0031859104,
+          "entry_execution_cost": 0.5996402158703633,
+          "entry_reference_price": 0.003184,
+          "entry_time": 1798156800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 39.776049625392055,
+          "last_checked_time": 1798156799,
+          "last_price": 0.003228,
           "pair": "PUMPUSD",
-          "signal_close": 0.003181,
+          "qty": 313882.02254526684,
           "signal_time": 1798153200,
-          "stop_distance": 0.00012672293017245277,
-          "target_distance": 0.0003168073254311319
+          "stop": 0.003059187469827547,
+          "target": 0.0035027177254311316
         }
       ],
+      "peak": 10214.071156815313,
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-25T00:04:23Z",
+  "updated_utc": "2026-12-25T01:04:50Z",
   "version": 1
 }
