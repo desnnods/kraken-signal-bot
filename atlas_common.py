@@ -17,24 +17,39 @@ def ema_padded(values, period):
     # Historical/challenge call sites intentionally expect a full padded array.
     return ema(values, period) if len(values) >= period else [None] * len(values)
 
-def rsi(values, period=14):
+def _rsi_averages(values, period):
     if len(values) <= period:
-        return None
+        return
     changes = [values[i] - values[i - 1] for i in range(1, len(values))]
     gains = [max(x, 0.0) for x in changes]
     losses = [max(-x, 0.0) for x in changes]
-    avg_gain = sum(gains[:period]) / period
-    avg_loss = sum(losses[:period]) / period
+    ag = sum(gains[:period]) / period
+    al = sum(losses[:period]) / period
+    yield ag, al
     for i in range(period, len(changes)):
-        avg_gain = (avg_gain * (period - 1) + gains[i]) / period
-        avg_loss = (avg_loss * (period - 1) + losses[i]) / period
-    if avg_loss == 0 and avg_gain == 0:
-        return 50.0
-    if avg_loss == 0:
-        return 100.0
-    if avg_gain == 0:
+        ag = (ag * (period - 1) + gains[i]) / period
+        al = (al * (period - 1) + losses[i]) / period
+        yield ag, al
+
+def _rsi_value(ag, al, flat_value):
+    if al == 0:
+        return flat_value if ag == 0 else 100.0
+    if ag == 0:
         return 0.0
-    return 100.0 - 100.0 / (1.0 + avg_gain / avg_loss)
+    return 100.0 - 100.0 / (1.0 + ag / al)
+
+def rsi(values, period=14):
+    latest = None
+    for latest in _rsi_averages(values, period):
+        pass
+    return None if latest is None else _rsi_value(*latest, 50.0)
+
+def rsi_series(values, period=14, *, flat_value=50.0):
+    """Causal Wilder RSI series; explicit legacy flat-price compatibility."""
+    out = [None] * len(values)
+    for i, (ag, al) in enumerate(_rsi_averages(values, period), period):
+        out[i] = _rsi_value(ag, al, flat_value)
+    return out
 
 def atr(bars, period=14):
     if len(bars) <= period:
