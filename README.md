@@ -290,3 +290,32 @@ how many signal and board records were preserved. All trades, conflicting
 and duplicate observations, board snapshots and learning outcomes remain
 unchanged. This is a conservative first storage optimization, not a
 migration to archival partitions; the file-size warning remains active.
+
+### Five-factor confluence challenger (paper research)
+
+`confluence_research.py` is an independent Python implementation inspired by
+the published [Opus-5.6-Trader specification](https://github.com/roan-maverick/Opus-5.6-Trader)
+(MIT; no source code copied). It evaluates trend, momentum, Wilder directional
+strength, relative volume and higher-timeframe confirmation (20 points each).
+The fixed initial hypothesis is a crossing of 70 in either direction, excluding
+opposing trend regimes and high volatility. Four-hour closes are assembled from
+closed, contiguous, UTC-aligned hourly candles already fetched; no extra API
+calls or language-model fees. Stale, incomplete or gapped histories produce no
+candidate, not a neutral signal. ATR percentile uses midrank ties, and EMA
+warmup comes from the existing 220-hour window, so scores are not asserted to
+match TradingView exactly.
+
+New `confluence_v1` observations use the same executable quote entry and
+cost-modeled fixed horizon markouts as other research strategies. Their exact
+signal-time factor breakdown is retained and the `confluence.v1` adapter
+evaluates factor strength and 70–79 versus 80+ score bands. This can examine
+stricter thresholds, not lower thresholds or counterfactual trades absent from
+the sample. The new strategy is observation-only (no Telegram trade alert,
+challenge execution, ATR-stop portfolio or live order integration). Scanner
+diagnostics count evaluated, unavailable and newly recorded candidates.
+
+Evolution v3 includes the fifth strategy in new development and forward
+opportunity comparisons. Frozen v1/v2 manifests retain their original
+four-strategy universe, and v2 retains its unchanged-parent screen. The
+research is not proof of profitability; existing cost and portfolio limitations
+still apply.

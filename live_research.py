@@ -6,6 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 import bot
 from candle_board import candle_board
+import confluence_research as confluence
 from atlas_learning import capture_context, read_context, MAX_MARKOUT_DELAY_HOURS
 
 STATE_PATH = Path("live_research_state.json")
@@ -15,7 +16,7 @@ FEE_PER_SIDE = 0.0026
 SLIPPAGE_PER_SIDE = 0.0005
 HORIZONS = (1, 4, 24, 72, 168)
 EXECUTION_MODEL_VERSION = 4
-STRATEGIES = ("trend_continuation", "donchian20_breakout", "rsi_mean_reversion", "hourly_impulse")
+STRATEGIES = ("trend_continuation", "donchian20_breakout", "rsi_mean_reversion", "hourly_impulse", confluence.STRATEGY)
 
 
 def now_utc():
@@ -494,6 +495,7 @@ def run():
             active_by_pair[signal.get("pair")].append(signal)
 
     observed, added, errors = 0, 0, []
+    confluence_coverage = {"evaluated": 0, "unavailable": 0, "new_candidates": 0}
     for candidate in universe:
         pair = candidate["pair"]
         try:
@@ -511,8 +513,20 @@ def run():
                     "pair": pair, "altname": candidate.get("altname", pair),
                     **board
                 }
+            # New candidate remains isolated; failure must not affect old strategies.
+            extra = None
+            try:
+                extra = confluence.evaluate(bars, time.time())
+            except Exception as exc:
+                errors.append(f"{pair} confluence: {type(exc).__name__}")
+            confluence_coverage["evaluated" if extra else "unavailable"] += 1
+            discoveries = discover(bars, f)
+            if extra and extra["decision"] in ("LONG", "SHORT"):
+                side = extra["decision"]
+                discoveries.append((confluence.STRATEGY, side,
+                                    "closed-candle five-factor threshold crossing"))
             hits = [(strategy, direction, reason, f"{strategy}:{pair}:{bars[-1]['time']}:{direction}")
-                    for strategy, direction, reason in discover(bars, f)]
+                    for strategy, direction, reason in discoveries]
             hits = [hit for hit in hits if hit[3] not in state["seen"]]
             active = active_by_pair.get(pair, [])
             pending = [old for old in active if old.get("entry_price") is None]
@@ -544,6 +558,10 @@ def run():
                     "execution_model_version": EXECUTION_MODEL_VERSION,
                     "markouts": {}, "mfe_pct": 0.0, "mae_pct": 0.0,
                     "bars_observed": 0, "status": "TRACKING"}
+                if strategy == confluence.STRATEGY:
+                    signal["features"] = {**f, "confluence_v1": extra}
+                    signal["alert_status"] = "OBSERVATION_ONLY"
+                    confluence_coverage["new_candidates"] += 1
                 try:
                     signal["learning_context"] = capture_context(
                         pair, signal["base"], observed_epoch, news_snapshot, discovery_snapshot)
@@ -571,7 +589,7 @@ def run():
     state["diagnostics"] = {"last_run_utc": now_utc(), "markets_available": len(base_universe), "markets_included": len(universe),
         "pending_pairs_added": pending_pairs_added,
         "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
-        "research_alerts_queued": queued_alerts,
+        "research_alerts_queued": queued_alerts, "confluence_research": confluence_coverage,
         "errors": errors[:20], "error_count": len(errors),
         "execution_model_version": EXECUTION_MODEL_VERSION,
         "awaiting_entry_count": sum(x.get("entry_price") is None for x in state["signals"] if x.get("status") != "COMPLETE"),

@@ -56,7 +56,8 @@ class CrossLearningTest(unittest.TestCase):
         state = {"signals": [s], "candle_board": {f"XBTUSD:{T-3600}": board}}
         result = build_feedback(state)
         cross = result["cross_department_learning"]
-        self.assertTrue(all(x["observed_signals"] == 1 for x in cross["coverage"].values()))
+        self.assertTrue(all(x["observed_signals"] == 1 for k,x in cross["coverage"].items() if k != "confluence.v1"))
+        self.assertEqual(cross["coverage"]["confluence.v1"]["observed_signals"], 0)
         self.assertEqual(coordinate(state, {}, result)["specialists"]["learning_loop"]["cross_department_learning"], cross)
 
     def test_failed_or_undated_news_excluded(self):

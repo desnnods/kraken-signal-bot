@@ -17,12 +17,14 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "atlas-evolution-v2"
+VERSION = "atlas-evolution-v3"
+PARENT_VERSION = "atlas-evolution-v2"
 LEGACY_VERSION = "atlas-evolution-v1"
 EXECUTION_VERSION = "4"
 HORIZONS = (1, 4, 24)
-STRATEGIES = ("trend_continuation", "donchian20_breakout",
+LEGACY_STRATEGIES = ("trend_continuation", "donchian20_breakout",
               "rsi_mean_reversion", "hourly_impulse")
+STRATEGIES = (*LEGACY_STRATEGIES, "confluence_v1")
 DIRECTIONS = ("LONG", "SHORT")
 DAY = 86400
 MAX_DELAY_HOURS = 2
@@ -109,7 +111,7 @@ class Observation:
     net: float | None
     stress: float | None
 
-def extract(state, horizon, start, end):
+def extract(state, horizon, start, end, *, strategies=STRATEGIES):
     """Purge entries whose full completion window crosses the period end.
 
     Retain missing/late marks as missing, rather than inventing zero returns.
@@ -132,7 +134,7 @@ def extract(state, horizon, start, end):
         if entry is None or not start <= entry < last_entry:
             continue
         strategy, direction = signal.get("strategy"), signal.get("direction")
-        if strategy not in STRATEGIES or direction not in DIRECTIONS:
+        if strategy not in strategies or direction not in DIRECTIONS:
             continue
         pair, key = signal.get("pair"), signal.get("id")
         price = finite(signal.get("entry_price"))
@@ -269,14 +271,15 @@ def propose(state, start, cutoff, validation_start, end):
 def load_frozen(manifest):
     body = dict(manifest)
     key = body.pop("manifest_sha256", None)
-    if key != digest(body) or body.get("version") not in (VERSION, LEGACY_VERSION):
+    if key != digest(body) or body.get("version") not in (VERSION, PARENT_VERSION, LEGACY_VERSION):
         raise ValueError("manifest hash or version mismatch")
     if not body["start"] < body["cutoff"] <= body["validation_start"] < body["end"]:
         raise ValueError("invalid manifest period")
     records = {}
     for record in body["candidates"]:
         p = Policy(**record["policy"])
-        if p.id != record["id"] or p.id in records:
+        if (p.id != record["id"] or p.id in records
+                or (body["version"] != VERSION and p.strategy not in LEGACY_STRATEGIES)):
             raise ValueError("invalid or duplicate policy")
         records[p.id] = p
     if body["trials"] != len(records) or len(set(body["finalists"])) != len(body["finalists"]) or len(body["finalists"]) > MAX_FINALISTS:
@@ -325,9 +328,10 @@ def validate(state, manifest):
     """No mutation, no new candidate, no access to development rows."""
     body, policies = load_frozen(manifest)
     source_fresh(state, body["end"])
-    data = {h: extract(state, h, body["validation_start"], body["end"]) for h in {p.horizon for p in policies}}
+    universe = STRATEGIES if body["version"] == VERSION else LEGACY_STRATEGIES
+    data = {h: extract(state, h, body["validation_start"], body["end"], strategies=universe) for h in {p.horizon for p in policies}}
     results = [independent_screen(p, data[p.horizon], body["trials"]) for p in policies]
-    if body["version"] == VERSION:
+    if body["version"] in (VERSION, PARENT_VERSION):
         for p, result in zip(policies, results):
             if p.rule == "all":
                 continue

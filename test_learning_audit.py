@@ -87,6 +87,8 @@ class AuditTests(unittest.TestCase):
         frozen = evo.propose(data,START,CUTOFF,start,start+63*evo.DAY)
         frozen.pop("manifest_sha256")
         frozen["version"] = evo.LEGACY_VERSION
+        frozen["candidates"] = [r for r in frozen["candidates"] if r["policy"]["strategy"] in evo.LEGACY_STRATEGIES]
+        frozen["trials"] = len(frozen["candidates"])
         frozen["manifest_sha256"] = evo.digest(frozen)
         body, policies = evo.load_frozen(frozen)
         self.assertEqual(body["version"],evo.LEGACY_VERSION)

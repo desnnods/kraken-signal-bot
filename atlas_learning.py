@@ -163,6 +163,25 @@ def execution_features(s, board):
     return {"entry_spread": "WIDE" if spread >= 0.3 else "NARROWER"} if spread is not None and spread >= 0 else {}
 
 
+def confluence_features(s, board):
+    """Categorize frozen factor strength; missing data is never neutral."""
+    if s.get("strategy") != "confluence_v1":
+        return {}
+    card = obj(obj(s.get("features")).get("confluence_v1"))
+    direction = s.get("direction")
+    if card.get("version") != 1 or card.get("candle_time") != s.get("signal_time") or card.get("decision") != direction:
+        return {}
+    side = obj(card.get(direction))
+    score = number(side.get("score"))
+    factors = obj(side.get("factors"))
+    names = ("trend", "momentum", "strength", "volume", "higher_timeframe")
+    scores = {name: number(factors.get(name)) for name in names}
+    if any(v is None or not 0 <= v <= 20 for v in scores.values()) or score != sum(scores.values()):
+        return {}
+    return {"score_band": "80_PLUS" if score >= 80 else "70_TO_79",
+            **{name: "STRONG" if v >= 15 else "WEAK_OR_PARTIAL" for name,v in scores.items()}}
+
+
 # Stable names and explicitly versioned features; register future specialists
 # (e.g. Quant Tree predictions, order-book data) without changing aggregation.
 ADAPTERS = {
@@ -171,6 +190,7 @@ ADAPTERS = {
     "market_news.v1": news_features,
     "market_discovery.v1": market_features,
     "execution_risk.v1": execution_features,
+    "confluence.v1": confluence_features,
 }
 
 
