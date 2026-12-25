@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
-from atlas_common import ema_padded, stop_fill_price
+from atlas_common import ema_padded, stop_fill_price, rsi_series
 
 # Conservative paper execution model: 4 bps spread + 2 bps slippage per side.
 # No separate commission is assumed in this funded-style research model.
@@ -131,16 +131,8 @@ def ema(v:list[float],p:int):
     return ema_padded(v, p)
 
 def rsi(v:list[float],p:int=14):
-    o=[None]*len(v)
-    if len(v)<=p:return o
-    d=[v[i]-v[i-1] for i in range(1,len(v))]
-    gains=[max(x,0) for x in d]; losses=[max(-x,0) for x in d]
-    ag=sum(gains[:p])/p;al=sum(losses[:p])/p
-    o[p]=100.0 if al==0 else 100-100/(1+ag/al)
-    for i in range(p+1,len(v)):
-        ag=(ag*(p-1)+gains[i-1])/p;al=(al*(p-1)+losses[i-1])/p
-        o[i]=100.0 if al==0 else 0.0 if ag==0 else 100-100/(1+ag/al)
-    return o
+    # Preserve the frozen historical baseline, including flat-price behavior.
+    return rsi_series(v, p, flat_value=100.0)
 
 def atr(cs:list[Candle],p:int=14):
     o=[None]*len(cs)
