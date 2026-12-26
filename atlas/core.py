@@ -107,7 +107,7 @@ class Controller:
             feedback = build_feedback(research,team)
             overdue = overdue_diagnostics(research)
             baseline = self.load("learning_feedback_state.json")
-            same_source = baseline.get("source_updated_utc") == research.get("updated_utc")
+            same_source = bool(research.get("updated_utc")) and baseline.get("source_updated_utc") == research.get("updated_utc")
             compare = ("signals_with_completed_markouts","outcome_completeness","cross_department_learning")
             parity = {k:feedback.get(k)==baseline.get(k) for k in compare} if same_source else {}
             verification = {"same_source_timestamp":same_source,"parity":parity,

@@ -115,8 +115,6 @@ class ModularTest(unittest.TestCase):
         self.assertIs(atlas_common.rsi,indicators.rsi)
         self.assertIs(atlas_common.stop_fill_price,indicators.stop_fill_price)
 
-if __name__=="__main__":
-    unittest.main()
 
 class IntegrationContractsTest(unittest.TestCase):
     def test_legacy_modules_are_same_objects(self):
@@ -166,5 +164,8 @@ class IntegrationContractsTest(unittest.TestCase):
         old=deepcopy(research)
         d=overdue_diagnostics(research)
         self.assertEqual(d["total"],build_feedback(research)["outcome_completeness"]["overdue"])
-        self.assertEqual(sum(r["measurements"] for r in d["breakdown"] if r["reason"]=="stored_markout_invalid_timing_or_return"),1)
+        self.assertEqual(sum(r["measurements"] for r in d["breakdown"] if r["reason"]=="premature_exit"),1)
         self.assertEqual(research,old)
+
+if __name__=="__main__":
+    unittest.main()

@@ -35,18 +35,28 @@ def epoch(value):
     return number(value)
 
 
+def markout_rejection(mark, entry, horizon, source=None):
+    """Single timing/return validation shared by learning and diagnostics."""
+    if not isinstance(mark,dict):
+        return "missing_markout"
+    if entry is None:
+        return "missing_entry_time"
+    value, exit_at = number(mark.get("net_return_pct")), epoch(mark.get("exit_time"))
+    if value is None:
+        return "invalid_return"
+    if exit_at is None:
+        return "missing_exit_time"
+    if exit_at < entry + horizon * 3600:
+        return "premature_exit"
+    if exit_at > entry + (horizon + MAX_MARKOUT_DELAY_HOURS) * 3600:
+        return "late_exit"
+    if source is not None and exit_at > source:
+        return "future_exit"
+    return None
+
 def timed_markout(mark, entry, horizon, source=None):
     """Reject missing timestamps, impossible and late outcomes; never repair history."""
-    if not isinstance(mark, dict) or entry is None:
-        return None
-    value, exit_at = number(mark.get("net_return_pct")), epoch(mark.get("exit_time"))
-    if value is None or exit_at is None:
-        return None
-    if not entry + horizon * 3600 <= exit_at <= entry + (horizon + MAX_MARKOUT_DELAY_HOURS) * 3600:
-        return None
-    if source is not None and exit_at > source:
-        return None
-    return value
+    return number(mark.get("net_return_pct")) if markout_rejection(mark,entry,horizon,source) is None else None
 
 
 def obj(value):

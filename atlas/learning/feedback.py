@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from atlas.legacy_storage import read_research
 from atlas.learning.coordination import classify_regime, board_consensus
-from atlas.learning.adapters import summarize as cross_department_learning, epoch as parse_epoch, timed_markout
+from atlas.learning.adapters import summarize as cross_department_learning, epoch as parse_epoch, timed_markout, markout_rejection
 from atlas.learning.experiments import advance as advance_experiments
 
 RESEARCH = Path("live_research_state.json")
@@ -103,7 +103,7 @@ def overdue_diagnostics(research):
             if timed_markout(mark,entry,int(h),source) is not None:
                 continue
             if isinstance(mark,dict):
-                reason="stored_markout_invalid_timing_or_return"
+                reason=markout_rejection(mark,entry,int(h),source)
             elif h in (s.get("markout_gaps") or {}):
                 reason="recorded_gap"
             else:

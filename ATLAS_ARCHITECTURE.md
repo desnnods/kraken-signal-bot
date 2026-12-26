@@ -121,3 +121,75 @@ These are persisted source observations, not new forward trades.
    compare with unchanged baselines, chronological out-of-sample validation.
 6. Establish durable storage and recovery, performance and concurrency tests.
    Only then consider a separately approved production cutover. No live trading.
+
+## Phase 2 — verified modular consolidation (26 December)
+
+Sixteen original implementations moved into canonical package departments with
+legacy import/CLI compatibility wrappers; the original paths remain present.
+No strategy rules, risk tiers, thresholds, or workflow schedules modified.
+
+- `atlas/intelligence/`: public market adapter, candle board, discovery, news.
+- `atlas/execution/`: main paper ledger and challenge simulations.
+- `atlas/strategies/`: quality, confluence, independent discoveries,
+  separate historical backtest.
+- `atlas/learning/`: adapters, specialist coordination, feedback,
+  experiments and strategy evolution.
+- `atlas/legacy_storage.py`: compatibility chunk reader/writer;
+  `atlas/storage.py`: central transactional archive.
+
+Canonical internal imports route between departments without duplicate
+implementations. Legacy imports alias the canonical module object (including
+mocking/patching compatibility). Old entry points still invoke the same
+functions, not a second copy.
+
+### Full real migration and replay
+
+Pinned main source `15226a84058d6517b68089b026683865b3841236`.
+All **29/29** Git data blobs retrieved, hash-verified, archived, backed up,
+and restored byte-for-byte; SQLite integrity check passed.
+Snapshot ID `2a01dd1a264e43e3a61c53e652fa860a686cb99a81c54a56f9e66bf8fd25e5b5`.
+Logical research manifest reconstructed: 49,345 signals; 22,932 candle-board
+snapshots. This is a fixed historical snapshot, not fresh trading results.
+Exact offline replay matched persisted completed-signal count (47,839),
+outcome completeness (134,188 completed, 50,287 pending, 650 processing grace,
+61,600 overdue, zero unknown timing), and full cross-department feedback.
+Source timestamp 2026-12-26 11:03:51 UTC. Both original challenge accounts,
+three risk scenarios, main paper ledger, all experiment manifests and
+dated research records remained intact. The source database was not
+committed to Git; original ledgers are still authoritative.
+
+### Two specific learning problems
+
+1. **News:** archived source feed errors show CoinDesk HTTP 429. Prior
+   capture discarded all context when any feed failed. New branch captures
+   *positive* timestamped asset/risk evidence from unaffected configured
+   sources in separate partial-news fields. It never interprets incomplete
+   feeds as evidence of absent news, never attaches later headlines to old
+   signals, and does not backfill existing records. An offline fixture
+   using the actual pinned digest produced partial ETH asset/risk features.
+   No fresh signal or actual trade was created; new coverage in production
+   has not been demonstrated.
+2. **Overdue outcomes:** all 61,600 in this source are stored markouts
+   whose exits exceeded the allowed horizon plus two-hour grace, not 61,600
+   absent rows. Horizon counts: 1h 686, 4h 1,680, 24h 7,976,
+   72h 22,322, 168h 28,936. Preserve them as late historical observations;
+   do not relabel or invent earlier fills. The common markout validation
+   function now exposes exact rejection reasons without changing inclusion.
+   Existing prospective scanner gap handling already refuses too-late new
+   marks; operational recovery and missed-candle coverage still need tests.
+
+The controller's replay publishes explicit parity and overdue diagnostics to
+the new archive, with source-as-of labels rather than volatile run timestamps
+to avoid duplicate evidence. Replay remains offline and read-only with respect
+to legacy state. Tests: 213 passed locally, including three added integration
+tests for module aliases, partial-news evidence and overdue classification.
+
+### Outstanding production gates
+
+The full pinned data migration and offline coordination/learning replay gates
+are passed. The authoritative hourly scanner still uses the original workflow
+entry points; no production cutover or fresh-data end-to-end execution was
+attempted. A single real paper-only cycle coordinator, durable hosted database
+checkpoint/recovery, current-head reconciliation, full cost modeling and
+fresh prospective learning validation remain necessary. Do not merge this
+branch into main until those gates and updated source tests pass.
