@@ -1,26 +1,26 @@
 {
   "daily_rs": {
-    "cash": 9529.182743251004,
+    "cash": 9616.09428817959,
     "diagnostics": {
-      "actual_exposure_pct": 4.2356,
+      "actual_exposure_pct": 3.3612,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
-      "btc_close": 49183.0,
-      "btc_ema200": 68658.53534849585,
-      "btc_ema50": 55921.66762067742,
-      "eligible_markets": 17,
+      "btc_close": 49864.7,
+      "btc_ema200": 68473.47462803233,
+      "btc_ema50": 55684.13947525602,
+      "eligible_markets": 18,
       "insufficient_history": 0,
       "invalid_volatility": 0,
-      "latest_daily_bar_time": 1798070400,
+      "latest_daily_bar_time": 1798156800,
       "markets_with_daily_data": 21,
-      "no_donchian_trend": 4,
+      "no_donchian_trend": 3,
       "selected_markets": 3,
-      "strategy_qualified_markets": 17,
-      "target_exposure_pct": 0.0,
+      "strategy_qualified_markets": 18,
+      "target_exposure_pct": 3.4212,
       "universe_markets": 21
     },
-    "equity": 9950.398759706519,
+    "equity": 9950.35320103012,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6015,23 +6015,29 @@
         "equity": 9950.39875971,
         "peak": 10001.23361667,
         "time": 1798239894
+      },
+      {
+        "drawdown_pct": 0.508741,
+        "equity": 9950.35320103,
+        "peak": 10001.23361667,
+        "time": 1798243465
       }
     ],
-    "last_signal_day": 1798070400,
+    "last_signal_day": 1798156800,
     "max_drawdown_pct": 0.5700291726872102,
     "peak": 10001.23361667242,
     "positions": {
       "ALGOUSD": {
-        "last_price": 0.11213,
+        "last_price": 0.10887,
         "qty": 828.1289753747061
       },
-      "STRKUSD": {
-        "last_price": 0.06643,
-        "qty": 1332.9129083514122
+      "PUMPUSD": {
+        "last_price": 0.003174,
+        "qty": 50739.58626308099
       },
-      "VVVUSD": {
-        "last_price": 33.508,
-        "qty": 7.650244819425434
+      "STRKUSD": {
+        "last_price": 0.06246,
+        "qty": 1332.9129083514122
       }
     },
     "status": "RUNNING",
@@ -6235,6 +6241,26 @@
         "reason": "daily_rebalance",
         "side": "BUY",
         "time": 1798070400
+      },
+      {
+        "estimated_cost": 0.14892272575286328,
+        "notional": 248.2045429214388,
+        "pair": "VVVUSD",
+        "price": 32.444,
+        "quantity": 7.650244819425434,
+        "reason": "daily_rebalance",
+        "side": "SELL",
+        "time": 1798156800
+      },
+      {
+        "estimated_cost": 0.09662846807941144,
+        "notional": 161.04744679901907,
+        "pair": "PUMPUSD",
+        "price": 0.003174,
+        "quantity": 50739.58626308099,
+        "reason": "daily_rebalance",
+        "side": "BUY",
+        "time": 1798156800
       }
     ]
   },
@@ -6879,7 +6905,7 @@
         "total_execution_cost": 0.2977238217561884
       }
     ],
-    "equity": 10038.88023002872,
+    "equity": 10039.815383688943,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -12370,6 +12396,12 @@
         "equity": 10038.88023003,
         "peak": 10076.69399891,
         "time": 1798239894
+      },
+      {
+        "drawdown_pct": 0.365979,
+        "equity": 10039.81538369,
+        "peak": 10076.69399891,
+        "time": 1798243465
       }
     ],
     "last_signal": {
@@ -12402,8 +12434,8 @@
         "entry_time": 1798084800,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.032610349511984,
-        "last_checked_time": 1798236000,
-        "last_price": 0.70757,
+        "last_checked_time": 1798239600,
+        "last_price": 0.70481,
         "pair": "DGAIUSD",
         "qty": 338.620617565303,
         "signal_time": 1798081200,
@@ -12612,7 +12644,7 @@
           "total_execution_cost": 1.1757745860951845
         }
       ],
-      "equity": 10081.95700803845,
+      "equity": 10085.828768260939,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -13615,6 +13647,12 @@
           "equity": 10081.95700804,
           "peak": 10229.11291965,
           "time": 1798239894
+        },
+        {
+          "drawdown_pct": 1.400749,
+          "equity": 10085.82876826,
+          "peak": 10229.11291965,
+          "time": 1798243465
         }
       ],
       "last_signal": {
@@ -13637,8 +13675,8 @@
           "entry_time": 1798084800,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 41.537410728540635,
-          "last_checked_time": 1798236000,
-          "last_price": 0.70757,
+          "last_checked_time": 1798239600,
+          "last_price": 0.70481,
           "pair": "DGAIUSD",
           "qty": 1401.9704925195524,
           "signal_time": 1798081200,
@@ -13847,7 +13885,7 @@
           "total_execution_cost": 1.0345952124682816
         }
       ],
-      "equity": 10050.619873182906,
+      "equity": 10053.882272196479,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -14850,6 +14888,12 @@
           "equity": 10050.61987318,
           "peak": 10180.90655951,
           "time": 1798239894
+        },
+        {
+          "drawdown_pct": 1.247672,
+          "equity": 10053.8822722,
+          "peak": 10180.90655951,
+          "time": 1798243465
         }
       ],
       "last_signal": {
@@ -14872,8 +14916,8 @@
           "entry_time": 1798084800,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 34.99999999999999,
-          "last_checked_time": 1798236000,
-          "last_price": 0.70757,
+          "last_checked_time": 1798239600,
+          "last_price": 0.70481,
           "pair": "DGAIUSD",
           "qty": 1181.3198362041546,
           "signal_time": 1798081200,
@@ -15082,7 +15126,7 @@
           "total_execution_cost": 1.1757745860951845
         }
       ],
-      "equity": 10074.532999263774,
+      "equity": 10078.404759486264,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -16085,6 +16129,12 @@
           "equity": 10074.53299926,
           "peak": 10221.68891088,
           "time": 1798239894
+        },
+        {
+          "drawdown_pct": 1.401766,
+          "equity": 10078.40475949,
+          "peak": 10221.68891088,
+          "time": 1798243465
         }
       ],
       "last_signal": {
@@ -16107,8 +16157,8 @@
           "entry_time": 1798084800,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 41.537410728540635,
-          "last_checked_time": 1798236000,
-          "last_price": 0.70757,
+          "last_checked_time": 1798239600,
+          "last_price": 0.70481,
           "pair": "DGAIUSD",
           "qty": 1401.9704925195524,
           "signal_time": 1798081200,
@@ -16122,6 +16172,6 @@
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-25T23:04:54Z",
+  "updated_utc": "2026-12-26T00:04:25Z",
   "version": 1
 }
