@@ -4,10 +4,6 @@ on:
   # Temporarily manual-only while the account's Actions allowance is exhausted.
   # Re-enable push and hourly schedule after the monthly reset.
   workflow_dispatch:
-  # Temporary one-run validation trigger; removed after dispatch.
-  push:
-    branches: [main]
-    paths: ['.github/workflows/scan.yml']
 
 permissions:
   contents: write
