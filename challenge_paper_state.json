@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9616.09428817959,
     "diagnostics": {
-      "actual_exposure_pct": 3.2996,
+      "actual_exposure_pct": 3.2935,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 22
     },
-    "equity": 9944.015435075595,
+    "equity": 9943.39187458194,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6123,6 +6123,12 @@
         "equity": 9944.01543508,
         "peak": 10001.23361667,
         "time": 1798322678
+      },
+      {
+        "drawdown_pct": 0.578346,
+        "equity": 9943.39187458,
+        "peak": 10001.23361667,
+        "time": 1798326270
       }
     ],
     "last_signal_day": 1798156800,
@@ -6367,7 +6373,7 @@
     ]
   },
   "momentum": {
-    "balance": 10016.684875368552,
+    "balance": 10006.491591550599,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -7053,9 +7059,33 @@
         "stop": 0.08897561211682302,
         "target": 0.09856345570794244,
         "total_execution_cost": 0.39667209316423047
+      },
+      {
+        "altname": "TAOUSD",
+        "direction": "LONG",
+        "entry": 188.80601568,
+        "entry_execution_cost": 0.19251739743138507,
+        "entry_reference_price": 188.6928,
+        "entry_time": 1798315200,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 182.8115467422312,
+        "exit_execution_cost": 0.18662891492805145,
+        "exit_reason": "STOP",
+        "exit_reference_price": 182.92129952194438,
+        "exit_time": 1798322400,
+        "initial_stop_risk_usd": 10.006654903025153,
+        "last_checked_time": 1798318800,
+        "last_price": 187.4166,
+        "net_pnl": -10.193283817953203,
+        "pair": "TAOUSD",
+        "qty": 1.7004481837797698,
+        "signal_time": 1798311600,
+        "stop": 182.92129952194438,
+        "target": 203.51780607513908,
+        "total_execution_cost": 0.3791463123594365
       }
     ],
-    "equity": 9999.7175114925,
+    "equity": 9997.734260040028,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -12654,6 +12684,12 @@
         "equity": 9999.71751149,
         "peak": 10076.69399891,
         "time": 1798322678
+      },
+      {
+        "drawdown_pct": 0.783588,
+        "equity": 9997.73426004,
+        "peak": 10076.69399891,
+        "time": 1798326270
       }
     ],
     "last_signal": {
@@ -12669,6 +12705,7 @@
       "SOLUSD": 1796299200,
       "SUIUSD": 1798286400,
       "TAOUSD": 1798311600,
+      "UNIUSD": 1798322400,
       "VVVUSD": 1798095600,
       "XETHZUSD": 1796421600,
       "XXBTZUSD": 1796367600,
@@ -12688,8 +12725,8 @@
         "entry_time": 1798279200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.034180744062349,
-        "last_checked_time": 1798318800,
-        "last_price": 7.8123,
+        "last_checked_time": 1798322400,
+        "last_price": 7.81075,
         "pair": "LINKUSD",
         "qty": 86.10031566811614,
         "signal_time": 1798275600,
@@ -12705,39 +12742,33 @@
         "entry_time": 1798290000,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.013987404409805,
-        "last_checked_time": 1798318800,
-        "last_price": 0.57,
+        "last_checked_time": 1798322400,
+        "last_price": 0.571,
         "pair": "SUIUSD",
         "qty": 1040.9336007327965,
         "signal_time": 1798286400,
         "stop": 0.577779098058128,
         "target": 0.54410840485468
-      },
-      {
-        "altname": "TAOUSD",
-        "direction": "LONG",
-        "entry": 188.80601568,
-        "entry_execution_cost": 0.19251739743138507,
-        "entry_reference_price": 188.6928,
-        "entry_time": 1798315200,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 10.006654903025153,
-        "last_checked_time": 1798318800,
-        "last_price": 183.554,
-        "pair": "TAOUSD",
-        "qty": 1.7004481837797698,
-        "signal_time": 1798311600,
-        "stop": 182.92129952194438,
-        "target": 203.51780607513908
       }
     ],
     "peak": 10076.69399891175,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 19.002356572552806,
+        "altname": "UNIUSD",
+        "direction": "LONG",
+        "pair": "UNIUSD",
+        "signal_close": 4.528,
+        "signal_time": 1798322400,
+        "stop_distance": 0.07892754224478339,
+        "target_distance": 0.19731885561195847
+      }
+    ],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
     "risk_100": {
-      "balance": 10001.931612370703,
+      "balance": 9970.182258854718,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -12978,9 +13009,33 @@
           "stop": 0.08897561211682302,
           "target": 0.09856345570794244,
           "total_execution_cost": 1.18171915168682
+        },
+        {
+          "altname": "TAOUSD",
+          "direction": "LONG",
+          "entry": 188.80601568,
+          "entry_execution_cost": 0.5996402158704573,
+          "entry_reference_price": 188.6928,
+          "entry_time": 1798315200,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 182.8115467422312,
+          "exit_execution_cost": 0.5812991673908942,
+          "exit_reason": "STOP",
+          "exit_reference_price": 182.92129952194438,
+          "exit_time": 1798322400,
+          "initial_stop_risk_usd": 31.168054348593436,
+          "last_checked_time": 1798318800,
+          "last_price": 187.4166,
+          "net_pnl": -31.749353515984332,
+          "pair": "TAOUSD",
+          "qty": 5.296441410504956,
+          "signal_time": 1798311600,
+          "stop": 182.92129952194438,
+          "target": 203.51780607513908,
+          "total_execution_cost": 1.1809393832613515
         }
       ],
-      "equity": 9961.33367400531,
+      "equity": 9956.423559390772,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -14091,6 +14146,12 @@
           "equity": 9961.33367401,
           "peak": 10229.11291965,
           "time": 1798322678
+        },
+        {
+          "drawdown_pct": 2.665816,
+          "equity": 9956.42355939,
+          "peak": 10229.11291965,
+          "time": 1798326270
         }
       ],
       "last_signal": {
@@ -14103,10 +14164,11 @@
         "PUMPUSD": 1798153200,
         "SUIUSD": 1798286400,
         "TAOUSD": 1798311600,
+        "UNIUSD": 1798322400,
         "VVVUSD": 1798095600,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 2.6178149341928703,
+      "max_drawdown_pct": 2.6658163068740124,
       "open": [
         {
           "altname": "LINKUSD",
@@ -14117,8 +14179,8 @@
           "entry_time": 1798279200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 15.033195932897698,
-          "last_checked_time": 1798318800,
-          "last_price": 7.8123,
+          "last_checked_time": 1798322400,
+          "last_price": 7.81075,
           "pair": "LINKUSD",
           "qty": 128.9953757399737,
           "signal_time": 1798275600,
@@ -14134,39 +14196,33 @@
           "entry_time": 1798290000,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 16.932231560797465,
-          "last_checked_time": 1798318800,
-          "last_price": 0.57,
+          "last_checked_time": 1798322400,
+          "last_price": 0.571,
           "pair": "SUIUSD",
           "qty": 1760.0709942236228,
           "signal_time": 1798286400,
           "stop": 0.577779098058128,
           "target": 0.54410840485468
-        },
-        {
-          "altname": "TAOUSD",
-          "direction": "LONG",
-          "entry": 188.80601568,
-          "entry_execution_cost": 0.5996402158704573,
-          "entry_reference_price": 188.6928,
-          "entry_time": 1798315200,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 31.168054348593436,
-          "last_checked_time": 1798318800,
-          "last_price": 183.554,
-          "pair": "TAOUSD",
-          "qty": 5.296441410504956,
-          "signal_time": 1798311600,
-          "stop": 182.92129952194438,
-          "target": 203.51780607513908
         }
       ],
       "peak": 10229.112919651396,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 19.002356572552806,
+          "altname": "UNIUSD",
+          "direction": "LONG",
+          "pair": "UNIUSD",
+          "signal_close": 4.528,
+          "signal_time": 1798322400,
+          "stop_distance": 0.07892754224478339,
+          "target_distance": 0.19731885561195847
+        }
+      ],
       "risk_usd": 100,
       "status": "RUNNING"
     },
     "risk_35": {
-      "balance": 9978.396873555972,
+      "balance": 9946.647520039987,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -14407,9 +14463,33 @@
           "stop": 0.08897561211682302,
           "target": 0.09856345570794244,
           "total_execution_cost": 1.18171915168682
+        },
+        {
+          "altname": "TAOUSD",
+          "direction": "LONG",
+          "entry": 188.80601568,
+          "entry_execution_cost": 0.5996402158704573,
+          "entry_reference_price": 188.6928,
+          "entry_time": 1798315200,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 182.8115467422312,
+          "exit_execution_cost": 0.5812991673908942,
+          "exit_reason": "STOP",
+          "exit_reference_price": 182.92129952194438,
+          "exit_time": 1798322400,
+          "initial_stop_risk_usd": 31.168054348593436,
+          "last_checked_time": 1798318800,
+          "last_price": 187.4166,
+          "net_pnl": -31.749353515984332,
+          "pair": "TAOUSD",
+          "qty": 5.296441410504956,
+          "signal_time": 1798311600,
+          "stop": 182.92129952194438,
+          "target": 203.51780607513908,
+          "total_execution_cost": 1.1809393832613515
         }
       ],
-      "equity": 9937.798935190578,
+      "equity": 9932.888820576041,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -15520,6 +15600,12 @@
           "equity": 9937.79893519,
           "peak": 10180.90655951,
           "time": 1798322678
+        },
+        {
+          "drawdown_pct": 2.436107,
+          "equity": 9932.88882058,
+          "peak": 10180.90655951,
+          "time": 1798326270
         }
       ],
       "last_signal": {
@@ -15532,10 +15618,11 @@
         "PUMPUSD": 1798153200,
         "SUIUSD": 1798286400,
         "TAOUSD": 1798311600,
+        "UNIUSD": 1798322400,
         "VVVUSD": 1798095600,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 2.3878779645088426,
+      "max_drawdown_pct": 2.436106622593805,
       "open": [
         {
           "altname": "LINKUSD",
@@ -15546,8 +15633,8 @@
           "entry_time": 1798279200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 15.033195932897698,
-          "last_checked_time": 1798318800,
-          "last_price": 7.8123,
+          "last_checked_time": 1798322400,
+          "last_price": 7.81075,
           "pair": "LINKUSD",
           "qty": 128.9953757399737,
           "signal_time": 1798275600,
@@ -15563,39 +15650,33 @@
           "entry_time": 1798290000,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 16.932231560797465,
-          "last_checked_time": 1798318800,
-          "last_price": 0.57,
+          "last_checked_time": 1798322400,
+          "last_price": 0.571,
           "pair": "SUIUSD",
           "qty": 1760.0709942236228,
           "signal_time": 1798286400,
           "stop": 0.577779098058128,
           "target": 0.54410840485468
-        },
-        {
-          "altname": "TAOUSD",
-          "direction": "LONG",
-          "entry": 188.80601568,
-          "entry_execution_cost": 0.5996402158704573,
-          "entry_reference_price": 188.6928,
-          "entry_time": 1798315200,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 31.168054348593436,
-          "last_checked_time": 1798318800,
-          "last_price": 183.554,
-          "pair": "TAOUSD",
-          "qty": 5.296441410504956,
-          "signal_time": 1798311600,
-          "stop": 182.92129952194438,
-          "target": 203.51780607513908
         }
       ],
       "peak": 10180.90655951241,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 19.002356572552806,
+          "altname": "UNIUSD",
+          "direction": "LONG",
+          "pair": "UNIUSD",
+          "signal_close": 4.528,
+          "signal_time": 1798322400,
+          "stop_distance": 0.07892754224478339,
+          "target_distance": 0.19731885561195847
+        }
+      ],
       "risk_usd": 35,
       "status": "RUNNING"
     },
     "risk_50": {
-      "balance": 9994.507603596028,
+      "balance": 9962.758250080044,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -15836,9 +15917,33 @@
           "stop": 0.08897561211682302,
           "target": 0.09856345570794244,
           "total_execution_cost": 1.18171915168682
+        },
+        {
+          "altname": "TAOUSD",
+          "direction": "LONG",
+          "entry": 188.80601568,
+          "entry_execution_cost": 0.5996402158704573,
+          "entry_reference_price": 188.6928,
+          "entry_time": 1798315200,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 182.8115467422312,
+          "exit_execution_cost": 0.5812991673908942,
+          "exit_reason": "STOP",
+          "exit_reference_price": 182.92129952194438,
+          "exit_time": 1798322400,
+          "initial_stop_risk_usd": 31.168054348593436,
+          "last_checked_time": 1798318800,
+          "last_price": 187.4166,
+          "net_pnl": -31.749353515984332,
+          "pair": "TAOUSD",
+          "qty": 5.296441410504956,
+          "signal_time": 1798311600,
+          "stop": 182.92129952194438,
+          "target": 203.51780607513908,
+          "total_execution_cost": 1.1809393832613515
         }
       ],
-      "equity": 9953.909665230634,
+      "equity": 9948.999550616098,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -16949,6 +17054,12 @@
           "equity": 9953.90966523,
           "peak": 10221.68891088,
           "time": 1798322678
+        },
+        {
+          "drawdown_pct": 2.667752,
+          "equity": 9948.99955062,
+          "peak": 10221.68891088,
+          "time": 1798326270
         }
       ],
       "last_signal": {
@@ -16961,10 +17072,11 @@
         "PUMPUSD": 1798153200,
         "SUIUSD": 1798286400,
         "TAOUSD": 1798311600,
+        "UNIUSD": 1798322400,
         "VVVUSD": 1798095600,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 2.6197162521855595,
+      "max_drawdown_pct": 2.667752488245453,
       "open": [
         {
           "altname": "LINKUSD",
@@ -16975,8 +17087,8 @@
           "entry_time": 1798279200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 15.033195932897698,
-          "last_checked_time": 1798318800,
-          "last_price": 7.8123,
+          "last_checked_time": 1798322400,
+          "last_price": 7.81075,
           "pair": "LINKUSD",
           "qty": 128.9953757399737,
           "signal_time": 1798275600,
@@ -16992,38 +17104,32 @@
           "entry_time": 1798290000,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 16.932231560797465,
-          "last_checked_time": 1798318800,
-          "last_price": 0.57,
+          "last_checked_time": 1798322400,
+          "last_price": 0.571,
           "pair": "SUIUSD",
           "qty": 1760.0709942236228,
           "signal_time": 1798286400,
           "stop": 0.577779098058128,
           "target": 0.54410840485468
-        },
-        {
-          "altname": "TAOUSD",
-          "direction": "LONG",
-          "entry": 188.80601568,
-          "entry_execution_cost": 0.5996402158704573,
-          "entry_reference_price": 188.6928,
-          "entry_time": 1798315200,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 31.168054348593436,
-          "last_checked_time": 1798318800,
-          "last_price": 183.554,
-          "pair": "TAOUSD",
-          "qty": 5.296441410504956,
-          "signal_time": 1798311600,
-          "stop": 182.92129952194438,
-          "target": 203.51780607513908
         }
       ],
       "peak": 10221.688910876721,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 19.002356572552806,
+          "altname": "UNIUSD",
+          "direction": "LONG",
+          "pair": "UNIUSD",
+          "signal_close": 4.528,
+          "signal_time": 1798322400,
+          "stop_distance": 0.07892754224478339,
+          "target_distance": 0.19731885561195847
+        }
+      ],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-26T22:04:38Z",
+  "updated_utc": "2026-12-26T23:04:30Z",
   "version": 1
 }
