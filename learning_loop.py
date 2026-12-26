@@ -12,6 +12,7 @@ import math
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from research_storage import read_research
 from market_team import classify_regime, board_consensus
 from atlas_learning import summarize as cross_department_learning, epoch as parse_epoch, timed_markout
 from learning_experiments import advance as advance_experiments
@@ -27,6 +28,9 @@ MAX_HISTORY = 500
 def read_json(path):
     if not path.exists():
         return {}
+    if path == RESEARCH:
+        # Fail closed on missing/corrupt shards instead of publishing empty learning.
+        return read_research(path)
     try:
         value = json.loads(path.read_text())
         return value if isinstance(value, dict) else {"_read_error": "JSON root is not an object"}
@@ -270,7 +274,10 @@ def build_feedback(research, team=None):
 
 
 def run():
-    research = read_json(RESEARCH)
+    try:
+        research = read_json(RESEARCH)
+    except (OSError, ValueError, KeyError, TypeError, EOFError) as exc:
+        raise ValueError("Research input missing or invalid; previous learning feedback preserved") from exc
     if ("_read_error" in research or not isinstance(research.get("signals"), list)
             or parse_epoch(research.get("updated_utc")) is None):
         raise ValueError("Research input missing or invalid; previous learning feedback preserved")

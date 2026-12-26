@@ -5,6 +5,7 @@ import json, math, time
 from collections import defaultdict
 from pathlib import Path
 import bot
+from research_storage import read_research, write_research
 from candle_board import candle_board
 import confluence_research as confluence
 from atlas_learning import capture_context, read_context, MAX_MARKOUT_DELAY_HOURS
@@ -39,7 +40,7 @@ def fresh_state():
 def load_state():
     if not STATE_PATH.exists():
         return fresh_state()
-    state = json.loads(STATE_PATH.read_text())
+    state = read_research(STATE_PATH)
     if not isinstance(state, dict):
         raise ValueError("Live research state root must be a JSON object; original file left untouched.")
     if not isinstance(state.get("signals"), list):
@@ -145,9 +146,7 @@ def save_state(state):
         "signal_records_preserved": len(state["signals"]),
         "candle_board_records_preserved": len(state["candle_board"]),
     }
-    tmp = STATE_PATH.with_suffix(".tmp")
-    tmp.write_text(serialize_state(snapshot))
-    tmp.replace(STATE_PATH)
+    return write_research(STATE_PATH, snapshot)
 
 
 def hourly_bars(pair, count=220):
@@ -596,16 +595,11 @@ def run():
         "quote_entry_count": sum((x.get("entry_reference_source") or "").startswith("kraken_ticker_") for x in state["signals"]),
         "legacy_completed_count": sum(x.get("execution_model_version") == 1 for x in state["signals"])}
     # Persist observations and queued alerts before contacting Telegram.
-    save_state(state)
+    state_bytes = save_state(state)
     alert_summary = dispatch_research_alerts(state)
     state["diagnostics"]["telegram_alerts"] = alert_summary
     state["diagnostics"]["history_retention"] = "append_preserving"
-    try:
-        state_bytes = STATE_PATH.stat().st_size
-    except OSError:
-        state_bytes = 0
-    if state_bytes >= 80_000_000:
-        print(f"WARNING: A.T.L.A.S. research history is {state_bytes:,} bytes; archive migration required before further growth.")
+    print(f"A.T.L.A.S. research snapshot: {state_bytes:,} logical bytes; bounded lossless storage.")
     save_state(state)
     print("LIVE RESEARCH:", json.dumps(state["diagnostics"], sort_keys=True))
     return state["diagnostics"]

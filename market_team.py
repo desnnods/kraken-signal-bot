@@ -10,6 +10,7 @@ import json
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from research_storage import read_research
 
 RESEARCH = Path("live_research_state.json")
 CONTEXT = Path("market_context.json")
@@ -23,6 +24,9 @@ MAX_HISTORY = 500
 def read_json(path):
     if not path.exists():
         return {}
+    if path == RESEARCH:
+        # Fail closed on missing/corrupt shards instead of publishing empty learning.
+        return read_research(path)
     try:
         data = json.loads(path.read_text())
         if not isinstance(data, dict):

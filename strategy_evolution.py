@@ -16,6 +16,7 @@ from collections import defaultdict
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from research_storage import read_research
 
 VERSION = "atlas-evolution-v3"
 PARENT_VERSION = "atlas-evolution-v2"
@@ -381,7 +382,7 @@ def main(argv=None):
     v.add_argument("--manifest", required=True)
     v.add_argument("--out", required=True)
     args = cli.parse_args(argv)
-    state = json.loads(Path(args.state).read_text(encoding="utf-8"))
+    state = read_research(Path(args.state))
     if args.command == "propose":
         report = propose(state, args.start, args.cutoff, args.validation_start, args.end)
     else:

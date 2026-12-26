@@ -147,8 +147,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f live_research_state.json ]; then
-            git add live_research_state.json
+          # Validate the full logical ledger before staging the manifest and all chunks.
+          python research_storage.py live_research_state.json
+          git add live_research_state.json
+          if [ -d live_research_state.json.chunks ] || git ls-files live_research_state.json.chunks | grep -q .; then
+            git add -A -- live_research_state.json.chunks
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Update unrestricted live research history"
