@@ -117,3 +117,54 @@ class ModularTest(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class IntegrationContractsTest(unittest.TestCase):
+    def test_legacy_modules_are_same_objects(self):
+        import importlib
+        for old,new in {
+            "bot":"atlas.execution.paper","challenge_paper":"atlas.execution.challenge",
+            "atlas_market":"atlas.intelligence.market_data","candle_board":"atlas.intelligence.candles",
+            "market_discovery":"atlas.intelligence.discovery","market_intelligence":"atlas.intelligence.news",
+            "signal_quality":"atlas.strategies.quality","confluence_research":"atlas.strategies.confluence",
+            "live_research":"atlas.strategies.discovery","research_backtest":"atlas.strategies.backtest",
+            "atlas_learning":"atlas.learning.adapters","learning_loop":"atlas.learning.feedback",
+            "market_team":"atlas.learning.coordination","learning_experiments":"atlas.learning.experiments",
+            "strategy_evolution":"atlas.learning.evolution","research_storage":"atlas.legacy_storage"
+        }.items():
+            self.assertIs(importlib.import_module(old),importlib.import_module(new))
+
+    def test_partial_news_only_positive_observed_from_healthy_source(self):
+        from atlas.learning.adapters import capture_context, news_features
+        from datetime import datetime, timezone
+        t=1700006400
+        article={"source":"Cointelegraph","assets":["ETH"],"published_epoch":t-200,
+                 "url":"https://example.org/article","risk_flag":True}
+        news={"generated_utc":datetime.fromtimestamp(t-60,timezone.utc).isoformat(),
+              "feed_errors":["CoinDesk: HTTP 429"],"articles":[article]}
+        context=capture_context("ETHUSD","ETH",t,news,{})
+        features=news_features({"learning_context":context,"detected_utc":t},{})
+        self.assertEqual(features,{"partial_asset_headlines":"PRESENT","partial_risk_headlines":"PRESENT"})
+        self.assertNotIn("news",context)
+        self.assertEqual(news_features({"learning_context":capture_context("BTCUSD","BTC",t,news,{}),
+                                       "detected_utc":t},{}),{})
+        article["source"]="CoinDesk"
+        self.assertNotIn("news_partial",capture_context("ETHUSD","ETH",t,news,{}))
+        article["source"]="Cointelegraph"
+        article["published_epoch"]=t+1
+        self.assertNotIn("news_partial",capture_context("ETHUSD","ETH",t,news,{}))
+        article["published_epoch"]=t-200
+        news["feed_errors"]=["unknown failure"]
+        self.assertNotIn("news_partial",capture_context("ETHUSD","ETH",t,news,{}))
+
+    def test_overdue_classification_preserves_invalid_records(self):
+        from atlas.learning.feedback import overdue_diagnostics,build_feedback
+        from copy import deepcopy
+        s={"id":"unique","pair":"X","direction":"LONG","entry_time":100,
+           "entry_price":100,"execution_model_version":4,"status":"TRACKING",
+           "markouts":{"1":{"net_return_pct":1,"exit_time":101}}}
+        research={"updated_utc":200*3600,"signals":[s]}
+        old=deepcopy(research)
+        d=overdue_diagnostics(research)
+        self.assertEqual(d["total"],build_feedback(research)["outcome_completeness"]["overdue"])
+        self.assertEqual(sum(r["measurements"] for r in d["breakdown"] if r["reason"]=="stored_markout_invalid_timing_or_return"),1)
+        self.assertEqual(research,old)

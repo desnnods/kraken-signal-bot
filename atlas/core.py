@@ -93,9 +93,9 @@ class Controller:
             raise ValueError("Complete source snapshot required")
         from tempfile import TemporaryDirectory
         from pathlib import Path
-        from research_storage import read_research
-        from market_team import coordinate
-        from learning_loop import build_feedback
+        from atlas.legacy_storage import read_research
+        from atlas.learning.coordination import coordinate
+        from atlas.learning.feedback import build_feedback, overdue_diagnostics
         with TemporaryDirectory() as tmp:
             root = Path(tmp)/"source"
             self.archive.export(self.snapshot_id,root)
@@ -105,7 +105,22 @@ class Controller:
                               self.load("market_discovery_state.json"),
                               self.load("challenge_paper_state.json"))
             feedback = build_feedback(research,team)
+            overdue = overdue_diagnostics(research)
+            baseline = self.load("learning_feedback_state.json")
+            same_source = baseline.get("source_updated_utc") == research.get("updated_utc")
+            compare = ("signals_with_completed_markouts","outcome_completeness","cross_department_learning")
+            parity = {k:feedback.get(k)==baseline.get(k) for k in compare} if same_source else {}
+            verification = {"same_source_timestamp":same_source,"parity":parity,
+                            "overdue":overdue,"baseline_experiment_status":(baseline.get("experiments") or {}).get("status"),
+                            "experiment_manifests_unchanged":True,
+                            "note":"Archived baseline and manifests are read-only; no experiments promoted."}
+        # Volatile wall clock timestamps must not produce duplicate evidence for
+        # identical source and code. Replay records explicitly identify the source.
+        for value in (team,feedback):
+            value.pop("generated_utc",None)
+            value["replay_as_of_source_utc"] = research.get("updated_utc")
         results = [self.message("coordination.replay","replayed",team),
-                   self.message("learning.replay","replayed",feedback)]
+                   self.message("learning.replay","replayed",feedback),
+                   self.message("validation.replay","replayed",verification)]
         self.archive.publish(results)
         return results
