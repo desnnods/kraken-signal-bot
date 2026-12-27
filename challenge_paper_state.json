@@ -2,25 +2,25 @@
   "daily_rs": {
     "cash": 9526.578653861083,
     "diagnostics": {
-      "actual_exposure_pct": 4.1061,
+      "actual_exposure_pct": 4.1257,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
       "btc_close": 49298.1,
       "btc_ema200": 68283.9984040411,
       "btc_ema50": 55433.70654963941,
-      "eligible_markets": 14,
+      "eligible_markets": 15,
       "insufficient_history": 0,
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1798243200,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 6,
+      "no_donchian_trend": 5,
       "selected_markets": 3,
-      "strategy_qualified_markets": 14,
+      "strategy_qualified_markets": 15,
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
-    "equity": 9934.250187778149,
+    "equity": 9936.287809887594,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6219,6 +6219,12 @@
         "equity": 9934.25018778,
         "peak": 10001.23361667,
         "time": 1798380272
+      },
+      {
+        "drawdown_pct": 0.649378,
+        "equity": 9936.28780989,
+        "peak": 10001.23361667,
+        "time": 1798383869
       }
     ],
     "last_signal_day": 1798243200,
@@ -7315,7 +7321,7 @@
         "total_execution_cost": 0.5027123910447295
       }
     ],
-    "equity": 9956.597680866462,
+    "equity": 9956.68344291781,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -13010,6 +13016,12 @@
         "equity": 9956.59768087,
         "peak": 10076.69399891,
         "time": 1798380272
+      },
+      {
+        "drawdown_pct": 1.190972,
+        "equity": 9956.68344292,
+        "peak": 10076.69399891,
+        "time": 1798383869
       }
     ],
     "last_signal": {
@@ -13047,8 +13059,8 @@
         "entry_time": 1798358400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.964869709735181,
-        "last_checked_time": 1798376400,
-        "last_price": 4.5795,
+        "last_checked_time": 1798380000,
+        "last_price": 4.5949,
         "pair": "UNIUSD",
         "qty": 115.77723205384099,
         "signal_time": 1798354800,
@@ -13064,28 +13076,34 @@
         "entry_time": 1798365600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.970769858728891,
-        "last_checked_time": 1798376400,
-        "last_price": 42.7,
+        "last_checked_time": 1798380000,
+        "last_price": 42.73,
         "pair": "XLTCZUSD",
         "qty": 18.553658851286162,
         "signal_time": 1798362000,
         "stop": 41.94807418946505,
         "target": 43.828980526337354
+      },
+      {
+        "altname": "NEARUSD",
+        "direction": "SHORT",
+        "entry": 2.1846883999999998,
+        "entry_execution_cost": 0.2833045007406214,
+        "entry_reference_price": 2.186,
+        "entry_time": 1798380000,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 9.958935856258154,
+        "last_checked_time": 1798379999,
+        "last_price": 2.1938,
+        "pair": "NEARUSD",
+        "qty": 215.9991618943125,
+        "signal_time": 1798376400,
+        "stop": 2.2307947634178866,
+        "target": 2.0694224914552826
       }
     ],
     "peak": 10076.69399891175,
-    "pending": [
-      {
-        "adx": 14.058793345937397,
-        "altname": "NEARUSD",
-        "direction": "SHORT",
-        "pair": "NEARUSD",
-        "signal_close": 2.1851,
-        "signal_time": 1798376400,
-        "stop_distance": 0.046106363417886834,
-        "target_distance": 0.11526590854471708
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
@@ -13477,7 +13495,7 @@
           "total_execution_cost": 1.185523212749252
         }
       ],
-      "equity": 9882.901373813736,
+      "equity": 9882.18690337958,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -14684,6 +14702,12 @@
           "equity": 9882.90137381,
           "peak": 10229.11291965,
           "time": 1798380272
+        },
+        {
+          "drawdown_pct": 3.391555,
+          "equity": 9882.18690338,
+          "peak": 10229.11291965,
+          "time": 1798383869
         }
       ],
       "last_signal": {
@@ -14703,7 +14727,7 @@
         "XLTCZUSD": 1798362000,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 3.384570573784008,
+      "max_drawdown_pct": 3.391555250165716,
       "open": [
         {
           "altname": "UNIUSD",
@@ -14714,8 +14738,8 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798376400,
-          "last_price": 4.5795,
+          "last_checked_time": 1798380000,
+          "last_price": 4.5949,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
@@ -14731,28 +14755,34 @@
           "entry_time": 1798365600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 12.64907119164547,
-          "last_checked_time": 1798376400,
-          "last_price": 42.7,
+          "last_checked_time": 1798380000,
+          "last_price": 42.73,
           "pair": "XLTCZUSD",
           "qty": 23.537455482433575,
           "signal_time": 1798362000,
           "stop": 41.94807418946505,
           "target": 43.828980526337354
+        },
+        {
+          "altname": "NEARUSD",
+          "direction": "SHORT",
+          "entry": 2.1846883999999998,
+          "entry_execution_cost": 0.6003602161297651,
+          "entry_reference_price": 2.186,
+          "entry_time": 1798380000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 21.104320148304392,
+          "last_checked_time": 1798379999,
+          "last_price": 2.1938,
+          "pair": "NEARUSD",
+          "qty": 457.7311803367474,
+          "signal_time": 1798376400,
+          "stop": 2.2307947634178866,
+          "target": 2.0694224914552826
         }
       ],
       "peak": 10229.112919651396,
-      "pending": [
-        {
-          "adx": 14.058793345937397,
-          "altname": "NEARUSD",
-          "direction": "SHORT",
-          "pair": "NEARUSD",
-          "signal_close": 2.1851,
-          "signal_time": 1798376400,
-          "stop_distance": 0.046106363417886834,
-          "target_distance": 0.11526590854471708
-        }
-      ],
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
@@ -15144,7 +15174,7 @@
           "total_execution_cost": 1.185523212749252
         }
       ],
-      "equity": 9859.366634999005,
+      "equity": 9858.652164564848,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -16351,6 +16381,12 @@
           "equity": 9859.366635,
           "peak": 10180.90655951,
           "time": 1798380272
+        },
+        {
+          "drawdown_pct": 3.165282,
+          "equity": 9858.65216456,
+          "peak": 10180.90655951,
+          "time": 1798383869
         }
       ],
       "last_signal": {
@@ -16370,7 +16406,7 @@
         "XLTCZUSD": 1798362000,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 3.15826417454915,
+      "max_drawdown_pct": 3.165281923214073,
       "open": [
         {
           "altname": "UNIUSD",
@@ -16381,8 +16417,8 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798376400,
-          "last_price": 4.5795,
+          "last_checked_time": 1798380000,
+          "last_price": 4.5949,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
@@ -16398,28 +16434,34 @@
           "entry_time": 1798365600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 12.64907119164547,
-          "last_checked_time": 1798376400,
-          "last_price": 42.7,
+          "last_checked_time": 1798380000,
+          "last_price": 42.73,
           "pair": "XLTCZUSD",
           "qty": 23.537455482433575,
           "signal_time": 1798362000,
           "stop": 41.94807418946505,
           "target": 43.828980526337354
+        },
+        {
+          "altname": "NEARUSD",
+          "direction": "SHORT",
+          "entry": 2.1846883999999998,
+          "entry_execution_cost": 0.6003602161297651,
+          "entry_reference_price": 2.186,
+          "entry_time": 1798380000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 21.104320148304392,
+          "last_checked_time": 1798379999,
+          "last_price": 2.1938,
+          "pair": "NEARUSD",
+          "qty": 457.7311803367474,
+          "signal_time": 1798376400,
+          "stop": 2.2307947634178866,
+          "target": 2.0694224914552826
         }
       ],
       "peak": 10180.90655951241,
-      "pending": [
-        {
-          "adx": 14.058793345937397,
-          "altname": "NEARUSD",
-          "direction": "SHORT",
-          "pair": "NEARUSD",
-          "signal_close": 2.1851,
-          "signal_time": 1798376400,
-          "stop_distance": 0.046106363417886834,
-          "target_distance": 0.11526590854471708
-        }
-      ],
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
@@ -16811,7 +16853,7 @@
           "total_execution_cost": 1.185523212749252
         }
       ],
-      "equity": 9875.477365039062,
+      "equity": 9874.762894604904,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -18018,6 +18060,12 @@
           "equity": 9875.47736504,
           "peak": 10221.68891088,
           "time": 1798380272
+        },
+        {
+          "drawdown_pct": 3.394019,
+          "equity": 9874.7628946,
+          "peak": 10221.68891088,
+          "time": 1798383869
         }
       ],
       "last_signal": {
@@ -18037,7 +18085,7 @@
         "XLTCZUSD": 1798362000,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 3.3870287861065855,
+      "max_drawdown_pct": 3.394018535456098,
       "open": [
         {
           "altname": "UNIUSD",
@@ -18048,8 +18096,8 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798376400,
-          "last_price": 4.5795,
+          "last_checked_time": 1798380000,
+          "last_price": 4.5949,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
@@ -18065,32 +18113,38 @@
           "entry_time": 1798365600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 12.64907119164547,
-          "last_checked_time": 1798376400,
-          "last_price": 42.7,
+          "last_checked_time": 1798380000,
+          "last_price": 42.73,
           "pair": "XLTCZUSD",
           "qty": 23.537455482433575,
           "signal_time": 1798362000,
           "stop": 41.94807418946505,
           "target": 43.828980526337354
+        },
+        {
+          "altname": "NEARUSD",
+          "direction": "SHORT",
+          "entry": 2.1846883999999998,
+          "entry_execution_cost": 0.6003602161297651,
+          "entry_reference_price": 2.186,
+          "entry_time": 1798380000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 21.104320148304392,
+          "last_checked_time": 1798379999,
+          "last_price": 2.1938,
+          "pair": "NEARUSD",
+          "qty": 457.7311803367474,
+          "signal_time": 1798376400,
+          "stop": 2.2307947634178866,
+          "target": 2.0694224914552826
         }
       ],
       "peak": 10221.688910876721,
-      "pending": [
-        {
-          "adx": 14.058793345937397,
-          "altname": "NEARUSD",
-          "direction": "SHORT",
-          "pair": "NEARUSD",
-          "signal_close": 2.1851,
-          "signal_time": 1798376400,
-          "stop_distance": 0.046106363417886834,
-          "target_distance": 0.11526590854471708
-        }
-      ],
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-27T14:04:32Z",
+  "updated_utc": "2026-12-27T15:04:29Z",
   "version": 1
 }
