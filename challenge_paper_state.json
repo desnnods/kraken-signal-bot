@@ -2,25 +2,25 @@
   "daily_rs": {
     "cash": 9526.578653861083,
     "diagnostics": {
-      "actual_exposure_pct": 4.2192,
+      "actual_exposure_pct": 4.1971,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
       "btc_close": 49298.1,
       "btc_ema200": 68283.9984040411,
       "btc_ema50": 55433.70654963941,
-      "eligible_markets": 13,
+      "eligible_markets": 14,
       "insufficient_history": 0,
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1798243200,
       "markets_with_daily_data": 19,
-      "no_donchian_trend": 6,
+      "no_donchian_trend": 5,
       "selected_markets": 3,
-      "strategy_qualified_markets": 13,
+      "strategy_qualified_markets": 14,
       "target_exposure_pct": 0.0,
       "universe_markets": 19
     },
-    "equity": 9945.983185811818,
+    "equity": 9943.689123743816,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6201,6 +6201,12 @@
         "equity": 9945.98318581,
         "peak": 10001.23361667,
         "time": 1798369440
+      },
+      {
+        "drawdown_pct": 0.575374,
+        "equity": 9943.68912374,
+        "peak": 10001.23361667,
+        "time": 1798373102
       }
     ],
     "last_signal_day": 1798243200,
@@ -7273,7 +7279,7 @@
         "total_execution_cost": 0.7159202573917635
       }
     ],
-    "equity": 9971.122489568967,
+    "equity": 9975.336302130894,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -12950,10 +12956,17 @@
         "equity": 9971.12248957,
         "peak": 10076.69399891,
         "time": 1798369440
+      },
+      {
+        "drawdown_pct": 1.005863,
+        "equity": 9975.33630213,
+        "peak": 10076.69399891,
+        "time": 1798373102
       }
     ],
     "last_signal": {
       "ADAUSD": 1795932000,
+      "ALGOUSD": 1798369200,
       "CCUSD": 1798275600,
       "DGAIUSD": 1798081200,
       "HYPEUSD": 1796644800,
@@ -12986,8 +12999,8 @@
         "entry_time": 1798358400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.964869709735181,
-        "last_checked_time": 1798365600,
-        "last_price": 4.6439,
+        "last_checked_time": 1798369200,
+        "last_price": 4.6691,
         "pair": "UNIUSD",
         "qty": 115.77723205384099,
         "signal_time": 1798354800,
@@ -13003,8 +13016,8 @@
         "entry_time": 1798365600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.970769858728891,
-        "last_checked_time": 1798365599,
-        "last_price": 42.53,
+        "last_checked_time": 1798369200,
+        "last_price": 42.6,
         "pair": "XLTCZUSD",
         "qty": 18.553658851286162,
         "signal_time": 1798362000,
@@ -13013,7 +13026,18 @@
       }
     ],
     "peak": 10076.69399891175,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 20.814175458581108,
+        "altname": "ALGOUSD",
+        "direction": "LONG",
+        "pair": "ALGOUSD",
+        "signal_close": 0.11084,
+        "signal_time": 1798369200,
+        "stop_distance": 0.002608504073657479,
+        "target_distance": 0.006521260184143698
+      }
+    ],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
@@ -13381,7 +13405,7 @@
           "total_execution_cost": 1.2105195550660373
         }
       ],
-      "equity": 9917.038245846497,
+      "equity": 9924.171598896668,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -14570,9 +14594,16 @@
           "equity": 9917.03824585,
           "peak": 10229.11291965,
           "time": 1798369440
+        },
+        {
+          "drawdown_pct": 2.981112,
+          "equity": 9924.1715989,
+          "peak": 10229.11291965,
+          "time": 1798373102
         }
       ],
       "last_signal": {
+        "ALGOUSD": 1798369200,
         "CCUSD": 1798275600,
         "DGAIUSD": 1798081200,
         "HYPEUSD": 1796644800,
@@ -14599,8 +14630,8 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798365600,
-          "last_price": 4.6439,
+          "last_checked_time": 1798369200,
+          "last_price": 4.6691,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
@@ -14616,8 +14647,8 @@
           "entry_time": 1798365600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 12.64907119164547,
-          "last_checked_time": 1798365599,
-          "last_price": 42.53,
+          "last_checked_time": 1798369200,
+          "last_price": 42.6,
           "pair": "XLTCZUSD",
           "qty": 23.537455482433575,
           "signal_time": 1798362000,
@@ -14626,7 +14657,18 @@
         }
       ],
       "peak": 10229.112919651396,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 20.814175458581108,
+          "altname": "ALGOUSD",
+          "direction": "LONG",
+          "pair": "ALGOUSD",
+          "signal_close": 0.11084,
+          "signal_time": 1798369200,
+          "stop_distance": 0.002608504073657479,
+          "target_distance": 0.006521260184143698
+        }
+      ],
       "risk_usd": 100,
       "status": "RUNNING"
     },
@@ -14994,7 +15036,7 @@
           "total_execution_cost": 1.2105195550660373
         }
       ],
-      "equity": 9893.503507031766,
+      "equity": 9900.636860081937,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -16183,9 +16225,16 @@
           "equity": 9893.50350703,
           "peak": 10180.90655951,
           "time": 1798369440
+        },
+        {
+          "drawdown_pct": 2.752895,
+          "equity": 9900.63686008,
+          "peak": 10180.90655951,
+          "time": 1798373102
         }
       ],
       "last_signal": {
+        "ALGOUSD": 1798369200,
         "CCUSD": 1798275600,
         "DGAIUSD": 1798081200,
         "HYPEUSD": 1796644800,
@@ -16212,8 +16261,8 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798365600,
-          "last_price": 4.6439,
+          "last_checked_time": 1798369200,
+          "last_price": 4.6691,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
@@ -16229,8 +16278,8 @@
           "entry_time": 1798365600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 12.64907119164547,
-          "last_checked_time": 1798365599,
-          "last_price": 42.53,
+          "last_checked_time": 1798369200,
+          "last_price": 42.6,
           "pair": "XLTCZUSD",
           "qty": 23.537455482433575,
           "signal_time": 1798362000,
@@ -16239,7 +16288,18 @@
         }
       ],
       "peak": 10180.90655951241,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 20.814175458581108,
+          "altname": "ALGOUSD",
+          "direction": "LONG",
+          "pair": "ALGOUSD",
+          "signal_close": 0.11084,
+          "signal_time": 1798369200,
+          "stop_distance": 0.002608504073657479,
+          "target_distance": 0.006521260184143698
+        }
+      ],
       "risk_usd": 35,
       "status": "RUNNING"
     },
@@ -16607,7 +16667,7 @@
           "total_execution_cost": 1.2105195550660373
         }
       ],
-      "equity": 9909.614237071823,
+      "equity": 9916.747590121993,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -17796,9 +17856,16 @@
           "equity": 9909.61423707,
           "peak": 10221.68891088,
           "time": 1798369440
+        },
+        {
+          "drawdown_pct": 2.983277,
+          "equity": 9916.74759012,
+          "peak": 10221.68891088,
+          "time": 1798373102
         }
       ],
       "last_signal": {
+        "ALGOUSD": 1798369200,
         "CCUSD": 1798275600,
         "DGAIUSD": 1798081200,
         "HYPEUSD": 1796644800,
@@ -17825,8 +17892,8 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798365600,
-          "last_price": 4.6439,
+          "last_checked_time": 1798369200,
+          "last_price": 4.6691,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
@@ -17842,8 +17909,8 @@
           "entry_time": 1798365600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 12.64907119164547,
-          "last_checked_time": 1798365599,
-          "last_price": 42.53,
+          "last_checked_time": 1798369200,
+          "last_price": 42.6,
           "pair": "XLTCZUSD",
           "qty": 23.537455482433575,
           "signal_time": 1798362000,
@@ -17852,11 +17919,22 @@
         }
       ],
       "peak": 10221.688910876721,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 20.814175458581108,
+          "altname": "ALGOUSD",
+          "direction": "LONG",
+          "pair": "ALGOUSD",
+          "signal_close": 0.11084,
+          "signal_time": 1798369200,
+          "stop_distance": 0.002608504073657479,
+          "target_distance": 0.006521260184143698
+        }
+      ],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-27T11:04:00Z",
+  "updated_utc": "2026-12-27T12:05:02Z",
   "version": 1
 }
