@@ -2,25 +2,25 @@
   "daily_rs": {
     "cash": 9526.578653861083,
     "diagnostics": {
-      "actual_exposure_pct": 4.1606,
+      "actual_exposure_pct": 4.158,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
       "btc_close": 49298.1,
       "btc_ema200": 68283.9984040411,
       "btc_ema50": 55433.70654963941,
-      "eligible_markets": 14,
+      "eligible_markets": 15,
       "insufficient_history": 0,
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1798243200,
       "markets_with_daily_data": 20,
-      "no_donchian_trend": 6,
+      "no_donchian_trend": 5,
       "selected_markets": 3,
-      "strategy_qualified_markets": 14,
+      "strategy_qualified_markets": 15,
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
-    "equity": 9939.904703694367,
+    "equity": 9939.631294224628,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6243,6 +6243,12 @@
         "equity": 9939.90470369,
         "peak": 10001.23361667,
         "time": 1798394657
+      },
+      {
+        "drawdown_pct": 0.615947,
+        "equity": 9939.63129422,
+        "peak": 10001.23361667,
+        "time": 1798398284
       }
     ],
     "last_signal_day": 1798243200,
@@ -7363,7 +7369,7 @@
         "total_execution_cost": 0.5724143802944495
       }
     ],
-    "equity": 9952.195220030568,
+    "equity": 9948.791447852393,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -13082,6 +13088,12 @@
         "equity": 9952.19522003,
         "peak": 10076.69399891,
         "time": 1798394657
+      },
+      {
+        "drawdown_pct": 1.269291,
+        "equity": 9948.79144785,
+        "peak": 10076.69399891,
+        "time": 1798398284
       }
     ],
     "last_signal": {
@@ -13108,7 +13120,7 @@
       "XXRPZUSD": 1796421600,
       "XZECZUSD": 1796432400
     },
-    "max_drawdown_pct": 1.24068385621806,
+    "max_drawdown_pct": 1.2692908117798491,
     "open": [
       {
         "altname": "UNIUSD",
@@ -13119,8 +13131,8 @@
         "entry_time": 1798358400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.964869709735181,
-        "last_checked_time": 1798390800,
-        "last_price": 4.6172,
+        "last_checked_time": 1798394400,
+        "last_price": 4.6221,
         "pair": "UNIUSD",
         "qty": 115.77723205384099,
         "signal_time": 1798354800,
@@ -13136,28 +13148,34 @@
         "entry_time": 1798365600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.970769858728891,
-        "last_checked_time": 1798390800,
-        "last_price": 42.78,
+        "last_checked_time": 1798394400,
+        "last_price": 42.65,
         "pair": "XLTCZUSD",
         "qty": 18.553658851286162,
         "signal_time": 1798362000,
         "stop": 41.94807418946505,
         "target": 43.828980526337354
+      },
+      {
+        "altname": "HYPEUSD",
+        "direction": "LONG",
+        "entry": 70.302156,
+        "entry_execution_cost": 0.45587822757132673,
+        "entry_reference_price": 70.26,
+        "entry_time": 1798394400,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 9.950351659617255,
+        "last_checked_time": 1798394399,
+        "last_price": 70.2,
+        "pair": "HYPEUSD",
+        "qty": 10.814076942105975,
+        "signal_time": 1798390800,
+        "stop": 69.38202645839536,
+        "target": 72.6024798540116
       }
     ],
     "peak": 10076.69399891175,
-    "pending": [
-      {
-        "adx": 16.967452939677692,
-        "altname": "HYPEUSD",
-        "direction": "LONG",
-        "pair": "HYPEUSD",
-        "signal_close": 70.33,
-        "signal_time": 1798390800,
-        "stop_distance": 0.9201295416046412,
-        "target_distance": 2.300323854011603
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
@@ -13573,7 +13591,7 @@
           "total_execution_cost": 1.2130228082186147
         }
       ],
-      "equity": 9871.27456462599,
+      "equity": 9867.231166260315,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -14804,6 +14822,12 @@
           "equity": 9871.27456463,
           "peak": 10229.11291965,
           "time": 1798394657
+        },
+        {
+          "drawdown_pct": 3.537763,
+          "equity": 9867.23116626,
+          "peak": 10229.11291965,
+          "time": 1798398284
         }
       ],
       "last_signal": {
@@ -14823,7 +14847,7 @@
         "XLTCZUSD": 1798362000,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 3.4982344787489223,
+      "max_drawdown_pct": 3.537762817104705,
       "open": [
         {
           "altname": "UNIUSD",
@@ -14834,8 +14858,8 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798390800,
-          "last_price": 4.6172,
+          "last_checked_time": 1798394400,
+          "last_price": 4.6221,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
@@ -14851,28 +14875,34 @@
           "entry_time": 1798365600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 12.64907119164547,
-          "last_checked_time": 1798390800,
-          "last_price": 42.78,
+          "last_checked_time": 1798394400,
+          "last_price": 42.65,
           "pair": "XLTCZUSD",
           "qty": 23.537455482433575,
           "signal_time": 1798362000,
           "stop": 41.94807418946505,
           "target": 43.828980526337354
+        },
+        {
+          "altname": "HYPEUSD",
+          "direction": "LONG",
+          "entry": 70.302156,
+          "entry_execution_cost": 0.5996402158703557,
+          "entry_reference_price": 70.26,
+          "entry_time": 1798394400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 13.088212281919743,
+          "last_checked_time": 1798394399,
+          "last_price": 70.2,
+          "pair": "HYPEUSD",
+          "qty": 14.22431482755664,
+          "signal_time": 1798390800,
+          "stop": 69.38202645839536,
+          "target": 72.6024798540116
         }
       ],
       "peak": 10229.112919651396,
-      "pending": [
-        {
-          "adx": 16.967452939677692,
-          "altname": "HYPEUSD",
-          "direction": "LONG",
-          "pair": "HYPEUSD",
-          "signal_close": 70.33,
-          "signal_time": 1798390800,
-          "stop_distance": 0.9201295416046412,
-          "target_distance": 2.300323854011603
-        }
-      ],
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
@@ -15288,7 +15318,7 @@
           "total_execution_cost": 1.2130228082186147
         }
       ],
-      "equity": 9847.739825811259,
+      "equity": 9843.696427445584,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -16519,6 +16549,12 @@
           "equity": 9847.73982581,
           "peak": 10180.90655951,
           "time": 1798394657
+        },
+        {
+          "drawdown_pct": 3.312182,
+          "equity": 9843.69642745,
+          "peak": 10180.90655951,
+          "time": 1798398284
         }
       ],
       "last_signal": {
@@ -16538,7 +16574,7 @@
         "XLTCZUSD": 1798362000,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 3.2724662755092364,
+      "max_drawdown_pct": 3.3121817796447397,
       "open": [
         {
           "altname": "UNIUSD",
@@ -16549,8 +16585,8 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798390800,
-          "last_price": 4.6172,
+          "last_checked_time": 1798394400,
+          "last_price": 4.6221,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
@@ -16566,28 +16602,34 @@
           "entry_time": 1798365600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 12.64907119164547,
-          "last_checked_time": 1798390800,
-          "last_price": 42.78,
+          "last_checked_time": 1798394400,
+          "last_price": 42.65,
           "pair": "XLTCZUSD",
           "qty": 23.537455482433575,
           "signal_time": 1798362000,
           "stop": 41.94807418946505,
           "target": 43.828980526337354
+        },
+        {
+          "altname": "HYPEUSD",
+          "direction": "LONG",
+          "entry": 70.302156,
+          "entry_execution_cost": 0.5996402158703557,
+          "entry_reference_price": 70.26,
+          "entry_time": 1798394400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 13.088212281919743,
+          "last_checked_time": 1798394399,
+          "last_price": 70.2,
+          "pair": "HYPEUSD",
+          "qty": 14.22431482755664,
+          "signal_time": 1798390800,
+          "stop": 69.38202645839536,
+          "target": 72.6024798540116
         }
       ],
       "peak": 10180.90655951241,
-      "pending": [
-        {
-          "adx": 16.967452939677692,
-          "altname": "HYPEUSD",
-          "direction": "LONG",
-          "pair": "HYPEUSD",
-          "signal_close": 70.33,
-          "signal_time": 1798390800,
-          "stop_distance": 0.9201295416046412,
-          "target_distance": 2.300323854011603
-        }
-      ],
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
@@ -17003,7 +17045,7 @@
           "total_execution_cost": 1.2130228082186147
         }
       ],
-      "equity": 9863.850555851315,
+      "equity": 9859.80715748564,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -18234,6 +18276,12 @@
           "equity": 9863.85055585,
           "peak": 10221.68891088,
           "time": 1798394657
+        },
+        {
+          "drawdown_pct": 3.540332,
+          "equity": 9859.80715749,
+          "peak": 10221.68891088,
+          "time": 1798398284
         }
       ],
       "last_signal": {
@@ -18253,7 +18301,7 @@
         "XLTCZUSD": 1798362000,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 3.500775245122517,
+      "max_drawdown_pct": 3.540332292895438,
       "open": [
         {
           "altname": "UNIUSD",
@@ -18264,8 +18312,8 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798390800,
-          "last_price": 4.6172,
+          "last_checked_time": 1798394400,
+          "last_price": 4.6221,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
@@ -18281,32 +18329,38 @@
           "entry_time": 1798365600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 12.64907119164547,
-          "last_checked_time": 1798390800,
-          "last_price": 42.78,
+          "last_checked_time": 1798394400,
+          "last_price": 42.65,
           "pair": "XLTCZUSD",
           "qty": 23.537455482433575,
           "signal_time": 1798362000,
           "stop": 41.94807418946505,
           "target": 43.828980526337354
+        },
+        {
+          "altname": "HYPEUSD",
+          "direction": "LONG",
+          "entry": 70.302156,
+          "entry_execution_cost": 0.5996402158703557,
+          "entry_reference_price": 70.26,
+          "entry_time": 1798394400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 13.088212281919743,
+          "last_checked_time": 1798394399,
+          "last_price": 70.2,
+          "pair": "HYPEUSD",
+          "qty": 14.22431482755664,
+          "signal_time": 1798390800,
+          "stop": 69.38202645839536,
+          "target": 72.6024798540116
         }
       ],
       "peak": 10221.688910876721,
-      "pending": [
-        {
-          "adx": 16.967452939677692,
-          "altname": "HYPEUSD",
-          "direction": "LONG",
-          "pair": "HYPEUSD",
-          "signal_close": 70.33,
-          "signal_time": 1798390800,
-          "stop_distance": 0.9201295416046412,
-          "target_distance": 2.300323854011603
-        }
-      ],
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-27T18:04:17Z",
+  "updated_utc": "2026-12-27T19:04:44Z",
   "version": 1
 }
