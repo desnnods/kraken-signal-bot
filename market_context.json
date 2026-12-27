@@ -1,23 +1,23 @@
 {
-  "generated_utc": "2026-12-27T20:02:20.894075+00:00",
+  "generated_utc": "2026-12-27T21:02:16.995550+00:00",
   "market": {
     "SOLUSD": {
-      "last": 60.94,
-      "change_24h_pct": 1.7,
-      "volume_24h_base": 241302.62717418,
-      "vwap_24h": 60.14152
+      "last": 60.45,
+      "change_24h_pct": 0.88,
+      "volume_24h_base": 250657.43213453,
+      "vwap_24h": 60.17406
     },
     "XETHZUSD": {
-      "last": 1604.08,
-      "change_24h_pct": 1.64,
-      "volume_24h_base": 26159.82052395,
-      "vwap_24h": 1590.40046
+      "last": 1591.12,
+      "change_24h_pct": 0.82,
+      "volume_24h_base": 27543.23856306,
+      "vwap_24h": 1591.2753
     },
     "XXBTZUSD": {
-      "last": 50048.5,
-      "change_24h_pct": 1.52,
-      "volume_24h_base": 2865.66963758,
-      "vwap_24h": 49614.02853
+      "last": 49790.6,
+      "change_24h_pct": 1.0,
+      "volume_24h_base": 3094.39352452,
+      "vwap_24h": 49647.23799
     }
   },
   "fear_greed": {
@@ -27,7 +27,7 @@
   },
   "macro_calendar": [
     {
-      "unavailable": "iCalendar: HTTPError: HTTP Error 403: Forbidden; HTML 2026: HTTPError: HTTP Error 403: Forbidden; HTML 2027: HTTPError: HTTP Error 403: Forbidden; Mirror 2027-01: HTTPError: HTTP Error 500: Server Error"
+      "unavailable": "iCalendar: HTTPError: HTTP Error 403: Forbidden; HTML 2026: HTTPError: HTTP Error 403: Forbidden; HTML 2027: HTTPError: HTTP Error 403: Forbidden; Mirror 2026-12: HTTPError: HTTP Error 403: Forbidden; Mirror 2027-01: HTTPError: HTTP Error 403: Forbidden"
     }
   ],
   "articles": [
@@ -42,7 +42,7 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798394400,
-      "age_hours": 2.0,
+      "age_hours": 3.0,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -58,7 +58,7 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798380000,
-      "age_hours": 6.0,
+      "age_hours": 7.0,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -76,7 +76,7 @@
       "risk_flag": false,
       "keyword_context": "POTENTIALLY POSITIVE — verify source and details",
       "published_epoch": 1798372800,
-      "age_hours": 8.0,
+      "age_hours": 9.0,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -93,7 +93,7 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798308000,
-      "age_hours": 26.0,
+      "age_hours": 27.0,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -109,7 +109,7 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798304463,
-      "age_hours": 27.0,
+      "age_hours": 28.0,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -125,13 +125,14 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798286400,
-      "age_hours": 32.0,
+      "age_hours": 33.0,
       "sponsored_or_press_release_flag": false
     }
   ],
   "freshness_window_hours": 36,
   "feed_errors": [
-    "CoinDesk: HTTPError: HTTP Error 429: Too Many Requests"
+    "CoinDesk: HTTPError: HTTP Error 429: Too Many Requests",
+    "BLS Macro: HTTPError: HTTP Error 403: Forbidden"
   ],
   "method": "RSS headlines/short summaries + rule-based entity/topic tagging + public market snapshot. No LLM sentiment, no trade decisions."
 }
