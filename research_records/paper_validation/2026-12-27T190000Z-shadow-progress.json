@@ -1,0 +1,77 @@
+{
+  "mode": "isolated_public_shadow_partial_validation_and_retrospective_fit",
+  "as_of_utc": "2026-12-27T19:00:00Z",
+  "source_commit": "15226a84058d6517b68089b026683865b3841236",
+  "parent_snapshot": "2a01dd1a264e43e3a61c53e652fa860a686cb99a81c54a56f9e66bf8fd25e5b5",
+  "cycle_code_commit": "645f0b6537a7c3677e470b7945ac987269a8d396",
+  "candidate_code_commit": "7f2e18f12874dedaaafc24490263128f001eab23",
+  "regression": {
+    "tests_passed": 237,
+    "network": false
+  },
+  "preflight": {
+    "observed_utc": "2026-12-27T18:50:10.090902Z",
+    "closed_candle_time": 1798390800
+  },
+  "stages": {
+    "paper": {
+      "status": "PASSED_TRANSITION_NOT_COMMITTED",
+      "last_scan_utc": "2026-12-27T18:52:44Z",
+      "original_closed": 473,
+      "shadow_closed": 478,
+      "original_closed_prefix_preserved": true,
+      "shadow_closures_added": 5,
+      "shadow_closures_net_pnl_usd": -62.60409106607503
+    },
+    "discovery": {
+      "status": "PASSED_TRANSITION_NOT_COMMITTED",
+      "last_scan_utc": "2026-12-27T18:56:07Z",
+      "online_usd_markets": 603,
+      "ohlc_checks": 60,
+      "observations": 60
+    },
+    "news": {
+      "status": "PARTIAL_CONTEXT_NOT_COMMITTED",
+      "generated_utc": "2026-12-27T18:56:36.410377Z",
+      "articles": 6,
+      "failed_feeds": [
+        "CoinDesk HTTP 429",
+        "BLS Macro HTTP 403"
+      ]
+    },
+    "independent": {
+      "status": "RUNNING_AT_REPORT_TIME_NOT_VALIDATED",
+      "parent_unfinished_signals": 20409,
+      "parent_unfinished_pairs": 201
+    },
+    "challenge": {
+      "status": "NOT_YET_VALIDATED"
+    },
+    "coordination": {
+      "status": "NOT_YET_VALIDATED"
+    },
+    "learning": {
+      "status": "NOT_YET_VALIDATED_IN_FRESH_CYCLE"
+    }
+  },
+  "historical_fit": {
+    "mode": "retrospective_archived_model_fit_only",
+    "source_updated_utc": "2026-12-26T11:03:51Z",
+    "training_rows": 44509,
+    "model_sha256": "b5dcb0dfc181e419cabfae7f1fdb1cc43db0d38eda51cecea5f7f306872ff4e2",
+    "groups": 293,
+    "qualified": 113,
+    "qualified_positive": 17,
+    "qualified_by_department": {
+      "indicators.v1": 93,
+      "strategy.v1": 20
+    }
+  },
+  "production_migration": "NOT_APPROVED_OR_PERFORMED",
+  "caveats": [
+    "Isolated shadow closures are not additional unique production trades.",
+    "Training observations are not independent trades or prospective performance evidence.",
+    "Real cycle started before candidate hardening commits; those changes passed offline tests only.",
+    "No complete fresh-data checkpoint or prospective improvement is asserted."
+  ]
+}
