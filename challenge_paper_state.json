@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9526.578653861083,
     "diagnostics": {
-      "actual_exposure_pct": 4.2407,
+      "actual_exposure_pct": 4.2493,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
-    "equity": 9948.213600391377,
+    "equity": 9949.104244970815,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6183,6 +6183,12 @@
         "equity": 9948.21360039,
         "peak": 10001.23361667,
         "time": 1798358707
+      },
+      {
+        "drawdown_pct": 0.521229,
+        "equity": 9949.10424497,
+        "peak": 10001.23361667,
+        "time": 1798362267
       }
     ],
     "last_signal_day": 1798243200,
@@ -6447,7 +6453,7 @@
     ]
   },
   "momentum": {
-    "balance": 9985.685237138787,
+    "balance": 9964.869709735152,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -7205,9 +7211,57 @@
         "stop": 60.24456639303789,
         "target": 57.548613017405245,
         "total_execution_cost": 0.932577687424658
+      },
+      {
+        "altname": "LINKUSD",
+        "direction": "SHORT",
+        "entry": 7.7522158779999994,
+        "entry_execution_cost": 0.4007213733579847,
+        "entry_reference_price": 7.75687,
+        "entry_time": 1798279200,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 7.873477712083019,
+        "exit_execution_cost": 0.40650144898032575,
+        "exit_reason": "STOP",
+        "exit_reference_price": 7.868756458208094,
+        "exit_time": 1798358400,
+        "initial_stop_risk_usd": 10.034180744062349,
+        "last_checked_time": 1798354800,
+        "last_price": 7.87132,
+        "net_pnl": -10.440682193042674,
+        "pair": "LINKUSD",
+        "qty": 86.10031566811614,
+        "signal_time": 1798275600,
+        "stop": 7.868756458208094,
+        "target": 7.460864427479764,
+        "total_execution_cost": 0.8072228223383104
+      },
+      {
+        "altname": "SUIUSD",
+        "direction": "SHORT",
+        "entry": 0.5681589,
+        "entry_execution_cost": 0.3550624512099393,
+        "entry_reference_price": 0.5685,
+        "entry_time": 1798290000,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 0.5781257655169628,
+        "exit_execution_cost": 0.36085780618182417,
+        "exit_reason": "STOP",
+        "exit_reference_price": 0.577779098058128,
+        "exit_time": 1798358400,
+        "initial_stop_risk_usd": 10.013987404409805,
+        "last_checked_time": 1798354800,
+        "last_price": 0.5752,
+        "net_pnl": -10.37484521059163,
+        "pair": "SUIUSD",
+        "qty": 1040.9336007327965,
+        "signal_time": 1798286400,
+        "stop": 0.577779098058128,
+        "target": 0.54410840485468,
+        "total_execution_cost": 0.7159202573917635
       }
     ],
-    "equity": 9973.974654350268,
+    "equity": 9977.81646166086,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -12866,6 +12920,12 @@
         "equity": 9973.97465435,
         "peak": 10076.69399891,
         "time": 1798358707
+      },
+      {
+        "drawdown_pct": 0.98125,
+        "equity": 9977.81646166,
+        "peak": 10076.69399891,
+        "time": 1798362267
       }
     ],
     "last_signal": {
@@ -12893,58 +12953,30 @@
     "max_drawdown_pct": 1.019375447667423,
     "open": [
       {
-        "altname": "LINKUSD",
-        "direction": "SHORT",
-        "entry": 7.7522158779999994,
-        "entry_execution_cost": 0.4007213733579847,
-        "entry_reference_price": 7.75687,
-        "entry_time": 1798279200,
+        "altname": "UNIUSD",
+        "direction": "LONG",
+        "entry": 4.59015244,
+        "entry_execution_cost": 0.31866988459428314,
+        "entry_reference_price": 4.5874,
+        "entry_time": 1798358400,
         "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 10.034180744062349,
-        "last_checked_time": 1798354800,
-        "last_price": 7.82085,
-        "pair": "LINKUSD",
-        "qty": 86.10031566811614,
-        "signal_time": 1798275600,
-        "stop": 7.868756458208094,
-        "target": 7.460864427479764
-      },
-      {
-        "altname": "SUIUSD",
-        "direction": "SHORT",
-        "entry": 0.5681589,
-        "entry_execution_cost": 0.3550624512099393,
-        "entry_reference_price": 0.5685,
-        "entry_time": 1798290000,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 10.013987404409805,
-        "last_checked_time": 1798354800,
-        "last_price": 0.573,
-        "pair": "SUIUSD",
-        "qty": 1040.9336007327965,
-        "signal_time": 1798286400,
-        "stop": 0.577779098058128,
-        "target": 0.54410840485468
+        "initial_stop_risk_usd": 9.964869709735181,
+        "last_checked_time": 1798358399,
+        "last_price": 4.7048,
+        "pair": "UNIUSD",
+        "qty": 115.77723205384099,
+        "signal_time": 1798354800,
+        "stop": 4.504083102074378,
+        "target": 4.805325784814054
       }
     ],
     "peak": 10076.69399891175,
-    "pending": [
-      {
-        "adx": 22.497032369950496,
-        "altname": "UNIUSD",
-        "direction": "LONG",
-        "pair": "UNIUSD",
-        "signal_close": 4.5861,
-        "signal_time": 1798354800,
-        "stop_distance": 0.08606933792562163,
-        "target_distance": 0.2151733448140541
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
     "risk_100": {
-      "balance": 9938.673206130346,
+      "balance": 9905.488599380154,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -13257,9 +13289,57 @@
           "stop": 60.24456639303789,
           "target": 57.548613017405245,
           "total_execution_cost": 1.208131026083743
+        },
+        {
+          "altname": "LINKUSD",
+          "direction": "SHORT",
+          "entry": 7.7522158779999994,
+          "entry_execution_cost": 0.6003602161297688,
+          "entry_reference_price": 7.75687,
+          "entry_time": 1798279200,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 7.873477712083019,
+          "exit_execution_cost": 0.6090199175597073,
+          "exit_reason": "STOP",
+          "exit_reference_price": 7.868756458208094,
+          "exit_time": 1798358400,
+          "initial_stop_risk_usd": 15.033195932897698,
+          "last_checked_time": 1798354800,
+          "last_price": 7.87132,
+          "net_pnl": -15.642215850457406,
+          "pair": "LINKUSD",
+          "qty": 128.9953757399737,
+          "signal_time": 1798275600,
+          "stop": 7.868756458208094,
+          "target": 7.460864427479764,
+          "total_execution_cost": 1.209380133689476
+        },
+        {
+          "altname": "SUIUSD",
+          "direction": "SHORT",
+          "entry": 0.5681589,
+          "entry_execution_cost": 0.600360216129648,
+          "entry_reference_price": 0.5685,
+          "entry_time": 1798290000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.5781257655169628,
+          "exit_execution_cost": 0.6101593389363894,
+          "exit_reason": "STOP",
+          "exit_reference_price": 0.577779098058128,
+          "exit_time": 1798358400,
+          "initial_stop_risk_usd": 16.932231560797465,
+          "last_checked_time": 1798354800,
+          "last_price": 0.5752,
+          "net_pnl": -17.542390899733853,
+          "pair": "SUIUSD",
+          "qty": 1760.0709942236228,
+          "signal_time": 1798286400,
+          "stop": 0.577779098058128,
+          "target": 0.54410840485468,
+          "total_execution_cost": 1.2105195550660373
         }
       ],
-      "equity": 9920.08861758581,
+      "equity": 9929.850465671461,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -14430,6 +14510,12 @@
           "equity": 9920.08861759,
           "peak": 10229.11291965,
           "time": 1798358707
+        },
+        {
+          "drawdown_pct": 2.925595,
+          "equity": 9929.85046567,
+          "peak": 10229.11291965,
+          "time": 1798362267
         }
       ],
       "last_signal": {
@@ -14450,58 +14536,30 @@
       "max_drawdown_pct": 3.0210273803108696,
       "open": [
         {
-          "altname": "LINKUSD",
-          "direction": "SHORT",
-          "entry": 7.7522158779999994,
-          "entry_execution_cost": 0.6003602161297688,
-          "entry_reference_price": 7.75687,
-          "entry_time": 1798279200,
+          "altname": "UNIUSD",
+          "direction": "LONG",
+          "entry": 4.59015244,
+          "entry_execution_cost": 0.5996402158704948,
+          "entry_reference_price": 4.5874,
+          "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 15.033195932897698,
-          "last_checked_time": 1798354800,
-          "last_price": 7.82085,
-          "pair": "LINKUSD",
-          "qty": 128.9953757399737,
-          "signal_time": 1798275600,
-          "stop": 7.868756458208094,
-          "target": 7.460864427479764
-        },
-        {
-          "altname": "SUIUSD",
-          "direction": "SHORT",
-          "entry": 0.5681589,
-          "entry_execution_cost": 0.600360216129648,
-          "entry_reference_price": 0.5685,
-          "entry_time": 1798290000,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 16.932231560797465,
-          "last_checked_time": 1798354800,
-          "last_price": 0.573,
-          "pair": "SUIUSD",
-          "qty": 1760.0709942236228,
-          "signal_time": 1798286400,
-          "stop": 0.577779098058128,
-          "target": 0.54410840485468
+          "initial_stop_risk_usd": 18.75086700293158,
+          "last_checked_time": 1798358399,
+          "last_price": 4.7048,
+          "pair": "UNIUSD",
+          "qty": 217.85768840391717,
+          "signal_time": 1798354800,
+          "stop": 4.504083102074378,
+          "target": 4.805325784814054
         }
       ],
       "peak": 10229.112919651396,
-      "pending": [
-        {
-          "adx": 22.497032369950496,
-          "altname": "UNIUSD",
-          "direction": "LONG",
-          "pair": "UNIUSD",
-          "signal_close": 4.5861,
-          "signal_time": 1798354800,
-          "stop_distance": 0.08606933792562163,
-          "target_distance": 0.2151733448140541
-        }
-      ],
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
     "risk_35": {
-      "balance": 9915.138467315615,
+      "balance": 9881.953860565423,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -14814,9 +14872,57 @@
           "stop": 60.24456639303789,
           "target": 57.548613017405245,
           "total_execution_cost": 1.208131026083743
+        },
+        {
+          "altname": "LINKUSD",
+          "direction": "SHORT",
+          "entry": 7.7522158779999994,
+          "entry_execution_cost": 0.6003602161297688,
+          "entry_reference_price": 7.75687,
+          "entry_time": 1798279200,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 7.873477712083019,
+          "exit_execution_cost": 0.6090199175597073,
+          "exit_reason": "STOP",
+          "exit_reference_price": 7.868756458208094,
+          "exit_time": 1798358400,
+          "initial_stop_risk_usd": 15.033195932897698,
+          "last_checked_time": 1798354800,
+          "last_price": 7.87132,
+          "net_pnl": -15.642215850457406,
+          "pair": "LINKUSD",
+          "qty": 128.9953757399737,
+          "signal_time": 1798275600,
+          "stop": 7.868756458208094,
+          "target": 7.460864427479764,
+          "total_execution_cost": 1.209380133689476
+        },
+        {
+          "altname": "SUIUSD",
+          "direction": "SHORT",
+          "entry": 0.5681589,
+          "entry_execution_cost": 0.600360216129648,
+          "entry_reference_price": 0.5685,
+          "entry_time": 1798290000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.5781257655169628,
+          "exit_execution_cost": 0.6101593389363894,
+          "exit_reason": "STOP",
+          "exit_reference_price": 0.577779098058128,
+          "exit_time": 1798358400,
+          "initial_stop_risk_usd": 16.932231560797465,
+          "last_checked_time": 1798354800,
+          "last_price": 0.5752,
+          "net_pnl": -17.542390899733853,
+          "pair": "SUIUSD",
+          "qty": 1760.0709942236228,
+          "signal_time": 1798286400,
+          "stop": 0.577779098058128,
+          "target": 0.54410840485468,
+          "total_execution_cost": 1.2105195550660373
         }
       ],
-      "equity": 9896.55387877108,
+      "equity": 9906.31572685673,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -15987,6 +16093,12 @@
           "equity": 9896.55387877,
           "peak": 10180.90655951,
           "time": 1798358707
+        },
+        {
+          "drawdown_pct": 2.697116,
+          "equity": 9906.31572686,
+          "peak": 10180.90655951,
+          "time": 1798362267
         }
       ],
       "last_signal": {
@@ -16007,58 +16119,30 @@
       "max_drawdown_pct": 2.792999612354259,
       "open": [
         {
-          "altname": "LINKUSD",
-          "direction": "SHORT",
-          "entry": 7.7522158779999994,
-          "entry_execution_cost": 0.6003602161297688,
-          "entry_reference_price": 7.75687,
-          "entry_time": 1798279200,
+          "altname": "UNIUSD",
+          "direction": "LONG",
+          "entry": 4.59015244,
+          "entry_execution_cost": 0.5996402158704948,
+          "entry_reference_price": 4.5874,
+          "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 15.033195932897698,
-          "last_checked_time": 1798354800,
-          "last_price": 7.82085,
-          "pair": "LINKUSD",
-          "qty": 128.9953757399737,
-          "signal_time": 1798275600,
-          "stop": 7.868756458208094,
-          "target": 7.460864427479764
-        },
-        {
-          "altname": "SUIUSD",
-          "direction": "SHORT",
-          "entry": 0.5681589,
-          "entry_execution_cost": 0.600360216129648,
-          "entry_reference_price": 0.5685,
-          "entry_time": 1798290000,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 16.932231560797465,
-          "last_checked_time": 1798354800,
-          "last_price": 0.573,
-          "pair": "SUIUSD",
-          "qty": 1760.0709942236228,
-          "signal_time": 1798286400,
-          "stop": 0.577779098058128,
-          "target": 0.54410840485468
+          "initial_stop_risk_usd": 18.75086700293158,
+          "last_checked_time": 1798358399,
+          "last_price": 4.7048,
+          "pair": "UNIUSD",
+          "qty": 217.85768840391717,
+          "signal_time": 1798354800,
+          "stop": 4.504083102074378,
+          "target": 4.805325784814054
         }
       ],
       "peak": 10180.90655951241,
-      "pending": [
-        {
-          "adx": 22.497032369950496,
-          "altname": "UNIUSD",
-          "direction": "LONG",
-          "pair": "UNIUSD",
-          "signal_close": 4.5861,
-          "signal_time": 1798354800,
-          "stop_distance": 0.08606933792562163,
-          "target_distance": 0.2151733448140541
-        }
-      ],
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
     "risk_50": {
-      "balance": 9931.249197355672,
+      "balance": 9898.06459060548,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -16371,9 +16455,57 @@
           "stop": 60.24456639303789,
           "target": 57.548613017405245,
           "total_execution_cost": 1.208131026083743
+        },
+        {
+          "altname": "LINKUSD",
+          "direction": "SHORT",
+          "entry": 7.7522158779999994,
+          "entry_execution_cost": 0.6003602161297688,
+          "entry_reference_price": 7.75687,
+          "entry_time": 1798279200,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 7.873477712083019,
+          "exit_execution_cost": 0.6090199175597073,
+          "exit_reason": "STOP",
+          "exit_reference_price": 7.868756458208094,
+          "exit_time": 1798358400,
+          "initial_stop_risk_usd": 15.033195932897698,
+          "last_checked_time": 1798354800,
+          "last_price": 7.87132,
+          "net_pnl": -15.642215850457406,
+          "pair": "LINKUSD",
+          "qty": 128.9953757399737,
+          "signal_time": 1798275600,
+          "stop": 7.868756458208094,
+          "target": 7.460864427479764,
+          "total_execution_cost": 1.209380133689476
+        },
+        {
+          "altname": "SUIUSD",
+          "direction": "SHORT",
+          "entry": 0.5681589,
+          "entry_execution_cost": 0.600360216129648,
+          "entry_reference_price": 0.5685,
+          "entry_time": 1798290000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.5781257655169628,
+          "exit_execution_cost": 0.6101593389363894,
+          "exit_reason": "STOP",
+          "exit_reference_price": 0.577779098058128,
+          "exit_time": 1798358400,
+          "initial_stop_risk_usd": 16.932231560797465,
+          "last_checked_time": 1798354800,
+          "last_price": 0.5752,
+          "net_pnl": -17.542390899733853,
+          "pair": "SUIUSD",
+          "qty": 1760.0709942236228,
+          "signal_time": 1798286400,
+          "stop": 0.577779098058128,
+          "target": 0.54410840485468,
+          "total_execution_cost": 1.2105195550660373
         }
       ],
-      "equity": 9912.664608811136,
+      "equity": 9922.426456896786,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -17544,6 +17676,12 @@
           "equity": 9912.66460881,
           "peak": 10221.68891088,
           "time": 1798358707
+        },
+        {
+          "drawdown_pct": 2.92772,
+          "equity": 9922.4264569,
+          "peak": 10221.68891088,
+          "time": 1798362267
         }
       ],
       "last_signal": {
@@ -17564,57 +17702,29 @@
       "max_drawdown_pct": 3.02322155135007,
       "open": [
         {
-          "altname": "LINKUSD",
-          "direction": "SHORT",
-          "entry": 7.7522158779999994,
-          "entry_execution_cost": 0.6003602161297688,
-          "entry_reference_price": 7.75687,
-          "entry_time": 1798279200,
+          "altname": "UNIUSD",
+          "direction": "LONG",
+          "entry": 4.59015244,
+          "entry_execution_cost": 0.5996402158704948,
+          "entry_reference_price": 4.5874,
+          "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 15.033195932897698,
-          "last_checked_time": 1798354800,
-          "last_price": 7.82085,
-          "pair": "LINKUSD",
-          "qty": 128.9953757399737,
-          "signal_time": 1798275600,
-          "stop": 7.868756458208094,
-          "target": 7.460864427479764
-        },
-        {
-          "altname": "SUIUSD",
-          "direction": "SHORT",
-          "entry": 0.5681589,
-          "entry_execution_cost": 0.600360216129648,
-          "entry_reference_price": 0.5685,
-          "entry_time": 1798290000,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 16.932231560797465,
-          "last_checked_time": 1798354800,
-          "last_price": 0.573,
-          "pair": "SUIUSD",
-          "qty": 1760.0709942236228,
-          "signal_time": 1798286400,
-          "stop": 0.577779098058128,
-          "target": 0.54410840485468
+          "initial_stop_risk_usd": 18.75086700293158,
+          "last_checked_time": 1798358399,
+          "last_price": 4.7048,
+          "pair": "UNIUSD",
+          "qty": 217.85768840391717,
+          "signal_time": 1798354800,
+          "stop": 4.504083102074378,
+          "target": 4.805325784814054
         }
       ],
       "peak": 10221.688910876721,
-      "pending": [
-        {
-          "adx": 22.497032369950496,
-          "altname": "UNIUSD",
-          "direction": "LONG",
-          "pair": "UNIUSD",
-          "signal_close": 4.5861,
-          "signal_time": 1798354800,
-          "stop_distance": 0.08606933792562163,
-          "target_distance": 0.2151733448140541
-        }
-      ],
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-27T08:05:07Z",
+  "updated_utc": "2026-12-27T09:04:27Z",
   "version": 1
 }
