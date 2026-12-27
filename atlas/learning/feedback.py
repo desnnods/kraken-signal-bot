@@ -17,6 +17,7 @@ from atlas.learning.coordination import classify_regime, board_consensus
 from atlas.learning.adapters import summarize as cross_department_learning, epoch as parse_epoch, timed_markout, markout_rejection
 from atlas.learning.experiments import advance as advance_experiments
 from atlas.learning.adaptive import advance as advance_adaptive
+from atlas.learning import policy as specialist_policy
 
 RESEARCH = Path("live_research_state.json")
 TEAM = Path("market_team_state.json")
@@ -331,6 +332,13 @@ def run():
     except Exception as exc:
         result["adaptive_shadow"] = old.get("adaptive_shadow")
         result["adaptive_error"] = f"{type(exc).__name__}: {str(exc)[:240]}"
+    try:
+        published = specialist_policy.publish(research, old.get("specialist_policy"))
+        published["evaluation"] = specialist_policy.evaluate(research, published)
+        result["specialist_policy"] = published
+    except Exception as exc:
+        result["specialist_policy"] = old.get("specialist_policy")
+        result["specialist_policy_error"] = f"{type(exc).__name__}: {str(exc)[:240]}"
     # Existing immutable experiment rounds stay authoritative. Surface failures
     # rather than making a no-finalist status a black box.
     active = ((result.get("experiments") or {}).get("rounds") or [{}])[-1].get("manifest", {})

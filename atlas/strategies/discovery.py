@@ -8,6 +8,7 @@ from atlas.execution import paper as bot
 from atlas.legacy_storage import read_research, write_research
 from atlas.intelligence.candles import candle_board
 from atlas.strategies import confluence as confluence
+from atlas.learning import policy as learned_policy
 from atlas.learning.adapters import capture_context, read_context, MAX_MARKOUT_DELAY_HOURS
 
 STATE_PATH = Path("live_research_state.json")
@@ -484,6 +485,12 @@ def run():
     state = load_state()
     news_snapshot = read_context("market_context.json")
     discovery_snapshot = read_context("market_discovery_state.json")
+    policy_error = None
+    try:
+        prior_policy = learned_policy.current(read_context("learning_feedback_state.json"))
+    except (ValueError, KeyError, TypeError) as exc:
+        prior_policy = None
+        policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
     base_universe = bot.get_universe(max_candidates=MAX_MARKETS, min_quote_volume=MIN_QUOTE_VOLUME)
     universe, pending_pairs_added = extend_universe_with_active_pairs(base_universe, state["signals"])
     # Index active observations once rather than searching the entire, growing
@@ -529,31 +536,21 @@ def run():
             hits = [hit for hit in hits if hit[3] not in state["seen"]]
             active = active_by_pair.get(pair, [])
             pending = [old for old in active if old.get("entry_price") is None]
-            quote, quote_error = None, None
-            if pending or hits:
-                try:
-                    quote = ticker_quote(pair)
-                except Exception as exc:
-                    # Preserve discoveries when the quote endpoint is unavailable.
-                    quote_error = f"{candidate.get('altname', pair)} ticker: {type(exc).__name__}: {str(exc)[:120]}"
-                    errors.append(quote_error)
-            observed_epoch = time.time()
-            for old in active:
-                if old.get("entry_price") is None and quote:
-                    enter_at_quote(old, quote, observed_epoch)
-                update_outcome(old, bars)
+            # Freeze every new candidate BEFORE fetching the executable quote.
+            # The unchanged discovery baseline still receives all candidates.
+            new_signals = []
             for strategy, direction, reason, sid in hits:
                 if sid in state["seen"]:
                     continue
+                detected_epoch = time.time()
                 signal = {"id": sid, "strategy": strategy, "pair": pair,
                     "altname": candidate.get("altname", pair), "base": candidate.get("base", ""),
                     "direction": direction, "signal_time": bars[-1]["time"],
-                    "detected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(observed_epoch)),
+                    "detected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(detected_epoch)),
                     "signal_close": bars[-1]["close"], "reason": reason,
                     "features": f, "entry_reference": None, "entry_mid_price": None, "entry_price": None,
                     "entry_time": None, "entry_status": "AWAITING_EXECUTABLE_QUOTE",
-                    "entry_error": quote_error,
-                    "entry_reference_source": None,
+                    "entry_error": None, "entry_reference_source": None,
                     "execution_model_version": EXECUTION_MODEL_VERSION,
                     "markouts": {}, "mfe_pct": 0.0, "mae_pct": 0.0,
                     "bars_observed": 0, "status": "TRACKING"}
@@ -563,12 +560,44 @@ def run():
                     confluence_coverage["new_candidates"] += 1
                 try:
                     signal["learning_context"] = capture_context(
-                        pair, signal["base"], observed_epoch, news_snapshot, discovery_snapshot)
+                        pair, signal["base"], detected_epoch, news_snapshot, discovery_snapshot)
                 except Exception as exc:
-                    # Research context must never suppress an existing discovery.
                     signal["learning_context"] = {"capture_error": type(exc).__name__}
+                try:
+                    signal["shadow_decision"] = learned_policy.decide(
+                        signal, board or {}, prior_policy, time.time())
+                except Exception as exc:
+                    # Model errors cannot suppress baseline observations.
+                    policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
+                    signal["shadow_decision"] = learned_policy.decide(signal, {}, None, time.time())
+                new_signals.append(signal)
+            quote, quote_error = None, None
+            if pending or new_signals:
+                try:
+                    quote = ticker_quote(pair)
+                except Exception as exc:
+                    quote_error = f"{candidate.get('altname', pair)} ticker: {type(exc).__name__}: {str(exc)[:120]}"
+                    errors.append(quote_error)
+            observed_epoch = time.time()
+            for old in active:
+                if old.get("entry_price") is None and quote:
+                    enter_at_quote(old, quote, observed_epoch)
+                    try:
+                        learned_policy.record_fill(old)
+                    except Exception as exc:
+                        policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
+                update_outcome(old, bars)
+            for signal in new_signals:
+                sid = signal["id"]
+                if sid in state["seen"]:
+                    continue
+                signal["entry_error"] = quote_error
                 if quote:
                     enter_at_quote(signal, quote, observed_epoch)
+                    try:
+                        learned_policy.record_fill(signal)
+                    except Exception as exc:
+                        policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
                     update_outcome(signal, bars)
                 state["signals"].append(signal)
                 state["seen"][sid] = True
@@ -589,6 +618,7 @@ def run():
         "pending_pairs_added": pending_pairs_added,
         "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
         "research_alerts_queued": queued_alerts, "confluence_research": confluence_coverage,
+        "specialist_policy_error": policy_error,
         "errors": errors[:20], "error_count": len(errors),
         "execution_model_version": EXECUTION_MODEL_VERSION,
         "awaiting_entry_count": sum(x.get("entry_price") is None for x in state["signals"] if x.get("status") != "COMPLETE"),

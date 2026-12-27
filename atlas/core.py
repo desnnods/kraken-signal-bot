@@ -61,6 +61,8 @@ class Controller:
                     "experiment_diagnostics":c.get("experiment_diagnostics"),
                     "adaptive_shadow":{k:(c.get("adaptive_shadow") or {}).get(k) for k in ("status","counts","comparison")},
                     "adaptive_error":c.get("adaptive_error"),
+                    "specialist_policy":{k:(c.get("specialist_policy") or {}).get(k) for k in ("status","latest","evaluation")},
+                    "specialist_policy_error":c.get("specialist_policy_error"),
                     "guardrails":c.get("guardrails",[])}
         results = [
             self.stage("execution.paper","paper_state.json",

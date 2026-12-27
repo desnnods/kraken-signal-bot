@@ -77,9 +77,14 @@ def validate_transition(stage, before, after):
         if len(new)<len(old) or [s.get("id") for s in new[:len(old)]]!=[s.get("id") for s in old]:
             raise ValueError("Research signal history lost or reordered")
         for a,b in zip(old,new):
+            for field in ("shadow_decision", "shadow_entry"):
+                if field in a and a[field]!=b.get(field):
+                    raise ValueError(f"Frozen shadow policy {field} changed")
             for h,mark in a.get("markouts",{}).items():
                 if b.get("markouts",{}).get(h)!=mark:
                     raise ValueError("Existing research markout edited")
+        if after.get("diagnostics",{}).get("specialist_policy_error"):
+            raise ValueError("Specialist policy failed during discovery")
         if not set(before["candle_board"])<=set(after["candle_board"]):
             raise ValueError("Candle-board history lost")
     elif stage=="learning":
@@ -88,13 +93,18 @@ def validate_transition(stage, before, after):
         # Round status can advance; the original immutable manifest cannot.
         if len(new)<len(old) or any(x.get("manifest")!=y.get("manifest") for x,y in zip(old,new)):
             raise ValueError("Immutable experiment manifests changed")
-        if after.get("experiment_error") or after.get("adaptive_error"):
+        if after.get("experiment_error") or after.get("adaptive_error") or after.get("specialist_policy_error"):
             raise ValueError("Experiment or adaptive engine reported an error")
         prior=before.get("adaptive_shadow") or {}
         current=after.get("adaptive_shadow") or {}
         for field in ("models","predictions","outcomes"):
             if any(current.get(field,{}).get(k)!=v for k,v in prior.get(field,{}).items()):
                 raise ValueError("Frozen adaptive evidence changed")
+        old_policy=before.get("specialist_policy") or {}
+        new_policy=after.get("specialist_policy") or {}
+        for field in ("models","publications"):
+            if any(new_policy.get(field,{}).get(k)!=v for k,v in old_policy.get(field,{}).items()):
+                raise ValueError("Frozen specialist policy evidence changed")
     return t1
 
 def public_preflight(feed=None):
@@ -176,6 +186,25 @@ def worker(root,name,timeout=900):
         raise RuntimeError(f"{name} worker failed (exit {proc.returncode})")
     return json_read(report)
 
+def bootstrap_policy(root):
+    """First shadow checkpoint learns from its imported prior data, never this scan."""
+    from .learning import policy
+    feedback_path=root/FILES["learning"]
+    feedback=json_read(feedback_path)
+    if feedback.get("specialist_policy") is not None:
+        return {"status":"RESUMED_PRIOR_POLICY"}
+    prior=ledger(root,"independent")
+    published=policy.publish(prior)
+    if published["status"]!="AVAILABLE_FOR_NEXT_PAPER_SCAN":
+        return {"status":published["status"]}
+    feedback["specialist_policy"]=published
+    tmp=feedback_path.with_suffix(".policy.tmp")
+    tmp.write_bytes(canonical(feedback))
+    tmp.replace(feedback_path)
+    return {"status":"BOOTSTRAPPED_FROM_PARENT_RESEARCH",
+            "publication_sha256":published["latest"],
+            "source_updated_utc":prior["updated_utc"]}
+
 class PaperCycle:
     def __init__(self,archive):
         self.archive=archive
@@ -201,6 +230,8 @@ class PaperCycle:
             with TemporaryDirectory(prefix="atlas-cycle-") as tmp:
                 root=Path(tmp)/"checkpoint"
                 self.archive.export(snapshot_id,root)
+                stage="bootstrap_policy"
+                bootstrap=bootstrap_policy(root)
                 for stage in STAGES:
                     before=ledger(root,stage)
                     report=runner(root,stage)
@@ -231,7 +262,7 @@ class PaperCycle:
                 if code_fingerprint()!=code:
                     raise ValueError("Controller or specialist code changed during cycle")
                 return self.archive.commit_cycle(stream,slot,snapshot_id,data,mode,
-                    {"preflight":pre,"stages":stages,"code_sha256":code})
+                    {"preflight":pre,"policy_bootstrap":bootstrap,"stages":stages,"code_sha256":code})
         except Exception as exc:
             self.archive.record_cycle_failure(stream,slot,snapshot_id,stage,type(exc).__name__+": "+str(exc)[:240])
             raise

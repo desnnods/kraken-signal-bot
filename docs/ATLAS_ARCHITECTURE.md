@@ -298,3 +298,60 @@ migration would jeopardize the independent ledgers and concurrent hourly
 scanner. Neither main nor historical data was modified. Do not merge this
 branch as a production cutover until Phase 3 real-data shadow validation,
 fresh-state reconciliation and durable storage recovery gates pass.
+
+## Phase 6 — make the learning loop change a paper decision
+
+`atlas/learning/policy.py` is a causal, separate paper challenger inside the
+existing unrestricted discovery and feedback pipeline. Each fresh learning
+cycle publishes a daily frozen model trained on the previously matured 4-hour
+cost-stressed markouts. Training uses timestamp-verified, version-4 signal
+observations, a fixed 30-day lookback, equal pair/day weighting, shrinkage,
+minimum support and coverage. It learns from pre-quote strategy, indicator,
+news, market discovery and confluence adapters. Missing specialist inputs do
+not become evidence; execution spread is excluded as a pre-quote feature
+because it is not known until the quote is obtained.
+
+The next independent scanner reads that prior publication once. It freezes a
+hashed SELECT / ABSTAIN / UNAVAILABLE decision **before** calling the quote
+endpoint. A SELECT requires at least two supported specialist scores and a
+positive equal-weight average of those scores. This is an experimental
+research-only rule, not a production filter or a claim that the specialists
+are statistically independent. All original LONG and SHORT opportunities
+continue through the unchanged baseline fills and markouts. Only SELECT
+records a separate shadow entry at the same executable quote (expires after
+15 minutes); ABSTAIN does not enter. This does not add independent trades to
+the milestone, alter an alert, trade size, original challenge account or
+place an order.
+
+Subsequent feedback scores the frozen shadow decisions against the exact
+same baseline opportunities, using the existing modeled spread, slippage,
+fees and extra-cost stress. It reports actual shadow entries, waiting quotes,
+missing marks, matched completed outcomes, cost-stressed opportunity utility
+and the existing independent screen. A missing or late outcome is never a
+zero-return trade. The evaluator is not a capital-weighted portfolio or a
+complete financing/commission model. The new decision policy is explicitly
+not promoted, even if an experimental screen is positive.
+
+Models and publications are immutable by hash, and existing decisions and
+fills are protected by the isolated cycle checkpoint validator. The normal
+scan schedule and baseline strategy/account parameters are unchanged.
+Synthetic integration tests exercise the actual scanner and quote ordering:
+with a trained fixture, it selects a positive-evidence candidate, abstains
+from a negative-evidence candidate, still preserves both baseline entries,
+and reports matched modeled outcomes after the existing exit calculation.
+A second synthetic test appends a later, reversed-outcome sample to the
+original history and verifies that the next model changes its decision while
+the original publication remains intact. These are engineering proofs, not
+evidence of real-world profitability. Real fresh-data shadow execution and
+independent validation are still required before any production change.
+
+The isolated cycle bootstraps a first policy from its **imported prior** data
+before scanning, if that source is fresh. On resumed cycles the previously
+published policy is reused. The manual development-only architecture
+validation workflow now accepts an explicit prior successful shadow workflow
+run ID to restore its SQLite backup, check database integrity, and continue
+the existing stream head rather than silently resetting the experiment each
+time. A missing, expired or corrupt artifact fails closed. Seven-day artifact
+retention is still not permanent storage. No new scheduled workflow or
+production permissions/account logic were added; the isolated job has
+read-only Actions access solely to download the selected prior checkpoint.

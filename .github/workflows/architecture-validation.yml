@@ -8,6 +8,11 @@ on:
         description: Run isolated public-data paper shadow cycle (development branch only)
         type: boolean
         default: false
+      resume_run_id:
+        description: Prior successful shadow workflow run ID (blank starts a new isolated archive)
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -24,6 +29,9 @@ jobs:
   isolated-paper-cycle:
     if: github.event_name == 'workflow_dispatch' && inputs.run_public_shadow && startsWith(github.ref, 'refs/heads/dev/atlas-modular-foundation-')
     needs: regression
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
@@ -32,6 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
+        if: inputs.resume_run_id == ''
         with:
           ref: main
           path: source-state
@@ -40,6 +49,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Pin latest main data and create independent archive
+        if: inputs.resume_run_id == ''
         shell: bash
         run: |
           set -euo pipefail
@@ -47,11 +57,49 @@ jobs:
           cd source-state
           python -m atlas inventory "$(git rev-parse HEAD)" > "$RUNNER_TEMP/atlas-inventory.json"
           python -m atlas --db "$RUNNER_TEMP/atlas.sqlite" migrate --root . --inventory "$RUNNER_TEMP/atlas-inventory.json" > "$RUNNER_TEMP/atlas-import.log"
+      - name: Restore explicitly selected prior shadow checkpoint
+        if: inputs.resume_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: isolated-paper-shadow
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prior-shadow
+      - name: Verify recovered checkpoint and copy archive
+        if: inputs.resume_run_id != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/prior-shadow/atlas-backup.sqlite"
+          cp "$RUNNER_TEMP/prior-shadow/atlas-backup.sqlite" "$RUNNER_TEMP/atlas.sqlite"
+          python - <<'PY_CHECKPOINT'
+          import sqlite3, os
+          from pathlib import Path
+          path = Path(os.environ["RUNNER_TEMP"])/"atlas.sqlite"
+          with sqlite3.connect(path) as db:
+              if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+                  raise SystemExit("Recovered shadow database is corrupt")
+              row = db.execute("SELECT snapshot_id FROM cycle_heads WHERE stream=?",("public-shadow-validation",)).fetchone()
+              if not row:
+                  raise SystemExit("Recovered database has no prior public-shadow-validation head; refusing reset")
+          PY_CHECKPOINT
       - name: Run unified paper-only shadow cycle
         shell: bash
         run: |
           set -euo pipefail
-          SNAPSHOT=$(python -c 'import sqlite3,os; db=sqlite3.connect(os.path.join(os.environ["RUNNER_TEMP"],"atlas.sqlite")); print(db.execute("SELECT id FROM snapshots WHERE complete=1").fetchone()[0])')
+          SNAPSHOT=$(python - <<'PY_HEAD'
+          import sqlite3, os
+          with sqlite3.connect(os.path.join(os.environ["RUNNER_TEMP"],"atlas.sqlite")) as db:
+              row = db.execute("SELECT snapshot_id FROM cycle_heads WHERE stream=?",("public-shadow-validation",)).fetchone()
+              if row:
+                  print(row[0])
+              else:
+                  seeds = db.execute("SELECT id FROM snapshots WHERE complete=1").fetchall()
+                  if len(seeds) != 1:
+                      raise SystemExit("Expected exactly one fresh complete source")
+                  print(seeds[0][0])
+          PY_HEAD
+          )
           python -m atlas --db "$RUNNER_TEMP/atlas.sqlite" cycle "$SNAPSHOT" --slot "$(date -u +%Y-%m-%dT%H:00Z)" --stream public-shadow-validation > "$RUNNER_TEMP/atlas-cycle-result.json"
       - name: Make verified recoverable checkpoint
         run: python -m atlas --db "$RUNNER_TEMP/atlas.sqlite" backup "$RUNNER_TEMP/atlas-backup.sqlite"

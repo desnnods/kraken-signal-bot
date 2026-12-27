@@ -327,6 +327,9 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
                 "cross_department_learning": feedback.get("cross_department_learning", {}),
                 "experiment_status": (feedback.get("experiments") or {}).get("status"),
                 "experiment_error": feedback.get("experiment_error"),
+                "specialist_policy_status": (feedback.get("specialist_policy") or {}).get("status"),
+                "specialist_policy_evaluation": (feedback.get("specialist_policy") or {}).get("evaluation"),
+                "specialist_policy_error": feedback.get("specialist_policy_error"),
                 "guardrails": feedback.get("guardrails", [])},
         },
         "coordination": {
