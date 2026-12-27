@@ -18500,7 +18500,7 @@
       "volume_ratio": 0.5935137459260595
     }
   ],
-  "last_scan_utc": "2026-12-27T21:01:43Z",
+  "last_scan_utc": "2026-12-27T22:02:13Z",
   "last_signal": {
     "AAVEUSD": 1798293718,
     "ADAUSD": 1798243324,
@@ -18596,15 +18596,14 @@
     "ZEUSUSD": 1796229972,
     "ZROUSD": 1796648534
   },
-  "open": [],
-  "pending": [
+  "open": [
     {
       "altname": "PEPEUSD",
-      "base": "PEPE",
-      "change_pct": -1.5588464536243185,
-      "created_at": 1798405303,
       "direction": "SHORT",
-      "distance_pct": -0.8781243729370157,
+      "entry": 3.7851065000000003e-06,
+      "entry_fee": 2.6,
+      "entry_time": 1798405200,
+      "last_checked_time": 1798407900,
       "pair": "PEPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -18618,23 +18617,22 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.5,
+      "quantity": 264193358.8922795,
       "quote_volume": 1161282.7154680665,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 37.872088404692015,
-      "signal_close": 3.786e-06,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1798404300,
       "stop": 3.809101551193449e-06,
       "strength": "VALID",
-      "target_reference": 3.7397968976131013e-06,
+      "target": 3.7371163976131026e-06,
       "volume_ratio": 1.512953358953156
     },
     {
       "altname": "NEARUSD",
-      "base": "NEAR",
-      "change_pct": -1.4006224988884042,
-      "created_at": 1798405303,
       "direction": "SHORT",
-      "distance_pct": -0.4949812755450412,
+      "entry": 2.2120934,
+      "entry_fee": 2.6,
+      "entry_time": 1798405200,
+      "last_checked_time": 1798407900,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -18647,23 +18645,22 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 7.5,
+      "quantity": 452.0604780973534,
       "quote_volume": 1735826.0777229087,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 45.573961069086856,
-      "signal_close": 2.2127,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1798404300,
       "stop": 2.230914223028943,
       "strength": "VALID",
-      "target_reference": 2.176271553942113,
+      "target": 2.174451753942114,
       "volume_ratio": 0.8842964776025061
     },
     {
       "altname": "XLMUSD",
-      "base": "XLM",
-      "change_pct": -1.090937426946148,
-      "created_at": 1798405303,
       "direction": "SHORT",
-      "distance_pct": -0.7123310647459349,
+      "entry": 0.1141099165,
+      "entry_fee": 2.6,
+      "entry_time": 1798405200,
+      "last_checked_time": 1798407900,
       "pair": "XXLMZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -18677,17 +18674,17 @@
         "strong label withheld: volume/liquidity confirmation missing"
       ],
       "quality_score": 8.5,
+      "quantity": 8763.480253707836,
       "quote_volume": 1689063.898022882,
-      "reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
-      "rsi": 35.84605912985265,
-      "signal_close": 0.114165,
+      "signal_reason": "4h downtrend + 15m price below falling EMA20 + negative 15m candle",
       "signal_time": 1798404300,
       "stop": 0.11469753762169327,
       "strength": "VALID",
-      "target_reference": 0.11309992475661347,
+      "target": 0.11293467425661348,
       "volume_ratio": 6.112129311319747
     }
   ],
+  "pending": [],
   "recent_signals": [
     {
       "altname": "PUMPUSD",
@@ -25159,6 +25156,8 @@
       "created_at": 1798405303,
       "direction": "SHORT",
       "distance_pct": -0.8781243729370157,
+      "entry": 3.7851065000000003e-06,
+      "entry_time": 1798405200,
       "pair": "PEPEUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -25177,7 +25176,7 @@
       "rsi": 37.872088404692015,
       "signal_close": 3.786e-06,
       "signal_time": 1798404300,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 3.809101551193449e-06,
       "strength": "VALID",
       "target_reference": 3.7397968976131013e-06,
@@ -25190,6 +25189,8 @@
       "created_at": 1798405303,
       "direction": "SHORT",
       "distance_pct": -0.4949812755450412,
+      "entry": 2.2120934,
+      "entry_time": 1798405200,
       "pair": "NEARUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -25207,7 +25208,7 @@
       "rsi": 45.573961069086856,
       "signal_close": 2.2127,
       "signal_time": 1798404300,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 2.230914223028943,
       "strength": "VALID",
       "target_reference": 2.176271553942113,
@@ -25220,6 +25221,8 @@
       "created_at": 1798405303,
       "direction": "SHORT",
       "distance_pct": -0.7123310647459349,
+      "entry": 0.1141099165,
+      "entry_time": 1798405200,
       "pair": "XXLMZUSD",
       "quality_reasons": [
         "higher-timeframe trend aligned",
@@ -25238,7 +25241,7 @@
       "rsi": 35.84605912985265,
       "signal_close": 0.114165,
       "signal_time": 1798404300,
-      "status": "PENDING",
+      "status": "OPEN",
       "stop": 0.11469753762169327,
       "strength": "VALID",
       "target_reference": 0.11309992475661347,
