@@ -370,3 +370,16 @@ This change affects only the experimental public-shadow controller, not the
 production scanner cadence, strategy rules, risk tiers or alert delivery.
 Offline regression: 234 tests passed; synthetic fixture checks are not forward
 paper performance evidence.
+
+### Decision handoff gate (2026-12-27)
+
+Every newly discovered research opportunity must carry a sealed SELECT,
+ABSTAIN or UNAVAILABLE record before its first executable baseline quote.
+The isolated controller refuses a checkpoint with an absent, corrupted,
+misidentified or post-quote decision. Its stage report now distinguishes
+partial/unavailable news coverage, counts newly frozen decisions, and
+records the learning publication and matched-evaluation counts. No
+additional portfolio trades are created by these records.
+Regression: 237 tests passed, including missing and post-quote decision
+failures. Source limitations remain explicit; passing software tests does
+not prove a positive trading expectancy.

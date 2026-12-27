@@ -84,6 +84,23 @@ def validate_transition(stage, before, after):
             for h,mark in a.get("markouts",{}).items():
                 if b.get("markouts",{}).get(h)!=mark:
                     raise ValueError("Existing research markout edited")
+        # A newly discovered opportunity must carry the actual pre-quote policy
+        # decision, including UNAVAILABLE when evidence is missing. Otherwise a
+        # silent regression could "pass" learning without routing any decisions.
+        from .learning import policy
+        for signal in new[len(old):]:
+            decision=signal.get("shadow_decision")
+            if not isinstance(decision,dict):
+                raise ValueError("New research opportunity lacks a frozen shadow decision")
+            policy.verify(decision)
+            if (decision.get("action") not in {"SELECT","ABSTAIN","UNAVAILABLE"}
+                    or any(decision.get(k)!=signal.get(v) for k,v in
+                           (("signal_id","id"),("pair","pair"),("strategy","strategy"),("direction","direction")))):
+                raise ValueError("New shadow decision identity or action invalid")
+            detected,decided,entry=(epoch(v) for v in
+                (signal.get("detected_utc"),decision.get("decision_epoch"),signal.get("entry_time")))
+            if detected is None or decided is None or decided<detected or (entry is not None and decided>entry):
+                raise ValueError("New shadow decision was not frozen before quote")
         if after.get("diagnostics",{}).get("specialist_policy_error"):
             raise ValueError("Specialist policy failed during discovery")
         if not set(before["candle_board"])<=set(after["candle_board"]):
@@ -107,6 +124,37 @@ def validate_transition(stage, before, after):
             if any(new_policy.get(field,{}).get(k)!=v for k,v in old_policy.get(field,{}).items()):
                 raise ValueError("Frozen specialist policy evidence changed")
     return t1
+
+def handoff_evidence(stage,before,after):
+    """Report the actual signal handoff, not just a successful subprocess exit."""
+    if stage=="news":
+        from .intelligence.news import FEEDS
+        allowed={name for name,_ in FEEDS}
+        errors=after.get("feed_errors")
+        failed={e.split(":",1)[0] for e in errors if isinstance(e,str)} if isinstance(errors,list) else set()
+        available=allowed-failed if isinstance(errors,list) and failed<=allowed|{"Kraken market snapshot"} else set()
+        asof=epoch(after.get("generated_utc"))
+        valid=sum(isinstance(a,dict) and a.get("source") in available
+            and asof is not None and (t:=epoch(a.get("published_epoch"))) is not None
+            and 0<=asof-t<=36*3600 for a in after.get("articles",[]))
+        return {"configured_feeds":len(allowed),"available_feeds":len(available),
+                "failed_feeds":sorted(allowed-available),"fresh_timestamped_articles":valid,
+                "context_status":"AVAILABLE" if available==allowed and not errors else
+                    "PARTIAL" if available else "UNAVAILABLE"}
+    if stage=="independent":
+        new=after["signals"][len(before["signals"]):]
+        decisions=Counter(s["shadow_decision"]["action"] for s in new)
+        return {"new_opportunities":len(new),"frozen_decisions":dict(decisions)}
+    if stage=="learning":
+        p=after.get("specialist_policy") or {}
+        publication=(p.get("publications") or {}).get(p.get("latest"),{})
+        model=(p.get("models") or {}).get(publication.get("model_sha256"),{})
+        return {"status":p.get("status","UNAVAILABLE"),"publication_sha256":p.get("latest"),
+                "source_updated_utc":publication.get("source_updated_utc"),
+                "qualified_groups":sum(g["qualified"] for g in model.get("groups",{}).values()),
+                "evaluation_counts":(p.get("evaluation") or {}).get("counts",{})}
+    return {}
+
 
 def retry_public_request(feed, endpoint, params=None, *, on_retry=None):
     """Retry transient public transport/server errors, never invalid data or orders."""
@@ -286,7 +334,8 @@ class PaperCycle:
                         source=ledger(root,"independent").get("updated_utc")
                         if after.get("source_updated_utc")!=source:
                             raise ValueError("Learning handoff has stale source")
-                    stages.append({"stage":stage,"result":report,"source_time":t})
+                    stages.append({"stage":stage,"result":report,"source_time":t,
+                                   "handoff_evidence":handoff_evidence(stage,before,after)})
                     if report.get("coverage_status")=="DEGRADED":
                         raise ValueError(f"{stage} has failed data requests; complete checkpoint deferred: {report.get('failed_requests',[])[:1]}")
                 # Preserve all dated research files. New chunks may supersede

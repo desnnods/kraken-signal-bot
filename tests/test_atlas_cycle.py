@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch, Mock
 from urllib.error import HTTPError, URLError
-from atlas.cycle import PaperCycle, STAGES, run_stage, public_preflight, retry_public_request
+from atlas.cycle import PaperCycle, STAGES, run_stage, public_preflight, retry_public_request, validate_transition, handoff_evidence
 from atlas.storage import Archive,git_blob
 from atlas.execution.challenge import fresh_state as challenge_state
 from atlas.strategies.discovery import fresh_state as research_state
@@ -37,6 +37,33 @@ class PublicRetryTest(unittest.TestCase):
             retry_public_request(feed,"Ticker")
         self.assertEqual(feed.call_count,3)
 
+
+class HandoffTest(unittest.TestCase):
+    def test_news_partial_coverage_is_not_full_health(self):
+        result=handoff_evidence("news",{},{"generated_utc":"2026-12-27T18:00:00Z",
+            "feed_errors":["CoinDesk: HTTPError: 429","BLS Macro: HTTPError: 403"],
+            "articles":[{"source":"Decrypt","published_epoch":1798390800}]})
+        self.assertEqual(result["context_status"],"PARTIAL")
+        self.assertEqual(result["available_feeds"],4)
+        self.assertEqual(result["failed_feeds"],["BLS Macro","CoinDesk"])
+
+    def test_missing_new_decision_rejects_checkpoint(self):
+        before={"updated_utc":time.time()-30,"signals":[],"candle_board":{}}
+        after={"updated_utc":time.time(),"signals":[{"id":"new"}],"candle_board":{}}
+        with self.assertRaisesRegex(ValueError,"lacks a frozen shadow decision"):
+            validate_transition("independent",before,after)
+
+    def test_new_post_quote_decision_rejects_checkpoint(self):
+        from atlas.learning import policy
+        t=time.time()-10
+        signal={"id":"new","pair":"TESTUSD","direction":"LONG","strategy":"hourly_impulse",
+                "detected_utc":t,"entry_time":t+1}
+        signal["shadow_decision"]=policy.sealed({"signal_id":"new","pair":"TESTUSD","direction":"LONG",
+            "strategy":"hourly_impulse","action":"ABSTAIN","decision_epoch":t+2})
+        before={"updated_utc":t-30,"signals":[],"candle_board":{}}
+        after={"updated_utc":t+3,"signals":[signal],"candle_board":{}}
+        with self.assertRaisesRegex(ValueError,"before quote"):
+            validate_transition("independent",before,after)
 
 class CycleTest(unittest.TestCase):
     def setUp(self):
