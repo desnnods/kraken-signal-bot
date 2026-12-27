@@ -19,6 +19,15 @@ def main():
     for verb in ("audit","replay"):
         sub.add_parser(verb).add_argument("snapshot")
     sub.add_parser("backup").add_argument("destination",type=Path)
+    export = sub.add_parser("export")
+    export.add_argument("snapshot")
+    export.add_argument("destination",type=Path)
+    head = sub.add_parser("head")
+    head.add_argument("--stream",default="public-shadow")
+    cycle = sub.add_parser("cycle")
+    cycle.add_argument("snapshot")
+    cycle.add_argument("--slot",required=True,help="UTC hourly slot, e.g. 2026-12-27T00:00Z")
+    cycle.add_argument("--stream",default="public-shadow")
     args = parser.parse_args()
     if args.command == "inventory":
         commit = subprocess.check_output(["git","rev-parse","--verify",args.commit+"^{commit}"],text=True).strip()
@@ -42,6 +51,20 @@ def main():
             inventory=json.loads(args.inventory.read_text())
             snapshot=archive.ingest(args.root,inventory,allow_partial=args.allow_partial)
             print(json.dumps({"snapshot":snapshot, **archive.manifest(snapshot)},indent=2))
+        elif args.command=="cycle":
+            from datetime import datetime, timezone
+            from .cycle import PaperCycle
+            slot=datetime.strptime(args.slot,"%Y-%m-%dT%H:00Z").replace(tzinfo=timezone.utc)
+            if abs((datetime.now(timezone.utc)-slot).total_seconds())>3600:
+                parser.error("Public shadow cycle requires current UTC slot")
+            print(json.dumps(PaperCycle(archive).run(args.snapshot,args.slot,stream=args.stream),indent=2))
+        elif args.command=="head":
+            row=archive.db.execute("SELECT snapshot_id FROM cycle_heads WHERE stream=?",(args.stream,)).fetchone()
+            print(json.dumps({"stream":args.stream,"snapshot":row[0] if row else None}))
+        elif args.command=="export":
+            if archive.manifest(args.snapshot).get("cycle_mode")=="synthetic-fixture":
+                parser.error("Synthetic checkpoints cannot be exported through production-facing CLI")
+            archive.export(args.snapshot,args.destination)
         elif args.command=="backup":
             archive.backup(args.destination)
         else:

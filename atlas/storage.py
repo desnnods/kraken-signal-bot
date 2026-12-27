@@ -26,6 +26,19 @@ CREATE TABLE IF NOT EXISTS evidence (
  digest TEXT NOT NULL, status TEXT NOT NULL, payload BLOB NOT NULL,
  PRIMARY KEY(snapshot_id,department,digest,status)
 );
+CREATE TABLE IF NOT EXISTS cycle_heads (
+ stream TEXT PRIMARY KEY, snapshot_id TEXT NOT NULL REFERENCES snapshots(id)
+);
+CREATE TABLE IF NOT EXISTS cycle_results (
+ stream TEXT NOT NULL, slot TEXT NOT NULL, parent_id TEXT NOT NULL REFERENCES snapshots(id),
+ snapshot_id TEXT NOT NULL REFERENCES snapshots(id), result BLOB NOT NULL,
+ PRIMARY KEY(stream,slot)
+);
+CREATE TABLE IF NOT EXISTS cycle_failures (
+ id INTEGER PRIMARY KEY, stream TEXT NOT NULL, slot TEXT NOT NULL,
+ parent_id TEXT NOT NULL REFERENCES snapshots(id), stage TEXT NOT NULL,
+ error TEXT NOT NULL, recorded_utc TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 """
 def git_blob(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
@@ -154,3 +167,47 @@ class Archive:
         except BaseException:
             target.unlink(missing_ok=True)
             raise
+
+    def cycle_result(self,stream,slot):
+        row=self.db.execute("SELECT result FROM cycle_results WHERE stream=? AND slot=?",(stream,slot)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def assert_cycle_head(self,stream,parent):
+        row=self.db.execute("SELECT snapshot_id FROM cycle_heads WHERE stream=?",(stream,)).fetchone()
+        if row and row[0]!=parent:
+            raise ValueError("Stale cycle parent; use the current stream head")
+
+    def record_cycle_failure(self,stream,slot,parent,stage,error):
+        with self.transaction():
+            self.db.execute("INSERT INTO cycle_failures(stream,slot,parent_id,stage,error) VALUES (?,?,?,?,?)",
+                            (stream,slot,parent,stage,error))
+
+    def commit_cycle(self,stream,slot,parent,data,mode,report):
+        # Generated checkpoint bytes have Git-compatible blob hashes for integrity;
+        # they are NOT a remote Git revision. Preserve parent provenance explicitly.
+        baseline=self.manifest(parent)
+        records={name:(hashlib.sha256(raw).hexdigest(),git_blob(raw),raw) for name,raw in data.items()}
+        manifest={"source_commit":baseline["source_commit"],"origin":"generated_paper_checkpoint",
+                  "parent_snapshot":parent,"cycle_mode":mode,"stream":stream,"slot":slot,
+                  "expected":{n:v[1] for n,v in records.items()},
+                  "included":{n:v[0] for n,v in records.items()},"missing":[]}
+        encoded=canonical(manifest)
+        sid=hashlib.sha256(encoded).hexdigest()
+        result={"stream":stream,"slot":slot,"parent_snapshot":parent,"snapshot":sid,
+                "mode":mode,"status":"COMMITTED","report":report}
+        with self.transaction():
+            existing=self.cycle_result(stream,slot)
+            if existing:
+                if existing["parent_snapshot"]!=parent:
+                    raise ValueError("Slot already committed using a different parent")
+                return existing
+            self.assert_cycle_head(stream,parent)
+            self.db.execute("INSERT OR IGNORE INTO snapshots VALUES (?,?,?,1)",(sid,baseline["source_commit"],encoded))
+            for name,(digest,sha,raw) in records.items():
+                self.db.execute("INSERT OR IGNORE INTO blobs VALUES (?,?,?)",(digest,sha,raw))
+                self.db.execute("INSERT OR IGNORE INTO files VALUES (?,?,?)",(sid,name,digest))
+            self.db.execute("INSERT INTO cycle_results VALUES (?,?,?,?,?)",
+                            (stream,slot,parent,sid,canonical(result)))
+            self.db.execute("INSERT INTO cycle_heads VALUES (?,?) ON CONFLICT(stream) DO UPDATE SET snapshot_id=excluded.snapshot_id",
+                            (stream,sid))
+        return result

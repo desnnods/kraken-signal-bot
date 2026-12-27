@@ -664,6 +664,9 @@ def main():
         # Paper state has already been persisted above; the workflow log retains the error.
         print(f"WARNING: scan completed and state saved, but Telegram heartbeat failed: {type(exc).__name__}: {str(exc)[:160]}")
 
+    return {"markets":len(universe),"analysed":analysed,"new_signals":sent,
+            "closed":len(state["closed"]),"pending":len(state["pending"]),"open":len(state["open"])}
+
 
 if __name__ == "__main__":
     main()

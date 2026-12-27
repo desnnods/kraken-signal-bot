@@ -193,3 +193,50 @@ attempted. A single real paper-only cycle coordinator, durable hosted database
 checkpoint/recovery, current-head reconciliation, full cost modeling and
 fresh prospective learning validation remain necessary. Do not merge this
 branch into main until those gates and updated source tests pass.
+
+## Phase 3 — one executable paper-cycle controller (27 December)
+
+`python -m atlas --db <archive> cycle <complete-snapshot-id> --slot <current-UTC-hour>`
+now runs the actual seven existing specialist entry functions in one ordered
+isolated cycle: paper scanner → broad discovery → news → independent
+research → challenge accounts → specialist coordination → learning.
+
+The controller exports a complete parent checkpoint into a disposable
+workspace, preflights a current completed public Kraken candle, runs the
+specialists without Telegram delivery or exchange credentials, checks fresh
+OHLC coverage, validates source timestamps and the learning-source handoff,
+checks closed-trade histories, risk scenario identities and experiment
+manifests, and only then commits a generated checkpoint in a single SQLite
+transaction. The checkpoint explicitly references its parent and a code
+fingerprint, and is not represented as a new remote Git commit. All original
+snapshots remain accessible. A failed stage or stale parent cannot advance the
+stream head. A completed slot is idempotent. Synthetic fixtures use a separate
+stream and cannot enter public-shadow checkpoints or public CLI exports.
+No strategy rules, risk thresholds or schedules changed.
+
+Use `head --stream <name>` to find the latest successful checkpoint, `backup`
+for a transactional database backup, and `export <snapshot> <new-directory>`
+to restore a verified checkpoint to a new directory. No export overwrites
+the authoritative production checkout.
+
+Validation: 216 local tests passed, including three integration tests using
+the actual seven specialist functions with explicitly synthetic feed fixtures,
+a crash after the challenge stage, rollback/retry, duplicate slot prevention,
+stale source rejection and fixture isolation. No fixture trades are counted
+as forward observations. Live public Kraken preflight succeeded at
+2026-12-27 00:03:10 UTC (closed candle opening 1798326000).
+A separate isolated real-data cycle attempt on the archived parent was stopped
+by a deliberately bounded 45-second paper-stage test timeout. No output
+checkpoint was committed, no fresh trades are claimed, and no production
+state changed. This does not establish a failing exchange or scanner; the
+full-universe cycle needs a normal runtime budget.
+
+The existing architecture-validation workflow on the **development branch**
+now contains an explicit opt-in manual shadow job (read-only permissions)
+which pins current main data, runs the full regression suite and unified cycle,
+and backs up the completed checkpoint as a private repository artifact.
+No workflow was dispatched. The main scan workflow remains unchanged.
+The artifact is a validation backup with finite retention, not authoritative
+production storage. A full real-data shadow run, runtime/coverage evaluation,
+checkpoint reconciliation with main, durable retention and separately approved
+production cutover remain necessary.

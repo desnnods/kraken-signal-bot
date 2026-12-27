@@ -3,6 +3,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_public_shadow:
+        description: Run isolated public-data paper shadow cycle (development branch only)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -15,4 +20,45 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m compileall -q .
-      - run: python -m unittest -v test_shared_rsi_regression
+      - run: python -m unittest discover -v
+  isolated-paper-cycle:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_public_shadow && startsWith(github.ref, 'refs/heads/dev/atlas-modular-foundation-')
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: atlas-isolated-paper-cycle
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source-state
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pin latest main data and create independent archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          cd source-state
+          python -m atlas inventory "$(git rev-parse HEAD)" > "$RUNNER_TEMP/atlas-inventory.json"
+          python -m atlas --db "$RUNNER_TEMP/atlas.sqlite" migrate --root . --inventory "$RUNNER_TEMP/atlas-inventory.json" > "$RUNNER_TEMP/atlas-import.log"
+      - name: Run unified paper-only shadow cycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          SNAPSHOT=$(python -c 'import sqlite3,os; db=sqlite3.connect(os.path.join(os.environ["RUNNER_TEMP"],"atlas.sqlite")); print(db.execute("SELECT id FROM snapshots WHERE complete=1").fetchone()[0])')
+          python -m atlas --db "$RUNNER_TEMP/atlas.sqlite" cycle "$SNAPSHOT" --slot "$(date -u +%Y-%m-%dT%H:00Z)" --stream public-shadow-validation > "$RUNNER_TEMP/atlas-cycle-result.json"
+      - name: Make verified recoverable checkpoint
+        run: python -m atlas --db "$RUNNER_TEMP/atlas.sqlite" backup "$RUNNER_TEMP/atlas-backup.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isolated-paper-shadow
+          path: |
+            ${{ runner.temp }}/atlas-backup.sqlite
+            ${{ runner.temp }}/atlas-cycle-result.json
+          retention-days: 7

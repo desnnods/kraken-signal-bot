@@ -1,0 +1,110 @@
+"""Integration with explicitly synthetic public-feed fixtures; never market performance."""
+import json
+import os
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from atlas.cycle import PaperCycle, STAGES, run_stage, public_preflight
+from atlas.storage import Archive,git_blob
+from atlas.execution.challenge import fresh_state as challenge_state
+from atlas.strategies.discovery import fresh_state as research_state
+
+class CycleTest(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name)
+        self.source=self.root/"source";self.source.mkdir()
+        self.archive=Archive(self.root/"atlas.sqlite");self.addCleanup(self.archive.close)
+        old="2025-01-01T00:00:00Z"
+        paper={"pending":[],"open":[],"closed":[],"last_signal":{},"recent_signals":[],"alert_outbox":[],"last_scan_utc":old}
+        ch=challenge_state();ch["updated_utc"]=old
+        research=research_state();research["updated_utc"]=old
+        files={"paper_state.json":paper,"challenge_paper_state.json":ch,
+               "live_research_state.json":research,"market_context.json":{"generated_utc":old,"feed_errors":["old"],"articles":[]},
+               "market_discovery_state.json":{"markets":{},"scans":[],"last_scan_utc":old},
+               "market_team_state.json":{"generated_utc":old,"history":[]},
+               "learning_feedback_state.json":{"generated_utc":old,"history":[]},
+               "research_records/original.json":{"loss":-25}}
+        for name,value in files.items():
+            p=self.source/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value))
+        inv={"source_commit":"a"*40,"files":{name:git_blob((self.source/name).read_bytes()) for name in files}}
+        self.seed=self.archive.ingest(self.source,inv)
+        self.calls=[]
+    def feed(self,endpoint,params=None):
+        pair_keys={"SOLUSD":"SOL/USD","XXBTZUSD":"XBT/USD"}
+        if endpoint=="AssetPairs":
+            return {k:{"status":"online","wsname":v,"altname":k} for k,v in pair_keys.items()}
+        ticker={"c":["100"],"v":["100000","100000"],"o":"99","h":["105","105"],"l":["95","95"],
+                "p":["100","100"],"b":["99.9"],"a":["100.1"]}
+        if endpoint=="Ticker":
+            return {k:ticker for k in pair_keys}
+        if endpoint=="OHLC":
+            interval=int(params["interval"])*60
+            current=int(time.time()//interval)*interval
+            bars=[]
+            for i in range(600):
+                price=100+(i%7)*0.1
+                bars.append([current-(599-i)*interval,price,price+0.3,price-0.3,price,price,1000,10])
+            return {params["pair"]:bars,"last":current}
+        raise AssertionError(endpoint)
+    def runner(self,root,stage):
+        self.calls.append(stage)
+        cwd=Path.cwd()
+        try:
+            os.chdir(root)
+            with patch("time.sleep"),patch("atlas.intelligence.news.parse_feed",return_value=([],None)),\
+                 patch("atlas.intelligence.news.fear_greed",return_value={}),\
+                 patch("atlas.intelligence.news.upcoming_bls_events",return_value=[]),\
+                 patch("atlas.intelligence.news.upcoming_fomc_events",return_value=[]),\
+                 patch("atlas.intelligence.news.kraken_market",return_value={"SOLUSD":{"last":100,"change_24h_pct":1,"volume_24h_base":100000}}),\
+                 patch("urllib.request.urlopen",side_effect=AssertionError("unexpected network")):
+                return run_stage(stage,self.feed)
+        finally:
+            os.chdir(cwd)
+    def cycle(self,runner=None,slot="fixture-1",parent=None):
+        return PaperCycle(self.archive).run(parent or self.seed,slot,stream="fixture-test",
+            runner=runner or self.runner,preflight=lambda:public_preflight(self.feed),mode="synthetic-fixture")
+    def test_complete_real_specialist_chain_fixture(self):
+        result=self.cycle()
+        self.assertEqual(self.calls,list(STAGES))
+        self.assertEqual(result["status"],"COMMITTED")
+        sid=result["snapshot"]
+        self.assertEqual(self.archive.manifest(sid)["cycle_mode"],"synthetic-fixture")
+        feedback=json.loads(self.archive.read(sid,"learning_feedback_state.json"))
+        research=json.loads(self.archive.read(sid,"live_research_state.json"))
+        self.assertEqual(feedback["source_updated_utc"],research["updated_utc"])
+        self.assertEqual(self.archive.read(sid,"research_records/original.json"),self.archive.read(self.seed,"research_records/original.json"))
+        self.assertEqual(self.cycle(),result)
+        self.assertEqual(self.calls,list(STAGES))
+        with self.assertRaises(ValueError):
+            PaperCycle(self.archive).run(sid,"other",mode="public-shadow",preflight=lambda:{})
+        with self.assertRaises(ValueError):
+            self.cycle(slot="other")
+    def test_failure_leaves_parent_and_can_retry(self):
+        def fail(root,stage):
+            result=self.runner(root,stage)
+            if stage=="challenge":
+                raise RuntimeError("injected crash after staged write")
+            return result
+        with self.assertRaises(RuntimeError):
+            self.cycle(fail)
+        self.assertIsNone(self.archive.cycle_result("fixture-test","fixture-1"))
+        self.assertEqual(self.archive.db.execute("SELECT COUNT(*) FROM cycle_heads").fetchone()[0],0)
+        self.assertEqual(self.archive.db.execute("SELECT stage FROM cycle_failures").fetchone()[0],"challenge")
+        self.assertEqual(self.archive.read(self.seed,"paper_state.json"),(self.source/"paper_state.json").read_bytes())
+        self.assertEqual(self.cycle()["status"],"COMMITTED")
+    def test_preflight_stale_no_checkpoint(self):
+        def stale(endpoint,params):
+            data=self.feed(endpoint,params)
+            data["XBTUSD"][-1][0]-=7200
+            return data
+        with self.assertRaises(ValueError):
+            PaperCycle(self.archive).run(self.seed,"fixture-2",stream="fixture-test",runner=self.runner,
+                preflight=lambda:public_preflight(stale),mode="synthetic-fixture")
+        self.assertFalse(self.calls)
+        self.assertEqual(self.archive.db.execute("SELECT COUNT(*) FROM cycle_results").fetchone()[0],0)
+if __name__=="__main__":
+    unittest.main()
