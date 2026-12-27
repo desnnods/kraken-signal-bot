@@ -1,5 +1,5 @@
 import unittest
-from signal_quality import score_signal
+from atlas.strategies.quality import score_signal
 
 
 class SignalQualityTests(unittest.TestCase):

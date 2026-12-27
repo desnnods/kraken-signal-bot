@@ -8,18 +8,44 @@ This is not intended to be a pile of unrelated indicators or several bots compet
 
 **Current operating mode: public market data + paper trading only.** The system does not place orders, does not use private Kraken API keys and must not be connected to live execution as part of research. No OpenAI API dependency is required or intended.
 
+## Repository layout — modular development branch
+
+```text
+atlas/                  canonical implementation
+  intelligence/         market data, candles, discovery, news
+  strategies/           strategy discovery, scoring, historical testing
+  execution/            paper execution and independent challenge accounts
+  learning/             coordination, feedback and adaptive experiments
+  legacy/               archived compatibility adapters (no duplicate engines)
+  core.py, cycle.py      controller and coordinated paper-only cycle
+  contracts.py          shared evidence contract
+  storage.py            transactional archive
+tests/                  regression and integration tests
+docs/                   architecture, persistence and strategy research
+.github/workflows/      workflow entry points
+```
+
+[Architecture and migration evidence](docs/ATLAS_ARCHITECTURE.md) ·
+[Research storage](docs/RESEARCH_STORAGE.md) · [Strategy evolution](docs/STRATEGY_EVOLUTION.md)
+
+The original JSON ledgers, compressed history and dated records retain their
+existing locations until the real-data shadow cycle and storage cutover are
+validated. The running main branch is not changed by this development-only
+reorganization. Workflow entry points on this branch use canonical package
+modules; the old adapter files remain archived under `atlas/legacy/`.
+
 ## System map: one pipeline, specialised compartments
 
 ```text
                 PUBLIC KRAKEN MARKET DATA
                            |
                    SHARED DATA CLIENT
-                    atlas_market.py
+                    atlas/intelligence/market_data.py
                            |
              +-------------+-------------+
              |                           |
        MARKET DISCOVERY             MARKET SCANNER
-       market_discovery.py          bot.py
+       atlas/intelligence/discovery.py          atlas/execution/paper.py
        all online USD markets       paper signals / existing ledger
        all sizes / movers /         established setup logic
        breakout & acceleration
@@ -27,14 +53,14 @@ This is not intended to be a pile of unrelated indicators or several bots compet
              +-------------+-------------+
                            |
                     MARKET INTELLIGENCE
-                    market_intelligence.py
+                    atlas/intelligence/news.py
                     news / macro / broad
                     market context (context only)
              |                           |
              +-------------+-------------+
                            |
                  CANDLE / MARKET ANALYSIS
-                 candle_board.py
+                 atlas/intelligence/candles.py
                  completed-candle indicators,
                  trend, momentum, volatility,
                  volume and regime readings
@@ -42,14 +68,14 @@ This is not intended to be a pile of unrelated indicators or several bots compet
              +-------------+-------------+
              |                           |
        STRATEGY RESEARCH             SIGNAL QUALITY
-       live_research.py              signal_quality.py
+       atlas/strategies/discovery.py              atlas/strategies/quality.py
        independent hypotheses        transparent setup scoring
        and forward markouts           for scanner prioritisation
              |                           |
              +-------------+-------------+
                            |
                  SPECIALIST COORDINATION
-                 market_team.py
+                 atlas/learning/coordination.py
                  compares evidence, regimes,
                  strategy direction and context
                  (descriptive agreement, not a
@@ -58,13 +84,13 @@ This is not intended to be a pile of unrelated indicators or several bots compet
              +-------------+-------------+
              |                           |
       HOURLY MOMENTUM-VOLUME       DAILY RELATIVE-STRENGTH /
-      challenge_paper.py           DONCHIAN
+      atlas/execution/challenge.py           DONCHIAN
       independent $10k ledger      independent $10k ledger
              |                           |
              +-------------+-------------+
                            |
                  AUDIT, TEST & VALIDATE
-                 research_backtest.py
+                 atlas/strategies/backtest.py
                  costs, fills, trade metrics,
                  out-of-sample and walk-forward
                  comparisons before promotion
@@ -75,7 +101,7 @@ The diagram describes the information architecture, not a claim that every modul
 ## Shared infrastructure and cleanup
 
 A.T.L.A.S. (paper research only) shares public Kraken metadata and identical
-closed-candle requests within a GitHub Actions job through `atlas_market.py`.
+closed-candle requests within a GitHub Actions job through `atlas/intelligence/market_data.py`.
 Asset metadata may be reused for 10 minutes; matching OHLC queries may be reused
 for up to five minutes only while the same candle is forming. All tickers and
 executable bid/ask quotes are fetched fresh. Each strategy retains its original
@@ -84,7 +110,7 @@ For local runs the cache is opt-in via `ATLAS_MARKET_CACHE_DIR`; set
 `ATLAS_MARKET_CACHE_DISABLE=1` to bypass it.
 
 The common EMA, latest RSI, latest ATR and adverse stop-gap calculations live
-in `atlas_common.py`. ADX variants and other intentionally different
+in `atlas/indicators.py`. ADX variants and other intentionally different
 historical/strategy computations are kept separate. The candle board reuses
 EMA and RSI from its exact same closed bars, and the legacy momentum account and
 three risk tiers reuse pure signal computations without sharing positions,
@@ -104,16 +130,16 @@ ceiling; the scanner warns at 80,000,000 bytes.
 
 | Compartment | Main file(s) | Responsibility | Must not do |
 |---|---|---|---|
-| Market discovery | `market_discovery.py`, `market_discovery_state.json` | Observe all online non-stablecoin Kraken USD markets with usable ticker data, across liquidity tiers; rank activity, inspect a rotating top activity set for 15m breakouts/acceleration, and preserve observations including non-signals. | Reject small markets at discovery, declare an observation a trade signal, or place orders. |
-| Market scanner | `bot.py` | Keep the established setup scanner, general paper ledger and Telegram signal alerts. | Place real orders or silently rewrite challenge history. |
-| Market intelligence | `market_intelligence.py`, `market_context.json` | Summarise relevant crypto, macro and market context from public sources. | Create trade signals or overrule price/volume evidence. |
-| Candle analyst | `candle_board.py` | Calculate transparent readings from completed OHLCV candles. | Pretend indicator agreement is a probability of profit. |
-| Signal-quality scorer | `signal_quality.py` | Explain and prioritise scanner setups using explicit criteria. | Turn a score into a guaranteed win rate. |
-| Strategy lab | `live_research.py`, `live_research_state.json` | Discover LONG and SHORT hypotheses without challenge-account restrictions; record executable observed entries and mature markouts. | Mix discovery observations into funded-account P&L or force trades. |
-| Specialist coordinator | `market_team.py`, `market_team_state.json` | Bring together candle readings, strategy observations, dated market context, broad discovery and the independent $35/$50/$100 challenge-tier equity/drawdown outcomes. | Place orders, alter challenge accounts or disguise agreement counts as probabilities. |
-| Challenge simulator | `challenge_paper.py`, `challenge_paper_state.json` | Maintain two independent $10,000 shadow accounts with their own fills, positions, equity and drawdown. | Merge strategies, reset accounts or access live trading credentials. |
-| Backtesting and validation | `research_backtest.py` | Compare fixed strategy candidates on historical OHLCVT with execution-cost assumptions, held-out data and chronological walk-forward folds. | Optimise parameters on the final holdout or claim a backtest guarantees future returns. |
-| Evidence-gated learning loop | `learning_loop.py`, `learning_feedback_state.json` | Feed completed, cost-aware markouts back into strategy, candle, market-context and risk reviews; compare outcomes by horizon, direction, regime and board agreement, while passing parallel challenge-tier risk outcomes through as read-only evidence. | Change strategy rules automatically, treat small samples as proof, or mix execution-model versions. |
+| Market discovery | `atlas/intelligence/discovery.py`, `market_discovery_state.json` | Observe all online non-stablecoin Kraken USD markets with usable ticker data, across liquidity tiers; rank activity, inspect a rotating top activity set for 15m breakouts/acceleration, and preserve observations including non-signals. | Reject small markets at discovery, declare an observation a trade signal, or place orders. |
+| Market scanner | `atlas/execution/paper.py` | Keep the established setup scanner, general paper ledger and Telegram signal alerts. | Place real orders or silently rewrite challenge history. |
+| Market intelligence | `atlas/intelligence/news.py`, `market_context.json` | Summarise relevant crypto, macro and market context from public sources. | Create trade signals or overrule price/volume evidence. |
+| Candle analyst | `atlas/intelligence/candles.py` | Calculate transparent readings from completed OHLCV candles. | Pretend indicator agreement is a probability of profit. |
+| Signal-quality scorer | `atlas/strategies/quality.py` | Explain and prioritise scanner setups using explicit criteria. | Turn a score into a guaranteed win rate. |
+| Strategy lab | `atlas/strategies/discovery.py`, `live_research_state.json` | Discover LONG and SHORT hypotheses without challenge-account restrictions; record executable observed entries and mature markouts. | Mix discovery observations into funded-account P&L or force trades. |
+| Specialist coordinator | `atlas/learning/coordination.py`, `market_team_state.json` | Bring together candle readings, strategy observations, dated market context, broad discovery and the independent $35/$50/$100 challenge-tier equity/drawdown outcomes. | Place orders, alter challenge accounts or disguise agreement counts as probabilities. |
+| Challenge simulator | `atlas/execution/challenge.py`, `challenge_paper_state.json` | Maintain two independent $10,000 shadow accounts with their own fills, positions, equity and drawdown. | Merge strategies, reset accounts or access live trading credentials. |
+| Backtesting and validation | `atlas/strategies/backtest.py` | Compare fixed strategy candidates on historical OHLCVT with execution-cost assumptions, held-out data and chronological walk-forward folds. | Optimise parameters on the final holdout or claim a backtest guarantees future returns. |
+| Evidence-gated learning loop | `atlas/learning/feedback.py`, `learning_feedback_state.json` | Feed completed, cost-aware markouts back into strategy, candle, market-context and risk reviews; compare outcomes by horizon, direction, regime and board agreement, while passing parallel challenge-tier risk outcomes through as read-only evidence. | Change strategy rules automatically, treat small samples as proof, or mix execution-model versions. |
 
 ## The two challenge strategies stay separate
 
@@ -155,13 +181,13 @@ A strategy is not promoted because one backtest, one market, one direction or a 
 3. Run:
 
 ```bash
-python research_backtest.py --data-dir ./Kraken_OHLCVT --out ./research_results
+python -m atlas.strategies.backtest --data-dir ./Kraken_OHLCVT --out ./research_results
 ```
 
 Optional pair filter:
 
 ```bash
-python research_backtest.py --data-dir ./Kraken_OHLCVT --pairs XBTUSD,ETHUSD,SOLUSD
+python -m atlas.strategies.backtest --data-dir ./Kraken_OHLCVT --pairs XBTUSD,ETHUSD,SOLUSD
 ```
 
 The runner includes fixed, interpretable trend-breakout, trend-pullback, range-mean-reversion and hourly momentum-volume candidates, including a live-threshold-matched momentum variant. It reports held-out and fixed-parameter walk-forward results. See the script and generated report for the exact versioned assumptions.
@@ -217,7 +243,7 @@ The discovery job checks up to 60 markets for 15-minute OHLCV per run: the 20 hi
 
 ## Extensible cross-department learning (experimental)
 
-`atlas_learning.py` adds a versioned feature-adapter registry shared by the
+`atlas/learning/adapters.py` adds a versioned feature-adapter registry shared by the
 learning loop. Its initial adapters cover strategy, individual indicators,
 market/news, discovery/liquidity and execution risk. A new named versioned
 adapter can supply categorical point-in-time evidence without changing the
@@ -293,7 +319,7 @@ migration to archival partitions; the file-size warning remains active.
 
 ### Five-factor confluence challenger (paper research)
 
-`confluence_research.py` is an independent Python implementation inspired by
+`atlas/strategies/confluence.py` is an independent Python implementation inspired by
 the published [Opus-5.6-Trader specification](https://github.com/roan-maverick/Opus-5.6-Trader)
 (MIT; no source code copied). It evaluates trend, momentum, Wilder directional
 strength, relative volume and higher-timeframe confirmation (20 points each).

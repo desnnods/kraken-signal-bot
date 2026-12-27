@@ -1,6 +1,6 @@
 import unittest
 
-from research_backtest import (
+from atlas.strategies.backtest import (
     Candle, ema, metrics, resample, Trade, execution_price,
     stop_fill_price, walk_forward_windows, walk_forward_metrics,
     EXECUTION_COST_PER_SIDE, SPREAD_PER_SIDE, SLIPPAGE_PER_SIDE,
@@ -123,7 +123,7 @@ class ResearchBacktestTests(unittest.TestCase):
 
 
     def test_daily_rs_signal_series_matches_every_prefix_reference(self):
-        from research_backtest import daily_rs_donchian, daily_rs_signal_series
+        from atlas.strategies.backtest import daily_rs_donchian, daily_rs_signal_series
         closes = [
             100.0 + i * 0.035 + ((i % 13) - 6) * 0.42
             + ((i % 7) - 3) * 0.19
@@ -137,7 +137,7 @@ class ResearchBacktestTests(unittest.TestCase):
             )
 
     def test_daily_rs_features_require_history_and_score_uptrend(self):
-        from research_backtest import daily_rs_features, daily_rs_donchian
+        from atlas.strategies.backtest import daily_rs_features, daily_rs_donchian
         short = [Candle(i*86400, 100+i, 101+i, 99+i, 100+i, 10000)
                  for i in range(60)]
         self.assertIsNone(daily_rs_features(short))
@@ -151,7 +151,7 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertGreaterEqual(daily_rs_donchian([100+i for i in range(120)]), 0)
 
     def test_daily_rs_performance_reports_equity_and_drawdown(self):
-        from research_backtest import daily_rs_performance
+        from atlas.strategies.backtest import daily_rs_performance
         history = [
             {"time": 1, "equity": 10000, "exposure_pct": 20, "positions": 2},
             {"time": 2, "equity": 10100, "exposure_pct": 25, "positions": 3},
@@ -163,7 +163,7 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertEqual(result["avg_positions"], 2)
 
     def test_daily_rs_research_runs_on_completed_bars_and_caps_exposure(self):
-        from research_backtest import run_daily_rs_research
+        from atlas.strategies.backtest import run_daily_rs_research
         start = 1609459200
         loaded = []
         for pair, base in (("XBTUSD", 100.0), ("ETHUSD", 50.0)):

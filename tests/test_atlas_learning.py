@@ -2,9 +2,9 @@ import copy
 from datetime import datetime, timezone
 import unittest
 
-from atlas_learning import capture_context, summarize
-from learning_loop import build_feedback
-from market_team import coordinate
+from atlas.learning.adapters import capture_context, summarize
+from atlas.learning.feedback import build_feedback
+from atlas.learning.coordination import coordinate
 
 T = 1700006400
 

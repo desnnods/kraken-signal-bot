@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-import challenge_paper as cp
+from atlas.execution import challenge as cp
 
 
 class MomentumExecutionCostTests(unittest.TestCase):

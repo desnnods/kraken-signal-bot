@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import strategy_evolution as e
+from atlas.learning import evolution as e
 
 START = 1704067200  # 2024-01-01 UTC
 CUTOFF = START + 15 * e.DAY
@@ -159,7 +159,7 @@ class EvolutionTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text()), {"a": 1})
 
     def test_compatible_with_real_live_research_markout_schema(self):
-        import live_research
+        from atlas.strategies import discovery as live_research
         state = live_research.fresh_state()
         signal = {"id": "schema-check", "strategy": "trend_continuation",
                   "pair": "PAIR", "direction": "LONG", "features": {}}

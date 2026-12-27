@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-import market_discovery as discovery
+from atlas.intelligence import discovery as discovery
 
 
 class BroadUniverseTests(unittest.TestCase):

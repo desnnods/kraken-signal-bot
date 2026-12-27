@@ -1,6 +1,6 @@
 """Regression tests for the parallel fixed-dollar challenge risk simulations."""
 import unittest
-import challenge_paper as cp
+from atlas.execution import challenge as cp
 
 
 class RiskScenarioTests(unittest.TestCase):

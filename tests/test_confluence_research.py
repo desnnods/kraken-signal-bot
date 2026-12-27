@@ -6,11 +6,11 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
-import atlas_learning as learning
-import confluence_research as c
-import live_research as lr
-import strategy_evolution as evo
-from test_strategy_evolution import fixture, START, CUTOFF, END
+from atlas.learning import adapters as learning
+from atlas.strategies import confluence as c
+from atlas.strategies import discovery as lr
+from atlas.learning import evolution as evo
+from tests.test_strategy_evolution import fixture, START, CUTOFF, END
 
 
 def bars(seed=14, n=220):

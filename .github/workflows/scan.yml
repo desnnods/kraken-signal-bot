@@ -32,7 +32,7 @@ jobs:
       - name: Run complete regression suite
         if: github.event_name != 'schedule'
         run: |
-          python -m py_compile *.py
+          python -m compileall -q atlas tests
           python -m unittest discover -v
 
       - name: Run paper scanner
@@ -40,7 +40,7 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: python bot.py
+        run: python -m atlas.execution.paper
 
       - name: Save paper trading history
         if: github.ref == 'refs/heads/main'
@@ -71,7 +71,7 @@ jobs:
 
       - name: Run broad all-size market discovery
         if: github.ref == 'refs/heads/main'
-        run: python market_discovery.py
+        run: python -m atlas.intelligence.discovery
 
       - name: Save market discovery history
         if: github.ref == 'refs/heads/main'
@@ -107,7 +107,7 @@ jobs:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           ATLAS_INTEL_TELEGRAM: "0"
-        run: python market_intelligence.py
+        run: python -m atlas.intelligence.news
 
       - name: Save market intelligence context
         if: github.ref == 'refs/heads/main'
@@ -140,7 +140,7 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: python live_research.py
+        run: python -m atlas.strategies.discovery
 
       - name: Save independent live-research history
         if: github.ref == 'refs/heads/main'
@@ -148,7 +148,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Validate the full logical ledger before staging the manifest and all chunks.
-          python research_storage.py live_research_state.json
+          python -m atlas.legacy_storage live_research_state.json
           git add live_research_state.json
           if [ -d live_research_state.json.chunks ] || git ls-files live_research_state.json.chunks | grep -q .; then
             git add -A -- live_research_state.json.chunks
@@ -175,7 +175,7 @@ jobs:
       # Run them explicitly; they are not updated by bot.py.
       - name: Update $10k challenge paper accounts
         if: github.ref == 'refs/heads/main'
-        run: python challenge_paper.py
+        run: python -m atlas.execution.challenge
 
       - name: Save $10k challenge account history
         if: github.ref == 'refs/heads/main'
@@ -205,7 +205,7 @@ jobs:
 
       - name: Coordinate specialist analysis
         if: github.ref == 'refs/heads/main'
-        run: python market_team.py
+        run: python -m atlas.learning.coordination
 
       - name: Save coordinated market-team history
         if: github.ref == 'refs/heads/main'
@@ -235,7 +235,7 @@ jobs:
 
       - name: Run evidence-gated specialist learning loop
         if: github.ref == 'refs/heads/main'
-        run: python learning_loop.py
+        run: python -m atlas.learning.feedback
 
       - name: Save specialist learning feedback
         if: github.ref == 'refs/heads/main'

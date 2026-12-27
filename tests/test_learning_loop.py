@@ -1,6 +1,6 @@
 import unittest
 
-from learning_loop import build_feedback
+from atlas.learning.feedback import build_feedback
 
 
 class LearningLoopTests(unittest.TestCase):

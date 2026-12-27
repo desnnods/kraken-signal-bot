@@ -3,15 +3,15 @@ import unittest
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
-import learning_loop
+from atlas.learning import feedback as learning_loop
 from copy import deepcopy
 from datetime import datetime, timezone
 
-import live_research as lr
-import atlas_learning as cross
-import strategy_evolution as evo
-from learning_loop import build_feedback
-from test_strategy_evolution import fixture, START, CUTOFF, END
+from atlas.strategies import discovery as lr
+from atlas.learning import adapters as cross
+from atlas.learning import evolution as evo
+from atlas.learning.feedback import build_feedback
+from tests.test_strategy_evolution import fixture, START, CUTOFF, END
 
 
 class AuditTests(unittest.TestCase):

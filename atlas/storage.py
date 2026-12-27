@@ -104,7 +104,7 @@ class Archive:
             raise ValueError("No verified files")
         # A complete mirror also verifies logical compressed-ledger integrity.
         if not missing:
-            from research_storage import verify_research
+            from .legacy_storage import verify_research
             verify_research(safe_path(root, "live_research_state.json"))
         manifest = {"source_commit": source, "expected": expected,
                     "included": {k:v[0] for k,v in records.items()}, "missing": missing}

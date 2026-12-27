@@ -1,6 +1,6 @@
 import unittest
-from atlas_common import rsi, rsi_series
-from research_backtest import rsi as historical_rsi
+from atlas.indicators import rsi, rsi_series
+from atlas.strategies.backtest import rsi as historical_rsi
 
 class SharedRSIRegression(unittest.TestCase):
     def test_flat_compatibility(self):

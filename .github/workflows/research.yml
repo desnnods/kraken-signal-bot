@@ -6,8 +6,8 @@ on:
       - main
     paths:
       - '.github/workflows/research.yml'
-      - 'research_backtest.py'
-      - 'test_research_backtest.py'
+      - 'atlas/strategies/backtest.py'
+      - 'tests/test_research_backtest.py'
   workflow_dispatch:
 
 permissions:
@@ -32,8 +32,8 @@ jobs:
 
       - name: Run research-engine unit tests
         run: |
-          python -m py_compile research_backtest.py test_research_backtest.py
-          python -m unittest -v test_research_backtest.py
+          python -m py_compile atlas/strategies/backtest.py tests/test_research_backtest.py
+          python -m unittest -v tests.test_research_backtest
 
       - name: Show available disk
         run: df -h
@@ -102,7 +102,7 @@ jobs:
 
       - name: Run five strategy backtests with held-out data
         run: |
-          python research_backtest.py --data-dir ./data --out ./research_results
+          python -m atlas.strategies.backtest --data-dir ./data --out ./research_results
 
       - name: Upload report and trades
         uses: actions/upload-artifact@v7

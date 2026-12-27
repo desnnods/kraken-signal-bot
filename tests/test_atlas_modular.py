@@ -7,9 +7,9 @@ from unittest.mock import patch
 from atlas.core import Controller, trade_summary
 from atlas.storage import Archive, git_blob
 from atlas.contracts import Evidence
-import atlas_common
+from atlas.legacy import atlas_common
 from atlas import indicators
-import research_storage
+from atlas import legacy_storage as research_storage
 
 class ModularTest(unittest.TestCase):
     def setUp(self):
@@ -129,7 +129,7 @@ class IntegrationContractsTest(unittest.TestCase):
             "market_team":"atlas.learning.coordination","learning_experiments":"atlas.learning.experiments",
             "strategy_evolution":"atlas.learning.evolution","research_storage":"atlas.legacy_storage"
         }.items():
-            self.assertIs(importlib.import_module(old),importlib.import_module(new))
+            self.assertIs(importlib.import_module('atlas.legacy.'+old),importlib.import_module(new))
 
     def test_partial_news_only_positive_observed_from_healthy_source(self):
         from atlas.learning.adapters import capture_context, news_features

@@ -3,9 +3,9 @@ from datetime import datetime, timezone
 import unittest
 from unittest.mock import patch
 
-import learning_experiments as enter
-import strategy_evolution as evo
-from learning_loop import build_feedback
+from atlas.learning import experiments as enter
+from atlas.learning import evolution as evo
+from atlas.learning.feedback import build_feedback
 
 
 def fixture(now, days=8):

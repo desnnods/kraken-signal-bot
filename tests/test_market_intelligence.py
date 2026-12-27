@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-import market_intelligence as mi
+from atlas.intelligence import news as mi
 
 
 class MarketIntelligenceTests(unittest.TestCase):

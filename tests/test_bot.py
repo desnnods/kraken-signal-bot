@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-import bot
+from atlas.execution import paper as bot
 
 
 class IndicatorEdgeCaseTests(unittest.TestCase):

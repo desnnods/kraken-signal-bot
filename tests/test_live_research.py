@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
-import live_research as lr
+from atlas.strategies import discovery as lr
 
 class LiveResearchTests(unittest.TestCase):
     def test_compact_state_serialization_preserves_every_record(self):

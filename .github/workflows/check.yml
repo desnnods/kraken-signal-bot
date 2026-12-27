@@ -6,15 +6,8 @@ on:
       - main
     paths:
       - '.github/workflows/**'
-      - 'bot.py'
-      - 'challenge_paper.py'
-      - 'market_intelligence.py'
-      - 'live_research.py'
-      - 'candle_board.py'
-      - 'market_team.py'
-      - 'research_backtest.py'
-      - 'signal_quality.py'
-      - 'test_*.py'
+      - 'atlas/**'
+      - 'tests/**'
   workflow_dispatch:
 
 permissions:
@@ -36,7 +29,7 @@ jobs:
 
       - name: Check Python syntax
         run: |
-          python -m py_compile *.py
+          python -m compileall -q atlas tests
 
       - name: Run complete test suite
         run: python -m unittest discover -v

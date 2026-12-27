@@ -6,16 +6,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-import atlas_market as market
-import atlas_common as common
-import bot
-import candle_board as board
-import challenge_paper as challenge
-import live_research as research
-import market_discovery as discovery
-import market_intelligence as intelligence
-import market_team as team
-import research_backtest as backtest
+from atlas.intelligence import market_data as market
+from atlas import indicators as common
+from atlas.execution import paper as bot
+from atlas.intelligence import candles as board
+from atlas.execution import challenge as challenge
+from atlas.strategies import discovery as research
+from atlas.intelligence import discovery as discovery
+from atlas.intelligence import news as intelligence
+from atlas.learning import coordination as team
+from atlas.strategies import backtest as backtest
 
 NOW = 1_800_000  # exactly at an hourly boundary
 def raw_bars(interval=60, now=NOW):

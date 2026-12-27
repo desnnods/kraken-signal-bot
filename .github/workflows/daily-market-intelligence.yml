@@ -5,9 +5,9 @@ on:
     branches:
       - main
     paths:
-      - 'bot.py'
-      - 'market_intelligence.py'
-      - 'test_market_intelligence.py'
+      - 'atlas/execution/paper.py'
+      - 'atlas/intelligence/news.py'
+      - 'tests/test_market_intelligence.py'
       - '.github/workflows/daily-market-intelligence.yml'
   schedule:
     # Offset from the top of the hour to reduce scheduler congestion.
@@ -39,14 +39,14 @@ jobs:
 
       - name: Validate market-intelligence and scanner code
         run: |
-          python -m py_compile bot.py market_intelligence.py
-          python -m unittest -v test_market_intelligence.py
+          python -m py_compile atlas/execution/paper.py atlas/intelligence/news.py
+          python -m unittest -v tests.test_market_intelligence
 
       - name: Generate daily market intelligence
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: python market_intelligence.py
+        run: python -m atlas.intelligence.news
 
       - name: Save daily context for signal annotations
         run: |

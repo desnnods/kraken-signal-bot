@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from candle_board import candle_board, ema, rsi, macd, bollinger, rolling_vwap
+from atlas.intelligence.candles import candle_board, ema, rsi, macd, bollinger, rolling_vwap
 
 class CandleBoardTests(unittest.TestCase):
     def make_bars(self, n=100, rising=True):
@@ -33,7 +33,7 @@ class CandleBoardTests(unittest.TestCase):
         self.assertEqual(rsi([100.0] * 40), 50.0)
 
     def test_missing_adx_is_not_mislabeled_as_ranging(self):
-        with patch("candle_board.adx", return_value=None):
+        with patch("atlas.intelligence.candles.adx", return_value=None):
             board = candle_board(self.make_bars())
         self.assertIsNone(board["adx14"])
         self.assertEqual(board["readings"]["adx_trend_strength"]["bias"], "UNKNOWN")

@@ -4,10 +4,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import live_research
-import research_storage as storage
-import market_team
-import learning_loop
+from atlas.strategies import discovery as live_research
+from atlas import legacy_storage as storage
+from atlas.learning import coordination as market_team
+from atlas.learning import feedback as learning_loop
 
 
 class ResearchStorageTests(unittest.TestCase):

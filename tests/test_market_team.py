@@ -1,5 +1,5 @@
 import unittest
-from market_team import board_consensus, classify_regime, coordinate, strategy_statistics
+from atlas.learning.coordination import board_consensus, classify_regime, coordinate, strategy_statistics
 
 
 class MarketTeamTests(unittest.TestCase):

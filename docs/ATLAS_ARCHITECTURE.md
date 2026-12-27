@@ -280,3 +280,21 @@ unchanged. 220 local tests passed including new tests for chronological
 training, frozen forecasts, delayed scoring, stale/invalid outcomes and
 separate retrospective mode. Prospective production improvement remains
 unproven; do not merge or enable trading on the strength of this replay.
+
+## Phase 5 — clean physical repository layout (27 December)
+
+The development branch now has one canonical `atlas/` package, regression
+tests in `tests/`, and technical documents in `docs/`. The 17 former
+root-level Python compatibility files have been moved intact under
+`atlas/legacy/` (no additional implementations). Tests import canonical
+modules; explicit compatibility regressions still exercise the archived
+adapters. Workflow commands reference canonical module paths and compile
+the package and tests instead of root Python files. Workflow schedules,
+permissions, stages, state file paths and trading parameters are unchanged.
+
+The old root ledger files and compressed history remain at exactly their
+existing branch paths. Moving those before an approved current-head
+migration would jeopardize the independent ledgers and concurrent hourly
+scanner. Neither main nor historical data was modified. Do not merge this
+branch as a production cutover until Phase 3 real-data shadow validation,
+fresh-state reconciliation and durable storage recovery gates pass.
