@@ -88,8 +88,13 @@ def validate_transition(stage, before, after):
         # Round status can advance; the original immutable manifest cannot.
         if len(new)<len(old) or any(x.get("manifest")!=y.get("manifest") for x,y in zip(old,new)):
             raise ValueError("Immutable experiment manifests changed")
-        if after.get("experiment_error"):
-            raise ValueError("Experiment engine reported an error")
+        if after.get("experiment_error") or after.get("adaptive_error"):
+            raise ValueError("Experiment or adaptive engine reported an error")
+        prior=before.get("adaptive_shadow") or {}
+        current=after.get("adaptive_shadow") or {}
+        for field in ("models","predictions","outcomes"):
+            if any(current.get(field,{}).get(k)!=v for k,v in prior.get(field,{}).items()):
+                raise ValueError("Frozen adaptive evidence changed")
     return t1
 
 def public_preflight(feed=None):

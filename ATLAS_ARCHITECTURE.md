@@ -240,3 +240,43 @@ The artifact is a validation backup with finite retention, not authoritative
 production storage. A full real-data shadow run, runtime/coverage evaluation,
 checkpoint reconciliation with main, durable retention and separately approved
 production cutover remain necessary.
+
+## Phase 4 — measurable adaptive learning (27 December)
+
+Added a fixed-rule adaptive challenger in `atlas/learning/adaptive.py`, integrated
+into the existing feedback state (no separate production ledger). It trains only
+on timestamp-verified signal-time features and previously matured 4-hour markouts,
+using fixed directional-momentum and relative-volume groups, equal-weight
+pair/day clusters, shrinkage toward zero and minimum coverage/support gates.
+No parameters were tuned on the evaluated period. No execution decision,
+threshold, account, or scheduled workflow is changed.
+
+Historical walk-forward and prospective forecasts are **strictly separate**.
+Prospective forecasts are frozen with model and prediction hashes before any
+markout exists, for recent entries only. Previously saved forecasts are scored
+on subsequent cycles; late, missing or invalid outcomes remain missing.
+The paper controller now rejects a checkpoint if existing frozen adaptive
+models, forecasts or outcomes were modified. The comparison measures unchanged
+baseline opportunity utility, observed selection, stressed costs, coverage and
+direction/strategy breakdown, not portfolio returns. Forecasts are not
+executable entries; their outcomes cannot count as completed paper trades.
+
+Real archived walk-forward, fixed requested ten-day period ending 26 Dec
+00:00 UTC, source commit `15226a84058d6517b68089b026683865b3841236`:
+15,573 completed 4h markouts across **three** observed UTC dates, 87 selected
+(15 LONG, 72 SHORT). Baseline daily stressed opportunity utility -2.10234%;
+adaptive -0.00349%, mainly because it abstained. Selected mean net return
+-0.06061%; selected mean stressed return -1.17935%; no qualifying edge.
+Only one selected date; inadequate weekly blocks and nonpositive stressed
+return. This is negative research evidence, not proof of profitable adaptation.
+The original frozen experiment's main rejection reasons were nonpositive
+stressed utility (37 candidate reason occurrences), incomplete development
+outcomes (19) and insufficient observations (13). These are not distinct trades.
+
+Append-only evidence: `research_records/paper_validation/2026-12-27T001324Z-adaptive-walk-forward.json`.
+Record includes pinned source, model hashes, code digests, actual sample size and
+rejection reasons. The opportunity baseline and all original results remain
+unchanged. 220 local tests passed including new tests for chronological
+training, frozen forecasts, delayed scoring, stale/invalid outcomes and
+separate retrospective mode. Prospective production improvement remains
+unproven; do not merge or enable trading on the strength of this replay.

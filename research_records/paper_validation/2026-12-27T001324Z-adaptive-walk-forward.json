@@ -1,0 +1,227 @@
+{
+  "code_sha256": {
+    "atlas/learning/adaptive.py": "aab70649ca2f051511826fbc8b8d23ab122235bc8a1afbd5681e06567fb624fe",
+    "atlas/learning/evolution.py": "9ad79e756184f54151675a5a57030a69313d1126310db35abc3ce0251bc67ab9"
+  },
+  "comparison": {
+    "by_direction": {
+      "LONG": {
+        "baseline_daily_utility_pct": -1.1812231257766543,
+        "baseline_stress_daily_utility_pct": -2.1777885958064074,
+        "completed": 9698,
+        "coverage": 1.0,
+        "days": 3,
+        "eligible": 9698,
+        "policy_daily_utility_pct": -0.004432588969269438,
+        "policy_stress_daily_utility_pct": -0.0069967604312195725,
+        "selected": 15,
+        "selected_completed": 15,
+        "selected_coverage": 1.0,
+        "selected_days": 1,
+        "selected_mean_net_pct": -2.7639579333333333,
+        "selected_mean_stress_pct": -4.1522518,
+        "selected_win_rate": 0,
+        "stress_delta_pct": 2.170791835375188
+      },
+      "SHORT": {
+        "baseline_daily_utility_pct": -1.2732353945667665,
+        "baseline_stress_daily_utility_pct": -2.301400987665283,
+        "completed": 5875,
+        "coverage": 1.0,
+        "days": 3,
+        "eligible": 5875,
+        "policy_daily_utility_pct": 0.0033872461855566564,
+        "policy_stress_daily_utility_pct": -0.007341172104583705,
+        "selected": 72,
+        "selected_completed": 72,
+        "selected_coverage": 1.0,
+        "selected_days": 1,
+        "selected_mean_net_pct": 0.5025835138888889,
+        "selected_mean_stress_pct": -0.5599896388888889,
+        "selected_win_rate": 0.5555555555555556,
+        "stress_delta_pct": 2.2940598155606993
+      }
+    },
+    "by_strategy": {
+      "confluence_v1": {
+        "baseline_daily_utility_pct": -0.33486342105263156,
+        "baseline_stress_daily_utility_pct": -1.2621148421052633,
+        "completed": 58,
+        "coverage": 1.0,
+        "days": 1,
+        "eligible": 58,
+        "policy_daily_utility_pct": 0.0,
+        "policy_stress_daily_utility_pct": 0.0,
+        "selected": 0,
+        "selected_completed": 0,
+        "selected_coverage": 0.0,
+        "selected_days": 0,
+        "selected_mean_net_pct": null,
+        "selected_mean_stress_pct": null,
+        "selected_win_rate": null,
+        "stress_delta_pct": 1.2621148421052633
+      },
+      "donchian20_breakout": {
+        "baseline_daily_utility_pct": -1.658291572648729,
+        "baseline_stress_daily_utility_pct": -2.6240717544780723,
+        "completed": 826,
+        "coverage": 1.0,
+        "days": 3,
+        "eligible": 826,
+        "policy_daily_utility_pct": 0.0,
+        "policy_stress_daily_utility_pct": 0.0,
+        "selected": 0,
+        "selected_completed": 0,
+        "selected_coverage": 0.0,
+        "selected_days": 0,
+        "selected_mean_net_pct": null,
+        "selected_mean_stress_pct": null,
+        "selected_win_rate": null,
+        "stress_delta_pct": 2.6240717544780723
+      },
+      "hourly_impulse": {
+        "baseline_daily_utility_pct": -1.1388023641624911,
+        "baseline_stress_daily_utility_pct": -2.1450589538331677,
+        "completed": 6566,
+        "coverage": 1.0,
+        "days": 3,
+        "eligible": 6566,
+        "policy_daily_utility_pct": 0.0,
+        "policy_stress_daily_utility_pct": 0.0,
+        "selected": 0,
+        "selected_completed": 0,
+        "selected_coverage": 0.0,
+        "selected_days": 0,
+        "selected_mean_net_pct": null,
+        "selected_mean_stress_pct": null,
+        "selected_win_rate": null,
+        "stress_delta_pct": 2.1450589538331677
+      },
+      "rsi_mean_reversion": {
+        "baseline_daily_utility_pct": 1.3897927205824645,
+        "baseline_stress_daily_utility_pct": 0.39416288251058745,
+        "completed": 632,
+        "coverage": 1.0,
+        "days": 3,
+        "eligible": 632,
+        "policy_daily_utility_pct": 0.17932063246198246,
+        "policy_stress_daily_utility_pct": 0.043321360977448466,
+        "selected": 87,
+        "selected_completed": 87,
+        "selected_coverage": 1.0,
+        "selected_days": 1,
+        "selected_mean_net_pct": -0.060613287356321835,
+        "selected_mean_stress_pct": -1.179345183908046,
+        "selected_win_rate": 0.45977011494252873,
+        "stress_delta_pct": -0.35084152153313897
+      },
+      "trend_continuation": {
+        "baseline_daily_utility_pct": -1.0863620256736746,
+        "baseline_stress_daily_utility_pct": -2.0977438697059108,
+        "completed": 7491,
+        "coverage": 1.0,
+        "days": 3,
+        "eligible": 7491,
+        "policy_daily_utility_pct": 0.0,
+        "policy_stress_daily_utility_pct": 0.0,
+        "selected": 0,
+        "selected_completed": 0,
+        "selected_coverage": 0.0,
+        "selected_days": 0,
+        "selected_mean_net_pct": null,
+        "selected_mean_stress_pct": null,
+        "selected_win_rate": null,
+        "stress_delta_pct": 2.0977438697059108
+      }
+    },
+    "daily": [
+      {
+        "baseline_net_utility_pct": -0.9678465246336997,
+        "baseline_stress_utility_pct": -1.9495781831501833,
+        "selected_net_utility_pct": 0.0,
+        "selected_stress_utility_pct": 0.0,
+        "stress_delta_pct": 1.9495781831501833,
+        "utc_day": 20810
+      },
+      {
+        "baseline_net_utility_pct": -1.174108649975461,
+        "baseline_stress_utility_pct": -2.2041611735591147,
+        "selected_net_utility_pct": 0.0,
+        "selected_stress_utility_pct": 0.0,
+        "stress_delta_pct": 2.2041611735591147,
+        "utc_day": 20811
+      },
+      {
+        "baseline_net_utility_pct": -1.128869077152452,
+        "baseline_stress_utility_pct": -2.1532689387585684,
+        "selected_net_utility_pct": 0.002388880352356153,
+        "selected_stress_utility_pct": -0.010481312720563678,
+        "stress_delta_pct": 2.1427876260380048,
+        "utc_day": 20812
+      }
+    ],
+    "metrics": {
+      "baseline_daily_utility_pct": -1.0902747505872044,
+      "baseline_stress_daily_utility_pct": -2.102336098489289,
+      "completed": 15573,
+      "coverage": 1.0,
+      "days": 3,
+      "eligible": 15573,
+      "policy_daily_utility_pct": 0.0007962934507853843,
+      "policy_stress_daily_utility_pct": -0.003493770906854559,
+      "selected": 87,
+      "selected_completed": 87,
+      "selected_coverage": 1.0,
+      "selected_days": 1,
+      "selected_mean_net_pct": -0.060613287356321835,
+      "selected_mean_stress_pct": -1.179345183908046,
+      "selected_win_rate": 0.45977011494252873,
+      "stress_delta_pct": 2.0988423275824344
+    },
+    "screen": "REJECTED_OR_INSUFFICIENT",
+    "screen_reasons": [
+      "insufficient selected validation data",
+      "insufficient weekly blocks",
+      "not positive and improved across all three time blocks",
+      "nonpositive stressed return"
+    ]
+  },
+  "end": 1798243200,
+  "existing_experiment_rejections": {
+    "does not improve unchanged parent": 1,
+    "incomplete development outcomes": 19,
+    "incomplete outcome coverage": 3,
+    "incomplete signal-time feature coverage": 1,
+    "insufficient development observations": 13,
+    "no stressed improvement against unchanged parent": 3,
+    "nonpositive stressed utility": 37
+  },
+  "limitations": "Fixed rules; modelled markouts, not trades. No deployment or validated future edge.",
+  "mode": "retrospective_walk_forward_only",
+  "models": [
+    {
+      "cutoff": 1797984000,
+      "qualified_groups": 10,
+      "sha256": "6460134b96d80bff48dda6d74b20c77fecdb3fff584f88483e7b6535f42f73ec",
+      "training_rows": 28936
+    },
+    {
+      "cutoff": 1798070400,
+      "qualified_groups": 10,
+      "sha256": "6ea7c5c630c90ce0777c78a47599ae947fc11281a84aabb9576829d377f5d250",
+      "training_rows": 28936
+    },
+    {
+      "cutoff": 1798156800,
+      "qualified_groups": 19,
+      "sha256": "60b213a3f3ddc80e4271239f9210bbf88ed0ccefde49886e6cd379ab11e7db61",
+      "training_rows": 36144
+    }
+  ],
+  "recorded_utc": "2026-12-27T00:13:24.971819+00:00",
+  "source_archive_snapshot": "2a01dd1a264e43e3a61c53e652fa860a686cb99a81c54a56f9e66bf8fd25e5b5",
+  "source_commit": "15226a84058d6517b68089b026683865b3841236",
+  "source_updated_utc": "2026-12-26T11:03:51Z",
+  "start": 1797379200,
+  "version": "atlas-adaptive-v1"
+}

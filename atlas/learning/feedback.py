@@ -16,6 +16,7 @@ from atlas.legacy_storage import read_research
 from atlas.learning.coordination import classify_regime, board_consensus
 from atlas.learning.adapters import summarize as cross_department_learning, epoch as parse_epoch, timed_markout, markout_rejection
 from atlas.learning.experiments import advance as advance_experiments
+from atlas.learning.adaptive import advance as advance_adaptive
 
 RESEARCH = Path("live_research_state.json")
 TEAM = Path("market_team_state.json")
@@ -325,6 +326,21 @@ def run():
         # Keep scanning/feedback operational and retain existing immutable rounds.
         result["experiments"] = old.get("experiments")
         result["experiment_error"] = f"{type(exc).__name__}: {str(exc)[:240]}"
+    try:
+        result["adaptive_shadow"] = advance_adaptive(research, old.get("adaptive_shadow"))
+    except Exception as exc:
+        result["adaptive_shadow"] = old.get("adaptive_shadow")
+        result["adaptive_error"] = f"{type(exc).__name__}: {str(exc)[:240]}"
+    # Existing immutable experiment rounds stay authoritative. Surface failures
+    # rather than making a no-finalist status a black box.
+    active = ((result.get("experiments") or {}).get("rounds") or [{}])[-1].get("manifest", {})
+    reasons = Counter(reason for candidate in
+        active.get("strategy", {}).get("candidates", []) + active.get("cohorts", {}).get("evaluated", [])
+        for reason in candidate.get("reasons", []))
+    result["experiment_diagnostics"] = {"rejection_counts":dict(reasons),
+       "strategy_trials":active.get("strategy", {}).get("trials",0),
+       "strategy_finalists":len(active.get("strategy", {}).get("finalists",[])),
+       "cohort_finalists":len(active.get("cohorts", {}).get("finalists",[]))}
     history = old.get("history", []) if isinstance(old, dict) else []
     if not isinstance(history, list):
         history = []
