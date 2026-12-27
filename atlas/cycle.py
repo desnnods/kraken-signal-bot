@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 from urllib.error import HTTPError, URLError
+from threading import Lock
 
 from .contracts import canonical
 from .storage import git_blob
@@ -199,16 +200,32 @@ def run_stage(name, feed=None):
     from .intelligence import discovery,news,market_data
     from .strategies import discovery as independent
     from .learning import coordination,feedback
+    use_lookahead=name=="independent" and feed is None
     feed=feed or market_data.public_market
     counts=Counter()
     failures=[]
     started=time.monotonic()
+    count_lock=Lock()
+    pace_lock=Lock()
+    next_start=0.0
+    def increment(key):
+        with count_lock:
+            counts[key]+=1
+    def paced_feed(endpoint,params):
+        nonlocal next_start
+        # Public requests in overlapping shadow research start at most once
+        # per second, including retries and the still-sequential fresh quotes.
+        if use_lookahead:
+            with pace_lock:
+                time.sleep(max(0,next_start-time.monotonic()))
+                next_start=time.monotonic()+1
+        return feed(endpoint,params)
     def observed(endpoint,params=None):
-        counts["requested_"+endpoint]+=1
+        increment("requested_"+endpoint)
         try:
             def retried():
-                counts["retry_"+endpoint]+=1
-            data=retry_public_request(feed,endpoint,params,on_retry=retried)
+                increment("retry_"+endpoint)
+            data=retry_public_request(paced_feed,endpoint,params,on_retry=retried)
             if not isinstance(data,dict) or not data:
                 raise ValueError("Empty Kraken response")
             if endpoint=="OHLC":
@@ -218,14 +235,15 @@ def run_stage(name, feed=None):
                 bars=market_data.closed_candles(data,1)
                 if not bars or not 0<=time.time()-bars[0]["time"]-interval<interval:
                     raise ValueError("No fresh closed candle")
-                counts["fresh_ohlc"]+=1
-            counts[endpoint]+=1
+                increment("fresh_ohlc")
+            increment(endpoint)
             return data
         except Exception as exc:
-            counts["failed_"+endpoint]+=1
-            if len(failures)<10:
-                failures.append({"endpoint":endpoint,"pair":(params or {}).get("pair"),
-                    "interval":(params or {}).get("interval"),"error":type(exc).__name__+": "+str(exc)[:120]})
+            with count_lock:
+                counts["failed_"+endpoint]+=1
+                if len(failures)<10:
+                    failures.append({"endpoint":endpoint,"pair":(params or {}).get("pair"),
+                        "interval":(params or {}).get("interval"),"error":type(exc).__name__+": "+str(exc)[:120]})
             raise
     with ExitStack() as stack:
         for module in (paper,challenge,discovery):
@@ -237,7 +255,7 @@ def run_stage(name, feed=None):
         stack.enter_context(patch.object(news,"telegram_notifications_enabled",return_value=False))
         stack.enter_context(patch.object(news,"telegram",return_value=False))
         result={"paper":paper.main,"discovery":discovery.run_discovery,"news":news.main,
-                "independent":independent.run,"challenge":challenge.run_shadow,
+                "independent":lambda:independent.run(prefetch_workers=2 if use_lookahead else 1),"challenge":challenge.run_shadow,
                 "coordination":coordination.run,"learning":feedback.run}[name]()
     if name in MARKET_STAGES and not counts["fresh_ohlc"]:
         raise ValueError(f"{name}: no verified fresh closed-candle requests; {failures[:1]}")
@@ -253,7 +271,10 @@ def run_stage(name, feed=None):
             "coverage_status":"DEGRADED" if degraded else "OBSERVED",
             "elapsed_seconds":round(time.monotonic()-started,3),"failed_requests":failures}
 
-def worker(root,name,timeout=900):
+def worker(root,name,timeout=None):
+    # Full active research can span hundreds of pairs; allow a longer
+    # isolated worker budget without altering any production schedule.
+    timeout=(1800 if name=="independent" else 900) if timeout is None else timeout
     # Only public feeds. No inherited exchange or Telegram credentials.
     env={k:v for k,v in os.environ.items() if k in {"PATH","HOME","LANG","LC_ALL","SSL_CERT_FILE","SSL_CERT_DIR","HTTPS_PROXY","HTTP_PROXY","NO_PROXY"}}
     env["PYTHONPATH"]=str(Path(__file__).resolve().parents[1])

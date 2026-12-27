@@ -38,6 +38,34 @@ class PublicRetryTest(unittest.TestCase):
         self.assertEqual(feed.call_count,3)
 
 
+class ResearchLookaheadTest(unittest.TestCase):
+    def test_prefetch_preserves_market_order_and_reads_no_quotes(self):
+        from atlas.strategies import discovery as scanner
+        markets=[{"pair":str(n)} for n in range(5)]
+        with patch.object(scanner,"hourly_bars",side_effect=lambda p:[p]) as fetch, \
+                patch.object(scanner,"ticker_quote") as quote:
+            rows=[(c["pair"],f.result()) for c,f in scanner.hourly_lookahead(markets,2)]
+        self.assertEqual(rows,[(str(n),[str(n)]) for n in range(5)])
+        self.assertEqual(fetch.call_count,5)
+        quote.assert_not_called()
+
+    def test_prefetched_candle_rollover_forces_fresh_fetch(self):
+        from atlas.strategies import discovery as scanner
+        from concurrent.futures import Future
+        f=Future(); f.set_result([{"time":0}])
+        with patch.object(scanner.time,"time",return_value=7201), \
+                patch.object(scanner,"hourly_bars",return_value=[{"time":3600}]) as fetch:
+            self.assertEqual(scanner.current_hourly_bars("PAIR",f),[{"time":3600}])
+        fetch.assert_called_once_with("PAIR")
+
+    def test_default_scanner_stays_sequential(self):
+        from atlas.strategies import discovery as scanner
+        market=[{"pair":"A"}]
+        with patch.object(scanner,"hourly_bars") as fetch:
+            self.assertEqual(list(scanner.hourly_lookahead(market)),[(market[0],None)])
+        fetch.assert_not_called()
+
+
 class HandoffTest(unittest.TestCase):
     def test_news_partial_coverage_is_not_full_health(self):
         result=handoff_evidence("news",{},{"generated_utc":"2026-12-27T18:00:00Z",

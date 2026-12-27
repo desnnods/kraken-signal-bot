@@ -140,7 +140,7 @@ class PolicyTests(unittest.TestCase):
              patch.object(scanner,"ticker_quote",side_effect=quote),patch.object(scanner.time,"sleep"),\
              patch.object(scanner,"dispatch_research_alerts",return_value={"sent":0}),\
              patch.object(policy,"decide",side_effect=decide):
-            scanner.run()
+            scanner.run(prefetch_workers=2)
             saved=scanner.read_research(Path(folder)/"research.json")
             self.assertEqual(len(saved["signals"]),2)
         self.assertEqual(events,[("decision","SELECT"),("quote","GOODUSD"),("decision","ABSTAIN"),("quote","BADUSD")])

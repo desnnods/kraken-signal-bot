@@ -2,7 +2,8 @@
 """Independent, unrestricted Kraken live-signal discovery. Public data only; no orders."""
 from __future__ import annotations
 import json, math, time
-from collections import defaultdict
+from collections import defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from atlas.execution import paper as bot
 from atlas.legacy_storage import read_research, write_research
@@ -481,7 +482,40 @@ def dispatch_research_alerts(state, now_epoch=None):
     }
 
 
-def run():
+def hourly_lookahead(universe, workers=1):
+    """Bounded OHLC lookahead in original market order; never fetch quotes."""
+    if workers == 1:
+        for candidate in universe:
+            yield candidate, None
+        return
+    if not 2 <= workers <= 3:
+        raise ValueError("Only two or three isolated OHLC workers supported")
+    remaining=iter(universe)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        pending=deque()
+        def add_next():
+            candidate=next(remaining,None)
+            if candidate is not None:
+                pending.append((candidate,pool.submit(hourly_bars,candidate["pair"])))
+        for _ in range(workers):
+            add_next()
+        while pending:
+            candidate,future=pending.popleft()
+            add_next()
+            yield candidate,future
+
+
+def current_hourly_bars(pair,future):
+    if future is None:
+        return hourly_bars(pair)
+    bars=future.result()
+    # A result prefetched just before a boundary must not be used after it.
+    if bars and bars[-1]["time"]!=int(time.time()//3600)*3600-3600:
+        return hourly_bars(pair)
+    return bars
+
+
+def run(*,prefetch_workers=1):
     state = load_state()
     news_snapshot = read_context("market_context.json")
     discovery_snapshot = read_context("market_discovery_state.json")
@@ -502,10 +536,10 @@ def run():
 
     observed, added, errors = 0, 0, []
     confluence_coverage = {"evaluated": 0, "unavailable": 0, "new_candidates": 0}
-    for candidate in universe:
+    for candidate,prefetched in hourly_lookahead(universe,prefetch_workers):
         pair = candidate["pair"]
         try:
-            bars = hourly_bars(pair)
+            bars = current_hourly_bars(pair,prefetched)
             if len(bars) < 55:
                 continue
             observed += 1

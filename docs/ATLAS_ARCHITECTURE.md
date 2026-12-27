@@ -383,3 +383,23 @@ additional portfolio trades are created by these records.
 Regression: 237 tests passed, including missing and post-quote decision
 failures. Source limitations remain explicit; passing software tests does
 not prove a positive trading expectancy.
+
+### Isolated research runtime (2026-12-27)
+
+The full historical archive contains 20,409 unfinished research observations
+across 201 distinct pairs, creating a long sequential OHLC workload. The
+isolated public-shadow controller now uses two bounded lookahead workers
+for hourly OHLC only. Market processing order, candle freshness checks,
+serial executable quotes, research decisions, thresholds, and account
+calculations remain intact. A prefetched candle crossing an hourly boundary
+is re-fetched before use. All independent-stage shadow public requests (including retries)
+start at most once per second; the independent stage has a 30-minute
+rather than 15-minute timeout. Normal scanner entry points default to
+sequential execution, and production schedules are unchanged.
+
+Real public smoke test: XBTUSD, ETHUSD and SOLUSD each returned 220
+completed hourly candles (latest open 1798394400), 5.77 seconds total.
+All 240 offline tests passed, including original-order lookahead,
+rollover refresh, unchanged default behavior, and the actual scanner's
+pre-quote policy decision ordering under two-worker lookahead. This
+three-market smoke test is not a full-universe performance benchmark.
