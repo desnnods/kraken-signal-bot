@@ -2,25 +2,25 @@
   "daily_rs": {
     "cash": 9526.578653861083,
     "diagnostics": {
-      "actual_exposure_pct": 4.2193,
+      "actual_exposure_pct": 4.2192,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
       "btc_close": 49298.1,
       "btc_ema200": 68283.9984040411,
       "btc_ema50": 55433.70654963941,
-      "eligible_markets": 14,
+      "eligible_markets": 13,
       "insufficient_history": 0,
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1798243200,
-      "markets_with_daily_data": 20,
+      "markets_with_daily_data": 19,
       "no_donchian_trend": 6,
       "selected_markets": 3,
-      "strategy_qualified_markets": 14,
+      "strategy_qualified_markets": 13,
       "target_exposure_pct": 0.0,
-      "universe_markets": 20
+      "universe_markets": 19
     },
-    "equity": 9945.98426956522,
+    "equity": 9945.983185811818,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6195,6 +6195,12 @@
         "equity": 9945.98426957,
         "peak": 10001.23361667,
         "time": 1798365895
+      },
+      {
+        "drawdown_pct": 0.552436,
+        "equity": 9945.98318581,
+        "peak": 10001.23361667,
+        "time": 1798369440
       }
     ],
     "last_signal_day": 1798243200,
@@ -7267,7 +7273,7 @@
         "total_execution_cost": 0.7159202573917635
       }
     ],
-    "equity": 9974.26423325342,
+    "equity": 9971.122489568967,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -12938,6 +12944,12 @@
         "equity": 9974.26423325,
         "peak": 10076.69399891,
         "time": 1798365895
+      },
+      {
+        "drawdown_pct": 1.04768,
+        "equity": 9971.12248957,
+        "peak": 10076.69399891,
+        "time": 1798369440
       }
     ],
     "last_signal": {
@@ -12963,7 +12975,7 @@
       "XXRPZUSD": 1796421600,
       "XZECZUSD": 1796432400
     },
-    "max_drawdown_pct": 1.019375447667423,
+    "max_drawdown_pct": 1.0476800164238957,
     "open": [
       {
         "altname": "UNIUSD",
@@ -12974,28 +12986,34 @@
         "entry_time": 1798358400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.964869709735181,
-        "last_checked_time": 1798362000,
-        "last_price": 4.6741,
+        "last_checked_time": 1798365600,
+        "last_price": 4.6439,
         "pair": "UNIUSD",
         "qty": 115.77723205384099,
         "signal_time": 1798354800,
         "stop": 4.504083102074378,
         "target": 4.805325784814054
+      },
+      {
+        "altname": "LTCUSD",
+        "direction": "LONG",
+        "entry": 42.485476,
+        "entry_execution_cost": 0.47267301289532193,
+        "entry_reference_price": 42.46,
+        "entry_time": 1798365600,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 9.970769858728891,
+        "last_checked_time": 1798365599,
+        "last_price": 42.53,
+        "pair": "XLTCZUSD",
+        "qty": 18.553658851286162,
+        "signal_time": 1798362000,
+        "stop": 41.94807418946505,
+        "target": 43.828980526337354
       }
     ],
     "peak": 10076.69399891175,
-    "pending": [
-      {
-        "adx": 12.091646002665422,
-        "altname": "LTCUSD",
-        "direction": "LONG",
-        "pair": "XLTCZUSD",
-        "signal_close": 42.45,
-        "signal_time": 1798362000,
-        "stop_distance": 0.5374018105349422,
-        "target_distance": 1.3435045263373555
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
@@ -13363,7 +13381,7 @@
           "total_execution_cost": 1.2105195550660373
         }
       ],
-      "equity": 9923.166247576082,
+      "equity": 9917.038245846497,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -14546,6 +14564,12 @@
           "equity": 9923.16624758,
           "peak": 10229.11291965,
           "time": 1798365895
+        },
+        {
+          "drawdown_pct": 3.050848,
+          "equity": 9917.03824585,
+          "peak": 10229.11291965,
+          "time": 1798369440
         }
       ],
       "last_signal": {
@@ -14564,7 +14588,7 @@
         "XLTCZUSD": 1798362000,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 3.0210273803108696,
+      "max_drawdown_pct": 3.0508478717188092,
       "open": [
         {
           "altname": "UNIUSD",
@@ -14575,28 +14599,34 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798362000,
-          "last_price": 4.6741,
+          "last_checked_time": 1798365600,
+          "last_price": 4.6439,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
           "stop": 4.504083102074378,
           "target": 4.805325784814054
+        },
+        {
+          "altname": "LTCUSD",
+          "direction": "LONG",
+          "entry": 42.485476,
+          "entry_execution_cost": 0.5996402158704216,
+          "entry_reference_price": 42.46,
+          "entry_time": 1798365600,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 12.64907119164547,
+          "last_checked_time": 1798365599,
+          "last_price": 42.53,
+          "pair": "XLTCZUSD",
+          "qty": 23.537455482433575,
+          "signal_time": 1798362000,
+          "stop": 41.94807418946505,
+          "target": 43.828980526337354
         }
       ],
       "peak": 10229.112919651396,
-      "pending": [
-        {
-          "adx": 12.091646002665422,
-          "altname": "LTCUSD",
-          "direction": "LONG",
-          "pair": "XLTCZUSD",
-          "signal_close": 42.45,
-          "signal_time": 1798362000,
-          "stop_distance": 0.5374018105349422,
-          "target_distance": 1.3435045263373555
-        }
-      ],
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
@@ -14964,7 +14994,7 @@
           "total_execution_cost": 1.2105195550660373
         }
       ],
-      "equity": 9899.631508761351,
+      "equity": 9893.503507031766,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -16147,6 +16177,12 @@
           "equity": 9899.63150876,
           "peak": 10180.90655951,
           "time": 1798365895
+        },
+        {
+          "drawdown_pct": 2.822961,
+          "equity": 9893.50350703,
+          "peak": 10180.90655951,
+          "time": 1798369440
         }
       ],
       "last_signal": {
@@ -16165,7 +16201,7 @@
         "XLTCZUSD": 1798362000,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 2.792999612354259,
+      "max_drawdown_pct": 2.8229613031082414,
       "open": [
         {
           "altname": "UNIUSD",
@@ -16176,28 +16212,34 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798362000,
-          "last_price": 4.6741,
+          "last_checked_time": 1798365600,
+          "last_price": 4.6439,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
           "stop": 4.504083102074378,
           "target": 4.805325784814054
+        },
+        {
+          "altname": "LTCUSD",
+          "direction": "LONG",
+          "entry": 42.485476,
+          "entry_execution_cost": 0.5996402158704216,
+          "entry_reference_price": 42.46,
+          "entry_time": 1798365600,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 12.64907119164547,
+          "last_checked_time": 1798365599,
+          "last_price": 42.53,
+          "pair": "XLTCZUSD",
+          "qty": 23.537455482433575,
+          "signal_time": 1798362000,
+          "stop": 41.94807418946505,
+          "target": 43.828980526337354
         }
       ],
       "peak": 10180.90655951241,
-      "pending": [
-        {
-          "adx": 12.091646002665422,
-          "altname": "LTCUSD",
-          "direction": "LONG",
-          "pair": "XLTCZUSD",
-          "signal_close": 42.45,
-          "signal_time": 1798362000,
-          "stop_distance": 0.5374018105349422,
-          "target_distance": 1.3435045263373555
-        }
-      ],
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
@@ -16565,7 +16607,7 @@
           "total_execution_cost": 1.2105195550660373
         }
       ],
-      "equity": 9915.742238801407,
+      "equity": 9909.614237071823,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -17748,6 +17790,12 @@
           "equity": 9915.7422388,
           "peak": 10221.68891088,
           "time": 1798365895
+        },
+        {
+          "drawdown_pct": 3.053064,
+          "equity": 9909.61423707,
+          "peak": 10221.68891088,
+          "time": 1798369440
         }
       ],
       "last_signal": {
@@ -17766,7 +17814,7 @@
         "XLTCZUSD": 1798362000,
         "XZECZUSD": 1796648400
       },
-      "max_drawdown_pct": 3.02322155135007,
+      "max_drawdown_pct": 3.0530637013695956,
       "open": [
         {
           "altname": "UNIUSD",
@@ -17777,32 +17825,38 @@
           "entry_time": 1798358400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 18.75086700293158,
-          "last_checked_time": 1798362000,
-          "last_price": 4.6741,
+          "last_checked_time": 1798365600,
+          "last_price": 4.6439,
           "pair": "UNIUSD",
           "qty": 217.85768840391717,
           "signal_time": 1798354800,
           "stop": 4.504083102074378,
           "target": 4.805325784814054
+        },
+        {
+          "altname": "LTCUSD",
+          "direction": "LONG",
+          "entry": 42.485476,
+          "entry_execution_cost": 0.5996402158704216,
+          "entry_reference_price": 42.46,
+          "entry_time": 1798365600,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 12.64907119164547,
+          "last_checked_time": 1798365599,
+          "last_price": 42.53,
+          "pair": "XLTCZUSD",
+          "qty": 23.537455482433575,
+          "signal_time": 1798362000,
+          "stop": 41.94807418946505,
+          "target": 43.828980526337354
         }
       ],
       "peak": 10221.688910876721,
-      "pending": [
-        {
-          "adx": 12.091646002665422,
-          "altname": "LTCUSD",
-          "direction": "LONG",
-          "pair": "XLTCZUSD",
-          "signal_close": 42.45,
-          "signal_time": 1798362000,
-          "stop_distance": 0.5374018105349422,
-          "target_distance": 1.3435045263373555
-        }
-      ],
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-27T10:04:55Z",
+  "updated_utc": "2026-12-27T11:04:00Z",
   "version": 1
 }
