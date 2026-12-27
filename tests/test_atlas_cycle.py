@@ -5,11 +5,38 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
-from unittest.mock import patch
-from atlas.cycle import PaperCycle, STAGES, run_stage, public_preflight
+from unittest.mock import patch, Mock
+from urllib.error import HTTPError, URLError
+from atlas.cycle import PaperCycle, STAGES, run_stage, public_preflight, retry_public_request
 from atlas.storage import Archive,git_blob
 from atlas.execution.challenge import fresh_state as challenge_state
 from atlas.strategies.discovery import fresh_state as research_state
+
+class PublicRetryTest(unittest.TestCase):
+    def test_transient_retries_preserve_valid_response(self):
+        feed=Mock(side_effect=[TimeoutError("temporary"),URLError("temporary"),{"pair":[] }])
+        retried=Mock()
+        with patch("atlas.cycle.time.sleep") as sleep:
+            self.assertEqual(retry_public_request(feed,"OHLC",{},on_retry=retried),{"pair":[]})
+        self.assertEqual(feed.call_count,3)
+        self.assertEqual(retried.call_count,2)
+        self.assertEqual([x.args[0] for x in sleep.call_args_list],[1,3])
+
+    def test_nontransient_and_invalid_responses_not_retried(self):
+        for exc in (ValueError("invalid"),HTTPError("https://api.kraken.com",404,"missing",{},None),
+                    HTTPError("https://api.kraken.com",429,"busy",{"Retry-After":"60"},None)):
+            feed=Mock(side_effect=exc)
+            with patch("atlas.cycle.time.sleep") as sleep, self.assertRaises(type(exc)):
+                retry_public_request(feed,"OHLC",{})
+            self.assertEqual(feed.call_count,1)
+            sleep.assert_not_called()
+
+    def test_retry_exhausted_does_not_create_data(self):
+        feed=Mock(side_effect=TimeoutError("temporary"))
+        with patch("atlas.cycle.time.sleep"), self.assertRaises(TimeoutError):
+            retry_public_request(feed,"Ticker")
+        self.assertEqual(feed.call_count,3)
+
 
 class CycleTest(unittest.TestCase):
     def setUp(self):
@@ -96,6 +123,20 @@ class CycleTest(unittest.TestCase):
         self.assertEqual(self.archive.db.execute("SELECT stage FROM cycle_failures").fetchone()[0],"challenge")
         self.assertEqual(self.archive.read(self.seed,"paper_state.json"),(self.source/"paper_state.json").read_bytes())
         self.assertEqual(self.cycle()["status"],"COMMITTED")
+    def test_degraded_cycle_records_context_and_refuses_checkpoint(self):
+        def degraded(root,stage):
+            result=self.runner(root,stage)
+            if stage=="paper":
+                result["coverage_status"]="DEGRADED"
+                result["failed_requests"]=[{"endpoint":"OHLC","pair":"TESTUSD","error":"TimeoutError"}]
+            return result
+        with self.assertRaisesRegex(ValueError,"TESTUSD"):
+            self.cycle(degraded)
+        error=self.archive.db.execute("SELECT error FROM cycle_failures").fetchone()[0]
+        self.assertIn("TESTUSD",error)
+        self.assertIsNone(self.archive.cycle_result("fixture-test","fixture-1"))
+        self.assertEqual(self.archive.db.execute("SELECT COUNT(*) FROM cycle_heads").fetchone()[0],0)
+
     def test_preflight_stale_no_checkpoint(self):
         def stale(endpoint,params):
             data=self.feed(endpoint,params)

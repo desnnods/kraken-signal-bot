@@ -355,3 +355,18 @@ time. A missing, expired or corrupt artifact fails closed. Seven-day artifact
 retention is still not permanent storage. No new scheduled workflow or
 production permissions/account logic were added; the isolated job has
 read-only Actions access solely to download the selected prior checkpoint.
+
+### Public-shadow request recovery (2026-12-27)
+
+The isolated controller retries transient transport failures and HTTP
+408/429/5xx responses at most twice, with bounded backoff. It honors short
+server-directed waits and defers rather than retrying long or unparseable
+Retry-After values. Invalid/stale candles are still rejected, and persistent
+request failures still prevent the complete checkpoint from advancing.
+Stage results include elapsed time, retry counts and bounded failed-request
+context. Worker exceptions/timeouts retain the final bounded public log line
+in the archive failure record; no private credentials are passed to workers.
+This change affects only the experimental public-shadow controller, not the
+production scanner cadence, strategy rules, risk tiers or alert delivery.
+Offline regression: 234 tests passed; synthetic fixture checks are not forward
+paper performance evidence.

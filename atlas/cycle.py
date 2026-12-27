@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import time
+from urllib.error import HTTPError, URLError
 
 from .contracts import canonical
 from .storage import git_blob
@@ -107,10 +108,35 @@ def validate_transition(stage, before, after):
                 raise ValueError("Frozen specialist policy evidence changed")
     return t1
 
+def retry_public_request(feed, endpoint, params=None, *, on_retry=None):
+    """Retry transient public transport/server errors, never invalid data or orders."""
+    for attempt in range(3):
+        try:
+            return feed(endpoint, params)
+        except (HTTPError, URLError, TimeoutError, ConnectionError) as exc:
+            delay = 1 if attempt == 0 else 3
+            if isinstance(exc, HTTPError):
+                if exc.code not in {408, 429, 500, 502, 503, 504}:
+                    raise
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                if retry_after:
+                    try:
+                        delay = max(delay, float(retry_after))
+                    except ValueError:
+                        raise exc  # Do not ignore a server-directed wait.
+                    if not 0 <= delay <= 10:
+                        raise
+            if attempt == 2:
+                raise
+            if on_retry:
+                on_retry()
+            time.sleep(delay)
+
+
 def public_preflight(feed=None):
     from .intelligence.market_data import public_market, _current_forming_bar, closed_candles
     feed=feed or public_market
-    result=feed("OHLC",{"pair":"XBTUSD","interval":60})
+    result=retry_public_request(feed,"OHLC",{"pair":"XBTUSD","interval":60})
     now=time.time()
     if not _current_forming_bar(result,3600,now):
         raise ValueError("Kraken preflight returned stale/forming interval mismatch")
@@ -127,10 +153,14 @@ def run_stage(name, feed=None):
     from .learning import coordination,feedback
     feed=feed or market_data.public_market
     counts=Counter()
+    failures=[]
+    started=time.monotonic()
     def observed(endpoint,params=None):
         counts["requested_"+endpoint]+=1
         try:
-            data=feed(endpoint,params)
+            def retried():
+                counts["retry_"+endpoint]+=1
+            data=retry_public_request(feed,endpoint,params,on_retry=retried)
             if not isinstance(data,dict) or not data:
                 raise ValueError("Empty Kraken response")
             if endpoint=="OHLC":
@@ -143,8 +173,11 @@ def run_stage(name, feed=None):
                 counts["fresh_ohlc"]+=1
             counts[endpoint]+=1
             return data
-        except Exception:
+        except Exception as exc:
             counts["failed_"+endpoint]+=1
+            if len(failures)<10:
+                failures.append({"endpoint":endpoint,"pair":(params or {}).get("pair"),
+                    "interval":(params or {}).get("interval"),"error":type(exc).__name__+": "+str(exc)[:120]})
             raise
     with ExitStack() as stack:
         for module in (paper,challenge,discovery):
@@ -159,17 +192,18 @@ def run_stage(name, feed=None):
                 "independent":independent.run,"challenge":challenge.run_shadow,
                 "coordination":coordination.run,"learning":feedback.run}[name]()
     if name in MARKET_STAGES and not counts["fresh_ohlc"]:
-        raise ValueError(f"{name}: no verified fresh closed-candle requests")
+        raise ValueError(f"{name}: no verified fresh closed-candle requests; {failures[:1]}")
     observed_markets={"paper":lambda:result["analysed"],
                       "discovery":lambda:len(result["scans"][-1]["observations"]),
                       "independent":lambda:result["markets_observed"],
                       "challenge":lambda:result["markets"]}
     usable=observed_markets[name]() if name in observed_markets else None
     if name in MARKET_STAGES and not usable:
-        raise ValueError(f"{name}: no usable analysed/observed markets")
+        raise ValueError(f"{name}: no usable analysed/observed markets; {failures[:1]}")
     degraded=any(n for k,n in counts.items() if k.startswith("failed_"))
     return {"stage":name,"requests":dict(counts),"usable_markets":usable,
-            "coverage_status":"DEGRADED" if degraded else "OBSERVED"}
+            "coverage_status":"DEGRADED" if degraded else "OBSERVED",
+            "elapsed_seconds":round(time.monotonic()-started,3),"failed_requests":failures}
 
 def worker(root,name,timeout=900):
     # Only public feeds. No inherited exchange or Telegram credentials.
@@ -177,13 +211,24 @@ def worker(root,name,timeout=900):
     env["PYTHONPATH"]=str(Path(__file__).resolve().parents[1])
     env["ATLAS_MARKET_CACHE_DIR"]=str(root/".public-cache")
     env["ATLAS_INTEL_TELEGRAM"]="0"
+    env["PYTHONUNBUFFERED"]="1"
     report=root/".stage-report.json"
     report.unlink(missing_ok=True)
-    with (root/".stage.log").open("w") as log:
-        proc=subprocess.run([sys.executable,"-m","atlas.cycle",name],cwd=root,env=env,
-                            stdout=log,stderr=subprocess.STDOUT,timeout=timeout)
+    log_path=root/".stage.log"
+    def last_line():
+        # Worker receives no credentials; retain only a bounded public diagnostic.
+        with log_path.open("rb") as handle:
+            handle.seek(max(0,log_path.stat().st_size-2048))
+            lines=handle.read().decode("utf-8",errors="replace").strip().splitlines()
+        return lines[-1][:160] if lines else "no stage output"
+    try:
+        with log_path.open("w") as log:
+            proc=subprocess.run([sys.executable,"-m","atlas.cycle",name],cwd=root,env=env,
+                                stdout=log,stderr=subprocess.STDOUT,timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"{name} worker timed out after {timeout}s: {last_line()}") from exc
     if proc.returncode or not report.is_file():
-        raise RuntimeError(f"{name} worker failed (exit {proc.returncode})")
+        raise RuntimeError(f"{name} worker failed (exit {proc.returncode}): {last_line()}")
     return json_read(report)
 
 def bootstrap_policy(root):
@@ -243,7 +288,7 @@ class PaperCycle:
                             raise ValueError("Learning handoff has stale source")
                     stages.append({"stage":stage,"result":report,"source_time":t})
                     if report.get("coverage_status")=="DEGRADED":
-                        raise ValueError(f"{stage} has failed data requests; complete checkpoint deferred")
+                        raise ValueError(f"{stage} has failed data requests; complete checkpoint deferred: {report.get('failed_requests',[])[:1]}")
                 # Preserve all dated research files. New chunks may supersede
                 # only derived chunk layouts; every previous snapshot stays archived.
                 data={}
