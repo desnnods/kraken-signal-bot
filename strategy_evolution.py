@@ -168,6 +168,9 @@ def metrics(policy, rows):
     This is not a capital-weighted return. Keep both utility and per-selection
     outcomes to expose the coverage/quality tradeoff.
     """
+    # Compare mutations on the exact unchanged parent opportunity universe.
+    if policy.rule != "all":
+        rows = [r for r in rows if (r.strategy, r.direction) == (policy.strategy, policy.direction)]
     selected = [r for r in rows if policy.accepts(r)]
     valid = [r for r in rows if r.net is not None]
     chosen = [r for r in selected if r.net is not None]
@@ -185,6 +188,7 @@ def metrics(policy, rows):
     def avg(values):
         return statistics.mean(values) if values else None
     report = {
+        "benchmark_scope": "unchanged_parent" if policy.rule != "all" else "broad_opportunities",
         "eligible": len(rows), "completed": len(valid),
         "coverage": len(valid) / len(rows) if rows else 0.0,
         "selected": len(selected), "selected_completed": len(chosen),
