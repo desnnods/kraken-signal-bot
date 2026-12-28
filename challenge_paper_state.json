@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9397.472918725289,
     "diagnostics": {
-      "actual_exposure_pct": 5.4026,
+      "actual_exposure_pct": 5.4684,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 21
     },
-    "equity": 9933.85008281715,
+    "equity": 9940.769160966474,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6381,6 +6381,12 @@
         "equity": 9933.85008282,
         "peak": 10001.23361667,
         "time": 1798477540
+      },
+      {
+        "drawdown_pct": 0.60457,
+        "equity": 9940.76916097,
+        "peak": 10001.23361667,
+        "time": 1798481092
       }
     ],
     "last_signal_day": 1798329600,
@@ -6665,7 +6671,7 @@
     ]
   },
   "momentum": {
-    "balance": 9976.229472001854,
+    "balance": 9966.027082396788,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -7687,9 +7693,33 @@
         "stop": 0.8014511831355082,
         "target": 0.7559353101612294,
         "total_execution_cost": 0.7068257478225757
+      },
+      {
+        "altname": "NIGHTUSD",
+        "direction": "SHORT",
+        "entry": 0.03810712199999999,
+        "entry_execution_cost": 0.2258257542723466,
+        "entry_reference_price": 0.03813,
+        "entry_time": 1798466400,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 0.039140707695913504,
+        "exit_execution_cost": 0.2316726889693586,
+        "exit_reason": "STOP",
+        "exit_reference_price": 0.03911723735350141,
+        "exit_time": 1798477200,
+        "initial_stop_risk_usd": 9.970716916098242,
+        "last_checked_time": 1798473600,
+        "last_price": 0.03872,
+        "net_pnl": -10.2023896050676,
+        "pair": "NIGHTUSD",
+        "qty": 9870.869580920868,
+        "signal_time": 1798462800,
+        "stop": 0.03911723735350141,
+        "target": 0.03558183361624646,
+        "total_execution_cost": 0.4574984432417052
       }
     ],
-    "equity": 9971.14273535723,
+    "equity": 9976.044923874122,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -13546,6 +13576,12 @@
         "equity": 9971.14273536,
         "peak": 10076.69399891,
         "time": 1798477540
+      },
+      {
+        "drawdown_pct": 0.99883,
+        "equity": 9976.04492387,
+        "peak": 10076.69399891,
+        "time": 1798481092
       }
     ],
     "last_signal": {
@@ -13575,23 +13611,6 @@
     "max_drawdown_pct": 1.6172747341845162,
     "open": [
       {
-        "altname": "NIGHTUSD",
-        "direction": "SHORT",
-        "entry": 0.03810712199999999,
-        "entry_execution_cost": 0.2258257542723466,
-        "entry_reference_price": 0.03813,
-        "entry_time": 1798466400,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 9.970716916098242,
-        "last_checked_time": 1798473600,
-        "last_price": 0.0387,
-        "pair": "NIGHTUSD",
-        "qty": 9870.869580920868,
-        "signal_time": 1798462800,
-        "stop": 0.03911723735350141,
-        "target": 0.03558183361624646
-      },
-      {
         "altname": "VVVUSD",
         "direction": "LONG",
         "entry": 33.785258999999996,
@@ -13600,8 +13619,8 @@
         "entry_time": 1798473600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.97014804899477,
-        "last_checked_time": 1798473599,
-        "last_price": 33.93,
+        "last_checked_time": 1798477200,
+        "last_price": 35.059,
         "pair": "VVVUSD",
         "qty": 7.996963913416736,
         "signal_time": 1798470000,
@@ -13615,7 +13634,7 @@
   },
   "momentum_risk_scenarios": {
     "risk_100": {
-      "balance": 9913.771053974162,
+      "balance": 9886.647890595057,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -14192,9 +14211,33 @@
           "stop": 0.8014511831355082,
           "target": 0.7559353101612294,
           "total_execution_cost": 1.1756194137522962
+        },
+        {
+          "altname": "NIGHTUSD",
+          "direction": "SHORT",
+          "entry": 0.03810712199999999,
+          "entry_execution_cost": 0.6003602161297815,
+          "entry_reference_price": 0.03813,
+          "entry_time": 1798466400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.039140707695913504,
+          "exit_execution_cost": 0.6159043554140965,
+          "exit_reason": "STOP",
+          "exit_reference_price": 0.03911723735350141,
+          "exit_time": 1798477200,
+          "initial_stop_risk_usd": 26.507259023691546,
+          "last_checked_time": 1798473600,
+          "last_price": 0.03872,
+          "net_pnl": -27.123163379105645,
+          "pair": "NIGHTUSD",
+          "qty": 26241.813800580378,
+          "signal_time": 1798462800,
+          "stop": 0.03911723735350141,
+          "target": 0.03558183361624646,
+          "total_execution_cost": 1.216264571543878
         }
       ],
-      "equity": 9901.28510101408,
+      "equity": 9923.7263572719,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -15563,6 +15606,12 @@
           "equity": 9901.28510101,
           "peak": 10229.11291965,
           "time": 1798477540
+        },
+        {
+          "drawdown_pct": 2.985465,
+          "equity": 9923.72635727,
+          "peak": 10229.11291965,
+          "time": 1798481092
         }
       ],
       "last_signal": {
@@ -15589,23 +15638,6 @@
       "max_drawdown_pct": 4.056904963508566,
       "open": [
         {
-          "altname": "NIGHTUSD",
-          "direction": "SHORT",
-          "entry": 0.03810712199999999,
-          "entry_execution_cost": 0.6003602161297815,
-          "entry_reference_price": 0.03813,
-          "entry_time": 1798466400,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 26.507259023691546,
-          "last_checked_time": 1798473600,
-          "last_price": 0.0387,
-          "pair": "NIGHTUSD",
-          "qty": 26241.813800580378,
-          "signal_time": 1798462800,
-          "stop": 0.03911723735350141,
-          "target": 0.03558183361624646
-        },
-        {
           "altname": "VVVUSD",
           "direction": "LONG",
           "entry": 33.785258999999996,
@@ -15614,8 +15646,8 @@
           "entry_time": 1798473600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 36.90194170413069,
-          "last_checked_time": 1798473599,
-          "last_price": 33.93,
+          "last_checked_time": 1798477200,
+          "last_price": 35.059,
           "pair": "VVVUSD",
           "qty": 29.598707530997473,
           "signal_time": 1798470000,
@@ -15629,7 +15661,7 @@
       "status": "RUNNING"
     },
     "risk_35": {
-      "balance": 9890.23631515943,
+      "balance": 9863.113151780326,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -16206,9 +16238,33 @@
           "stop": 0.8014511831355082,
           "target": 0.7559353101612294,
           "total_execution_cost": 1.1756194137522962
+        },
+        {
+          "altname": "NIGHTUSD",
+          "direction": "SHORT",
+          "entry": 0.03810712199999999,
+          "entry_execution_cost": 0.6003602161297815,
+          "entry_reference_price": 0.03813,
+          "entry_time": 1798466400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.039140707695913504,
+          "exit_execution_cost": 0.6159043554140965,
+          "exit_reason": "STOP",
+          "exit_reference_price": 0.03911723735350141,
+          "exit_time": 1798477200,
+          "initial_stop_risk_usd": 26.507259023691546,
+          "last_checked_time": 1798473600,
+          "last_price": 0.03872,
+          "net_pnl": -27.123163379105645,
+          "pair": "NIGHTUSD",
+          "qty": 26241.813800580378,
+          "signal_time": 1798462800,
+          "stop": 0.03911723735350141,
+          "target": 0.03558183361624646,
+          "total_execution_cost": 1.216264571543878
         }
       ],
-      "equity": 9877.560612211088,
+      "equity": 9898.280578581183,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -17577,6 +17633,12 @@
           "equity": 9877.56061221,
           "peak": 10180.90655951,
           "time": 1798477540
+        },
+        {
+          "drawdown_pct": 2.776039,
+          "equity": 9898.28057858,
+          "peak": 10180.90655951,
+          "time": 1798481092
         }
       ],
       "last_signal": {
@@ -17603,23 +17665,6 @@
       "max_drawdown_pct": 3.833782052260306,
       "open": [
         {
-          "altname": "NIGHTUSD",
-          "direction": "SHORT",
-          "entry": 0.03810712199999999,
-          "entry_execution_cost": 0.6003602161297815,
-          "entry_reference_price": 0.03813,
-          "entry_time": 1798466400,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 26.507259023691546,
-          "last_checked_time": 1798473600,
-          "last_price": 0.0387,
-          "pair": "NIGHTUSD",
-          "qty": 26241.813800580378,
-          "signal_time": 1798462800,
-          "stop": 0.03911723735350141,
-          "target": 0.03558183361624646
-        },
-        {
           "altname": "VVVUSD",
           "direction": "LONG",
           "entry": 33.785258999999996,
@@ -17628,8 +17673,8 @@
           "entry_time": 1798473600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 34.999999999999936,
-          "last_checked_time": 1798473599,
-          "last_price": 33.93,
+          "last_checked_time": 1798477200,
+          "last_price": 35.059,
           "pair": "VVVUSD",
           "qty": 28.073177609213662,
           "signal_time": 1798470000,
@@ -17643,7 +17688,7 @@
       "status": "RUNNING"
     },
     "risk_50": {
-      "balance": 9906.347045199487,
+      "balance": 9879.223881820382,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -18220,9 +18265,33 @@
           "stop": 0.8014511831355082,
           "target": 0.7559353101612294,
           "total_execution_cost": 1.1756194137522962
+        },
+        {
+          "altname": "NIGHTUSD",
+          "direction": "SHORT",
+          "entry": 0.03810712199999999,
+          "entry_execution_cost": 0.6003602161297815,
+          "entry_reference_price": 0.03813,
+          "entry_time": 1798466400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.039140707695913504,
+          "exit_execution_cost": 0.6159043554140965,
+          "exit_reason": "STOP",
+          "exit_reference_price": 0.03911723735350141,
+          "exit_time": 1798477200,
+          "initial_stop_risk_usd": 26.507259023691546,
+          "last_checked_time": 1798473600,
+          "last_price": 0.03872,
+          "net_pnl": -27.123163379105645,
+          "pair": "NIGHTUSD",
+          "qty": 26241.813800580378,
+          "signal_time": 1798462800,
+          "stop": 0.03911723735350141,
+          "target": 0.03558183361624646,
+          "total_execution_cost": 1.216264571543878
         }
       ],
-      "equity": 9893.861092239405,
+      "equity": 9916.302348497225,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -19591,6 +19660,12 @@
           "equity": 9893.86109224,
           "peak": 10221.68891088,
           "time": 1798477540
+        },
+        {
+          "drawdown_pct": 2.987633,
+          "equity": 9916.3023485,
+          "peak": 10221.68891088,
+          "time": 1798481092
         }
       ],
       "last_signal": {
@@ -19617,23 +19692,6 @@
       "max_drawdown_pct": 4.059851492043108,
       "open": [
         {
-          "altname": "NIGHTUSD",
-          "direction": "SHORT",
-          "entry": 0.03810712199999999,
-          "entry_execution_cost": 0.6003602161297815,
-          "entry_reference_price": 0.03813,
-          "entry_time": 1798466400,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 26.507259023691546,
-          "last_checked_time": 1798473600,
-          "last_price": 0.0387,
-          "pair": "NIGHTUSD",
-          "qty": 26241.813800580378,
-          "signal_time": 1798462800,
-          "stop": 0.03911723735350141,
-          "target": 0.03558183361624646
-        },
-        {
           "altname": "VVVUSD",
           "direction": "LONG",
           "entry": 33.785258999999996,
@@ -19642,8 +19700,8 @@
           "entry_time": 1798473600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 36.90194170413069,
-          "last_checked_time": 1798473599,
-          "last_price": 33.93,
+          "last_checked_time": 1798477200,
+          "last_price": 35.059,
           "pair": "VVVUSD",
           "qty": 29.598707530997473,
           "signal_time": 1798470000,
@@ -19657,6 +19715,6 @@
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-28T17:05:40Z",
+  "updated_utc": "2026-12-28T18:04:52Z",
   "version": 1
 }
