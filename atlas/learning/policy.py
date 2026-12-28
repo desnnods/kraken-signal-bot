@@ -267,3 +267,57 @@ def evaluate(research, state):
     return {"mode": "pre_quote_paper_challenger_only", "counts": dict(counts),
             "comparison": adaptive.compare(rows),
             "limitations": "Matched opportunity markouts, not portfolio returns or additional independent trades. No promotion."}
+
+
+def score_frozen_smoke(record, *, now=None, feed=None):
+    """Measure a sealed prospective public-data smoke cohort without changing it."""
+    import math
+    import time
+    from atlas.intelligence import market_data
+    from atlas.strategies.discovery import update_outcome
+    verify(record)
+    if record.get("mode")!="bounded_real_public_shadow_prospective_decisions_only":
+        raise ValueError("Unsupported frozen prospective cohort")
+    now=time.time() if now is None else float(now)
+    state=archive(record["policy_archive"])
+    signals=deepcopy(record["signal_records"])
+    if not signals or len({s["id"] for s in signals})!=len(signals):
+        raise ValueError("Missing or duplicate smoke observations")
+    for s in signals:
+        d=s.get("shadow_decision")
+        verify(d)
+        entry=adapters.epoch(s.get("entry_time"))
+        if entry is None or entry<d["decision_epoch"] or str(HORIZON) in s.get("markouts",{}):
+            raise ValueError("Cohort must contain original pre-outcome executable entries")
+    # Earliest full candle close that meets the frozen entry + horizon.
+    due=max(math.ceil((s["entry_time"]+HORIZON*3600)/3600)*3600 for s in signals)
+    base={"mode":"bounded_prospective_smoke_outcome_only","record_sha256":record["sha256"],
+          "source_commit":record["source_commit"],"due_epoch":due,"evaluated_utc":evo.iso(now)}
+    if now<due:
+        return {**base,"status":"NOT_DUE"}
+    feed=feed or market_data.public_market
+    bars_by_pair={}
+    failures={}
+    for pair in sorted({s["pair"] for s in signals}):
+        try:
+            raw=feed("OHLC",{"pair":pair,"interval":60})
+            if not market_data._current_forming_bar(raw,3600,now):
+                raise ValueError("Stale public OHLC")
+            bars=market_data.closed_candles(raw,720)
+            if not bars or not 0<=now-bars[-1]["time"]-3600<3600:
+                raise ValueError("No current completed candle")
+            bars_by_pair[pair]=bars
+        except Exception as exc:
+            failures[pair]=type(exc).__name__+": "+str(exc)[:160]
+    for s in signals:
+        if s["pair"] in bars_by_pair:
+            update_outcome(s,bars_by_pair[s["pair"]])
+    report=evaluate({"updated_utc":now,"signals":signals},state)
+    return {**base,"status":"INCOMPLETE_SOURCE" if failures else
+            "PENDING" if report["counts"]["pending_outcomes"] else
+            "INCOMPLETE_OUTCOMES" if report["counts"]["missing_or_invalid_outcomes"] else "OUTCOMES_EVALUATED",
+            "failed_pairs":failures,"evaluation":report,
+            "outcomes":[{"signal_id":s["id"],"decision_sha256":s["shadow_decision"]["sha256"],
+                         "entry_time":s["entry_time"],"markout_4h":s.get("markouts",{}).get(str(HORIZON)),
+                         "markout_gap":s.get("markout_gaps",{}).get(str(HORIZON))} for s in signals],
+            "limitations":"Bounded matched opportunity markouts, not portfolio returns or additional independent trades. No promotion."}

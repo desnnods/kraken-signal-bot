@@ -192,6 +192,67 @@ class CycleTest(unittest.TestCase):
         self.assertIsNone(self.archive.cycle_result("fixture-test","fixture-1"))
         self.assertEqual(self.archive.db.execute("SELECT COUNT(*) FROM cycle_heads").fetchone()[0],0)
 
+    def test_backup_resume_reuses_only_validated_stages(self):
+        def fail(root,stage):
+            result=self.runner(root,stage)
+            if stage=="challenge":
+                raise RuntimeError("interrupted after stage write")
+            return result
+        with self.assertRaises(RuntimeError):
+            self.cycle(fail)
+        staged=self.archive.staged_progress("fixture-test","fixture-1")
+        self.assertEqual([x["stage"] for x in staged["stages"]],list(STAGES[:4]))
+        self.assertIsNone(self.archive.cycle_result("fixture-test","fixture-1"))
+        self.assertIsNone(self.archive.db.execute("SELECT snapshot_id FROM cycle_heads").fetchone())
+        self.assertEqual(self.archive.db.execute("SELECT complete FROM snapshots WHERE id=?",(staged["snapshot"],)).fetchone(),(0,))
+        backup=self.root/"resume.sqlite"
+        self.archive.backup(backup)
+        recovered=Archive(backup)
+        try:
+            self.calls.clear()
+            result=PaperCycle(recovered).run(self.seed,"fixture-1",stream="fixture-test",
+                runner=self.runner,preflight=lambda:public_preflight(self.feed),mode="synthetic-fixture")
+            self.assertEqual(self.calls,list(STAGES[4:]))
+            self.assertEqual(result["status"],"COMMITTED")
+            self.assertEqual([x["stage"] for x in result["report"]["stages"]],list(STAGES))
+            self.assertIsNone(recovered.staged_progress("fixture-test","fixture-1"))
+            self.assertEqual(recovered.read(result["snapshot"],"research_records/original.json"),
+                             self.archive.read(self.seed,"research_records/original.json"))
+            self.assertEqual(recovered.db.execute("PRAGMA integrity_check").fetchone(),("ok",))
+        finally:
+            recovered.close()
+
+    def test_stage_checkpoint_is_not_a_valid_parent_and_code_change_refused(self):
+        def fail(root,stage):
+            if stage=="discovery":
+                raise RuntimeError("test failure")
+            return self.runner(root,stage)
+        with self.assertRaises(RuntimeError):
+            self.cycle(fail)
+        staged=self.archive.staged_progress("fixture-test","fixture-1")
+        from atlas.core import Controller
+        with self.assertRaisesRegex(ValueError,"not a complete audit/replay source"):
+            Controller(self.archive,staged["snapshot"])
+        with self.assertRaisesRegex(ValueError,"staged state cannot be a cycle parent"):
+            self.cycle(slot="other",parent=staged["snapshot"])
+        with patch("atlas.cycle.code_fingerprint",return_value="changed-code"):
+            with self.assertRaisesRegex(ValueError,"code changed"):
+                self.cycle()
+        self.assertIsNone(self.archive.cycle_result("fixture-test","fixture-1"))
+
+    def test_expired_stage_progress_cannot_resume(self):
+        def fail(root,stage):
+            if stage=="discovery":
+                raise RuntimeError("test failure")
+            return self.runner(root,stage)
+        with self.assertRaises(RuntimeError):
+            self.cycle(fail)
+        later=time.time()+3601
+        with patch("time.time",return_value=later):
+            with self.assertRaisesRegex(ValueError,"expired"):
+                self.cycle()
+        self.assertIsNone(self.archive.cycle_result("fixture-test","fixture-1"))
+
     def test_preflight_stale_no_checkpoint(self):
         def stale(endpoint,params):
             data=self.feed(endpoint,params)

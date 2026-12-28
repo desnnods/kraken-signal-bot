@@ -34,6 +34,11 @@ CREATE TABLE IF NOT EXISTS cycle_results (
  snapshot_id TEXT NOT NULL REFERENCES snapshots(id), result BLOB NOT NULL,
  PRIMARY KEY(stream,slot)
 );
+CREATE TABLE IF NOT EXISTS cycle_progress (
+ stream TEXT NOT NULL, slot TEXT NOT NULL, parent_id TEXT NOT NULL REFERENCES snapshots(id),
+ snapshot_id TEXT NOT NULL REFERENCES snapshots(id), progress BLOB NOT NULL,
+ PRIMARY KEY(stream,slot)
+);
 CREATE TABLE IF NOT EXISTS cycle_failures (
  id INTEGER PRIMARY KEY, stream TEXT NOT NULL, slot TEXT NOT NULL,
  parent_id TEXT NOT NULL REFERENCES snapshots(id), stage TEXT NOT NULL,
@@ -177,6 +182,50 @@ class Archive:
         if row and row[0]!=parent:
             raise ValueError("Stale cycle parent; use the current stream head")
 
+    def staged_progress(self,stream,slot):
+        row=self.db.execute("SELECT snapshot_id,progress FROM cycle_progress WHERE stream=? AND slot=?",
+                            (stream,slot)).fetchone()
+        if row is None:
+            return None
+        progress=json.loads(row[1])
+        manifest=self.manifest(row[0])
+        if (manifest.get("origin")!="staged_paper_checkpoint"
+                or manifest.get("progress_sha256")!=hashlib.sha256(canonical(progress)).hexdigest()):
+            raise ValueError("Staged checkpoint evidence integrity failure")
+        return {"snapshot":row[0],**progress}
+
+    def save_stage(self,stream,slot,parent,data,mode,progress):
+        """Persist validated scratch state without advancing the committed stream."""
+        baseline=self.manifest(parent)
+        records={name:(hashlib.sha256(raw).hexdigest(),git_blob(raw),raw) for name,raw in data.items()}
+        manifest={"source_commit":baseline["source_commit"],"origin":"staged_paper_checkpoint",
+                  "parent_snapshot":parent,"cycle_mode":mode,"stream":stream,"slot":slot,
+                  "progress_sha256":hashlib.sha256(canonical(progress)).hexdigest(),
+                  "expected":{n:v[1] for n,v in records.items()},
+                  "included":{n:v[0] for n,v in records.items()},"missing":[]}
+        encoded=canonical(manifest)
+        sid=hashlib.sha256(encoded).hexdigest()
+        with self.transaction():
+            if self.cycle_result(stream,slot):
+                raise ValueError("Slot already committed; stale stage writer")
+            self.assert_cycle_head(stream,parent)
+            old=self.staged_progress(stream,slot)
+            if old:
+                if (old["parent_snapshot"]!=parent or old["mode"]!=mode
+                        or old["code_sha256"]!=progress["code_sha256"]
+                        or old["started_epoch"]!=progress["started_epoch"]
+                        or old["stages"]!=progress["stages"][:-1]):
+                    raise ValueError("Concurrent or incompatible staged checkpoint")
+            elif len(progress["stages"])!=1:
+                raise ValueError("First staged checkpoint must contain one stage")
+            self.db.execute("INSERT OR IGNORE INTO snapshots VALUES (?,?,?,0)",(sid,baseline["source_commit"],encoded))
+            for name,(digest,sha,raw) in records.items():
+                self.db.execute("INSERT OR IGNORE INTO blobs VALUES (?,?,?)",(digest,sha,raw))
+                self.db.execute("INSERT OR IGNORE INTO files VALUES (?,?,?)",(sid,name,digest))
+            self.db.execute("INSERT INTO cycle_progress VALUES (?,?,?,?,?) ON CONFLICT(stream,slot) DO UPDATE SET snapshot_id=excluded.snapshot_id,progress=excluded.progress",
+                            (stream,slot,parent,sid,canonical(progress)))
+        return sid
+
     def record_cycle_failure(self,stream,slot,parent,stage,error):
         with self.transaction():
             self.db.execute("INSERT INTO cycle_failures(stream,slot,parent_id,stage,error) VALUES (?,?,?,?,?)",
@@ -210,4 +259,5 @@ class Archive:
                             (stream,slot,parent,sid,canonical(result)))
             self.db.execute("INSERT INTO cycle_heads VALUES (?,?) ON CONFLICT(stream) DO UPDATE SET snapshot_id=excluded.snapshot_id",
                             (stream,sid))
+            self.db.execute("DELETE FROM cycle_progress WHERE stream=? AND slot=?",(stream,slot))
         return result

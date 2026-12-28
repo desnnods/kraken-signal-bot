@@ -319,6 +319,22 @@ def bootstrap_policy(root):
             "publication_sha256":published["latest"],
             "source_updated_utc":prior["updated_utc"]}
 
+def collect_checkpoint(root,manifest,archive,parent):
+    """Read exactly inventoried state and derived research chunks; never lose dated records."""
+    data={}
+    for name in manifest["included"]:
+        if not name.startswith("live_research_state.json.chunks/"):
+            data[name]=(root/name).read_bytes()
+    chunk_dir=root/"live_research_state.json.chunks"
+    if chunk_dir.exists():
+        for p in chunk_dir.glob("*.gz"):
+            data[str(p.relative_to(root))]=p.read_bytes()
+    for name in manifest["included"]:
+        if name.startswith("research_records/") and data[name]!=archive.read(parent,name):
+            raise ValueError("Historical research record modified")
+    return data
+
+
 class PaperCycle:
     def __init__(self,archive):
         self.archive=archive
@@ -331,22 +347,40 @@ class PaperCycle:
                 raise ValueError("Slot already committed with another parent")
             return existing
         manifest=self.archive.manifest(snapshot_id)
-        if manifest["missing"]:
-            raise ValueError("Complete checkpoint required")
+        if manifest["missing"] or manifest.get("origin")=="staged_paper_checkpoint":
+            raise ValueError("Complete checkpoint required; staged state cannot be a cycle parent")
         if manifest.get("cycle_mode") not in (None,mode):
             raise ValueError("Cross-mode checkpoint is forbidden")
         self.archive.assert_cycle_head(stream,snapshot_id)
         stages=[]
         code=code_fingerprint()
+        started=time.time()
         stage="preflight"
         try:
             pre=preflight()
             with TemporaryDirectory(prefix="atlas-cycle-") as tmp:
                 root=Path(tmp)/"checkpoint"
-                self.archive.export(snapshot_id,root)
-                stage="bootstrap_policy"
-                bootstrap=bootstrap_policy(root)
-                for stage in STAGES:
+                progress=self.archive.staged_progress(stream,slot)
+                if progress:
+                    stage="resume"
+                    if (progress["parent_snapshot"]!=snapshot_id or progress["mode"]!=mode
+                            or progress["code_sha256"]!=code):
+                        raise ValueError("Staged checkpoint parent, mode or code changed")
+                    started=progress["started_epoch"]
+                    if not 0<=time.time()-started<=3600:
+                        raise ValueError("Staged checkpoint expired; start a fresh current slot")
+                    stages=progress["stages"]
+                    if tuple(row["stage"] for row in stages)!=STAGES[:len(stages)]:
+                        raise ValueError("Invalid staged checkpoint order")
+                    self.archive.export(progress["snapshot"],root)
+                    bootstrap=progress["policy_bootstrap"]
+                    original_pre=progress["preflight"]
+                else:
+                    self.archive.export(snapshot_id,root)
+                    stage="bootstrap_policy"
+                    bootstrap=bootstrap_policy(root)
+                    original_pre=pre
+                for stage in STAGES[len(stages):]:
                     before=ledger(root,stage)
                     report=runner(root,stage)
                     after=ledger(root,stage)
@@ -359,25 +393,20 @@ class PaperCycle:
                                    "handoff_evidence":handoff_evidence(stage,before,after)})
                     if report.get("coverage_status")=="DEGRADED":
                         raise ValueError(f"{stage} has failed data requests; complete checkpoint deferred: {report.get('failed_requests',[])[:1]}")
-                # Preserve all dated research files. New chunks may supersede
-                # only derived chunk layouts; every previous snapshot stays archived.
-                data={}
-                for name in manifest["included"]:
-                    if not name.startswith("live_research_state.json.chunks/"):
-                        data[name]=(root/name).read_bytes()
-                chunk_dir=root/"live_research_state.json.chunks"
-                if chunk_dir.exists():
-                    for p in chunk_dir.glob("*.gz"):
-                        data[str(p.relative_to(root))]=p.read_bytes()
+                    if code_fingerprint()!=code:
+                        raise ValueError("Controller or specialist code changed during cycle")
+                    data=collect_checkpoint(root,manifest,self.archive,snapshot_id)
+                    self.archive.save_stage(stream,slot,snapshot_id,data,mode,
+                        {"parent_snapshot":snapshot_id,"mode":mode,"code_sha256":code,
+                         "started_epoch":started,"preflight":original_pre,"policy_bootstrap":bootstrap,
+                         "stages":stages})
+                data=collect_checkpoint(root,manifest,self.archive,snapshot_id)
                 from .legacy_storage import verify_research
                 verify_research(root/FILES["independent"])
-                for name in manifest["included"]:
-                    if name.startswith("research_records/") and data[name]!=self.archive.read(snapshot_id,name):
-                        raise ValueError("Historical research record modified")
                 if code_fingerprint()!=code:
                     raise ValueError("Controller or specialist code changed during cycle")
                 return self.archive.commit_cycle(stream,slot,snapshot_id,data,mode,
-                    {"preflight":pre,"policy_bootstrap":bootstrap,"stages":stages,"code_sha256":code})
+                    {"preflight":original_pre,"last_preflight":pre,"policy_bootstrap":bootstrap,"stages":stages,"code_sha256":code})
         except Exception as exc:
             self.archive.record_cycle_failure(stream,slot,snapshot_id,stage,type(exc).__name__+": "+str(exc)[:240])
             raise

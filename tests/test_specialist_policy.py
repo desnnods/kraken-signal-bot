@@ -55,6 +55,32 @@ class PolicyTests(unittest.TestCase):
         self.state=policy.publish(self.source,now=self.now-10)
         self.active=policy.current({"specialist_policy":self.state})
 
+    def test_frozen_smoke_waits_then_scores_exact_original_quote(self):
+        s,b=candidate("smoke",self.now,False)
+        s["shadow_decision"]=policy.decide(s,b,self.active,self.now)
+        scanner.enter_at_quote(s,{"ask":100.1,"bid":99.9,"last":100},self.now+1)
+        record=policy.sealed({"mode":"bounded_real_public_shadow_prospective_decisions_only",
+            "source_commit":"a"*40,"policy_archive":self.state,"signal_records":[s]})
+        with patch("atlas.intelligence.market_data.public_market") as fetch:
+            result=policy.score_frozen_smoke(record,now=self.now+3600)
+            self.assertEqual(result["status"],"NOT_DUE")
+            fetch.assert_not_called()
+        due=result["due_epoch"]
+        current=int(due//3600)*3600
+        def feed(endpoint,params):
+            self.assertEqual(endpoint,"OHLC")
+            return {params["pair"]:[[current-(7-i)*3600,100,104,96,103,103,200,10]
+                                      for i in range(8)],"last":current}
+        result=policy.score_frozen_smoke(record,now=due+15,feed=feed)
+        self.assertEqual(result["status"],"OUTCOMES_EVALUATED")
+        self.assertEqual(result["evaluation"]["counts"]["matched_outcomes"],1)
+        self.assertEqual(result["evaluation"]["counts"]["ABSTAIN"],1)
+        self.assertEqual(result["outcomes"][0]["decision_sha256"],s["shadow_decision"]["sha256"])
+        self.assertFalse(s["markouts"])
+        bad=copy.deepcopy(record);bad["signal_records"][0]["entry_price"]=999
+        with self.assertRaises(ValueError):
+            policy.score_frozen_smoke(bad,now=due+15,feed=feed)
+
     def test_learned_departments_select_and_abstain_long_and_short(self):
         for side in ("LONG","SHORT"):
             for good in (True,False):

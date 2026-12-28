@@ -403,3 +403,46 @@ All 240 offline tests passed, including original-order lookahead,
 rollover refresh, unchanged default behavior, and the actual scanner's
 pre-quote policy decision ordering under two-worker lookahead. This
 three-market smoke test is not a full-universe performance benchmark.
+
+## Phase 7 — validated-stage recovery and actual prospective policy handoff (28 December)
+
+The existing SQLite archive now records each validated stage using content-
+addressed, transactionally stored scratch snapshots and a cycle-progress
+pointer. These snapshots are marked incomplete, cannot become the stream
+head, cannot be a cycle parent or complete audit/replay source, and cannot
+be exported by the production-facing CLI. Once all seven stages pass,
+the complete checkpoint advances the head and removes the progress pointer.
+A same-slot retry restores only prior successful stages, validates source,
+mode, parent, code fingerprint, stage order and bounded age, then resumes.
+An expired stage must not be used for a later slot. The development-only
+workflow attempts to back up interrupted runs and retains artifacts for
+seven days; hard job cancellation can still prevent artifact upload.
+Use `python -m atlas --db <archive> progress --stream public-shadow-validation --slot <UTC-hour>`
+to inspect staged progress. A backed-up interrupted fixture was recovered
+and completed without repeating its four successful stages. No production
+schedule or trading rule was changed.
+
+A fresh pinned main archive (34 byte-verified files, including all seven
+ledgers, compressed research and both challenge accounts) was retrieved
+from b82dce91020688914b623995b1689cdef66505d4. On 28 December, real public
+Kraken data and its prior research generated a frozen specialist model
+from 60,730 historical training observations (133 qualified groups,
+16 positive cost-stressed groups). An explicitly bounded eight-market
+shadow smoke scan then recorded 19 actual executable baseline quote
+entries (9 LONG, 10 SHORT). All 19 pre-quote policy decisions were ABSTAIN
+due to nonpositive matured specialist evidence. There were no selected
+challenger entries and no new independent production trades. The historical
+68,101 research signals were retained. No requested market endpoint failed.
+
+The exact sealed prospective records and the model are stored in the
+dated research record `research_records/paper_validation/2026-12-28T100117Z-prospective-specialist-smoke.json`.
+Their four-hour markouts are due after 2026-12-28 15:00 UTC. Use
+`python -m atlas score-frozen-smoke <dated-record>` to obtain a separate
+actual outcome report from public closed candles after maturity; before
+maturity it returns NOT_DUE without requesting data. The original frozen
+quotes/decisions are never changed. Missing/late markouts are not zero
+returns, and this small matched cohort does not establish a portfolio edge.
+The full seven-stage real-market cycle is still a separate deployment gate.
+
+Offline regression: 244 tests passed, including SQLite backup and same-slot
+resume, stale/incompatible-stage rejection, and frozen cohort scoring.

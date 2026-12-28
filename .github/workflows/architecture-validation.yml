@@ -9,7 +9,7 @@ on:
         type: boolean
         default: false
       resume_run_id:
-        description: Prior successful shadow workflow run ID (blank starts a new isolated archive)
+        description: Prior shadow workflow run ID with checkpoint artifact (blank starts a new isolated archive)
         type: string
         required: false
         default: ''
@@ -81,7 +81,10 @@ jobs:
                   raise SystemExit("Recovered shadow database is corrupt")
               row = db.execute("SELECT snapshot_id FROM cycle_heads WHERE stream=?",("public-shadow-validation",)).fetchone()
               if not row:
-                  raise SystemExit("Recovered database has no prior public-shadow-validation head; refusing reset")
+                  staged = db.execute("SELECT parent_id FROM cycle_progress WHERE stream=?",("public-shadow-validation",)).fetchall()
+                  seeds = db.execute("SELECT id FROM snapshots WHERE complete=1").fetchall()
+                  if not staged or len(seeds) != 1 or any(p != seeds[0][0] for p in staged):
+                      raise SystemExit("Recovered database lacks a compatible completed head or staged seed")
           PY_CHECKPOINT
       - name: Run unified paper-only shadow cycle
         shell: bash
@@ -101,9 +104,14 @@ jobs:
           PY_HEAD
           )
           python -m atlas --db "$RUNNER_TEMP/atlas.sqlite" cycle "$SNAPSHOT" --slot "$(date -u +%Y-%m-%dT%H:00Z)" --stream public-shadow-validation > "$RUNNER_TEMP/atlas-cycle-result.json"
-      - name: Make verified recoverable checkpoint
-        run: python -m atlas --db "$RUNNER_TEMP/atlas.sqlite" backup "$RUNNER_TEMP/atlas-backup.sqlite"
+      - name: Make verified recoverable checkpoint including interrupted stages
+        if: always()
+        run: |
+          if test -s "$RUNNER_TEMP/atlas.sqlite"; then
+            python -m atlas --db "$RUNNER_TEMP/atlas.sqlite" backup "$RUNNER_TEMP/atlas-backup.sqlite"
+          fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: isolated-paper-shadow
           path: |

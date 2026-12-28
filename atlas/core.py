@@ -21,6 +21,8 @@ class Controller:
         self.archive = archive
         self.snapshot_id = snapshot_id
         self.manifest = archive.manifest(snapshot_id)
+        if self.manifest.get("origin")=="staged_paper_checkpoint":
+            raise ValueError("Staged checkpoint is not a complete audit/replay source")
         self.source = self.manifest["source_commit"]
 
     def message(self, department, status, payload):
