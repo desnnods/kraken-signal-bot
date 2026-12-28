@@ -1,0 +1,53 @@
+{
+  "mode": "real_public_shadow_stage_recovery_only",
+  "observed_utc": "2026-12-28T10:09:04.815186+00:00",
+  "parent_source_commit": "b82dce91020688914b623995b1689cdef66505d4",
+  "source_file_count": 34,
+  "staged_progress": {
+    "snapshot": "95bb36508107ba4df8495ee198a1ad3677e539146ce48557d3ba5eca7852080b",
+    "code_sha256": "59ae6e97860712b5453417f9d9e0dfacf229cb47523445ba98118da9e7b90500",
+    "mode": "public-shadow",
+    "parent_snapshot": "8c87080fcbf0a1b5792fbd1f86a884dbec03bcc4a96ef6f39849b13ffa55eb97",
+    "policy_bootstrap": {
+      "publication_sha256": "ef0eaa9fa6a7d16fa845059a236364c435b71cf4caa2ed4ffb30b3e87bf8267f",
+      "source_updated_utc": "2026-12-28T09:04:56Z",
+      "status": "BOOTSTRAPPED_FROM_PARENT_RESEARCH"
+    },
+    "preflight": {
+      "closed_candle_time": 1798448400,
+      "observed_utc": "2026-12-28T10:02:47.191579+00:00"
+    },
+    "stages": [
+      {
+        "handoff_evidence": {},
+        "result": {
+          "coverage_status": "OBSERVED",
+          "elapsed_seconds": 304.736,
+          "failed_requests": [],
+          "requests": {
+            "AssetPairs": 1,
+            "OHLC": 74,
+            "Ticker": 1,
+            "fresh_ohlc": 74,
+            "requested_AssetPairs": 1,
+            "requested_OHLC": 74,
+            "requested_Ticker": 1
+          },
+          "stage": "paper",
+          "usable_markets": 37
+        },
+        "source_time": 1798452502,
+        "stage": "paper"
+      }
+    ],
+    "started_epoch": 1798452162.5155256
+  },
+  "backup_restoration": "verified_sqlite_integrity_check_ok",
+  "stage_complete_flag": 0,
+  "committed_stream_head": [],
+  "paper_closures_before": 542,
+  "paper_closures_after": 543,
+  "prior_closed_prefix_identical": true,
+  "new_shadow_closures_not_production_trades": 1,
+  "limitations": "First real stage validated and recoverable; no full seven-stage commit or prospective outcome improvement asserted. Running recovery patch predates final score-only addition; exact code fingerprint recorded."
+}
