@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9397.472918725289,
     "diagnostics": {
-      "actual_exposure_pct": 5.274,
+      "actual_exposure_pct": 5.2855,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 21
     },
-    "equity": 9920.373751929636,
+    "equity": 9921.581672631473,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6327,6 +6327,12 @@
         "equity": 9920.37375193,
         "peak": 10001.23361667,
         "time": 1798445102
+      },
+      {
+        "drawdown_pct": 0.796421,
+        "equity": 9921.58167263,
+        "peak": 10001.23361667,
+        "time": 1798448713
       }
     ],
     "last_signal_day": 1798329600,
@@ -7563,7 +7569,7 @@
         "total_execution_cost": 0.6943100586849404
       }
     ],
-    "equity": 9970.973790950955,
+    "equity": 9969.725426777914,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -13366,6 +13372,12 @@
         "equity": 9970.97379095,
         "peak": 10076.69399891,
         "time": 1798445102
+      },
+      {
+        "drawdown_pct": 1.061544,
+        "equity": 9969.72542678,
+        "peak": 10076.69399891,
+        "time": 1798448713
       }
     ],
     "last_signal": {
@@ -13403,8 +13415,8 @@
         "entry_time": 1798412400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.913280176786259,
-        "last_checked_time": 1798441200,
-        "last_price": 0.110668,
+        "last_checked_time": 1798444800,
+        "last_price": 0.110298,
         "pair": "XXLMZUSD",
         "qty": 6005.636005705863,
         "signal_time": 1798408800,
@@ -13420,28 +13432,34 @@
         "entry_time": 1798416000,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.916721878721239,
-        "last_checked_time": 1798441200,
-        "last_price": 0.7668,
+        "last_checked_time": 1798444800,
+        "last_price": 0.76753,
         "pair": "XXRPZUSD",
         "qty": 762.5587362707114,
         "signal_time": 1798412400,
         "stop": 0.8014511831355082,
         "target": 0.7559353101612294
+      },
+      {
+        "altname": "XBTUSD",
+        "direction": "SHORT",
+        "entry": 47944.11626,
+        "entry_execution_cost": 0.3561437863004771,
+        "entry_reference_price": 47972.9,
+        "entry_time": 1798444800,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 9.972640207646045,
+        "last_checked_time": 1798444799,
+        "last_price": 48150.8,
+        "pair": "XXBTZUSD",
+        "qty": 0.012373089331007373,
+        "signal_time": 1798441200,
+        "stop": 48750.110619278916,
+        "target": 45929.130361802716
       }
     ],
     "peak": 10076.69399891175,
-    "pending": [
-      {
-        "adx": 31.53641301025247,
-        "altname": "XBTUSD",
-        "direction": "SHORT",
-        "pair": "XXBTZUSD",
-        "signal_close": 47972.8,
-        "signal_time": 1798441200,
-        "stop_distance": 805.9943592789141,
-        "target_distance": 2014.9858981972852
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
@@ -13953,7 +13971,7 @@
           "total_execution_cost": 1.175185850934949
         }
       ],
-      "equity": 9906.701742831998,
+      "equity": 9904.121375145136,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -15268,6 +15286,12 @@
           "equity": 9906.70174283,
           "peak": 10229.11291965,
           "time": 1798445102
+        },
+        {
+          "drawdown_pct": 3.177123,
+          "equity": 9904.12137515,
+          "peak": 10229.11291965,
+          "time": 1798448713
         }
       ],
       "last_signal": {
@@ -15301,8 +15325,8 @@
           "entry_time": 1798412400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 14.533065526011143,
-          "last_checked_time": 1798441200,
-          "last_price": 0.110668,
+          "last_checked_time": 1798444800,
+          "last_price": 0.110298,
           "pair": "XXLMZUSD",
           "qty": 8804.381601225976,
           "signal_time": 1798408800,
@@ -15318,28 +15342,34 @@
           "entry_time": 1798416000,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 16.493868251575414,
-          "last_checked_time": 1798441200,
-          "last_price": 0.7668,
+          "last_checked_time": 1798444800,
+          "last_price": 0.76753,
           "pair": "XXRPZUSD",
           "qty": 1268.3166356742506,
           "signal_time": 1798412400,
           "stop": 0.8014511831355082,
           "target": 0.7559353101612294
+        },
+        {
+          "altname": "XBTUSD",
+          "direction": "SHORT",
+          "entry": 47944.11626,
+          "entry_execution_cost": 0.6003602161296557,
+          "entry_reference_price": 47972.9,
+          "entry_time": 1798444800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 16.811121408683842,
+          "last_checked_time": 1798444799,
+          "last_price": 48150.8,
+          "pair": "XXBTZUSD",
+          "qty": 0.020857616700598245,
+          "signal_time": 1798441200,
+          "stop": 48750.110619278916,
+          "target": 45929.130361802716
         }
       ],
       "peak": 10229.112919651396,
-      "pending": [
-        {
-          "adx": 31.53641301025247,
-          "altname": "XBTUSD",
-          "direction": "SHORT",
-          "pair": "XXBTZUSD",
-          "signal_close": 47972.8,
-          "signal_time": 1798441200,
-          "stop_distance": 805.9943592789141,
-          "target_distance": 2014.9858981972852
-        }
-      ],
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
@@ -15851,7 +15881,7 @@
           "total_execution_cost": 1.175185850934949
         }
       ],
-      "equity": 9883.167004017267,
+      "equity": 9880.586636330405,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -17166,6 +17196,12 @@
           "equity": 9883.16700402,
           "peak": 10180.90655951,
           "time": 1798445102
+        },
+        {
+          "drawdown_pct": 2.949835,
+          "equity": 9880.58663633,
+          "peak": 10180.90655951,
+          "time": 1798448713
         }
       ],
       "last_signal": {
@@ -17199,8 +17235,8 @@
           "entry_time": 1798412400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 14.533065526011143,
-          "last_checked_time": 1798441200,
-          "last_price": 0.110668,
+          "last_checked_time": 1798444800,
+          "last_price": 0.110298,
           "pair": "XXLMZUSD",
           "qty": 8804.381601225976,
           "signal_time": 1798408800,
@@ -17216,28 +17252,34 @@
           "entry_time": 1798416000,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 16.493868251575414,
-          "last_checked_time": 1798441200,
-          "last_price": 0.7668,
+          "last_checked_time": 1798444800,
+          "last_price": 0.76753,
           "pair": "XXRPZUSD",
           "qty": 1268.3166356742506,
           "signal_time": 1798412400,
           "stop": 0.8014511831355082,
           "target": 0.7559353101612294
+        },
+        {
+          "altname": "XBTUSD",
+          "direction": "SHORT",
+          "entry": 47944.11626,
+          "entry_execution_cost": 0.6003602161296557,
+          "entry_reference_price": 47972.9,
+          "entry_time": 1798444800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 16.811121408683842,
+          "last_checked_time": 1798444799,
+          "last_price": 48150.8,
+          "pair": "XXBTZUSD",
+          "qty": 0.020857616700598245,
+          "signal_time": 1798441200,
+          "stop": 48750.110619278916,
+          "target": 45929.130361802716
         }
       ],
       "peak": 10180.90655951241,
-      "pending": [
-        {
-          "adx": 31.53641301025247,
-          "altname": "XBTUSD",
-          "direction": "SHORT",
-          "pair": "XXBTZUSD",
-          "signal_close": 47972.8,
-          "signal_time": 1798441200,
-          "stop_distance": 805.9943592789141,
-          "target_distance": 2014.9858981972852
-        }
-      ],
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
@@ -17749,7 +17791,7 @@
           "total_execution_cost": 1.175185850934949
         }
       ],
-      "equity": 9899.277734057323,
+      "equity": 9896.697366370461,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -19064,6 +19106,12 @@
           "equity": 9899.27773406,
           "peak": 10221.68891088,
           "time": 1798445102
+        },
+        {
+          "drawdown_pct": 3.179431,
+          "equity": 9896.69736637,
+          "peak": 10221.68891088,
+          "time": 1798448713
         }
       ],
       "last_signal": {
@@ -19097,8 +19145,8 @@
           "entry_time": 1798412400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 14.533065526011143,
-          "last_checked_time": 1798441200,
-          "last_price": 0.110668,
+          "last_checked_time": 1798444800,
+          "last_price": 0.110298,
           "pair": "XXLMZUSD",
           "qty": 8804.381601225976,
           "signal_time": 1798408800,
@@ -19114,32 +19162,38 @@
           "entry_time": 1798416000,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 16.493868251575414,
-          "last_checked_time": 1798441200,
-          "last_price": 0.7668,
+          "last_checked_time": 1798444800,
+          "last_price": 0.76753,
           "pair": "XXRPZUSD",
           "qty": 1268.3166356742506,
           "signal_time": 1798412400,
           "stop": 0.8014511831355082,
           "target": 0.7559353101612294
+        },
+        {
+          "altname": "XBTUSD",
+          "direction": "SHORT",
+          "entry": 47944.11626,
+          "entry_execution_cost": 0.6003602161296557,
+          "entry_reference_price": 47972.9,
+          "entry_time": 1798444800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 16.811121408683842,
+          "last_checked_time": 1798444799,
+          "last_price": 48150.8,
+          "pair": "XXBTZUSD",
+          "qty": 0.020857616700598245,
+          "signal_time": 1798441200,
+          "stop": 48750.110619278916,
+          "target": 45929.130361802716
         }
       ],
       "peak": 10221.688910876721,
-      "pending": [
-        {
-          "adx": 31.53641301025247,
-          "altname": "XBTUSD",
-          "direction": "SHORT",
-          "pair": "XXBTZUSD",
-          "signal_close": 47972.8,
-          "signal_time": 1798441200,
-          "stop_distance": 805.9943592789141,
-          "target_distance": 2014.9858981972852
-        }
-      ],
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-28T08:05:02Z",
+  "updated_utc": "2026-12-28T09:05:13Z",
   "version": 1
 }
