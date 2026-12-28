@@ -1,23 +1,23 @@
 {
-  "generated_utc": "2026-12-28T04:02:55.498708+00:00",
+  "generated_utc": "2026-12-28T05:02:40.513472+00:00",
   "market": {
     "SOLUSD": {
-      "last": 59.27,
-      "change_24h_pct": -0.82,
-      "volume_24h_base": 305649.26369535,
-      "vwap_24h": 60.07684
+      "last": 59.22,
+      "change_24h_pct": -0.9,
+      "volume_24h_base": 298888.85887217,
+      "vwap_24h": 60.06944
     },
     "XETHZUSD": {
-      "last": 1561.32,
-      "change_24h_pct": -1.05,
-      "volume_24h_base": 34123.27265421,
-      "vwap_24h": 1588.23553
+      "last": 1556.93,
+      "change_24h_pct": -1.33,
+      "volume_24h_base": 34350.26023559,
+      "vwap_24h": 1587.83191
     },
     "XXBTZUSD": {
-      "last": 48495.7,
-      "change_24h_pct": -1.52,
-      "volume_24h_base": 4076.00661243,
-      "vwap_24h": 49481.69905
+      "last": 48296.8,
+      "change_24h_pct": -1.92,
+      "volume_24h_base": 4114.40896316,
+      "vwap_24h": 49447.23191
     }
   },
   "fear_greed": {
@@ -27,7 +27,7 @@
   },
   "macro_calendar": [
     {
-      "unavailable": "iCalendar: HTTPError: HTTP Error 403: Forbidden; HTML 2026: HTTPError: HTTP Error 403: Forbidden; HTML 2027: HTTPError: HTTP Error 403: Forbidden; Mirror 2027-01: HTTPError: HTTP Error 500: Server Error"
+      "unavailable": "iCalendar: HTTPError: HTTP Error 403: Forbidden; HTML 2026: HTTPError: HTTP Error 403: Forbidden; HTML 2027: HTTPError: HTTP Error 403: Forbidden; Mirror 2026-12: RemoteDisconnected: Remote end closed connection without response; Mirror 2027-01: RemoteDisconnected: Remote end closed connection without response"
     }
   ],
   "articles": [
@@ -48,7 +48,21 @@
       "risk_flag": true,
       "keyword_context": "POTENTIALLY NEGATIVE — verify source and details",
       "published_epoch": 1798422083,
-      "age_hours": 2.4,
+      "age_hours": 3.4,
+      "sponsored_or_press_release_flag": false
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
+      "url": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Mon, 28 Dec 2026 04:50:19 +0000",
+      "summary": "At least 13 crypto projects and platforms were targeted over three days, while banks across Asia suspended or restricted digital banking services.",
+      "topics": [],
+      "assets": [],
+      "risk_flag": false,
+      "keyword_context": "POTENTIALLY POSITIVE — verify source and details",
+      "published_epoch": 1798433419,
+      "age_hours": 0.2,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -64,7 +78,7 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798428504,
-      "age_hours": 0.6,
+      "age_hours": 1.6,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -78,7 +92,7 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798394400,
-      "age_hours": 10.0,
+      "age_hours": 11.0,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -94,7 +108,7 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798380000,
-      "age_hours": 14.0,
+      "age_hours": 15.0,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -112,7 +126,7 @@
       "risk_flag": false,
       "keyword_context": "POTENTIALLY POSITIVE — verify source and details",
       "published_epoch": 1798372800,
-      "age_hours": 16.0,
+      "age_hours": 17.0,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -129,7 +143,7 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798308000,
-      "age_hours": 34.0,
+      "age_hours": 35.0,
       "sponsored_or_press_release_flag": false
     },
     {
@@ -145,13 +159,14 @@
       "risk_flag": false,
       "keyword_context": "MIXED/UNCLEAR",
       "published_epoch": 1798304463,
-      "age_hours": 35.0,
+      "age_hours": 36.0,
       "sponsored_or_press_release_flag": false
     }
   ],
   "freshness_window_hours": 36,
   "feed_errors": [
-    "CoinDesk: HTTPError: HTTP Error 429: Too Many Requests"
+    "CoinDesk: HTTPError: HTTP Error 429: Too Many Requests",
+    "BLS Macro: RemoteDisconnected: Remote end closed connection without response"
   ],
   "method": "RSS headlines/short summaries + rule-based entity/topic tagging + public market snapshot. No LLM sentiment, no trade decisions."
 }
