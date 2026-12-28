@@ -19,7 +19,6 @@ from urllib.error import HTTPError, URLError
 from threading import Lock
 
 from .contracts import canonical
-from .storage import git_blob
 from .learning.adapters import epoch
 from .legacy_storage import read_research
 

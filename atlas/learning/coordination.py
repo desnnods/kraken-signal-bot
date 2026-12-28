@@ -10,7 +10,7 @@ import json
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from atlas.legacy_storage import read_research
+from atlas.legacy_storage import read_json_state, write_json_state
 
 RESEARCH = Path("live_research_state.json")
 CONTEXT = Path("market_context.json")
@@ -22,18 +22,8 @@ MAX_HISTORY = 500
 
 
 def read_json(path):
-    if not path.exists():
-        return {}
-    if path == RESEARCH:
-        # Fail closed on missing/corrupt shards instead of publishing empty learning.
-        return read_research(path)
-    try:
-        data = json.loads(path.read_text())
-        if not isinstance(data, dict):
-            return {"_read_error": "Expected a JSON object at the file root"}
-        return data
-    except (OSError, json.JSONDecodeError) as exc:
-        return {"_read_error": f"{type(exc).__name__}: {exc}"}
+    return read_json_state(path, research_path=RESEARCH,
+                           root_error="Expected a JSON object at the file root")
 
 
 def classify_regime(readings):
@@ -363,9 +353,7 @@ def run():
                         "discovery_observations": len(result["specialists"]["market_discovery"]["latest_observations"]),
                     }})
     result["history"] = history[-MAX_HISTORY:]
-    tmp = OUT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(result, indent=2, sort_keys=True))
-    tmp.replace(OUT)
+    write_json_state(OUT, result)
     print("MARKET TEAM:", json.dumps({
         "markets_with_board": result["specialists"]["candle_analyst"]["markets_with_board"],
         "regimes": result["specialists"]["candle_analyst"]["regime_counts"],

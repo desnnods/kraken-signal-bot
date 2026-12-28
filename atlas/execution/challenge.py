@@ -4,6 +4,7 @@ from __future__ import annotations
 import json, math, statistics, time
 from pathlib import Path
 from atlas.intelligence.market_data import public_market, closed_candles
+from atlas.legacy_storage import write_json_state
 from atlas.indicators import ema_padded as ema, atr, stop_fill_price
 
 STATE_PATH = Path("challenge_paper_state.json")
@@ -140,9 +141,7 @@ def load_state():
 
 def save_state(state):
     state["updated_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    tmp = STATE_PATH.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=2, sort_keys=True))
-    tmp.replace(STATE_PATH)
+    write_json_state(STATE_PATH, state)
 
 
 def get_universe(held_pairs=None):

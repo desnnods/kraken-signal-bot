@@ -3,7 +3,6 @@
 Reuse the strategy-evolution validator for strategy candidates and feature
 cohorts. Never change scanner rules, position sizing or account state.
 """
-from collections import Counter
 from copy import deepcopy
 from dataclasses import dataclass
 from datetime import datetime, timezone

@@ -5,6 +5,7 @@ import math
 import time
 from pathlib import Path
 from atlas.intelligence.market_data import public_market, closed_candles
+from atlas.legacy_storage import write_json_state
 
 STATE_PATH = Path("market_discovery_state.json")
 MAX_OHLC_MARKETS = 60
@@ -36,9 +37,7 @@ def load_state():
 
 
 def save_state(state):
-    tmp = STATE_PATH.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=2, sort_keys=True))
-    tmp.replace(STATE_PATH)
+    write_json_state(STATE_PATH, state)
 
 
 def discover_universe(pairs, tickers):

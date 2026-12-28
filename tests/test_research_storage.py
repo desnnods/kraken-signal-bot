@@ -11,6 +11,56 @@ from atlas.learning import feedback as learning_loop
 
 
 class ResearchStorageTests(unittest.TestCase):
+    def test_shared_checkpoint_writer_preserves_original_bytes(self):
+        from atlas.execution import paper, challenge
+        from atlas.intelligence import discovery
+        state = {"closed": [{"pnl": -35}, {"pnl": -35}],
+                 "unknown": {"text": "é", "values": [None, False, 0]}}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "state.json"
+            expected = json.dumps(state, indent=2, sort_keys=True).encode()
+            for module in (paper, discovery):
+                with patch.object(module, "STATE_PATH", path):
+                    module.save_state(state)
+                self.assertEqual(path.read_bytes(), expected)
+                self.assertFalse(path.with_suffix(".tmp").exists())
+            with patch.object(challenge, "STATE_PATH", path), patch.object(
+                    challenge.time, "strftime", return_value="fixed"):
+                challenge.save_state(state)
+            self.assertEqual(state["updated_utc"], "fixed")
+            self.assertEqual(path.read_bytes(),
+                             json.dumps(state, indent=2, sort_keys=True).encode())
+
+    def test_shared_checkpoint_write_failure_keeps_previous_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "state.json"
+            storage.write_json_state(path, {"closed": [{"loss": -50}]})
+            before = path.read_bytes()
+            with patch.object(Path, "replace", side_effect=OSError("interrupted")):
+                with self.assertRaises(OSError):
+                    storage.write_json_state(path, {"closed": []})
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_shared_read_preserves_errors_and_research_fail_closed(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(storage, "INLINE_BYTES", 1):
+            path = Path(temp) / "state.json"
+            research = Path(temp) / "research.json"
+            for module, error in (
+                (market_team, "Expected a JSON object at the file root"),
+                (learning_loop, "JSON root is not an object"),
+            ):
+                with patch.object(module, "RESEARCH", research):
+                    self.assertEqual(module.read_json(path), {})
+                    path.write_text("[]")
+                    self.assertEqual(module.read_json(path), {"_read_error": error})
+                    path.write_text("{")
+                    self.assertIn("JSONDecodeError:", module.read_json(path)["_read_error"])
+                    path.unlink()
+                    storage.write_research(research, {"signals": [], "candle_board": {}})
+                    next(storage.chunk_dir(research).glob("*.gz")).unlink()
+                    with self.assertRaises(FileNotFoundError):
+                        module.read_json(research)
+
     def test_legacy_to_chunks_preserves_every_field_and_all_readers(self):
         state = live_research.fresh_state()
         state["signals"] = [{"id": "duplicate", "markouts": {"24": {"net_return_pct": -1}}},

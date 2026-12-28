@@ -12,7 +12,7 @@ import math
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from atlas.legacy_storage import read_research
+from atlas.legacy_storage import read_json_state, write_json_state
 from atlas.learning.coordination import classify_regime, board_consensus
 from atlas.learning.adapters import summarize as cross_department_learning, epoch as parse_epoch, timed_markout, markout_rejection
 from atlas.learning.experiments import advance as advance_experiments
@@ -28,16 +28,8 @@ MAX_HISTORY = 500
 
 
 def read_json(path):
-    if not path.exists():
-        return {}
-    if path == RESEARCH:
-        # Fail closed on missing/corrupt shards instead of publishing empty learning.
-        return read_research(path)
-    try:
-        value = json.loads(path.read_text())
-        return value if isinstance(value, dict) else {"_read_error": "JSON root is not an object"}
-    except (OSError, json.JSONDecodeError) as exc:
-        return {"_read_error": f"{type(exc).__name__}: {exc}"}
+    return read_json_state(path, research_path=RESEARCH,
+                           root_error="JSON root is not an object")
 
 
 def _number(value):
@@ -363,9 +355,7 @@ def run():
         },
     })
     result["history"] = history[-MAX_HISTORY:]
-    tmp = OUT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(result, indent=2, sort_keys=True))
-    tmp.replace(OUT)
+    write_json_state(OUT, result)
     print("LEARNING LOOP:", json.dumps({
         "completed_signals_seen": result["signals_with_completed_markouts"],
         "performance_slices": len(result["performance_slices"]),

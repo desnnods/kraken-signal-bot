@@ -446,3 +446,46 @@ The full seven-stage real-market cycle is still a separate deployment gate.
 
 Offline regression: 244 tests passed, including SQLite backup and same-slot
 resume, stale/incompatible-stage rejection, and frozen cohort scoring.
+
+## Phase 8 — redundancy audit (28 December)
+
+Pinned development source: `473ac2d24f63bf6b6497235fefe0bda2410cbdf4`.
+Inventory: 114 tracked files, 72 Python files (47 in the atlas package,
+25 in tests including the test package marker), zero root Python files.
+The 17 legacy adapters are small import/CLI compatibility shims, not copies
+of the engines. Static import inspection of all canonical Python modules and
+workflow commands found no dependency on these adapters. The compatibility
+tests intentionally exercise their module identity; keep them until the
+production cutover and external invocation review. The live chunk reader
+`atlas/legacy_storage.py` is actively used and is not an obsolete adapter.
+
+Audit method: inspected all source and test modules plus workflow and
+documentation paths. Compared function bodies using Python AST fingerprints,
+checked repeated function names and references (including import names,
+attributes and literal names), and checked top-level imported identifiers.
+No unreferenced top-level function was proven safe to remove. Two unused
+imports were removed (cycle git_blob and experiments Counter). Three
+identical public-market forwarding functions retain their call/test seams
+and already delegate to a single public transport. The ADX implementations
+are not interchangeable: candle-board uses rolling sums, challenge uses
+Wilder smoothing with different zero-range behavior, and historical backtest
+returns a causal series. EMA/RSI wrappers preserve padding and flat-price
+semantics; do not merge distinctive strategy or universe/account rules by
+name alone. No strategy calculations were changed.
+
+Consolidated five existing sorted JSON temporary-file/replace writes into
+one routine in the existing storage module; account timestamp and existing
+serialization, file paths and failure behavior preserved. Both learning
+readers now share one implementation with their original per-reader error
+messages and fail-closed chunk handling. No schema changes and no historical
+data or workflow edits. The legacy adapters remain intact; no files added.
+
+Local validation: 244 baseline tests passed; 247 after changes, including
+three additional regression tests covering exact checkpoint bytes with
+duplicate/loss/unknown fields, challenge timestamp retention, interrupted
+replace preserving the previous ledger, ordinary read errors and corrupt
+research chunk rejection by both learning readers. Compileall and diff
+whitespace checks passed. The full tests use controlled fixtures; no new
+real-market run or profitability evidence was generated. The changed code
+fingerprint requires a new compatible shadow cycle; never reuse an old
+incomplete staged checkpoint under the new code.

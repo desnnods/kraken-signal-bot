@@ -43,6 +43,26 @@ def _atomic_write(path, data):
             tmp.unlink(missing_ok=True)
 
 
+def write_json_state(path, state):
+    """Preserve the existing sorted, indented JSON checkpoint format."""
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=2, sort_keys=True))
+    tmp.replace(path)
+
+
+def read_json_state(path, *, research_path, root_error):
+    """Read an ordinary state or fail closed for an existing research ledger."""
+    if not path.exists():
+        return {}
+    if path == research_path:
+        return read_research(path)
+    try:
+        value = json.loads(path.read_text())
+        return value if isinstance(value, dict) else {"_read_error": root_error}
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"_read_error": f"{type(exc).__name__}: {exc}"}
+
+
 def read_research(path):
     """Read inline legacy JSON or verify and reconstruct the full snapshot."""
     path = Path(path)
