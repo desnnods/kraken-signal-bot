@@ -525,6 +525,7 @@ def run(*,prefetch_workers=1):
     except (ValueError, KeyError, TypeError) as exc:
         prior_policy = None
         policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
+    ticker_as_of = int(time.time())
     base_universe = bot.get_universe(max_candidates=MAX_MARKETS, min_quote_volume=MIN_QUOTE_VOLUME)
     universe, pending_pairs_added = extend_universe_with_active_pairs(base_universe, state["signals"])
     # Index active observations once rather than searching the entire, growing
@@ -592,9 +593,12 @@ def run(*,prefetch_workers=1):
                     signal["features"] = {**f, "confluence_v1": extra}
                     signal["alert_status"] = "OBSERVATION_ONLY"
                     confluence_coverage["new_candidates"] += 1
+                elif extra:
+                    signal["features"] = {**f, "confluence_context_v1": extra}
                 try:
                     signal["learning_context"] = capture_context(
-                        pair, signal["base"], detected_epoch, news_snapshot, discovery_snapshot)
+                        pair, signal["base"], int(detected_epoch), news_snapshot, discovery_snapshot,
+                        ticker=candidate, ticker_as_of=ticker_as_of)
                 except Exception as exc:
                     signal["learning_context"] = {"capture_error": type(exc).__name__}
                 try:

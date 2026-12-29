@@ -489,3 +489,19 @@ whitespace checks passed. The full tests use controlled fixtures; no new
 real-market run or profitability evidence was generated. The changed code
 fingerprint requires a new compatible shadow cycle; never reuse an old
 incomplete staged checkpoint under the new code.
+
+
+### Signal-time specialist coverage (December 29)
+
+New independent candidates retain three additional observation channels before
+the executable quote: a validated subset of dated, non-sponsored articles from
+recognized non-failing publishers; ticker liquidity and measured 24-hour movement from the scanner's existing
+universe call (separate from specialist 15-minute event observations); and
+the existing same-candle confluence evaluation for other strategy candidates.
+Digest NOT_OBSERVED means only that a match was not observed in the validated
+subset, not that no headline or risk exists. These separately named features
+must earn their own evidence; they do not reinterpret historical missing
+context, change production thresholds, or modify baseline candidate selection.
+Pending-only markets without a fresh ticker and unavailable confluence
+evaluations remain missing. All decisions remain observation-only paper
+challengers pending prospective validation.

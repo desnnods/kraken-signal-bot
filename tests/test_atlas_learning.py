@@ -68,6 +68,42 @@ class CrossLearningTest(unittest.TestCase):
         news.update(feed_errors=[], articles=[{"assets": ["BTC"]}])
         self.assertNotIn("news", capture_context("XBTUSD", "BTC", T, news, {}))
 
+    def test_partial_digest_and_ticker_are_frozen_separately_from_full_feed(self):
+        news = {"generated_utc": datetime.fromtimestamp(T-60, timezone.utc).isoformat(),
+                "feed_errors": ["CoinDesk: HTTP 429"], "articles": [
+                    {"source": "Cointelegraph", "url": "https://example.test/1",
+                     "assets": ["ETH"], "published_epoch": T-120, "risk_flag": True,
+                     "sponsored_or_press_release_flag": False},
+                    {"source": "CoinDesk", "url": "https://example.test/2",
+                     "assets": ["BTC"], "published_epoch": T-120, "risk_flag": True,
+                     "sponsored_or_press_release_flag": False},
+                    {"source": "Decrypt", "url": "https://example.test/3",
+                     "assets": ["BTC"], "published_epoch": T+1, "risk_flag": True,
+                     "sponsored_or_press_release_flag": False}]}
+        s = signal(1, -2)
+        ticker = {"pair": "XBTUSD", "quote_volume": 600000, "change_pct": -12.4}
+        s["learning_context"] = capture_context("XBTUSD", "BTC", T, news, {},
+                                                ticker=ticker, ticker_as_of=T-30)
+        self.assertNotIn("news", s["learning_context"])
+        self.assertNotIn("market", s["learning_context"])
+        self.assertEqual(s["learning_context"]["market_ticker"]["quote_volume_24h_usd"], 600000)
+        self.assertEqual(s["learning_context"]["market_ticker"]["change_24h_pct"], -12.4)
+        self.assertEqual(s["learning_context"]["news_observed_digest"]["sources"], ["Cointelegraph"])
+        result = summarize({"signals": [s]})
+        values = {(r["department"], r["feature"]): r["value"] for r in result["cohorts"]}
+        self.assertEqual(values["market_news.v1", "observed_digest_asset_match"], "NOT_OBSERVED")
+        self.assertEqual(values["market_news.v1", "observed_digest_digest_risk"], "PRESENT")
+        self.assertEqual(values["market_discovery.v1", "ticker_liquidity"], "MEDIUM")
+        self.assertEqual(values["market_discovery.v1", "ticker_move_24h"], "DOWN_3_PLUS")
+        self.assertNotIn(("market_news.v1", "asset_headlines"), values)
+        self.assertNotIn(("market_discovery.v1", "aligned_event"), values)
+        stale = capture_context("XBTUSD", "BTC", T, news, {}, ticker=ticker, ticker_as_of=T-3601)
+        self.assertNotIn("market_ticker", stale)
+        self.assertNotIn("market_ticker", capture_context("ETHUSD", "ETH", T, {}, {}, ticker=ticker, ticker_as_of=T))
+        self.assertNotIn("news_observed_digest", capture_context("XBTUSD", "BTC", T-100, news, {}))
+        news["feed_errors"] = ["unclassified error"]
+        self.assertNotIn("news_observed_digest", capture_context("XBTUSD", "BTC", T, news, {}))
+
     def test_duplicate_invalid_and_unmatured_outcomes_excluded(self):
         a, b, c, d = (signal(i, 1) for i in range(4))
         b["markouts"]["1"]["exit_time"] = T+30

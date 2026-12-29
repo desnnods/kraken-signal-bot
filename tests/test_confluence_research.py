@@ -88,6 +88,15 @@ class ConfluenceTest(unittest.TestCase):
         self.assertEqual(new["alert_status"],"OBSERVATION_ONLY")
         self.assertEqual(new["features"]["confluence_v1"],snapshot)
         self.assertTrue(learning.confluence_features(new,{}))
+        baseline=next(s for s in state["signals"] if s["strategy"]=="hourly_impulse")
+        self.assertEqual(baseline["features"]["confluence_context_v1"], snapshot)
+        self.assertIn("context_score_band",learning.confluence_features(baseline,{}))
+        self.assertNotIn("score_band",learning.confluence_features(baseline,{}))
+        baseline["direction"]="SHORT"
+        self.assertIn("context_score_band",learning.confluence_features(baseline,{}))
+        baseline["signal_time"]+=3600
+        self.assertEqual(learning.confluence_features(baseline,{}),{})
+
         changed=deepcopy(new);changed["signal_time"]+=3600
         self.assertEqual(learning.confluence_features(changed,{}),{})
 

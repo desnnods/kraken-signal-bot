@@ -70,7 +70,7 @@ def read_context(path):
         return {}
 
 
-def capture_context(pair, base, detected, news, discovery):
+def capture_context(pair, base, detected, news, discovery, *, ticker=None, ticker_as_of=None):
     """Freeze context at discovery, never attach today's news to old signals."""
     from atlas.learning.coordination import news_context
     result = {"version": VERSION}
@@ -110,7 +110,7 @@ def capture_context(pair, base, detected, news, discovery):
             for article in news["articles"]:
                 a = obj(article)
                 published = number(a.get("published_epoch"))
-                if (a.get("source") in allowed - failed and published is not None
+                if (isinstance(a.get("source"), str) and a.get("source") in allowed - failed and published is not None
                         and t - 36 * 3600 <= published <= nt
                         and isinstance(a.get("assets"), list)
                         and normalized_base in [str(x).upper() for x in a["assets"]]
@@ -124,6 +124,48 @@ def capture_context(pair, base, detected, news, discovery):
                     "sources": sorted({a["source"] for a in matched}),
                     "failed_sources": sorted(failed),
                 }
+    # A finite, dated subset of healthy publisher articles remains useful even
+    # when another feed fails. "NOT_OBSERVED" describes this exact digest only,
+    # never absence of an event or a neutral market. No retrospective joins.
+    from atlas.intelligence.news import FEEDS
+    allowed = {name for name, _ in FEEDS}
+    if (nt is not None and 0 <= t - nt <= 36 * 3600
+            and isinstance(errors, list) and all(isinstance(e, str) for e in errors)
+            and isinstance(news.get("articles"), list) and isinstance(base, str) and base):
+        failed = {e.split(":", 1)[0] for e in errors}
+        if failed <= allowed | {"Kraken market snapshot"}:
+            validated = [a for a in news["articles"] if isinstance(a, dict)
+                         and isinstance(a.get("source"), str) and a.get("source") in allowed - failed
+                         and number(a.get("published_epoch")) is not None
+                         and t - 36 * 3600 <= number(a["published_epoch"]) <= nt
+                         and isinstance(a.get("assets"), list)
+                         and isinstance(a.get("url"), str) and a["url"].startswith("https://")
+                         and a.get("sponsored_or_press_release_flag") is False
+                         and isinstance(a.get("risk_flag"), bool)]
+            if validated:
+                normalized = "BTC" if base.upper() in ("XBT", "XXBT") else base.upper()
+                matched = [a for a in validated if normalized in
+                           [str(x).upper() for x in a["assets"]]]
+                result["news_observed_digest"] = {
+                    "as_of_epoch": nt, "article_count": len(validated),
+                    "sources": sorted({a["source"] for a in validated}),
+                    "failed_sources": sorted(failed),
+                    "asset_match": bool(matched),
+                    "digest_risk": any(a["risk_flag"] for a in validated),
+                }
+    # Reuse the scanner's already-fetched ticker (no extra requests). This
+    # is not a substitute for the specialist's 15m event observations.
+    ticker = obj(ticker)
+    tv = number(ticker.get("quote_volume"))
+    tt = epoch(ticker_as_of)
+    if (ticker.get("pair") == pair and tv is not None and tv > 0
+            and tt is not None and 0 <= t - tt <= 3600):
+        result["market_ticker"] = {"as_of_epoch": tt, "quote_volume_24h_usd": tv,
+            "liquidity": "HIGH" if tv >= 5_000_000 else "MEDIUM" if tv >= 500_000
+            else "LOW" if tv >= 50_000 else "VERY_LOW"}
+        change = number(ticker.get("change_pct"))
+        if change is not None:
+            result["market_ticker"]["change_24h_pct"] = change
     observations = obj(obj(discovery).get("markets")).get(pair, [])
     eligible = []
     for row in observations if isinstance(observations, list) else []:
@@ -186,6 +228,11 @@ def news_features(s, board):
         out["partial_asset_headlines"] = "PRESENT"
         if partial.get("risk_headline_present") is True:
             out["partial_risk_headlines"] = "PRESENT"
+    digest = frozen(s, "news_observed_digest", 36 * 3600)
+    if number(digest.get("article_count")) and digest.get("sources"):
+        for key in ("asset_match", "digest_risk"):
+            if isinstance(digest.get(key), bool):
+                out["observed_digest_" + key] = "PRESENT" if digest[key] else "NOT_OBSERVED"
     risk = number(row.get("risk_headlines"))
     if risk is not None and risk >= 0:
         out["risk_headlines"] = "PRESENT" if risk > 0 else "NONE_IN_FEED"
@@ -197,6 +244,13 @@ def market_features(s, board):
     out = {}
     if row.get("liquidity") in ("HIGH", "MEDIUM", "LOW", "VERY_LOW"):
         out["liquidity"] = row["liquidity"]
+    ticker = frozen(s, "market_ticker", 3600)
+    if ticker.get("liquidity") in ("HIGH", "MEDIUM", "LOW", "VERY_LOW"):
+        out["ticker_liquidity"] = ticker["liquidity"]
+    change = number(ticker.get("change_24h_pct"))
+    if change is not None:
+        out["ticker_move_24h"] = "UP_3_PLUS" if change >= 3 else (
+            "DOWN_3_PLUS" if change <= -3 else "WITHIN_3")
     events = row.get("events")
     if isinstance(events, list) and events:
         aligned = ("BREAKOUT_UP", "ACCELERATION_UP") if s["direction"] == "LONG" else ("BREAKOUT_DOWN", "ACCELERATION_DOWN")
@@ -211,11 +265,13 @@ def execution_features(s, board):
 
 def confluence_features(s, board):
     """Categorize frozen factor strength; missing data is never neutral."""
-    if s.get("strategy") != "confluence_v1":
-        return {}
-    card = obj(obj(s.get("features")).get("confluence_v1"))
+    own_strategy = s.get("strategy") == "confluence_v1"
+    key = "confluence_v1" if own_strategy else "confluence_context_v1"
+    card = obj(obj(s.get("features")).get(key))
     direction = s.get("direction")
-    if card.get("version") != 1 or card.get("candle_time") != s.get("signal_time") or card.get("decision") != direction:
+    if (card.get("version") != 1 or card.get("candle_time") != s.get("signal_time")
+            or direction not in ("LONG", "SHORT")
+            or (own_strategy and card.get("decision") != direction)):
         return {}
     side = obj(card.get(direction))
     score = number(side.get("score"))
@@ -224,6 +280,11 @@ def confluence_features(s, board):
     scores = {name: number(factors.get(name)) for name in names}
     if any(v is None or not 0 <= v <= 20 for v in scores.values()) or score != sum(scores.values()):
         return {}
+    if not own_strategy:
+        return {"context_score_band": "80_PLUS" if score >= 80 else
+                "70_TO_79" if score >= 70 else "BELOW_70",
+                **{"context_" + name: "STRONG" if v >= 15 else "WEAK_OR_PARTIAL"
+                   for name, v in scores.items()}}
     return {"score_band": "80_PLUS" if score >= 80 else "70_TO_79",
             **{name: "STRONG" if v >= 15 else "WEAK_OR_PARTIAL" for name,v in scores.items()}}
 
