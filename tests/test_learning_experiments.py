@@ -46,6 +46,45 @@ class ExperimentLifecycleTests(unittest.TestCase):
         self.assertEqual(second["status"], "COLLECTING_FORWARD_EVIDENCE")
         self.assertEqual(second["rounds"], first["rounds"])
 
+    def test_failed_first_choice_does_not_starve_specialist(self):
+        def row(dept, feature, score):
+            return {"department": dept, "feature": feature, "value": "HIGH",
+                    "strategy": "trend_continuation", "direction": "LONG",
+                    "horizon_hours": 4, "observations": 50, "paired_utc_days": 5,
+                    "paired_difference_pct": score, "mean_modeled_net_pct": 1.0}
+        summary = {"cohorts": [row("strategy.v1", "first", 3),
+                               row("strategy.v1", "second", 2),
+                               row("indicators.v1", "only", 1)], "coverage": {}}
+        def observations(research, policy, start, end):
+            return [enter.FeatureRow(day, "PAIR", 2, 1, "HIGH" if i % 2 == 0 else "LOW")
+                    for day in range(6) for i in range(12)] if policy.feature != "first" else []
+        # First hypothesis lacks observations; second improves against negative parent.
+        def mixed(research, policy, start, end):
+            return [enter.FeatureRow(r.day, r.pair, r.net if r.feature == "HIGH" else -2,
+                   r.stress if r.feature == "HIGH" else -3, r.feature)
+                   for r in observations(research, policy, start, end)]
+        with patch.object(enter.cross, "summarize", return_value=summary), \
+             patch.object(enter, "strict_window", return_value={}), \
+             patch.object(enter, "feature_rows", side_effect=mixed):
+            result = enter.cohort_development({}, 0, evo.DAY)
+        tracks = result["department_research"]
+        self.assertEqual(tracks["strategy.v1"]["attempted"], 2)
+        self.assertEqual(tracks["strategy.v1"]["status"], "DEVELOPMENT_FINALIST")
+        self.assertEqual(tracks["indicators.v1"]["status"], "DEVELOPMENT_FINALIST")
+        self.assertEqual(tracks["market_news.v1"]["status"], "NO_QUALIFYING_HYPOTHESES")
+        self.assertEqual(len(result["finalists"]), 2)
+        self.assertTrue(next(r for r in result["evaluated"] if r["policy"]["feature"] == "first")["reasons"])
+
+    def test_department_inboxes_surface_loss_and_discovery_review(self):
+        feedback = build_feedback(self.research, {"specialists": {"market_discovery": {
+            "opportunity_review": {"status": "OBSERVATION_ONLY", "counts": {"NO_RECORDED_MATCH": 1},
+                                   "events": [{"pair": "PAIR", "status": "NO_RECORDED_MATCH"}]}}}})
+        tracks = feedback["department_research"]
+        self.assertEqual(tracks["strategy.v1"]["status"], "HYPOTHESES_TO_TEST")
+        self.assertTrue(tracks["strategy.v1"]["loss_hypotheses"])
+        self.assertEqual(tracks["market_news.v1"]["status"], "COLLECT_EVIDENCE")
+        self.assertEqual(tracks["market_discovery.v1"]["opportunity_review"]["counts"]["NO_RECORDED_MATCH"], 1)
+
     def test_no_finalists_wait_and_archive_retry(self):
         empty = {"updated_utc": self.now, "signals": []}
         first = enter.advance(empty, now=self.now)

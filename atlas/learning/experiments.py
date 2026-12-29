@@ -14,7 +14,7 @@ DAY = evo.DAY
 DEVELOPMENT_DAYS = 30
 VALIDATION_DAYS = 63
 RETRY_DAYS = 7
-MAX_COHORTS = 5
+MAX_CANDIDATES_PER_DEPARTMENT = 3
 
 
 @dataclass(frozen=True)
@@ -102,35 +102,50 @@ def cohort_development(research, start, cutoff):
             if r["observations"] >= 30 and r["paired_utc_days"] >= 3
             and (r["paired_difference_pct"] or 0) > 0
             and r["mean_modeled_net_pct"] > 0]
-    # One per department and at most five; archive every evaluated hypothesis.
+    # Give each registered specialist a bounded budget rather than letting
+    # a failed first hypothesis or a global quota starve other departments.
+    # Ranking is development-only; at most one finalist per department.
     pool.sort(key=lambda r: (-r["paired_difference_pct"], r["department"],
                             r["feature"], r["value"], r["strategy"], r["direction"], r["horizon_hours"]))
-    evaluated, used, finalists = [], set(), []
-    for r in pool:
-        if r["department"] in used or len(finalists) >= MAX_COHORTS:
-            continue
-        used.add(r["department"])
-        p = CohortPolicy(r["department"], r["feature"], r["value"], r["strategy"],
-                         r["direction"], r["horizon_hours"])
-        rows = feature_rows(research, p, start, cutoff)
-        known = [row for row in rows if row.feature is not None]
-        metrics, _ = evo.metrics(p, known)
-        coverage = len(known) / len(rows) if rows else 0
-        reasons = []
-        if coverage < evo.MIN_COVERAGE:
-            reasons.append("incomplete signal-time feature coverage")
-        if min(metrics["coverage"], metrics["selected_coverage"]) < evo.MIN_COVERAGE:
-            reasons.append("incomplete outcome coverage")
-        if metrics["selected_completed"] < 30 or metrics["selected_days"] < 3:
-            reasons.append("insufficient development observations")
-        if (metrics["policy_stress_daily_utility_pct"] or 0) <= 0 or (metrics["stress_delta_pct"] or 0) <= 0:
-            reasons.append("no stressed improvement against unchanged parent")
-        evaluated.append({"policy": p.__dict__, "id": p.id, "development": metrics,
-                          "feature_coverage": coverage, "reasons": reasons})
-        if not reasons:
-            finalists.append(p.id)
+    evaluated, finalists = [], []
+    departments = {}
+    for department in sorted(cross.ADAPTERS):
+        candidates = [r for r in pool if r["department"] == department]
+        report = {"pool_size": len(candidates), "attempted": 0, "finalist": None,
+                  "status": "NO_QUALIFYING_HYPOTHESES", "rejection_counts": {}}
+        departments[department] = report
+        for r in candidates[:MAX_CANDIDATES_PER_DEPARTMENT]:
+            p = CohortPolicy(r["department"], r["feature"], r["value"], r["strategy"],
+                             r["direction"], r["horizon_hours"])
+            report["attempted"] += 1
+            rows = feature_rows(research, p, start, cutoff)
+            known = [row for row in rows if row.feature is not None]
+            metrics, _ = evo.metrics(p, known)
+            coverage = len(known) / len(rows) if rows else 0
+            reasons = []
+            if coverage < evo.MIN_COVERAGE:
+                reasons.append("incomplete signal-time feature coverage")
+            if min(metrics["coverage"], metrics["selected_coverage"]) < evo.MIN_COVERAGE:
+                reasons.append("incomplete outcome coverage")
+            if metrics["selected_completed"] < 30 or metrics["selected_days"] < 3:
+                reasons.append("insufficient development observations")
+            if (metrics["policy_stress_daily_utility_pct"] or 0) <= 0 or (metrics["stress_delta_pct"] or 0) <= 0:
+                reasons.append("no stressed improvement against unchanged parent")
+            evaluated.append({"policy": p.__dict__, "id": p.id, "development": metrics,
+                              "feature_coverage": coverage, "reasons": reasons})
+            for reason in reasons:
+                report["rejection_counts"][reason] = report["rejection_counts"].get(reason, 0) + 1
+            if not reasons:
+                finalists.append(p.id)
+                report["finalist"] = p.id
+                break
+        if report["finalist"]:
+            report["status"] = "DEVELOPMENT_FINALIST"
+        elif report["attempted"]:
+            report["status"] = "ALL_ATTEMPTED_REJECTED"
     return {"candidate_pool_size": len(pool), "evaluated": evaluated, "finalists": finalists,
-            "coverage": summary["coverage"]}
+            "coverage": summary["coverage"], "department_research": departments,
+            "attempt_budget_per_department": MAX_CANDIDATES_PER_DEPARTMENT}
 
 
 def validate_cohorts(research, frozen):

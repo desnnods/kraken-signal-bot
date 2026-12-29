@@ -3,6 +3,32 @@ from atlas.learning.coordination import board_consensus, classify_regime, coordi
 
 
 class MarketTeamTests(unittest.TestCase):
+    def test_discovery_audit_deduplicates_and_matches_both_directions(self):
+        from atlas.learning.coordination import discovery_review
+        from datetime import datetime, timezone
+        t = 1700006400
+        def event(pair, direction, when):
+            return {"pair": pair, "candle_time": when-900, "observed_at_epoch": when,
+                    "events": ["BREAKOUT_" + direction, "ACCELERATION_" + direction]}
+        def signal(pair, direction, when):
+            return {"pair": pair, "direction": direction, "id": pair+direction,
+                    "signal_time": when-3600, "detected_utc": datetime.fromtimestamp(when, timezone.utc).isoformat()}
+        old = [event("A", "UP", t), event("B", "DOWN", t), event("C", "UP", t)]
+        pending = event("D", "UP", t+7200)
+        data = {"scans": [{"generated_utc": t+60, "observations": old},
+                          {"generated_utc": t+7300, "observations": old+[pending]},
+                          {"generated_utc": t+99999, "observations": [event("F", "UP", t+99998)]}]}
+        research = {"updated_utc": t+7500, "signals": [
+            signal("A","LONG",t-600), signal("B","SHORT",t+600),
+            signal("C","SHORT",t+30), signal("D","LONG",t+99999)]}
+        result = discovery_review(research, data)
+        self.assertEqual(result["counts"], {"SIGNAL_BEFORE_EVENT": 1, "SIGNAL_AFTER_EVENT": 1,
+                                             "NO_RECORDED_MATCH": 1, "AWAITING_SCAN_WINDOW": 1})
+        self.assertEqual(len(result["events"]), 4)
+        self.assertEqual(result["events"][0]["signal_delay_seconds"], -600)
+        self.assertIsNone(next(e for e in result["events"] if e["pair"] == "C")["matched_signal_id"])
+        self.assertEqual(coordinate(research, {}, discovery=data)["specialists"]["market_discovery"]["opportunity_review"], result)
+
     def test_missing_adx_is_unclear_not_ranging(self):
         self.assertEqual(classify_regime({"adx_trend_strength": {"bias": "UNKNOWN"},
                                           "ema_trend": {"bias": "SHORT"}}), "UNCLEAR")

@@ -7,7 +7,8 @@ challenge account. Scores are descriptive agreement counts, not probabilities.
 """
 from __future__ import annotations
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
+from bisect import bisect_left
 from datetime import datetime, timezone
 from pathlib import Path
 from atlas.legacy_storage import read_json_state, write_json_state
@@ -163,6 +164,83 @@ def news_context(context, base, signal_time=None):
             "context_as_of_utc": generated}
 
 
+def discovery_review(research, discovery):
+    """Match recorded directional discovery events to timestamped research signals.
+
+    No price reconstruction, claims of missed executable trades, or new fetches.
+    A bounded sample of recent stored scans makes the audit cheap and explicit.
+    """
+    from atlas.learning.adapters import epoch
+    source = epoch(research.get("updated_utc"))
+    scans = discovery.get("scans")
+    if source is None or not isinstance(scans, list):
+        return {"status": "UNAVAILABLE", "counts": {}, "events": []}
+    index = defaultdict(list)
+    signals = research.get("signals")
+    if not isinstance(signals, list):
+        return {"status": "UNAVAILABLE", "counts": {}, "events": []}
+    identities = Counter(s["id"] for s in signals if isinstance(s, dict) and isinstance(s.get("id"), str))
+    for signal in signals:
+        if not isinstance(signal, dict):
+            continue
+        t = epoch(signal.get("detected_utc"))
+        candle = epoch(signal.get("signal_time"))
+        pair, direction, sid = (signal.get(k) for k in ("pair", "direction", "id"))
+        if (isinstance(pair, str) and direction in ("LONG", "SHORT")
+                and isinstance(sid, str) and identities[sid] == 1
+                and t is not None and candle is not None and candle + 3600 <= t <= source):
+            index[pair, direction].append((t, sid))
+    for rows in index.values():
+        rows.sort()
+    events = {}
+    for scan in scans[-12:]:
+        if not isinstance(scan, dict) or not isinstance(scan.get("observations"), list):
+            continue
+        scan_time = epoch(scan.get("generated_utc"))
+        if scan_time is None or scan_time > source:
+            continue
+        for obs in scan["observations"]:
+            if not isinstance(obs, dict) or not isinstance(obs.get("events"), list):
+                continue
+            t, candle = epoch(obs.get("observed_at_epoch")), epoch(obs.get("candle_time"))
+            pair = obs.get("pair")
+            if (not isinstance(pair, str) or not pair or t is None or candle is None
+                    or not candle + 900 <= t <= scan_time or t > source):
+                continue
+            for direction, tags in (("LONG", ("BREAKOUT_UP", "ACCELERATION_UP")),
+                                    ("SHORT", ("BREAKOUT_DOWN", "ACCELERATION_DOWN"))):
+                matched = sorted(tag for tag in tags if tag in obs["events"])
+                if not matched:
+                    continue
+                key = (pair, candle, direction)
+                old = events.get(key)
+                if old is None or t < old["observed_epoch"]:
+                    events[key] = {"pair": pair, "candle_epoch": candle, "direction": direction,
+                                   "observed_epoch": t, "event_tags": matched}
+    counts = Counter()
+    output = []
+    for key, event in sorted(events.items(), key=lambda item: (item[1]["observed_epoch"], item[0])):
+        t = event["observed_epoch"]
+        rows = index[event["pair"], event["direction"]]
+        before = bisect_left(rows, (t - 3600, ""))
+        after = bisect_left(rows, (t, ""))
+        match = None
+        if before < after:
+            state, match = "SIGNAL_BEFORE_EVENT", rows[after-1]
+        elif after < len(rows) and rows[after][0] <= t + 7200:
+            state, match = "SIGNAL_AFTER_EVENT", rows[after]
+        elif source < t + 7200:
+            state = "AWAITING_SCAN_WINDOW"
+        else:
+            state = "NO_RECORDED_MATCH"
+        counts[state] += 1
+        output.append({**event, "status": state, "matched_signal_id": match[1] if match else None,
+                       "signal_delay_seconds": match[0] - t if match else None})
+    return {"status": "OBSERVATION_ONLY", "source_updated_utc": research.get("updated_utc"),
+            "scans_reviewed_max": 12, "counts": dict(counts), "events": output,
+            "note": "Unmatched observations are review hypotheses, not missed profitable trades; scanner coverage, fills and subsequent results are unproven."}
+
+
 def coordinate(research, context, feedback=None, discovery=None, challenge=None):
     research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
@@ -305,6 +383,7 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
                 "last_scan_utc": discovery.get("last_scan_utc"),
                 "universe_summary": discovery.get("universe_summary", {}),
                 "latest_observations": ((discovery.get("scans") or [{}])[-1].get("observations", [])[:100] if discovery.get("scans") else []),
+                "opportunity_review": discovery_review(research, discovery),
                 "note": "Broad all-size observations are evidence for specialist review, not trade approvals."
             },
             "risk_manager": {"status": "OBSERVATION_ONLY", **challenge_view,
@@ -317,6 +396,7 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
                 "cross_department_learning": feedback.get("cross_department_learning", {}),
                 "experiment_status": (feedback.get("experiments") or {}).get("status"),
                 "experiment_error": feedback.get("experiment_error"),
+                "department_research": feedback.get("department_research", {}),
                 "specialist_policy_status": (feedback.get("specialist_policy") or {}).get("status"),
                 "specialist_policy_evaluation": (feedback.get("specialist_policy") or {}).get("evaluation"),
                 "specialist_policy_error": feedback.get("specialist_policy_error"),

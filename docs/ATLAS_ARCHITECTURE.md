@@ -505,3 +505,35 @@ context, change production thresholds, or modify baseline candidate selection.
 Pending-only markets without a fresh ticker and unavailable confluence
 evaluations remain missing. All decisions remain observation-only paper
 challengers pending prospective validation.
+
+### Department research workers and discovery audit
+
+Use one controller and experiment archive, not detached bots or additional
+scheduled workflows. Each hourly learning update builds separate positive
+hypothesis and loss-investigation inboxes from the same existing cross-department
+summary. At the existing experiment proposal boundary each registered specialist
+can test up to three development-ranked hypotheses, stopping at one finalist;
+a rejected first hypothesis no longer blocks additional alternatives. Existing
+sealed rounds and their independent forward windows are unchanged. The trial
+count still uses the entire candidate pool for multiple-testing protection.
+A specialist with no evidence gets a collection status, not a forced selection.
+
+The coordinator reviews directional breakout/acceleration events from up to
+12 retained discovery scans, deduplicating by pair, closed 15m candle and
+direction. It uses only uniquely identified research signals with recorded
+detection times, reporting matches within one hour before or two hours after
+the observed event; immature windows remain pending. A mature unmatched event
+is a review hypothesis, not a verified missed trade or measured lost profit.
+This audit is handed to market discovery's learning inbox; it does not
+retroactively generate trades, modify strategy thresholds or change scan cadence.
+
+Offline replay on December 29 used the already retained December 28
+09:04:56 UTC research snapshot (68,101 signal records, not distinct trades).
+The recent discovery review counted 30 leading matches, 4 following matches,
+44 mature unmatched events and 11 pending event windows. Development search
+ranked 57 hypotheses, tested 10 within the specialist budgets, and found one
+development finalist (execution-spread context for SHORT RSI mean reversion).
+Its pair/day-weighted stressed utility improved by 0.107588 percentage points
+over the parent, but the selected observations averaged -1.013039% under
+modeled stress. This is not a validated edge or recommendation. No forward
+window was sealed by this offline replay and no production trade was added.

@@ -109,6 +109,48 @@ def overdue_diagnostics(research):
                           "reason":reason,"measurements":n}
                          for (v,st,h,reason),n in sorted(buckets.items())]}
 
+def department_research(cross, team):
+    """Independent research inboxes using one shared evidence snapshot.
+
+    Ranking is descriptive; promotion remains the frozen experiment engine's job.
+    Missing evidence is a collection task, not a negative result.
+    """
+    from atlas.learning.adapters import ADAPTERS, obj
+    coverage = cross.get("coverage", {})
+    cohorts = cross.get("cohorts", [])
+    result = {}
+    for department in sorted(ADAPTERS):
+        observed = coverage.get(department, {})
+        rows = [r for r in cohorts if r["department"] == department]
+        positive = sorted((r for r in rows if r["observations"] >= 30
+                           and r["paired_utc_days"] >= 3
+                           and (r["paired_difference_pct"] or 0) > 0
+                           and r["mean_modeled_net_pct"] > 0),
+                          key=lambda r: (-r["paired_difference_pct"], r["feature"], r["value"]))
+        negative = sorted((r for r in rows if r["observations"] >= 30
+                           and r["paired_utc_days"] >= 3
+                           and (r["paired_difference_pct"] or 0) < 0
+                           and r["mean_modeled_net_pct"] < 0),
+                          key=lambda r: (r["paired_difference_pct"], r["feature"], r["value"]))
+        result[department] = {
+            "status": "HYPOTHESES_TO_TEST" if positive else
+                      "INVESTIGATE_LOSSES" if negative else
+                      "COLLECT_EVIDENCE",
+            "coverage": observed, "positive_hypothesis_count": len(positive),
+            "loss_hypothesis_count": len(negative),
+            "positive_hypotheses": positive[:3], "loss_hypotheses": negative[:3],
+        }
+    review = obj(obj(obj(team.get("specialists")).get("market_discovery")).get("opportunity_review"))
+    events = review.get("events", [])
+    unmatched = [r for r in events if isinstance(r, dict) and r.get("status") == "NO_RECORDED_MATCH"] if isinstance(events, list) else []
+    result["market_discovery.v1"]["opportunity_review"] = {
+        "status": review.get("status", "UNAVAILABLE"),
+        "counts": review.get("counts", {}),
+        "unmatched_review_examples": unmatched[-10:],
+        "note": "Recorded event without matching research signal; not evidence of profitable fills."}
+    return result
+
+
 def build_feedback(research, team=None):
     """Summarise only completed markouts, joined to contemporaneous team context."""
     research = research if isinstance(research, dict) else {}
@@ -276,6 +318,7 @@ def build_feedback(research, team=None):
         "risk_manager": "Review MAE, drawdown and execution costs alongside matched $35/$50/$100 challenge outcomes; never select sizing from a short sample.",
         "coordinator": "Resolve disagreement using completed evidence; UNKNOWN/UNRESOLVED context stays unknown.",
     }
+    cross = cross_department_learning(research)
     return {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "mode": "evidence_gated_feedback_observation_only",
@@ -286,7 +329,8 @@ def build_feedback(research, team=None):
         "outcome_completeness": completeness,
         "handoffs": handoffs,
         "performance_slices": summaries,
-        "cross_department_learning": cross_department_learning(research),
+        "cross_department_learning": cross,
+        "department_research": department_research(cross, team),
         "challenge_risk_review": challenge_risk_review,
         "guardrails": [
             "Each horizon is evaluated as soon as its executable-quote markout is recorded; the parent signal may remain TRACKING for longer horizons.",
@@ -334,6 +378,10 @@ def run():
     # Existing immutable experiment rounds stay authoritative. Surface failures
     # rather than making a no-finalist status a black box.
     active = ((result.get("experiments") or {}).get("rounds") or [{}])[-1].get("manifest", {})
+    for name, row in result["department_research"].items():
+        frozen = active.get("cohorts", {}).get("department_research", {}).get(name)
+        if frozen is not None:
+            row["frozen_experiment"] = frozen
     reasons = Counter(reason for candidate in
         active.get("strategy", {}).get("candidates", []) + active.get("cohorts", {}).get("evaluated", [])
         for reason in candidate.get("reasons", []))
