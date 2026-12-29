@@ -552,3 +552,32 @@ UTC production ledger, all three tiers matched 26 closures: LONG 2/11 wins,
 SHORT 5/15 wins. All had recorded LONG losses; only the 35 USD tier also
 had negative recorded SHORT P&L. Cost models recorded spread/slippage only;
 these samples do not demonstrate a validated direction or fee-adjusted edge.
+
+### Quant Tree isolated research challenger (December 29)
+
+The historical research branch research/quant-tree-v1 (f808340) provided
+the prior boosted-tree/calibration design. The canonical package now has
+one optional research module, atlas.learning.quant_tree, without a new
+scanner or production dependency. It fits independent LONG/SHORT shallow
+gradient boosted classifiers on recorded version-4 executable opportunities,
+then calibrates win probabilities and expected net/stress payoff on a
+separate preceding two-day window. Labels crossing a window boundary are
+purged. Fixed pre-quote features only, equal pair/day weighting, explicit
+missingness, and a fixed paper-research selection gate. Ranking normalizes
+expected stressed payoff by calibration downside and the four-hour horizon.
+All eligible test observations remain in the unchanged baseline.
+No live entry, exit or adaptive policy is altered.
+
+Run offline with Python and optional scikit-learn (replay used 1.8.0):
+python -m atlas quant-tree path/to/live_research_state.json --start 2026-12-25T00:00:00Z --end 2026-12-28T00:00:00Z
+
+The immutable replay record 2026-12-29-quant-tree-walk-forward.json uses the
+December 28 pinned main snapshot (b82dce9). It evaluated 18,177 historical
+eligible four-hour markouts on six direction/day windows; only one SHORT
+was selected, with -4.824871% modeled net and -6.370569% stressed return.
+Rejected/insufficient: sparse selections, insufficient weeks, negative
+stressed outcome. Three days are not sufficient for promotion. Do not feed
+this candidate into production or assume abstention is a profitable edge.
+The optional estimator is not imported by the normal scanner/learning
+workflow. Future candidate revisions require new untouched chronological
+evidence; do not tune rules against this test period then report it as unseen.

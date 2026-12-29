@@ -33,7 +33,17 @@ def main():
     cycle.add_argument("--stream",default="public-shadow")
     score = sub.add_parser("score-frozen-smoke")
     score.add_argument("record",type=Path)
+    tree = sub.add_parser("quant-tree", help="Isolated historical boosted-tree challenger")
+    tree.add_argument("research", type=Path)
+    tree.add_argument("--start", required=True, help="UTC midnight")
+    tree.add_argument("--end", required=True, help="UTC midnight")
     args = parser.parse_args()
+    if args.command=="quant-tree":
+        from .legacy_storage import read_research
+        from .learning.quant_tree import walk_forward
+        print(json.dumps(walk_forward(read_research(args.research),args.start,args.end),indent=2))
+        return
+
     if args.command=="score-frozen-smoke":
         from .learning.policy import score_frozen_smoke
         print(json.dumps(score_frozen_smoke(json.loads(args.record.read_text())),indent=2))
