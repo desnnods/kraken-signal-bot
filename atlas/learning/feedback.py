@@ -306,9 +306,11 @@ def build_feedback(research, team=None):
                 "open_positions": account.get("open_positions"),
                 "pending_entries": account.get("pending_entries"),
                 "closed_trades": account.get("closed_trades"),
+                "loss_review": account.get("loss_review", {}),
             }
             for name, account in risk_tiers.items() if isinstance(account, dict)
         },
+        "matched_opportunity_review": risk_manager.get("matched_opportunity_review", {}),
         "interpretation": "Parallel paper challenge outcomes are a risk comparison, not live performance or permission to change sizing.",
     }
     handoffs = {
@@ -319,6 +321,22 @@ def build_feedback(research, team=None):
         "coordinator": "Resolve disagreement using completed evidence; UNKNOWN/UNRESOLVED context stays unknown.",
     }
     cross = cross_department_learning(research)
+    department = department_research(cross, team)
+    review_directions = {}
+    for direction in ("LONG", "SHORT"):
+        affected = []
+        for name, account in challenge_risk_review["risk_tiers"].items():
+            stats = ((account.get("loss_review") or {}).get("by_direction") or {}).get(direction, {})
+            expectancy = _number(stats.get("expectancy_usd"))
+            if expectancy is not None and expectancy < 0:
+                affected.append(name)
+        if affected:
+            review_directions[direction] = affected
+    department["execution_risk.v1"]["challenge_loss_handoff"] = {
+        "negative_recorded_expectancy_by_direction": review_directions,
+        "review_source": "challenge_risk_review",
+        "action": "DIAGNOSE_AND_TEST_INDEPENDENT_PAPER_VARIANTS" if review_directions else "OBSERVE_ONLY",
+        "note": "Descriptive small-sample diagnosis, not a directional gate."}
     return {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "mode": "evidence_gated_feedback_observation_only",
@@ -330,7 +348,7 @@ def build_feedback(research, team=None):
         "handoffs": handoffs,
         "performance_slices": summaries,
         "cross_department_learning": cross,
-        "department_research": department_research(cross, team),
+        "department_research": department,
         "challenge_risk_review": challenge_risk_review,
         "guardrails": [
             "Each horizon is evaluated as soon as its executable-quote markout is recorded; the parent signal may remain TRACKING for longer horizons.",

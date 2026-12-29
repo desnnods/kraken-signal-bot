@@ -537,3 +537,18 @@ Its pair/day-weighted stressed utility improved by 0.107588 percentage points
 over the parent, but the selected observations averaged -1.013039% under
 modeled stress. This is not a validated edge or recommendation. No forward
 window was sealed by this offline replay and no production trade was added.
+
+### Paper challenge mistake review
+
+The coordinator now summarizes distinct real paper closures by direction,
+win/loss payoff, recorded net expectancy, conditional break-even win rate,
+exit reason, losing streak and recorded execution-cost model, and retains
+the ten most recent losses for review. Risk-tier matches are counted once
+by pair, direction and original signal candle. Invalid/duplicate closures
+are excluded from analytics without editing the ledger. The existing
+learning feedback supplies negative recorded directional expectancy as an
+investigation handoff, never a strategy filter. On the December 29 13:05:29
+UTC production ledger, all three tiers matched 26 closures: LONG 2/11 wins,
+SHORT 5/15 wins. All had recorded LONG losses; only the 35 USD tier also
+had negative recorded SHORT P&L. Cost models recorded spread/slippage only;
+these samples do not demonstrate a validated direction or fee-adjusted edge.

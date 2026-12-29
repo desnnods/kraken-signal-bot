@@ -241,6 +241,81 @@ def discovery_review(research, discovery):
             "note": "Unmatched observations are review hypotheses, not missed profitable trades; scanner coverage, fills and subsequent results are unproven."}
 
 
+def challenge_trade_index(account):
+    """Deduplicate actual paper closures; invalid rows cannot count as wins/losses."""
+    from atlas.learning.adapters import epoch, number
+    raw = account.get("closed", []) if isinstance(account, dict) else []
+    if not isinstance(raw, list):
+        return {}, 0
+    candidates = []
+    for row in raw:
+        if not isinstance(row, dict):
+            continue
+        pair, direction = row.get("pair"), row.get("direction")
+        signal, entry, exit_at = (epoch(row.get(k)) for k in ("signal_time", "entry_time", "exit_time"))
+        pnl = number(row.get("net_pnl"))
+        if (isinstance(pair, str) and pair and direction in ("LONG", "SHORT")
+                and signal is not None and entry is not None and exit_at is not None
+                and signal + 3600 <= entry <= exit_at and pnl is not None):
+            candidates.append(((pair, direction, signal), row))
+    counts = Counter(k for k, _ in candidates)
+    index = {k: row for k, row in candidates if counts[k] == 1}
+    return index, len(raw) - len(index)
+
+
+def challenge_loss_review(account):
+    """Directional trade-quality diagnostics, separate from opportunity markouts."""
+    from atlas.learning.adapters import number, epoch
+    index, excluded = challenge_trade_index(account)
+    def metrics(rows):
+        pnls = [number(r["net_pnl"]) for r in rows]
+        wins = [v for v in pnls if v > 0]
+        losses = [-v for v in pnls if v < 0]
+        avgwin = sum(wins)/len(wins) if wins else None
+        avgloss = sum(losses)/len(losses) if losses else None
+        n = len(rows)
+        streak = longest = 0
+        for row in sorted(rows, key=lambda x: (epoch(x["exit_time"]), str(x["pair"]))):
+            streak = streak + 1 if number(row["net_pnl"]) < 0 else 0
+            longest = max(longest, streak)
+        return {"completed_trades": n, "wins": len(wins), "losses": len(losses),
+                "flat": n-len(wins)-len(losses), "win_rate_pct": 100*len(wins)/n if n else None,
+                "realized_pnl_usd": sum(pnls), "expectancy_usd": sum(pnls)/n if n else None,
+                "average_win_usd": avgwin, "average_loss_usd": avgloss,
+                "break_even_win_rate_pct_before_unmodeled_costs":
+                    100*avgloss/(avgwin+avgloss) if avgwin is not None and avgloss is not None else None,
+                "profit_factor": sum(wins)/sum(losses) if losses else None,
+                "longest_losing_streak": longest,
+                "exit_reasons": dict(Counter(str(r.get("exit_reason", "UNKNOWN")) for r in rows)),
+                "execution_cost_models": dict(Counter(str(r.get("execution_cost_model", "UNKNOWN")) for r in rows))}
+    rows = list(index.values())
+    recent_losses = sorted((r for r in rows if number(r["net_pnl"]) < 0),
+                           key=lambda r: (epoch(r["exit_time"]), r["pair"]))[-10:]
+    return {"mode": "DESCRIPTIVE_PAPER_CLOSURES_ONLY", "excluded_or_duplicate_rows": excluded,
+            "recent_losses_for_review": [
+                {"pair": r["pair"], "direction": r["direction"],
+                 "signal_time": r["signal_time"], "exit_time": r["exit_time"],
+                 "net_pnl": number(r["net_pnl"]), "exit_reason": r.get("exit_reason"),
+                 "execution_cost_model": r.get("execution_cost_model"),
+                 "initial_stop_risk_usd": number(r.get("initial_stop_risk_usd"))}
+                for r in recent_losses],
+            "all": metrics(rows), "by_direction": {d: metrics([r for r in rows if r["direction"] == d])
+                                                   for d in ("LONG", "SHORT")},
+            "note": "Recorded P&L may exclude fees/funding; break-even is conditional on observed payoff ratio. No automatic rule or sizing changes."}
+
+
+def matched_challenge_review(accounts):
+    tiers = {name: challenge_trade_index(account)[0] for name, account in accounts.items()
+             if isinstance(account, dict) and isinstance(account.get("closed"), list)}
+    sets = [set(index) for index in tiers.values()]
+    shared = set.intersection(*sets) if sets else set()
+    union = set.union(*sets) if sets else set()
+    return {"tiers_with_closed_ledger": sorted(tiers), "distinct_opportunities": len(union),
+            "matched_across_available_tiers": len(shared),
+            "by_direction": {d: sum(key[1] == d for key in shared) for d in ("LONG", "SHORT")},
+            "note": "Parallel tiers do not multiply independent observations."}
+
+
 def coordinate(research, context, feedback=None, discovery=None, challenge=None):
     research = research if isinstance(research, dict) else {"_read_error": "Invalid research root"}
     boards = research.get("candle_board", {})
@@ -270,6 +345,7 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
             "pending_entries": safe_count(account.get("pending", [])),
             "closed_trades": safe_count(account.get("closed", [])),
             "risk_usd_per_trade": account.get("risk_usd"),
+            "loss_review": challenge_loss_review(account),
         }
     risk_scenarios = challenge.get("momentum_risk_scenarios", {})
     risk_scenarios = risk_scenarios if isinstance(risk_scenarios, dict) else {}
@@ -277,6 +353,7 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
         "available": bool(challenge) and "_read_error" not in challenge,
         "updated_utc": challenge.get("updated_utc"),
         "risk_tiers": {name: account_view(account) for name, account in risk_scenarios.items()},
+        "matched_opportunity_review": matched_challenge_review(risk_scenarios),
         "legacy_momentum": account_view(challenge.get("momentum")),
         "daily_relative_strength": account_view(challenge.get("daily_rs")),
         "note": "Independent paper challenge ledgers only; not live account performance or a trade command.",

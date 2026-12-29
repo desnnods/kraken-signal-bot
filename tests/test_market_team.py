@@ -29,6 +29,38 @@ class MarketTeamTests(unittest.TestCase):
         self.assertIsNone(next(e for e in result["events"] if e["pair"] == "C")["matched_signal_id"])
         self.assertEqual(coordinate(research, {}, discovery=data)["specialists"]["market_discovery"]["opportunity_review"], result)
 
+    def test_challenge_losses_are_directional_and_tier_matches_not_tripled(self):
+        from atlas.learning.coordination import challenge_loss_review, matched_challenge_review
+        from atlas.learning.feedback import build_feedback
+        def trade(pair, direction, pnl, t):
+            return {"pair": pair, "direction": direction, "net_pnl": pnl,
+                    "signal_time": t, "entry_time": t+3600, "exit_time": t+7200,
+                    "exit_reason": "TARGET" if pnl > 0 else "STOP",
+                    "execution_cost_model": "spread_plus_slippage_only"}
+        a = trade("A", "LONG", -10, 1700000000)
+        b = trade("B", "SHORT", 30, 1700003600)
+        c = trade("C", "LONG", -5, 1700007200)
+        invalid = trade("D", "LONG", 999, 1700010800); invalid["exit_time"] = 1
+        account = {"closed": [a,b,c,invalid]}
+        report = challenge_loss_review(account)
+        self.assertEqual(report["excluded_or_duplicate_rows"], 1)
+        self.assertEqual([x["pair"] for x in report["recent_losses_for_review"]],["A","C"])
+        self.assertEqual(report["by_direction"]["LONG"]["win_rate_pct"], 0)
+        self.assertEqual(report["by_direction"]["SHORT"]["win_rate_pct"], 100)
+        self.assertEqual(report["all"]["longest_losing_streak"], 1)
+        self.assertEqual(report["all"]["break_even_win_rate_pct_before_unmodeled_costs"], 20)
+        self.assertEqual(challenge_loss_review({"closed":[a,a,b]})["all"]["completed_trades"],1)
+        tiers = {f"risk_{risk}": account for risk in (35,50,100)}
+        matched = matched_challenge_review(tiers)
+        self.assertEqual(matched["distinct_opportunities"],3)
+        self.assertEqual(matched["matched_across_available_tiers"],3)
+        team = coordinate({}, {}, challenge={"momentum_risk_scenarios":tiers})
+        feedback = build_feedback({}, team)
+        self.assertEqual(feedback["challenge_risk_review"]["matched_opportunity_review"], matched)
+        handoff = feedback["department_research"]["execution_risk.v1"]["challenge_loss_handoff"]
+        self.assertEqual(set(handoff["negative_recorded_expectancy_by_direction"]["LONG"]),set(tiers))
+        self.assertNotIn("SHORT",handoff["negative_recorded_expectancy_by_direction"])
+
     def test_missing_adx_is_unclear_not_ranging(self):
         self.assertEqual(classify_regime({"adx_trend_strength": {"bias": "UNKNOWN"},
                                           "ema_trend": {"bias": "SHORT"}}), "UNCLEAR")
