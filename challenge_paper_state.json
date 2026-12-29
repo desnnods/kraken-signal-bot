@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9567.929917719997,
     "diagnostics": {
-      "actual_exposure_pct": 3.9094,
+      "actual_exposure_pct": 3.9317,
       "below_liquidity_floor": 1,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 21
     },
-    "equity": 9956.961786339794,
+    "equity": 9959.27521523111,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6525,6 +6525,12 @@
         "equity": 9956.96178634,
         "peak": 10001.23361667,
         "time": 1798567569
+      },
+      {
+        "drawdown_pct": 0.419532,
+        "equity": 9959.27521523,
+        "peak": 10001.23361667,
+        "time": 1798571132
       }
     ],
     "last_signal_day": 1798416000,
@@ -7959,7 +7965,7 @@
         "total_execution_cost": 0.2450505256758366
       }
     ],
-    "equity": 10003.648183009469,
+    "equity": 10002.388278217666,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -13960,6 +13966,12 @@
         "equity": 10003.64818301,
         "peak": 10076.69399891,
         "time": 1798567569
+      },
+      {
+        "drawdown_pct": 0.737402,
+        "equity": 10002.38827822,
+        "peak": 10076.69399891,
+        "time": 1798571132
       }
     ],
     "last_signal": {
@@ -13997,8 +14009,8 @@
         "entry_time": 1798491600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.986416423295895,
-        "last_checked_time": 1798563600,
-        "last_price": 0.003396,
+        "last_checked_time": 1798567200,
+        "last_price": 0.00339,
         "pair": "PUMPUSD",
         "qty": 76202.06507006346,
         "signal_time": 1798488000,
@@ -14014,28 +14026,34 @@
         "entry_time": 1798563600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.006463125524933,
-        "last_checked_time": 1798563599,
-        "last_price": 855.21,
+        "last_checked_time": 1798567200,
+        "last_price": 855.0,
         "pair": "XZECZUSD",
         "qty": 0.3303633878357426,
         "signal_time": 1798560000,
         "stop": 832.9283582537796,
         "target": 938.9407743655509
+      },
+      {
+        "altname": "SOLUSD",
+        "direction": "SHORT",
+        "entry": 58.994582,
+        "entry_execution_cost": 0.36681602157942617,
+        "entry_reference_price": 59.03,
+        "entry_time": 1798567200,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 10.003121910260809,
+        "last_checked_time": 1798567199,
+        "last_price": 59.03,
+        "pair": "SOLUSD",
+        "qty": 10.35676835449282,
+        "signal_time": 1798563600,
+        "stop": 59.96043559137838,
+        "target": 56.57994802155406
       }
     ],
     "peak": 10076.69399891175,
-    "pending": [
-      {
-        "adx": 18.37868037583366,
-        "altname": "SOLUSD",
-        "direction": "SHORT",
-        "pair": "SOLUSD",
-        "signal_close": 59.03,
-        "signal_time": 1798563600,
-        "stop_distance": 0.965853591378378,
-        "target_distance": 2.414633978445945
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
@@ -14715,7 +14733,7 @@
           "total_execution_cost": 1.1709590636458225
         }
       ],
-      "equity": 9993.87188442002,
+      "equity": 9990.653965329893,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -16228,6 +16246,12 @@
           "equity": 9993.87188442,
           "peak": 10229.11291965,
           "time": 1798567569
+        },
+        {
+          "drawdown_pct": 2.331179,
+          "equity": 9990.65396533,
+          "peak": 10229.11291965,
+          "time": 1798571132
         }
       ],
       "last_signal": {
@@ -16262,8 +16286,8 @@
           "entry_time": 1798491600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 38.77240915653659,
-          "last_checked_time": 1798563600,
-          "last_price": 0.003396,
+          "last_checked_time": 1798567200,
+          "last_price": 0.00339,
           "pair": "PUMPUSD",
           "qty": 295855.6423280431,
           "signal_time": 1798488000,
@@ -16279,28 +16303,34 @@
           "entry_time": 1798563600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.08878994641051,
-          "last_checked_time": 1798563599,
-          "last_price": 855.21,
+          "last_checked_time": 1798567200,
+          "last_price": 855.0,
           "pair": "XZECZUSD",
           "qty": 1.158456427244847,
           "signal_time": 1798560000,
           "stop": 832.9283582537796,
           "target": 938.9407743655509
+        },
+        {
+          "altname": "SOLUSD",
+          "direction": "SHORT",
+          "entry": 58.994582,
+          "entry_execution_cost": 0.6003602161296769,
+          "entry_reference_price": 59.03,
+          "entry_time": 1798567200,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 16.37190329407498,
+          "last_checked_time": 1798567199,
+          "last_price": 59.03,
+          "pair": "SOLUSD",
+          "qty": 16.950709134611717,
+          "signal_time": 1798563600,
+          "stop": 59.96043559137838,
+          "target": 56.57994802155406
         }
       ],
       "peak": 10229.112919651396,
-      "pending": [
-        {
-          "adx": 18.37868037583366,
-          "altname": "SOLUSD",
-          "direction": "SHORT",
-          "pair": "SOLUSD",
-          "signal_close": 59.03,
-          "signal_time": 1798563600,
-          "stop_distance": 0.965853591378378,
-          "target_distance": 2.414633978445945
-        }
-      ],
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
@@ -16980,7 +17010,7 @@
           "total_execution_cost": 0.8573623592215748
         }
       ],
-      "equity": 9978.194827418725,
+      "equity": 9975.150133752939,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -18493,6 +18523,12 @@
           "equity": 9978.19482742,
           "peak": 10180.90655951,
           "time": 1798567569
+        },
+        {
+          "drawdown_pct": 2.021003,
+          "equity": 9975.15013375,
+          "peak": 10180.90655951,
+          "time": 1798571132
         }
       ],
       "last_signal": {
@@ -18527,8 +18563,8 @@
           "entry_time": 1798491600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 34.999999999999986,
-          "last_checked_time": 1798563600,
-          "last_price": 0.003396,
+          "last_checked_time": 1798567200,
+          "last_price": 0.00339,
           "pair": "PUMPUSD",
           "qty": 267070.00433414587,
           "signal_time": 1798488000,
@@ -18544,28 +18580,34 @@
           "entry_time": 1798563600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.00000000000006,
-          "last_checked_time": 1798563599,
-          "last_price": 855.21,
+          "last_checked_time": 1798567200,
+          "last_price": 855.0,
           "pair": "XZECZUSD",
           "qty": 1.155525027095369,
           "signal_time": 1798560000,
           "stop": 832.9283582537796,
           "target": 938.9407743655509
+        },
+        {
+          "altname": "SOLUSD",
+          "direction": "SHORT",
+          "entry": 58.994582,
+          "entry_execution_cost": 0.6003602161296769,
+          "entry_reference_price": 59.03,
+          "entry_time": 1798567200,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 16.37190329407498,
+          "last_checked_time": 1798567199,
+          "last_price": 59.03,
+          "pair": "SOLUSD",
+          "qty": 16.950709134611717,
+          "signal_time": 1798563600,
+          "stop": 59.96043559137838,
+          "target": 56.57994802155406
         }
       ],
       "peak": 10180.90655951241,
-      "pending": [
-        {
-          "adx": 18.37868037583366,
-          "altname": "SOLUSD",
-          "direction": "SHORT",
-          "pair": "SOLUSD",
-          "signal_close": 59.03,
-          "signal_time": 1798563600,
-          "stop_distance": 0.965853591378378,
-          "target_distance": 2.414633978445945
-        }
-      ],
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
@@ -19245,7 +19287,7 @@
           "total_execution_cost": 1.1709590636458225
         }
       ],
-      "equity": 9986.447875645345,
+      "equity": 9983.229956555218,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -20758,6 +20800,12 @@
           "equity": 9986.44787565,
           "peak": 10221.68891088,
           "time": 1798567569
+        },
+        {
+          "drawdown_pct": 2.332872,
+          "equity": 9983.22995656,
+          "peak": 10221.68891088,
+          "time": 1798571132
         }
       ],
       "last_signal": {
@@ -20792,8 +20840,8 @@
           "entry_time": 1798491600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 38.77240915653659,
-          "last_checked_time": 1798563600,
-          "last_price": 0.003396,
+          "last_checked_time": 1798567200,
+          "last_price": 0.00339,
           "pair": "PUMPUSD",
           "qty": 295855.6423280431,
           "signal_time": 1798488000,
@@ -20809,32 +20857,38 @@
           "entry_time": 1798563600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.08878994641051,
-          "last_checked_time": 1798563599,
-          "last_price": 855.21,
+          "last_checked_time": 1798567200,
+          "last_price": 855.0,
           "pair": "XZECZUSD",
           "qty": 1.158456427244847,
           "signal_time": 1798560000,
           "stop": 832.9283582537796,
           "target": 938.9407743655509
+        },
+        {
+          "altname": "SOLUSD",
+          "direction": "SHORT",
+          "entry": 58.994582,
+          "entry_execution_cost": 0.6003602161296769,
+          "entry_reference_price": 59.03,
+          "entry_time": 1798567200,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 16.37190329407498,
+          "last_checked_time": 1798567199,
+          "last_price": 59.03,
+          "pair": "SOLUSD",
+          "qty": 16.950709134611717,
+          "signal_time": 1798563600,
+          "stop": 59.96043559137838,
+          "target": 56.57994802155406
         }
       ],
       "peak": 10221.688910876721,
-      "pending": [
-        {
-          "adx": 18.37868037583366,
-          "altname": "SOLUSD",
-          "direction": "SHORT",
-          "pair": "SOLUSD",
-          "signal_close": 59.03,
-          "signal_time": 1798563600,
-          "stop_distance": 0.965853591378378,
-          "target_distance": 2.414633978445945
-        }
-      ],
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-29T18:06:09Z",
+  "updated_utc": "2026-12-29T19:05:32Z",
   "version": 1
 }
