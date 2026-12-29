@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9567.929917719997,
     "diagnostics": {
-      "actual_exposure_pct": 3.938,
+      "actual_exposure_pct": 3.9094,
       "below_liquidity_floor": 1,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 21
     },
-    "equity": 9959.926997584735,
+    "equity": 9956.961786339794,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6519,6 +6519,12 @@
         "equity": 9959.92699758,
         "peak": 10001.23361667,
         "time": 1798563993
+      },
+      {
+        "drawdown_pct": 0.442664,
+        "equity": 9956.96178634,
+        "peak": 10001.23361667,
+        "time": 1798567569
       }
     ],
     "last_signal_day": 1798416000,
@@ -6833,7 +6839,7 @@
     ]
   },
   "momentum": {
-    "balance": 10015.524433837501,
+    "balance": 10005.401204026926,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -7927,9 +7933,33 @@
         "stop": 789.4656119436889,
         "target": 869.5158551407774,
         "total_execution_cost": 0.44067463963471365
+      },
+      {
+        "altname": "VVVUSD",
+        "direction": "LONG",
+        "entry": 37.782655999999996,
+        "entry_execution_cost": 0.12548871662337094,
+        "entry_reference_price": 37.76,
+        "entry_time": 1798520400,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 35.95498654285903,
+        "exit_execution_cost": 0.11956180905246566,
+        "exit_reason": "STOP",
+        "exit_reference_price": 35.97657248635085,
+        "exit_time": 1798563600,
+        "initial_stop_risk_usd": 10.003668001521993,
+        "last_checked_time": 1798560000,
+        "last_price": 36.254,
+        "net_pnl": -10.12322981057446,
+        "pair": "VVVUSD",
+        "qty": 5.538873438532097,
+        "signal_time": 1798516800,
+        "stop": 35.97657248635085,
+        "target": 42.29786478412287,
+        "total_execution_cost": 0.2450505256758366
       }
     ],
-    "equity": 10017.021504661747,
+    "equity": 10003.648183009469,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -13924,6 +13954,12 @@
         "equity": 10017.02150466,
         "peak": 10076.69399891,
         "time": 1798563993
+      },
+      {
+        "drawdown_pct": 0.724899,
+        "equity": 10003.64818301,
+        "peak": 10076.69399891,
+        "time": 1798567569
       }
     ],
     "last_signal": {
@@ -13937,7 +13973,7 @@
       "NIGHTUSD": 1798462800,
       "PAXGUSD": 1796605200,
       "PUMPUSD": 1798488000,
-      "SOLUSD": 1798336800,
+      "SOLUSD": 1798563600,
       "SUIUSD": 1798286400,
       "TAOUSD": 1798311600,
       "UNIUSD": 1798354800,
@@ -13961,8 +13997,8 @@
         "entry_time": 1798491600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.986416423295895,
-        "last_checked_time": 1798560000,
-        "last_price": 0.003487,
+        "last_checked_time": 1798563600,
+        "last_price": 0.003396,
         "pair": "PUMPUSD",
         "qty": 76202.06507006346,
         "signal_time": 1798488000,
@@ -13970,41 +14006,41 @@
         "target": 0.0037076562551241476
       },
       {
-        "altname": "VVVUSD",
+        "altname": "ZECUSD",
         "direction": "LONG",
-        "entry": 37.782655999999996,
-        "entry_execution_cost": 0.12548871662337094,
-        "entry_reference_price": 37.76,
-        "entry_time": 1798520400,
+        "entry": 863.21762,
+        "entry_execution_cost": 0.17100269681152563,
+        "entry_reference_price": 862.7,
+        "entry_time": 1798563600,
         "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 10.003668001521993,
-        "last_checked_time": 1798560000,
-        "last_price": 36.632,
-        "pair": "VVVUSD",
-        "qty": 5.538873438532097,
-        "signal_time": 1798516800,
-        "stop": 35.97657248635085,
-        "target": 42.29786478412287
+        "initial_stop_risk_usd": 10.006463125524933,
+        "last_checked_time": 1798563599,
+        "last_price": 855.21,
+        "pair": "XZECZUSD",
+        "qty": 0.3303633878357426,
+        "signal_time": 1798560000,
+        "stop": 832.9283582537796,
+        "target": 938.9407743655509
       }
     ],
     "peak": 10076.69399891175,
     "pending": [
       {
-        "adx": 33.519235647990406,
-        "altname": "ZECUSD",
-        "direction": "LONG",
-        "pair": "XZECZUSD",
-        "signal_close": 863.07,
-        "signal_time": 1798560000,
-        "stop_distance": 30.289261746220355,
-        "target_distance": 75.72315436555088
+        "adx": 18.37868037583366,
+        "altname": "SOLUSD",
+        "direction": "SHORT",
+        "pair": "SOLUSD",
+        "signal_close": 59.03,
+        "signal_time": 1798563600,
+        "stop_distance": 0.965853591378378,
+        "target_distance": 2.414633978445945
       }
     ],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
     "risk_100": {
-      "balance": 10047.993110721689,
+      "balance": 9999.619871499413,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -14653,9 +14689,33 @@
           "stop": 789.4656119436889,
           "target": 869.5158551407774,
           "total_execution_cost": 1.2418729868002758
+        },
+        {
+          "altname": "VVVUSD",
+          "direction": "LONG",
+          "entry": 37.782655999999996,
+          "entry_execution_cost": 0.5996402158704193,
+          "entry_reference_price": 37.76,
+          "entry_time": 1798520400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 35.95498654285903,
+          "exit_execution_cost": 0.5713188477754032,
+          "exit_reason": "STOP",
+          "exit_reference_price": 35.97657248635085,
+          "exit_time": 1798563600,
+          "initial_stop_risk_usd": 47.801920374500654,
+          "last_checked_time": 1798560000,
+          "last_price": 36.254,
+          "net_pnl": -48.373239222276055,
+          "pair": "VVVUSD",
+          "qty": 26.467170545130553,
+          "signal_time": 1798516800,
+          "stop": 35.97657248635085,
+          "target": 42.29786478412287,
+          "total_execution_cost": 1.1709590636458225
         }
       ],
-      "equity": 10047.986410519074,
+      "equity": 9993.87188442002,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -16162,6 +16222,12 @@
           "equity": 10047.98641052,
           "peak": 10229.11291965,
           "time": 1798563993
+        },
+        {
+          "drawdown_pct": 2.299721,
+          "equity": 9993.87188442,
+          "peak": 10229.11291965,
+          "time": 1798567569
         }
       ],
       "last_signal": {
@@ -16174,7 +16240,7 @@
         "NIGHTUSD": 1798462800,
         "PAXGUSD": 1796605200,
         "PUMPUSD": 1798488000,
-        "SOLUSD": 1798336800,
+        "SOLUSD": 1798563600,
         "SUIUSD": 1798286400,
         "TAOUSD": 1798311600,
         "UNIUSD": 1798354800,
@@ -16196,8 +16262,8 @@
           "entry_time": 1798491600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 38.77240915653659,
-          "last_checked_time": 1798560000,
-          "last_price": 0.003487,
+          "last_checked_time": 1798563600,
+          "last_price": 0.003396,
           "pair": "PUMPUSD",
           "qty": 295855.6423280431,
           "signal_time": 1798488000,
@@ -16205,41 +16271,41 @@
           "target": 0.0037076562551241476
         },
         {
-          "altname": "VVVUSD",
+          "altname": "ZECUSD",
           "direction": "LONG",
-          "entry": 37.782655999999996,
-          "entry_execution_cost": 0.5996402158704193,
-          "entry_reference_price": 37.76,
-          "entry_time": 1798520400,
+          "entry": 863.21762,
+          "entry_execution_cost": 0.5996402158704376,
+          "entry_reference_price": 862.7,
+          "entry_time": 1798563600,
           "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 47.801920374500654,
-          "last_checked_time": 1798560000,
-          "last_price": 36.632,
-          "pair": "VVVUSD",
-          "qty": 26.467170545130553,
-          "signal_time": 1798516800,
-          "stop": 35.97657248635085,
-          "target": 42.29786478412287
+          "initial_stop_risk_usd": 35.08878994641051,
+          "last_checked_time": 1798563599,
+          "last_price": 855.21,
+          "pair": "XZECZUSD",
+          "qty": 1.158456427244847,
+          "signal_time": 1798560000,
+          "stop": 832.9283582537796,
+          "target": 938.9407743655509
         }
       ],
       "peak": 10229.112919651396,
       "pending": [
         {
-          "adx": 33.519235647990406,
-          "altname": "ZECUSD",
-          "direction": "LONG",
-          "pair": "XZECZUSD",
-          "signal_close": 863.07,
-          "signal_time": 1798560000,
-          "stop_distance": 30.289261746220355,
-          "target_distance": 75.72315436555088
+          "adx": 18.37868037583366,
+          "altname": "SOLUSD",
+          "direction": "SHORT",
+          "pair": "SOLUSD",
+          "signal_close": 59.03,
+          "signal_time": 1798563600,
+          "stop_distance": 0.965853591378378,
+          "target_distance": 2.414633978445945
         }
       ],
       "risk_usd": 100,
       "status": "RUNNING"
     },
     "risk_35": {
-      "balance": 10019.737294813298,
+      "balance": 9984.318981918848,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -16888,9 +16954,33 @@
           "stop": 789.4656119436889,
           "target": 869.5158551407774,
           "total_execution_cost": 1.2418729868002758
+        },
+        {
+          "altname": "VVVUSD",
+          "direction": "LONG",
+          "entry": 37.782655999999996,
+          "entry_execution_cost": 0.4390494647712967,
+          "entry_reference_price": 37.76,
+          "entry_time": 1798520400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 35.95498654285903,
+          "exit_execution_cost": 0.4183128944502781,
+          "exit_reason": "STOP",
+          "exit_reference_price": 35.97657248635085,
+          "exit_time": 1798563600,
+          "initial_stop_risk_usd": 34.999999999999964,
+          "last_checked_time": 1798560000,
+          "last_price": 36.254,
+          "net_pnl": -35.418312894450246,
+          "pair": "VVVUSD",
+          "qty": 19.378948833480734,
+          "signal_time": 1798516800,
+          "stop": 35.97657248635085,
+          "target": 42.29786478412287,
+          "total_execution_cost": 0.8573623592215748
         }
       ],
-      "equity": 10025.023426396729,
+      "equity": 9978.194827418725,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -18397,6 +18487,12 @@
           "equity": 10025.0234264,
           "peak": 10180.90655951,
           "time": 1798563993
+        },
+        {
+          "drawdown_pct": 1.991097,
+          "equity": 9978.19482742,
+          "peak": 10180.90655951,
+          "time": 1798567569
         }
       ],
       "last_signal": {
@@ -18409,7 +18505,7 @@
         "NIGHTUSD": 1798462800,
         "PAXGUSD": 1796605200,
         "PUMPUSD": 1798488000,
-        "SOLUSD": 1798336800,
+        "SOLUSD": 1798563600,
         "SUIUSD": 1798286400,
         "TAOUSD": 1798311600,
         "UNIUSD": 1798354800,
@@ -18431,8 +18527,8 @@
           "entry_time": 1798491600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 34.999999999999986,
-          "last_checked_time": 1798560000,
-          "last_price": 0.003487,
+          "last_checked_time": 1798563600,
+          "last_price": 0.003396,
           "pair": "PUMPUSD",
           "qty": 267070.00433414587,
           "signal_time": 1798488000,
@@ -18440,41 +18536,41 @@
           "target": 0.0037076562551241476
         },
         {
-          "altname": "VVVUSD",
+          "altname": "ZECUSD",
           "direction": "LONG",
-          "entry": 37.782655999999996,
-          "entry_execution_cost": 0.4390494647712967,
-          "entry_reference_price": 37.76,
-          "entry_time": 1798520400,
+          "entry": 863.21762,
+          "entry_execution_cost": 0.5981228645250648,
+          "entry_reference_price": 862.7,
+          "entry_time": 1798563600,
           "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 34.999999999999964,
-          "last_checked_time": 1798560000,
-          "last_price": 36.632,
-          "pair": "VVVUSD",
-          "qty": 19.378948833480734,
-          "signal_time": 1798516800,
-          "stop": 35.97657248635085,
-          "target": 42.29786478412287
+          "initial_stop_risk_usd": 35.00000000000006,
+          "last_checked_time": 1798563599,
+          "last_price": 855.21,
+          "pair": "XZECZUSD",
+          "qty": 1.155525027095369,
+          "signal_time": 1798560000,
+          "stop": 832.9283582537796,
+          "target": 938.9407743655509
         }
       ],
       "peak": 10180.90655951241,
       "pending": [
         {
-          "adx": 33.519235647990406,
-          "altname": "ZECUSD",
-          "direction": "LONG",
-          "pair": "XZECZUSD",
-          "signal_close": 863.07,
-          "signal_time": 1798560000,
-          "stop_distance": 30.289261746220355,
-          "target_distance": 75.72315436555088
+          "adx": 18.37868037583366,
+          "altname": "SOLUSD",
+          "direction": "SHORT",
+          "pair": "SOLUSD",
+          "signal_close": 59.03,
+          "signal_time": 1798563600,
+          "stop_distance": 0.965853591378378,
+          "target_distance": 2.414633978445945
         }
       ],
       "risk_usd": 35,
       "status": "RUNNING"
     },
     "risk_50": {
-      "balance": 10040.569101947014,
+      "balance": 9992.195862724739,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -19123,9 +19219,33 @@
           "stop": 789.4656119436889,
           "target": 869.5158551407774,
           "total_execution_cost": 1.2418729868002758
+        },
+        {
+          "altname": "VVVUSD",
+          "direction": "LONG",
+          "entry": 37.782655999999996,
+          "entry_execution_cost": 0.5996402158704193,
+          "entry_reference_price": 37.76,
+          "entry_time": 1798520400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 35.95498654285903,
+          "exit_execution_cost": 0.5713188477754032,
+          "exit_reason": "STOP",
+          "exit_reference_price": 35.97657248635085,
+          "exit_time": 1798563600,
+          "initial_stop_risk_usd": 47.801920374500654,
+          "last_checked_time": 1798560000,
+          "last_price": 36.254,
+          "net_pnl": -48.373239222276055,
+          "pair": "VVVUSD",
+          "qty": 26.467170545130553,
+          "signal_time": 1798516800,
+          "stop": 35.97657248635085,
+          "target": 42.29786478412287,
+          "total_execution_cost": 1.1709590636458225
         }
       ],
-      "equity": 10040.562401744399,
+      "equity": 9986.447875645345,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -20632,6 +20752,12 @@
           "equity": 10040.56240174,
           "peak": 10221.68891088,
           "time": 1798563993
+        },
+        {
+          "drawdown_pct": 2.301391,
+          "equity": 9986.44787565,
+          "peak": 10221.68891088,
+          "time": 1798567569
         }
       ],
       "last_signal": {
@@ -20644,7 +20770,7 @@
         "NIGHTUSD": 1798462800,
         "PAXGUSD": 1796605200,
         "PUMPUSD": 1798488000,
-        "SOLUSD": 1798336800,
+        "SOLUSD": 1798563600,
         "SUIUSD": 1798286400,
         "TAOUSD": 1798311600,
         "UNIUSD": 1798354800,
@@ -20666,8 +20792,8 @@
           "entry_time": 1798491600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 38.77240915653659,
-          "last_checked_time": 1798560000,
-          "last_price": 0.003487,
+          "last_checked_time": 1798563600,
+          "last_price": 0.003396,
           "pair": "PUMPUSD",
           "qty": 295855.6423280431,
           "signal_time": 1798488000,
@@ -20675,40 +20801,40 @@
           "target": 0.0037076562551241476
         },
         {
-          "altname": "VVVUSD",
+          "altname": "ZECUSD",
           "direction": "LONG",
-          "entry": 37.782655999999996,
-          "entry_execution_cost": 0.5996402158704193,
-          "entry_reference_price": 37.76,
-          "entry_time": 1798520400,
+          "entry": 863.21762,
+          "entry_execution_cost": 0.5996402158704376,
+          "entry_reference_price": 862.7,
+          "entry_time": 1798563600,
           "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 47.801920374500654,
-          "last_checked_time": 1798560000,
-          "last_price": 36.632,
-          "pair": "VVVUSD",
-          "qty": 26.467170545130553,
-          "signal_time": 1798516800,
-          "stop": 35.97657248635085,
-          "target": 42.29786478412287
+          "initial_stop_risk_usd": 35.08878994641051,
+          "last_checked_time": 1798563599,
+          "last_price": 855.21,
+          "pair": "XZECZUSD",
+          "qty": 1.158456427244847,
+          "signal_time": 1798560000,
+          "stop": 832.9283582537796,
+          "target": 938.9407743655509
         }
       ],
       "peak": 10221.688910876721,
       "pending": [
         {
-          "adx": 33.519235647990406,
-          "altname": "ZECUSD",
-          "direction": "LONG",
-          "pair": "XZECZUSD",
-          "signal_close": 863.07,
-          "signal_time": 1798560000,
-          "stop_distance": 30.289261746220355,
-          "target_distance": 75.72315436555088
+          "adx": 18.37868037583366,
+          "altname": "SOLUSD",
+          "direction": "SHORT",
+          "pair": "SOLUSD",
+          "signal_close": 59.03,
+          "signal_time": 1798563600,
+          "stop_distance": 0.965853591378378,
+          "target_distance": 2.414633978445945
         }
       ],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-29T17:06:33Z",
+  "updated_utc": "2026-12-29T18:06:09Z",
   "version": 1
 }
