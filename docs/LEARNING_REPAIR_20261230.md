@@ -40,3 +40,17 @@ coverage. The healthy-subset features are distinct from full-feed presence
 and never imply that missing news is neutral. Regression simulates scanner
 capture then timely maturity; observed coverage goes from 0 to 1 without
 backfilling the existing signal. No real forward observations claimed.
+
+## PR 3 — gross/cost/net by strategy, horizon and liquidity
+
+The read-only report is now also a learning-feedback field
+(`return_cost_breakdown`). Reproduce independently with
+`python -m atlas.learning.cost_report --out <new-file>.json`.
+The archived report contains 120 populated or pending slices across detected
+strategies, five horizons and frozen liquidity groups. Each row reports
+matched means, count, negative modeled-cost anomalies and exclusions.
+On the pinned archive: 134,188 timely markouts; 130,091 have UNKNOWN
+liquidity, 166 HIGH, 779 MEDIUM, 2,294 LOW and 858 VERY_LOW.
+No valid 168h outcomes. Do not treat unknown liquidity as liquid.
+Gross minus net measures modeled friction, not actual trading costs;
+overlap makes markouts non-independent, not portfolio returns.
