@@ -151,7 +151,10 @@ def save_state(state):
     return write_research(STATE_PATH, snapshot)
 
 
-def hourly_bars(pair, count=220):
+FEATURE_BARS = 220
+RECOVERY_BARS = 719  # Kraken returns at most 720, including the forming candle.
+
+def hourly_bars(pair, count=RECOVERY_BARS):
     return bot.closed_ohlc(pair, 60, count)
 
 
@@ -242,7 +245,7 @@ def enter_at_quote(signal, quote, observed_epoch=None):
     return True
 
 
-def update_outcome(signal, bars):
+def update_outcome(signal, bars, *, as_of=None):
     # Exclude the candle already in progress at entry: its high/low may predate
     # the simulated fill. Measure markouts against completed candles after entry.
     if signal.get("entry_price") is None or signal.get("entry_time") is None:
@@ -250,7 +253,8 @@ def update_outcome(signal, bars):
     entry = float(signal["entry_price"])
     entry_time = float(signal["entry_time"])
     first_full_hour = math.ceil(entry_time / 3600.0) * 3600
-    future = [b for b in bars if b["time"] >= first_full_hour]
+    future = [b for b in bars if b["time"] >= first_full_hour
+              and (as_of is None or b["time"] + 3600 <= as_of)]
     future.sort(key=lambda b: b["time"])
     if not future:
         return
@@ -541,6 +545,15 @@ def run(*,prefetch_workers=1):
         pair = candidate["pair"]
         try:
             bars = current_hourly_bars(pair,prefetched)
+            # Outcome recovery must not depend on indicator availability.
+            # Use the long history only for already-entered observations; keep
+            # the feature/strategy lookback identical to the existing scanner.
+            active = active_by_pair.get(pair, [])
+            as_of = time.time()
+            for old in active:
+                if old.get("entry_price") is not None:
+                    update_outcome(old, bars, as_of=as_of)
+            bars = [b for b in bars if b["time"] + 3600 <= as_of][-FEATURE_BARS:]
             if len(bars) < 55:
                 continue
             observed += 1
@@ -624,7 +637,6 @@ def run(*,prefetch_workers=1):
                         learned_policy.record_fill(old)
                     except Exception as exc:
                         policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
-                update_outcome(old, bars)
             for signal in new_signals:
                 sid = signal["id"]
                 if sid in state["seen"]:
@@ -636,7 +648,7 @@ def run(*,prefetch_workers=1):
                         learned_policy.record_fill(signal)
                     except Exception as exc:
                         policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
-                    update_outcome(signal, bars)
+                    update_outcome(signal, bars, as_of=observed_epoch)
                 state["signals"].append(signal)
                 state["seen"][sid] = True
                 added += 1

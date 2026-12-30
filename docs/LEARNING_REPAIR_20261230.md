@@ -1,0 +1,24 @@
+# Learning repair audit — 2026-12-30
+
+Source: canonical development commit `3f4d9169d4960b9f551bb22e8dfe885760bafcfe`.
+All 14 compressed research chunks verified against their Git blob IDs and
+the logical manifest digest. Snapshot: 2026-12-26 11:03:51 UTC; 49,345 signals.
+
+## PR 1 — markout timing
+
+Reproduced 61,600 overdue marks, all execution v4, all COMPLETE, all
+`late_exit`: 1h 686; 4h 1,680; 24h 7,976; 72h 22,322; 168h 28,936.
+Every exit is 2026-12-14 19:00 UTC. In pre-guard commit
+`b547cf4c78d4dbdb936736320c312232901733db`, the algorithm selected the
+first available close >= target without a maximum delay; the synchronized
+exit hour and delayed targets are consistent with a bounded OHLC window
+after interrupted scanning. The exact upstream outage reason is not
+established by these records. The existing two-hour rejection/creation
+guard remains unchanged.
+
+Use all available completed hourly candles (up to 719, still one request)
+for active outcome recovery; preserve 220-bar feature lookback. Recover
+entered observations before indicator availability checks, and reject
+unclosed/future bars at observation time. Out-of-window marks remain gaps,
+not fabricated returns. Existing markouts and COMPLETE records untouched.
+No ledger, account, schedule or execution model change.
