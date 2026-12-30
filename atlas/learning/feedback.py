@@ -16,6 +16,7 @@ from atlas.legacy_storage import read_json_state, write_json_state
 from atlas.learning.coordination import classify_regime, board_consensus
 from atlas.learning.adapters import summarize as cross_department_learning, epoch as parse_epoch, timed_markout, markout_rejection
 from atlas.learning.experiments import advance as advance_experiments
+from atlas.learning.cost_report import cost_breakdown
 from atlas.learning.adaptive import advance as advance_adaptive
 from atlas.learning import policy as specialist_policy
 
@@ -347,6 +348,7 @@ def build_feedback(research, team=None):
         "outcome_completeness": completeness,
         "handoffs": handoffs,
         "performance_slices": summaries,
+        "return_cost_breakdown": cost_breakdown(research),
         "cross_department_learning": cross,
         "department_research": department,
         "challenge_risk_review": challenge_risk_review,
