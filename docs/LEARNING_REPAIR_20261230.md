@@ -22,3 +22,21 @@ entered observations before indicator availability checks, and reject
 unclosed/future bars at observation time. Out-of-window marks remain gaps,
 not fabricated returns. Existing markouts and COMPLETE records untouched.
 No ledger, account, schedule or execution model change.
+
+## PR 2 — news coverage
+
+All 49,345 pinned signals: 34,470 have no frozen context; 13,104 have only
+the version; 1,771 have version and market context. None stores news.
+The archived digest is dated 2026-12-26 11:02:26 UTC and has ten articles
+from Cointelegraph/Decrypt; CoinDesk failed with HTTP 429. The historical
+full-feed-only capture discarded that digest. The canonical branch already
+has separate partial/observed-digest fields but they have never been
+demonstrated on a newly captured and matured production signal.
+
+Preserve subsecond detection times (previous truncation could make a
+fresh same-second digest look like future data), and log collection status
+for every newly discovered signal separately from completed outcome
+coverage. The healthy-subset features are distinct from full-feed presence
+and never imply that missing news is neutral. Regression simulates scanner
+capture then timely maturity; observed coverage goes from 0 to 1 without
+backfilling the existing signal. No real forward observations claimed.

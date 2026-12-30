@@ -153,6 +153,23 @@ def capture_context(pair, base, detected, news, discovery, *, ticker=None, ticke
                     "asset_match": bool(matched),
                     "digest_risk": any(a["risk_flag"] for a in validated),
                 }
+    # Record collection health on new signals, independently of whether
+    # their markouts have matured. Never turn unobserved evidence into a feature.
+    if "news" in result:
+        status = "FULL_FEED"
+    elif "news_observed_digest" in result or "news_partial" in result:
+        status = "OBSERVED_HEALTHY_SUBSET"
+    elif not news or nt is None:
+        status = "MISSING_OR_INVALID_DIGEST"
+    elif nt > t:
+        status = "FUTURE_DIGEST"
+    elif t - nt > 36 * 3600:
+        status = "STALE_DIGEST"
+    elif not isinstance(base, str) or not base:
+        status = "MISSING_ASSET"
+    else:
+        status = "NO_VERIFIED_NEWS_EVIDENCE"
+    result["news_capture_status"] = status
     # Reuse the scanner's already-fetched ticker (no extra requests). This
     # is not a substitute for the specialist's 15m event observations.
     ticker = obj(ticker)

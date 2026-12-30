@@ -2,7 +2,8 @@
 """Independent, unrestricted Kraken live-signal discovery. Public data only; no orders."""
 from __future__ import annotations
 import json, math, time
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from atlas.execution import paper as bot
@@ -529,7 +530,7 @@ def run(*,prefetch_workers=1):
     except (ValueError, KeyError, TypeError) as exc:
         prior_policy = None
         policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
-    ticker_as_of = int(time.time())
+    ticker_as_of = time.time()
     base_universe = bot.get_universe(max_candidates=MAX_MARKETS, min_quote_volume=MIN_QUOTE_VOLUME)
     universe, pending_pairs_added = extend_universe_with_active_pairs(base_universe, state["signals"])
     # Index active observations once rather than searching the entire, growing
@@ -541,6 +542,7 @@ def run(*,prefetch_workers=1):
 
     observed, added, errors = 0, 0, []
     confluence_coverage = {"evaluated": 0, "unavailable": 0, "new_candidates": 0}
+    news_capture_counts = Counter()
     for candidate,prefetched in hourly_lookahead(universe,prefetch_workers):
         pair = candidate["pair"]
         try:
@@ -594,7 +596,7 @@ def run(*,prefetch_workers=1):
                 signal = {"id": sid, "strategy": strategy, "pair": pair,
                     "altname": candidate.get("altname", pair), "base": candidate.get("base", ""),
                     "direction": direction, "signal_time": bars[-1]["time"],
-                    "detected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(detected_epoch)),
+                    "detected_utc": datetime.fromtimestamp(detected_epoch, timezone.utc).isoformat(),
                     "signal_close": bars[-1]["close"], "reason": reason,
                     "features": f, "entry_reference": None, "entry_mid_price": None, "entry_price": None,
                     "entry_time": None, "entry_status": "AWAITING_EXECUTABLE_QUOTE",
@@ -610,10 +612,11 @@ def run(*,prefetch_workers=1):
                     signal["features"] = {**f, "confluence_context_v1": extra}
                 try:
                     signal["learning_context"] = capture_context(
-                        pair, signal["base"], int(detected_epoch), news_snapshot, discovery_snapshot,
+                        pair, signal["base"], detected_epoch, news_snapshot, discovery_snapshot,
                         ticker=candidate, ticker_as_of=ticker_as_of)
                 except Exception as exc:
                     signal["learning_context"] = {"capture_error": type(exc).__name__}
+                news_capture_counts[signal["learning_context"].get("news_capture_status", "CAPTURE_ERROR")] += 1
                 try:
                     signal["shadow_decision"] = learned_policy.decide(
                         signal, board or {}, prior_policy, time.time())
@@ -669,6 +672,7 @@ def run(*,prefetch_workers=1):
         "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
         "research_alerts_queued": queued_alerts, "confluence_research": confluence_coverage,
         "specialist_policy_error": policy_error,
+        "new_signal_news_capture": dict(sorted(news_capture_counts.items())),
         "errors": errors[:20], "error_count": len(errors),
         "execution_model_version": EXECUTION_MODEL_VERSION,
         "awaiting_entry_count": sum(x.get("entry_price") is None for x in state["signals"] if x.get("status") != "COMPLETE"),
