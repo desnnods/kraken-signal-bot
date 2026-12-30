@@ -31,3 +31,14 @@ status requires a registered-before-validation finalist and a freshly
 recomputed genuinely prospective independent passing screen, with existing
 validation criteria untouched. Retirement irreversible for that version.
 Current registry starts empty; no old strategy or history is relabeled.
+
+## PR 4 — separate account-wide risk
+
+Isolated account only: predeclared experimental $10,000 virtual capital,
+$100 fixed notional, $1,000 gross and $500 per-market exposure caps (including
+pending reservations, no long/short netting), $100 UTC-day loss latch and
+$300 total loss latch. Mark open positions with fresh executable bid/ask,
+modeled spread/slippage and fees; missing marks block new allocations.
+Recheck at reservation and execution. Existing paper accounts, risk tiers,
+challenge thresholds and validation gates are not modified. These are
+proposed paper-only defaults, not user-authorized real sizing.
