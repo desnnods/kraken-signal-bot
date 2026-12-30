@@ -66,3 +66,13 @@ and evaluates the full 50 base + 50 liquid-only trials + bounded mutations.
 The manifest records all 124 trials; zero finalists. Every trial lacked
 30 observed development days, every liquid trial lacked liquidity coverage.
 There is nothing to forward-validate or deploy on this snapshot.
+
+### Follow-up: independent family integrity
+The original 124-trial replay remains historical evidence and cannot be
+promoted under the amended v5. Two independently pinned, disjoint
+development-only snapshots must reproduce the complete ordered adaptive
+family/finalists; reject both undercounts and overcounts, including resealed
+simple/compound omissions/additions. Every fit metric/reason must match
+the fit reconstruction as well. Report horizon-specific shared-clock
+interval-overlap ESS and classify 168h as weakest; v5 requires at least
+eight effective validation blocks without relaxing the old gates.

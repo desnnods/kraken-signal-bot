@@ -150,3 +150,62 @@ therefore mature without shortening the earlier 30/63-day research windows.
 The weekly interval remains approximate (overlapping long-horizon marks).
 The 2026-12-30 pinned archive replay evaluated 124 candidates, zero finalists,
 and no passing forward rule. It is not a request to deploy.
+
+#### Mandatory independent family reconstruction (v5 draft amendment)
+
+V5 is now deliberately stricter than a replay on the original fit. Supply
+TWO explicit development-only research snapshots and canonical JSON SHA-256
+pins obtained independently of the manifest from an immutable source
+inventory. Both are captured by validation start; each contains only
+development-window entries and pre-cutoff outcomes. Snapshot identities,
+signal IDs and normalized market-hour observations must be disjoint.
+The fit snapshot reproduces every original candidate record, including
+metrics, reasons and lineage. A DIFFERENT development dataset reconstructs
+the entire ordered search family (base, liquid, simple and compound trials)
+and finalists. Their ordered policy IDs, definitions, parents, generations,
+trial count, finalists and status must agree exactly. Independent metrics
+need not equal fit metrics; both full candidate evidence hashes are sealed.
+A smaller OR larger family or changed record fails closed, even after
+recomputing the manifest checksum. The verifier derives both searches from
+the source ledgers, not manifest metrics or the forward-validation ledger.
+No independent snapshot is manufactured from the original observations.
+
+Example (paths and pins are placeholders, not actual market evidence):
+
+```sh
+python -m atlas.learning.evolution propose --version atlas-evolution-v5 \
+  --fit-source FIT.json --fit-sha256 TRUSTED_FIT_SHA \
+  --rebuild-source INDEPENDENT_DEV.json --rebuild-sha256 TRUSTED_REBUILD_SHA \
+  --start START --cutoff CUTOFF --validation-start FORWARD_START --end END \
+  --out NEW_MANIFEST.json
+python -m atlas.learning.evolution --state FORWARD.json validate \
+  --manifest NEW_MANIFEST.json --fit-source FIT.json --fit-sha256 TRUSTED_FIT_SHA \
+  --rebuild-source INDEPENDENT_DEV.json --rebuild-sha256 TRUSTED_REBUILD_SHA \
+  --out NEW_VALIDATION.json
+```
+
+The digests are computed by `evolution.digest(read_research(path))`; seal
+and record both actual source snapshots and their pins outside the manifest
+before looking at forward performance (e.g. pinned repository commits).
+Content hashes establish integrity relative to those trusted pins, not proof
+of when data were originally observed or whether they were cherry-picked.
+If independent development observations do not produce the exact same
+family, no v5 validation or activation is allowed. Older v5 draft manifests
+without this proof remain historical records, not eligible inputs. The
+original 124-trial, zero-finalist archive replay is not rewritten.
+
+V5 now reports an overlap-adjusted effective sample size for both matched
+and selected completed markouts, during development and forward validation.
+Use actual entry-to-exit intervals and pair/day weights. For normalized
+weights w, the shared-clock overlap proxy is
+R_ij = overlap(interval_i, interval_j) / sqrt(duration_i * duration_j),
+including different markets; effective N = min(observed days, 1/(w'Rw)).
+An event sweep computes the same quadratic form without quadratic memory.
+This geometric dependence proxy is conservative about synchronous market
+exposure, but is not a statistical guarantee or an estimate of all serial
+dependence. The 168h group is explicitly labeled WEAKEST_168H; 72h is weaker.
+The forward diagnostic uses the minimum of weekly blocks, matched ESS and
+selected ESS and rejects below the existing minimum of eight. Thus existing
+sample/stress/chronological/coverage thresholds are not relaxed. V1–V4
+retain their original validation logic; v5 has an additional dependence gate.
+Synthetic tests establish behavior; there is no real 168h forward pass.

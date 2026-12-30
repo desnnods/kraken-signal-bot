@@ -32,6 +32,7 @@ LIQUID_RULE = "liquid_markets_only"
 EXTENDED_DEVELOPMENT_DAYS = 38
 EXTENDED_VALIDATION_DAYS = 71
 MIN_EXTENDED_DEVELOPMENT_OBSERVED_DAYS = 30
+DEVELOPMENT_PROOF_VERSION = "atlas-independent-family-v1"
 LEGACY_STRATEGIES = ("trend_continuation", "donchian20_breakout",
               "rsi_mean_reversion", "hourly_impulse")
 STRATEGIES = (*LEGACY_STRATEGIES, "confluence_v1")
@@ -128,6 +129,8 @@ class Observation:
     net: float | None
     stress: float | None
     liquidity: str = "UNKNOWN"
+    entry_epoch: float | None = None
+    exit_epoch: float | None = None
 
 def extract(state, horizon, start, end, *, strategies=STRATEGIES):
     """Purge entries whose full completion window crosses the period end.
@@ -184,7 +187,8 @@ def extract(state, horizon, start, end, *, strategies=STRATEGIES):
         liquidity = liquidity_group(signal) if detected is not None and detected <= entry else "UNKNOWN"
         rows.append(Observation(key, pair, int(entry // DAY), strategy, direction,
                                 finite(features.get("relative_volume")),
-                                finite(features.get("return_4h_pct")), net, stress, liquidity))
+                                finite(features.get("return_4h_pct")), net, stress, liquidity,
+                                entry, exit_time if net is not None else None))
     return rows
 
 def metrics(policy, rows):
@@ -227,12 +231,147 @@ def metrics(policy, rows):
     }
     return report, series
 
+def overlap_sample(rows):
+    """Geometric shared-clock ESS, with the actual pair/day metric weights.
+
+    Model correlation of two returns as the fraction of overlapping holding
+    intervals (normalized by geometric mean of durations), even across pairs.
+    The integral of the squared aggregate weighted exposure equals w'Rw.
+    This is a conservative overlap diagnostic, not estimated market correlation
+    or a proof of independence; cap it at the observed UTC-day count.
+    Event sweep is O(n log n), not a quadratic correlation matrix.
+    """
+    valid = [r for r in rows if r.net is not None]
+    counts = defaultdict(int)
+    pairs = defaultdict(set)
+    for r in valid:
+        counts[r.day, r.pair] += 1
+        pairs[r.day].add(r.pair)
+    days = len(pairs)
+    if not valid:
+        return {"completed_markouts": 0, "observed_days": 0, "effective_n": 0.0}
+    events = defaultdict(float)
+    for r in valid:
+        a, b = finite(r.entry_epoch), finite(r.exit_epoch)
+        if a is None or b is None or b <= a:
+            return {"completed_markouts": len(valid), "observed_days": days,
+                    "effective_n": 0.0, "invalid_interval": True}
+        w = 1 / (days * len(pairs[r.day]) * counts[r.day, r.pair])
+        amplitude = w / math.sqrt(b-a)
+        events[a] += amplitude
+        events[b] -= amplitude
+    active = variance = 0.0
+    previous = min(events)
+    for t, change in sorted(events.items()):
+        variance += active * active * (t-previous)
+        active += change
+        previous = t
+    n = min(float(days), 1 / variance) if variance > 0 else 0.0
+    return {"completed_markouts": len(valid), "observed_days": days, "effective_n": n}
+
+
+def overlap_report(policy, rows):
+    return {"method": "shared_clock_interval_overlap_pair_day_weights_v1",
+            "horizon_hours": policy.horizon,
+            "evidence_strength": "WEAKEST_168H" if policy.horizon == 168 else
+            "WEAKER_72H" if policy.horizon == 72 else "SHORTER_HORIZON",
+            "matched": overlap_sample(rows),
+            "selected": overlap_sample([r for r in rows if policy.accepts(r)])}
+
+
+@dataclass(frozen=True)
+class DevelopmentSources:
+    """Two explicitly supplied, independently pinned development-only ledgers.
+
+    Pins are canonical-JSON SHA-256 values obtained from a trusted source
+    inventory before validation, not copied from the candidate manifest.
+    The ledgers must represent different observations. Never supply the
+    validation ledger as either input.
+    """
+    fit: dict
+    rebuild: dict
+    fit_sha256: str
+    rebuild_sha256: str
+
+    def checked(self, start, cutoff, validation_start):
+        def inspect(state, expected):
+            if not isinstance(state, dict) or digest(state) != expected:
+                raise ValueError("development source pin mismatch")
+            as_of = utc_time(state.get("updated_utc"))
+            if not cutoff <= as_of <= validation_start:
+                raise ValueError("development source is not frozen before validation")
+            rows = state.get("signals")
+            if not isinstance(rows, list) or not rows:
+                raise ValueError("explicit nonempty development-only snapshot required")
+            ids, market_hours = set(), set()
+            for row in rows:
+                if not isinstance(row, dict):
+                    raise ValueError("invalid development source row")
+                sid, pair = row.get("id"), row.get("pair")
+                entry = finite(row.get("entry_time"))
+                if (not isinstance(sid, str) or not sid or sid in ids
+                        or not isinstance(pair, str) or not pair.strip()
+                        or entry is None or not start <= entry < cutoff):
+                    raise ValueError("development source contains duplicate or out-of-period observation")
+                ids.add(sid)
+                pair = pair.strip().upper()
+                market_hours.add((pair, int(entry // 3600)))
+                if row.get("signal_time") is not None:
+                    candle = utc_time(row["signal_time"])
+                    if candle > entry:
+                        raise ValueError("development source has future signal candle")
+                    market_hours.add((pair, int(candle // 3600)))
+                marks = row.get("markouts") or {}
+                if not isinstance(marks, dict):
+                    raise ValueError("invalid development source markouts")
+                for mark in marks.values():
+                    if isinstance(mark, dict) and mark.get("exit_time") is not None:
+                        if utc_time(mark["exit_time"]) >= cutoff:
+                            raise ValueError("development source contains post-cutoff outcome")
+            return ids, market_hours
+        if self.fit is self.rebuild or self.fit_sha256 == self.rebuild_sha256:
+            raise ValueError("fit and rebuild must be distinct source snapshots")
+        fit_ids, fit_hours = inspect(self.fit, self.fit_sha256)
+        rebuild_ids, rebuild_hours = inspect(self.rebuild, self.rebuild_sha256)
+        if fit_ids & rebuild_ids or fit_hours & rebuild_hours:
+            raise ValueError("fit and independent rebuild observations overlap")
+        return {"proof_version": DEVELOPMENT_PROOF_VERSION,
+                "fit_sha256": self.fit_sha256, "rebuild_sha256": self.rebuild_sha256,
+                "fit_observations": len(fit_ids), "rebuild_observations": len(rebuild_ids)}
+
+
+def _family(manifest):
+    """Ordered complete candidate identities, definitions, lineage and finalists."""
+    return {"candidates": [{k: r[k] for k in ("id", "policy", "generation", "parent")}
+                           for r in manifest["candidates"]],
+            "trials": manifest["trials"], "finalists": manifest["finalists"],
+            "status": manifest["status"]}
+
+
+def _rebuild_proof(sources, start, cutoff, validation_start, end):
+    if not isinstance(sources, DevelopmentSources):
+        raise ValueError("v5 requires explicit independently pinned fit and rebuild snapshots")
+    proof = sources.checked(start, cutoff, validation_start)
+    # Both candidate families are derived afresh from raw, disjoint snapshots,
+    # never from manifest-supplied scores or the forward-validation ledger.
+    fit = _propose_unverified(sources.fit, start, cutoff, validation_start, end,
+                              version=EXTENDED_VERSION)
+    rebuilt = _propose_unverified(sources.rebuild, start, cutoff, validation_start, end,
+                                  version=EXTENDED_VERSION)
+    if _family(fit) != _family(rebuilt):
+        raise ValueError("independent development family mismatch (missing, extra, changed trial or finalist)")
+    proof.update(family_sha256=digest(_family(rebuilt)),
+                 fit_candidates_sha256=digest(fit["candidates"]),
+                 rebuild_candidates_sha256=digest(rebuilt["candidates"]))
+    return fit, proof
+
+
 def source_fresh(state, end):
     updated = utc_time(state.get("updated_utc"))
     if updated < end:
         raise ValueError("research snapshot predates fixed period end")
 
-def propose(state, start, cutoff, validation_start, end, *, version=VERSION):
+def _propose_unverified(state, start, cutoff, validation_start, end, *, version=VERSION):
     """Bounded three-generation research; consult development rows ONLY."""
     start, cutoff, validation_start, end = map(midnight, (start, cutoff, validation_start, end))
     if not start < cutoff <= validation_start < end:
@@ -248,6 +387,8 @@ def propose(state, start, cutoff, validation_start, end, *, version=VERSION):
     records = {}
     def evaluate(p, generation, parent=None):
         report, _ = metrics(p, data[p.horizon])
+        if version == EXTENDED_VERSION:
+            report["overlap_adjusted"] = overlap_report(p, data[p.horizon])
         reasons = []
         if version == EXTENDED_VERSION and report["days"] < MIN_EXTENDED_DEVELOPMENT_OBSERVED_DAYS:
             reasons.append("insufficient development days for v5 window")
@@ -340,7 +481,22 @@ def propose(state, start, cutoff, validation_start, end, *, version=VERSION):
     manifest["manifest_sha256"] = digest(manifest)
     return manifest
 
-def load_frozen(manifest):
+def propose(state, start, cutoff, validation_start, end, *, version=VERSION,
+            development_sources=None):
+    if version != EXTENDED_VERSION:
+        return _propose_unverified(state, start, cutoff, validation_start, end, version=version)
+    start, cutoff, validation_start, end = map(midnight, (start, cutoff, validation_start, end))
+    if cutoff-start < EXTENDED_DEVELOPMENT_DAYS*DAY or end-validation_start < EXTENDED_VALIDATION_DAYS*DAY:
+        raise ValueError("v5 requires at least 38 development days and 71 validation days")
+    if not isinstance(development_sources, DevelopmentSources) or digest(state) != development_sources.fit_sha256:
+        raise ValueError("v5 proposal requires explicit pinned fit and independent rebuild snapshots")
+    manifest, proof = _rebuild_proof(development_sources, start, cutoff, validation_start, end)
+    manifest["development_proof"] = proof
+    manifest["manifest_sha256"] = digest({k:v for k,v in manifest.items() if k != "manifest_sha256"})
+    return manifest
+
+
+def load_frozen(manifest, *, development_sources=None):
     body = dict(manifest)
     key = body.pop("manifest_sha256", None)
     if key != digest(body) or body.get("version") not in (EXTENDED_VERSION, VERSION, CONFLUENCE_VERSION, PARENT_VERSION, LEGACY_VERSION):
@@ -384,9 +540,18 @@ def load_frozen(manifest):
                         raise ValueError("missing v5 base or liquid trial")
     if body["trials"] != len(records) or len(set(body["finalists"])) != len(body["finalists"]) or len(body["finalists"]) > MAX_FINALISTS:
         raise ValueError("invalid trial or finalist count")
+    if body["version"] == EXTENDED_VERSION:
+        fit, proof = _rebuild_proof(development_sources, body["start"], body["cutoff"],
+                                    body["validation_start"], body["end"])
+        # Exact ordered identity, policy, lineage, finalist set AND original
+        # fit metrics/reasons; no subset/superset or resealed score changes.
+        if (_family(body) != _family(fit) or body["candidates"] != fit["candidates"]
+                or body.get("source_updated_utc") != fit["source_updated_utc"]
+                or body.get("development_proof") != proof):
+            raise ValueError("v5 manifest differs from exact independently rebuilt family or proof")
     return body, [records[key] for key in body["finalists"]]
 
-def independent_screen(policy, rows, trial_count):
+def independent_screen(policy, rows, trial_count, *, overlap_adjusted=False):
     report, series = metrics(policy, rows)
     reasons = []
     if getattr(policy, "rule", None) == LIQUID_RULE:
@@ -407,11 +572,20 @@ def independent_screen(policy, rows, trial_count):
         weeks[(d + 3) // 7].append(v[1] - v[3])
     values = [statistics.mean(v) for _, v in sorted(weeks.items())]
     lower = None
+    effective_blocks = float(len(values))
+    if overlap_adjusted:
+        overlap = overlap_report(policy, rows)
+        effective_blocks = min(effective_blocks, overlap["matched"]["effective_n"],
+                               overlap["selected"]["effective_n"])
+        overlap["effective_weekly_blocks"] = effective_blocks
+        report["overlap_adjusted"] = overlap
+        if effective_blocks < MIN_VALIDATION_WEEKS:
+            reasons.append("insufficient overlap-adjusted effective validation blocks")
     if len(values) < MIN_VALIDATION_WEEKS:
         reasons.append("insufficient weekly blocks")
-    else:
+    elif effective_blocks >= MIN_VALIDATION_WEEKS:
         z = statistics.NormalDist().inv_cdf(1 - 0.05 / max(1, trial_count))
-        lower = statistics.mean(values) - z * statistics.stdev(values) / len(values) ** 0.5
+        lower = statistics.mean(values) - z * statistics.stdev(values) / effective_blocks ** 0.5
         if lower <= 0:
             reasons.append("multiplicity-adjusted weekly improvement diagnostic nonpositive")
     ordered = list(series.values())
@@ -430,20 +604,21 @@ def independent_screen(policy, rows, trial_count):
             "chronological_blocks": folds, "reasons": reasons,
             "status": "REJECTED_OR_INSUFFICIENT" if reasons else "PASSES_RESEARCH_SCREEN"}
 
-def validate(state, manifest):
+def validate(state, manifest, *, development_sources=None):
     """No mutation, no new candidate, no access to development rows."""
-    body, policies = load_frozen(manifest)
+    body, policies = load_frozen(manifest, development_sources=development_sources)
     source_fresh(state, body["end"])
     universe = STRATEGIES if body["version"] in (EXTENDED_VERSION, VERSION, CONFLUENCE_VERSION) else LEGACY_STRATEGIES
     data = {h: extract(state, h, body["validation_start"], body["end"], strategies=universe) for h in {p.horizon for p in policies}}
-    results = [independent_screen(p, data[p.horizon], body["trials"]) for p in policies]
+    screen_options = {"overlap_adjusted": True} if body["version"] == EXTENDED_VERSION else {}
+    results = [independent_screen(p, data[p.horizon], body["trials"], **screen_options) for p in policies]
     if body["version"] in (EXTENDED_VERSION, VERSION, CONFLUENCE_VERSION, PARENT_VERSION):
         for p, result in zip(policies, results):
             if p.rule == "all":
                 continue
             parent_rows = [r for r in data[p.horizon]
                            if (r.strategy, r.direction) == (p.strategy, p.direction)]
-            parent = independent_screen(p, parent_rows, body["trials"])
+            parent = independent_screen(p, parent_rows, body["trials"], **screen_options)
             result["unchanged_parent_screen"] = parent
             if parent["status"] != "PASSES_RESEARCH_SCREEN":
                 result["reasons"].append("did not pass unchanged-parent screen")
@@ -454,7 +629,7 @@ def validate(state, manifest):
             if p.rule not in COMPOUND_RULES:
                 continue
             parent = Policy(**records[records[p.id]["parent"]]["policy"])
-            immediate = independent_screen(p, [r for r in data[p.horizon] if parent.accepts(r)], body["trials"])
+            immediate = independent_screen(p, [r for r in data[p.horizon] if parent.accepts(r)], body["trials"], **screen_options)
             result["immediate_parent_screen"] = immediate
             if immediate["status"] != "PASSES_RESEARCH_SCREEN":
                 result["reasons"].append("did not pass immediate-parent screen")
@@ -472,6 +647,7 @@ def validate(state, manifest):
             "created_utc": datetime.now(timezone.utc).isoformat(),
             "prospective_manifest_timestamp": prospective,
             "results": results, "status": "SCREEN_COMPLETE" if results else "NO_FINALISTS",
+            **({"development_proof": body["development_proof"]} if body["version"] == EXTENDED_VERSION else {}),
             "limitations": ["Opportunity utility, not portfolio return or challenge pass probability.",
                             "Modelled spreads, fees and slippage, not actual fills; financing excluded.",
                             "Timestamp/hash aid auditing but are not proof that data were unseen.",
@@ -498,12 +674,24 @@ def main(argv=None):
     v = sub.add_parser("validate")
     v.add_argument("--manifest", required=True)
     v.add_argument("--out", required=True)
+    for command in (p, v):
+        command.add_argument("--fit-source")
+        command.add_argument("--fit-sha256")
+        command.add_argument("--rebuild-source")
+        command.add_argument("--rebuild-sha256")
     args = cli.parse_args(argv)
-    state = read_research(Path(args.state))
+    sources = None
+    if any((args.fit_source, args.fit_sha256, args.rebuild_source, args.rebuild_sha256)):
+        if not all((args.fit_source, args.fit_sha256, args.rebuild_source, args.rebuild_sha256)):
+            cli.error("both development source paths and independently pinned digests are required")
+        sources = DevelopmentSources(read_research(Path(args.fit_source)),
+                                    read_research(Path(args.rebuild_source)),
+                                    args.fit_sha256, args.rebuild_sha256)
+    state = sources.fit if args.command == "propose" and sources else read_research(Path(args.state))
     if args.command == "propose":
-        report = propose(state, args.start, args.cutoff, args.validation_start, args.end, version=args.version)
+        report = propose(state, args.start, args.cutoff, args.validation_start, args.end, version=args.version, development_sources=sources)
     else:
-        report = validate(state, json.loads(Path(args.manifest).read_text(encoding="utf-8")))
+        report = validate(state, json.loads(Path(args.manifest).read_text(encoding="utf-8")), development_sources=sources)
     write_new(args.out, report)
     print(report["status"], args.out)
 
