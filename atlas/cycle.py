@@ -78,7 +78,7 @@ def validate_transition(stage, before, after):
         if len(new)<len(old) or [s.get("id") for s in new[:len(old)]]!=[s.get("id") for s in old]:
             raise ValueError("Research signal history lost or reordered")
         for a,b in zip(old,new):
-            for field in ("shadow_decision", "shadow_entry"):
+            for field in ("shadow_decision", "shadow_entry", "identity"):
                 if field in a and a[field]!=b.get(field):
                     raise ValueError(f"Frozen shadow policy {field} changed")
             for h,mark in a.get("markouts",{}).items():
@@ -101,6 +101,8 @@ def validate_transition(stage, before, after):
                 (signal.get("detected_utc"),decision.get("decision_epoch"),signal.get("entry_time")))
             if detected is None or decided is None or decided<detected or (entry is not None and decided>entry):
                 raise ValueError("New shadow decision was not frozen before quote")
+            from .identity import verify as verify_identity
+            verify_identity(signal)
         if after.get("diagnostics",{}).get("specialist_policy_error"):
             raise ValueError("Specialist policy failed during discovery")
         if not set(before["candle_board"])<=set(after["candle_board"]):

@@ -196,7 +196,12 @@ def record_fill(signal):
     if not 0 <= entry-d["decision_epoch"] <= MAX_ENTRY_DELAY:
         signal["shadow_entry"] = sealed({"status": "EXPIRED_OR_INVALID", "decision_sha256": d["sha256"]})
         return
-    signal["shadow_entry"] = sealed({"status": "ENTERED_PAPER", "decision_sha256": d["sha256"],
+    link = {}
+    if "identity" in signal:
+        from atlas import identity
+        sid=identity.verify(signal)
+        link={"signal_id":sid,"execution_id":identity.execution_id("specialist-shadow",sid,d.get("model_sha256",VERSION))}
+    signal["shadow_entry"] = sealed({**link,"status": "ENTERED_PAPER", "decision_sha256": d["sha256"],
                                      "entry_epoch": entry, "entry_price": price})
 
 

@@ -13,3 +13,12 @@ The manual workflow is independent of the scanner and has read-only
 repository permissions. No production schedule is changed. To detect a
 miss when Actions itself is unavailable, use an independently scheduled
 watchdog once its expected cadence and external execution are approved.
+
+## PR 2 — signal identity
+
+Keep the existing deterministic strategy/pair/candle/direction ID; add an
+immutable context/feature checksum envelope for new signals only. The
+existing specialist pre-quote decision already uses that signal ID; future
+shadow fills and markouts carry it and account-scoped execution IDs.
+The independent cycle checks new identities and immutable prior identities.
+Historical rows remain unchanged; do not infer missing legacy links.
