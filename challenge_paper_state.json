@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9693.08627000334,
     "diagnostics": {
-      "actual_exposure_pct": 2.8082,
+      "actual_exposure_pct": 2.8062,
       "below_liquidity_floor": 1,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 21
     },
-    "equity": 9972.988296461735,
+    "equity": 9972.777982489086,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6651,6 +6651,12 @@
         "equity": 9972.98829646,
         "peak": 10001.23361667,
         "time": 1798643121
+      },
+      {
+        "drawdown_pct": 0.284521,
+        "equity": 9972.77798249,
+        "peak": 10001.23361667,
+        "time": 1798646703
       }
     ],
     "last_signal_day": 1798502400,
@@ -6985,7 +6991,7 @@
     ]
   },
   "momentum": {
-    "balance": 10019.855527132248,
+    "balance": 10044.794933262572,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -8151,9 +8157,33 @@
         "stop": 59.96043559137838,
         "target": 56.57994802155406,
         "total_execution_cost": 0.7394138266920466
+      },
+      {
+        "altname": "STRKUSD",
+        "direction": "LONG",
+        "entry": 0.06437860399999999,
+        "entry_execution_cost": 0.09954159998715008,
+        "entry_reference_price": 0.06434,
+        "entry_time": 1798610400,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 0.07405054853755264,
+        "exit_execution_cost": 0.11463374887468449,
+        "exit_reason": "TARGET",
+        "exit_reference_price": 0.07409500554087717,
+        "exit_time": 1798642800,
+        "initial_stop_risk_usd": 10.021615951679449,
+        "last_checked_time": 1798639200,
+        "last_price": 0.07321,
+        "net_pnl": 24.93940613032394,
+        "pair": "STRKUSD",
+        "qty": 2578.5307218722455,
+        "signal_time": 1798606800,
+        "stop": 0.06049204338364912,
+        "target": 0.07409500554087717,
+        "total_execution_cost": 0.21417534886183456
       }
     ],
-    "equity": 10055.361681809676,
+    "equity": 10053.573669633928,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -14280,6 +14310,12 @@
         "equity": 10055.36168181,
         "peak": 10076.69399891,
         "time": 1798643121
+      },
+      {
+        "drawdown_pct": 0.229444,
+        "equity": 10053.57366963,
+        "peak": 10076.69399891,
+        "time": 1798646703
       }
     ],
     "last_signal": {
@@ -14294,7 +14330,7 @@
       "PAXGUSD": 1796605200,
       "PUMPUSD": 1798488000,
       "SOLUSD": 1798563600,
-      "STRKUSD": 1798606800,
+      "STRKUSD": 1798642800,
       "SUIUSD": 1798286400,
       "TAOUSD": 1798311600,
       "UNIUSD": 1798354800,
@@ -14318,8 +14354,8 @@
         "entry_time": 1798491600,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 9.986416423295895,
-        "last_checked_time": 1798639200,
-        "last_price": 0.003501,
+        "last_checked_time": 1798642800,
+        "last_price": 0.003463,
         "pair": "PUMPUSD",
         "qty": 76202.06507006346,
         "signal_time": 1798488000,
@@ -14335,39 +14371,33 @@
         "entry_time": 1798610400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.022440575506872,
-        "last_checked_time": 1798639200,
-        "last_price": 962.57,
+        "last_checked_time": 1798642800,
+        "last_price": 947.34,
         "pair": "XZECZUSD",
         "qty": 0.2583354565360029,
         "signal_time": 1798606800,
         "stop": 897.8554286970668,
         "target": 1033.6422172573327
-      },
-      {
-        "altname": "STRKUSD",
-        "direction": "LONG",
-        "entry": 0.06437860399999999,
-        "entry_execution_cost": 0.09954159998715008,
-        "entry_reference_price": 0.06434,
-        "entry_time": 1798610400,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 10.021615951679449,
-        "last_checked_time": 1798639200,
-        "last_price": 0.07214,
-        "pair": "STRKUSD",
-        "qty": 2578.5307218722455,
-        "signal_time": 1798606800,
-        "stop": 0.06049204338364912,
-        "target": 0.07409500554087717
       }
     ],
     "peak": 10076.69399891175,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 50.80050991824347,
+        "altname": "STRKUSD",
+        "direction": "LONG",
+        "pair": "STRKUSD",
+        "signal_close": 0.07372,
+        "signal_time": 1798642800,
+        "stop_distance": 0.005250178061205861,
+        "target_distance": 0.013125445153014653
+      }
+    ],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
     "risk_100": {
-      "balance": 10069.707486744468,
+      "balance": 10219.9428745381,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -15088,9 +15118,33 @@
           "stop": 59.96043559137838,
           "target": 56.57994802155406,
           "total_execution_cost": 1.2101833581060972
+        },
+        {
+          "altname": "STRKUSD",
+          "direction": "LONG",
+          "entry": 0.06437860399999999,
+          "entry_execution_cost": 0.5996402158704411,
+          "entry_reference_price": 0.06434,
+          "entry_time": 1798610400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.07405054853755264,
+          "exit_execution_cost": 0.6905555660158901,
+          "exit_reason": "TARGET",
+          "exit_reference_price": 0.07409500554087717,
+          "exit_time": 1798642800,
+          "initial_stop_risk_usd": 60.37037734385901,
+          "last_checked_time": 1798639200,
+          "last_price": 0.07321,
+          "net_pnl": 150.23538779363165,
+          "pair": "STRKUSD",
+          "qty": 15533.11096960102,
+          "signal_time": 1798606800,
+          "stop": 0.06049204338364912,
+          "target": 0.07409500554087717,
+          "total_execution_cost": 1.2901957818863312
         }
       ],
-      "equity": 10251.817579116137,
+      "equity": 10254.680616777425,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -16729,6 +16783,12 @@
           "equity": 10251.81757912,
           "peak": 10251.81757912,
           "time": 1798643121
+        },
+        {
+          "drawdown_pct": 0.0,
+          "equity": 10254.68061678,
+          "peak": 10254.68061678,
+          "time": 1798646703
         }
       ],
       "last_signal": {
@@ -16742,7 +16802,7 @@
         "PAXGUSD": 1796605200,
         "PUMPUSD": 1798488000,
         "SOLUSD": 1798563600,
-        "STRKUSD": 1798606800,
+        "STRKUSD": 1798642800,
         "SUIUSD": 1798286400,
         "TAOUSD": 1798311600,
         "UNIUSD": 1798354800,
@@ -16764,8 +16824,8 @@
           "entry_time": 1798491600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 38.77240915653659,
-          "last_checked_time": 1798639200,
-          "last_price": 0.003501,
+          "last_checked_time": 1798642800,
+          "last_price": 0.003463,
           "pair": "PUMPUSD",
           "qty": 295855.6423280431,
           "signal_time": 1798488000,
@@ -16781,39 +16841,33 @@
           "entry_time": 1798610400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 41.42012149047375,
-          "last_checked_time": 1798639200,
-          "last_price": 962.57,
+          "last_checked_time": 1798642800,
+          "last_price": 947.34,
           "pair": "XZECZUSD",
           "qty": 1.0676327701226693,
           "signal_time": 1798606800,
           "stop": 897.8554286970668,
           "target": 1033.6422172573327
-        },
-        {
-          "altname": "STRKUSD",
-          "direction": "LONG",
-          "entry": 0.06437860399999999,
-          "entry_execution_cost": 0.5996402158704411,
-          "entry_reference_price": 0.06434,
-          "entry_time": 1798610400,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 60.37037734385901,
-          "last_checked_time": 1798639200,
-          "last_price": 0.07214,
-          "pair": "STRKUSD",
-          "qty": 15533.11096960102,
-          "signal_time": 1798606800,
-          "stop": 0.06049204338364912,
-          "target": 0.07409500554087717
         }
       ],
-      "peak": 10251.817579116137,
-      "pending": [],
+      "peak": 10254.680616777425,
+      "pending": [
+        {
+          "adx": 50.80050991824347,
+          "altname": "STRKUSD",
+          "direction": "LONG",
+          "pair": "STRKUSD",
+          "signal_close": 0.07372,
+          "signal_time": 1798642800,
+          "stop_distance": 0.005250178061205861,
+          "target_distance": 0.013125445153014653
+        }
+      ],
       "risk_usd": 100,
       "status": "RUNNING"
     },
     "risk_35": {
-      "balance": 10054.186273744554,
+      "balance": 10141.285921023999,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -17534,9 +17588,33 @@
           "stop": 59.96043559137838,
           "target": 56.57994802155406,
           "total_execution_cost": 1.2101833581060972
+        },
+        {
+          "altname": "STRKUSD",
+          "direction": "LONG",
+          "entry": 0.06437860399999999,
+          "entry_execution_cost": 0.3476441340746449,
+          "entry_reference_price": 0.06434,
+          "entry_time": 1798610400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.07405054853755264,
+          "exit_execution_cost": 0.4003527205551698,
+          "exit_reason": "TARGET",
+          "exit_reference_price": 0.07409500554087717,
+          "exit_time": 1798642800,
+          "initial_stop_risk_usd": 34.99999999999998,
+          "last_checked_time": 1798639200,
+          "last_price": 0.07321,
+          "net_pnl": 87.09964727944478,
+          "pair": "STRKUSD",
+          "qty": 9005.39151576692,
+          "signal_time": 1798606800,
+          "stop": 0.06049204338364912,
+          "target": 0.07409500554087717,
+          "total_execution_cost": 0.7479968546298147
         }
       ],
-      "equity": 10178.29939661926,
+      "equity": 10172.020357704641,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -19175,6 +19253,12 @@
           "equity": 10178.29939662,
           "peak": 10180.90655951,
           "time": 1798643121
+        },
+        {
+          "drawdown_pct": 0.087283,
+          "equity": 10172.0203577,
+          "peak": 10180.90655951,
+          "time": 1798646703
         }
       ],
       "last_signal": {
@@ -19188,7 +19272,7 @@
         "PAXGUSD": 1796605200,
         "PUMPUSD": 1798488000,
         "SOLUSD": 1798563600,
-        "STRKUSD": 1798606800,
+        "STRKUSD": 1798642800,
         "SUIUSD": 1798286400,
         "TAOUSD": 1798311600,
         "UNIUSD": 1798354800,
@@ -19210,8 +19294,8 @@
           "entry_time": 1798491600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 34.999999999999986,
-          "last_checked_time": 1798639200,
-          "last_price": 0.003501,
+          "last_checked_time": 1798642800,
+          "last_price": 0.003463,
           "pair": "PUMPUSD",
           "qty": 267070.00433414587,
           "signal_time": 1798488000,
@@ -19227,39 +19311,33 @@
           "entry_time": 1798610400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.00000000000005,
-          "last_checked_time": 1798639200,
-          "last_price": 962.57,
+          "last_checked_time": 1798642800,
+          "last_price": 947.34,
           "pair": "XZECZUSD",
           "qty": 0.902149622204454,
           "signal_time": 1798606800,
           "stop": 897.8554286970668,
           "target": 1033.6422172573327
-        },
-        {
-          "altname": "STRKUSD",
-          "direction": "LONG",
-          "entry": 0.06437860399999999,
-          "entry_execution_cost": 0.3476441340746449,
-          "entry_reference_price": 0.06434,
-          "entry_time": 1798610400,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 34.99999999999998,
-          "last_checked_time": 1798639200,
-          "last_price": 0.07214,
-          "pair": "STRKUSD",
-          "qty": 9005.39151576692,
-          "signal_time": 1798606800,
-          "stop": 0.06049204338364912,
-          "target": 0.07409500554087717
         }
       ],
       "peak": 10180.90655951241,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 50.80050991824347,
+          "altname": "STRKUSD",
+          "direction": "LONG",
+          "pair": "STRKUSD",
+          "signal_close": 0.07372,
+          "signal_time": 1798642800,
+          "stop_distance": 0.005250178061205861,
+          "target_distance": 0.013125445153014653
+        }
+      ],
       "risk_usd": 35,
       "status": "RUNNING"
     },
     "risk_50": {
-      "balance": 10062.283477969793,
+      "balance": 10186.711545511856,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -19980,9 +20058,33 @@
           "stop": 59.96043559137838,
           "target": 56.57994802155406,
           "total_execution_cost": 1.2101833581060972
+        },
+        {
+          "altname": "STRKUSD",
+          "direction": "LONG",
+          "entry": 0.06437860399999999,
+          "entry_execution_cost": 0.4966344772494927,
+          "entry_reference_price": 0.06434,
+          "entry_time": 1798610400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.07405054853755264,
+          "exit_execution_cost": 0.5719324579359568,
+          "exit_reason": "TARGET",
+          "exit_reference_price": 0.07409500554087717,
+          "exit_time": 1798642800,
+          "initial_stop_risk_usd": 49.999999999999964,
+          "last_checked_time": 1798639200,
+          "last_price": 0.07321,
+          "net_pnl": 124.42806754206396,
+          "pair": "STRKUSD",
+          "qty": 12864.84502252417,
+          "signal_time": 1798606800,
+          "stop": 0.06049204338364912,
+          "target": 0.07409500554087717,
+          "total_execution_cost": 1.0685669351854497
         }
       ],
-      "equity": 10223.799594916138,
+      "equity": 10221.449287751182,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -21621,6 +21723,12 @@
           "equity": 10223.79959492,
           "peak": 10223.79959492,
           "time": 1798643121
+        },
+        {
+          "drawdown_pct": 0.022989,
+          "equity": 10221.44928775,
+          "peak": 10223.79959492,
+          "time": 1798646703
         }
       ],
       "last_signal": {
@@ -21634,7 +21742,7 @@
         "PAXGUSD": 1796605200,
         "PUMPUSD": 1798488000,
         "SOLUSD": 1798563600,
-        "STRKUSD": 1798606800,
+        "STRKUSD": 1798642800,
         "SUIUSD": 1798286400,
         "TAOUSD": 1798311600,
         "UNIUSD": 1798354800,
@@ -21656,8 +21764,8 @@
           "entry_time": 1798491600,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 38.77240915653659,
-          "last_checked_time": 1798639200,
-          "last_price": 0.003501,
+          "last_checked_time": 1798642800,
+          "last_price": 0.003463,
           "pair": "PUMPUSD",
           "qty": 295855.6423280431,
           "signal_time": 1798488000,
@@ -21673,38 +21781,32 @@
           "entry_time": 1798610400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 41.42012149047375,
-          "last_checked_time": 1798639200,
-          "last_price": 962.57,
+          "last_checked_time": 1798642800,
+          "last_price": 947.34,
           "pair": "XZECZUSD",
           "qty": 1.0676327701226693,
           "signal_time": 1798606800,
           "stop": 897.8554286970668,
           "target": 1033.6422172573327
-        },
-        {
-          "altname": "STRKUSD",
-          "direction": "LONG",
-          "entry": 0.06437860399999999,
-          "entry_execution_cost": 0.4966344772494927,
-          "entry_reference_price": 0.06434,
-          "entry_time": 1798610400,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 49.999999999999964,
-          "last_checked_time": 1798639200,
-          "last_price": 0.07214,
-          "pair": "STRKUSD",
-          "qty": 12864.84502252417,
-          "signal_time": 1798606800,
-          "stop": 0.06049204338364912,
-          "target": 0.07409500554087717
         }
       ],
       "peak": 10223.799594916138,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 50.80050991824347,
+          "altname": "STRKUSD",
+          "direction": "LONG",
+          "pair": "STRKUSD",
+          "signal_close": 0.07372,
+          "signal_time": 1798642800,
+          "stop_distance": 0.005250178061205861,
+          "target_distance": 0.013125445153014653
+        }
+      ],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-30T15:05:21Z",
+  "updated_utc": "2026-12-30T16:05:03Z",
   "version": 1
 }
