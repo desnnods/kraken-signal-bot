@@ -29,11 +29,11 @@ def source_time(research, now):
         raise ValueError("missing or future research timestamp")
     return t
 
-def start(research, manifest, policy_id, *, now=None):
+def start(research, manifest, policy_id, *, now=None, development_sources=None):
     """Do not trust a precomputed report; recompute the independent screen."""
     now=time.time() if now is None else now
     as_of=source_time(research,now)
-    body, policies=evo.load_frozen(manifest)
+    body, policies=evo.load_frozen(manifest,development_sources=development_sources)
     if body["version"]!=evo.EXTENDED_VERSION:
         raise ValueError("challenger requires v5 frozen policy")
     candidate=next((p for p in policies if p.id==policy_id),None)
@@ -41,7 +41,7 @@ def start(research, manifest, policy_id, *, now=None):
     if (candidate is None or record is None or record["reasons"]
             or body["end"]>as_of or body["end"]>now):
         raise ValueError("no eligible forward-validated finalist")
-    result=evo.validate(research,manifest)
+    result=evo.validate(research,manifest,development_sources=development_sources)
     screen=next((r for r in result["results"] if r["id"]==policy_id),None)
     if (not result["prospective_manifest_timestamp"] or screen is None
             or screen["status"]!="PASSES_RESEARCH_SCREEN" or screen["reasons"]):
@@ -62,7 +62,12 @@ def check(state):
     policy=evo.Policy(**state["policy"])
     proof=state["validation_proof"]
     if (proof.get("manifest_sha256")!=state["manifest_sha256"] or not proof.get("prospective_manifest_timestamp")
-            or not any(r.get("id")==policy.id and r.get("status")=="PASSES_RESEARCH_SCREEN" and not r.get("reasons") for r in proof.get("results",[]))):
+            or proof.get("development_proof",{}).get("proof_version") != evo.DEVELOPMENT_PROOF_VERSION
+            or proof.get("development_proof",{}).get("code_sha256") != evo.rebuild_code_sha256()
+            or not any(r.get("id")==policy.id and r.get("status")=="PASSES_RESEARCH_SCREEN"
+                       and not r.get("reasons") and
+                       r.get("validation",{}).get("overlap_adjusted",{}).get("effective_weekly_blocks",0)>=evo.MIN_VALIDATION_WEEKS
+                       for r in proof.get("results",[]))):
         raise ValueError("checkpoint lacks passing screen")
     return policy
 
@@ -184,12 +189,18 @@ def main(argv=None):
     start_cli=sub.add_parser("start")
     start_cli.add_argument("--manifest",required=True); start_cli.add_argument("--policy-id",required=True)
     start_cli.add_argument("--out",required=True)
+    for name in ("fit-source","fit-sha256","rebuild-source","rebuild-sha256","code-sha256"):
+        start_cli.add_argument("--"+name,required=True)
     advance_cli=sub.add_parser("advance")
     advance_cli.add_argument("--checkpoint",required=True); advance_cli.add_argument("--out",required=True)
     args=cli.parse_args(argv)
     research=read_research(Path(args.research))
     if args.command=="start":
-        state=start(research,json.loads(Path(args.manifest).read_text()),args.policy_id)
+        development_sources=evo.DevelopmentSources(
+            read_research(Path(args.fit_source)),read_research(Path(args.rebuild_source)),
+            args.fit_sha256,args.rebuild_sha256,args.code_sha256)
+        state=start(research,json.loads(Path(args.manifest).read_text()),args.policy_id,
+                    development_sources=development_sources)
     else:
         state=advance(json.loads(Path(args.checkpoint).read_text()),research)
     # Exclusive new checkpoint; never write a user/account ledger in place.

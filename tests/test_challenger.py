@@ -3,23 +3,24 @@ import copy
 import unittest
 from atlas.learning import challenger as c
 from atlas.learning import evolution as e
-from tests.test_evolution_v5 import data, START, CUTOFF, VALIDATION_START, END
+from tests.test_evolution_v5 import data, sources, START, CUTOFF, VALIDATION_START, END
 
 class ChallengerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.research=data()
-        development={"updated_utc":CUTOFF,"signals":[s for s in cls.research["signals"] if s["entry_time"]<CUTOFF]}
-        cls.manifest=e.propose(development,START,CUTOFF,VALIDATION_START,END,version=e.EXTENDED_VERSION)
+        cls.sources=sources(cls.research)
+        cls.manifest=e.propose(cls.sources.fit,START,CUTOFF,VALIDATION_START,END,version=e.EXTENDED_VERSION,
+                               development_sources=cls.sources)
         # Synthetic prior registration, not a real forward-validation claim.
         cls.manifest["created_utc"]=e.iso(CUTOFF)
         cls.manifest["manifest_sha256"]=e.digest({k:v for k,v in cls.manifest.items() if k!="manifest_sha256"})
-        result=e.validate(cls.research,cls.manifest)
+        result=e.validate(cls.research,cls.manifest,development_sources=cls.sources)
         cls.passing=next(r["id"] for r in result["results"] if r["status"]=="PASSES_RESEARCH_SCREEN")
         cls.now=cls.research["updated_utc"]+1
 
     def account(self):
-        return c.start(self.research,self.manifest,self.passing,now=self.now)
+        return c.start(self.research,self.manifest,self.passing,now=self.now,development_sources=self.sources)
 
     def signal(self,state,key,entry,detected=None):
         p=state["policy"]
@@ -36,14 +37,14 @@ class ChallengerTests(unittest.TestCase):
         self.assertEqual(state["status"],"ACTIVE")
         self.assertEqual(state["accounts"]["baseline"]["equity_usd"],10000)
         with self.assertRaises(ValueError):
-            c.start(self.research,self.manifest,"unvalidated",now=self.now)
+            c.start(self.research,self.manifest,"unvalidated",now=self.now,development_sources=self.sources)
         retrospective=copy.deepcopy(self.manifest)
         retrospective["created_utc"]=e.iso(END)
         retrospective["manifest_sha256"]=e.digest({k:v for k,v in retrospective.items() if k!="manifest_sha256"})
         with self.assertRaisesRegex(ValueError,"did not pass"):
-            c.start(self.research,retrospective,self.passing,now=self.now)
+            c.start(self.research,retrospective,self.passing,now=self.now,development_sources=self.sources)
         with self.assertRaises(ValueError):
-            c.start({"updated_utc":CUTOFF,"signals":[]},self.manifest,self.passing,now=self.now)
+            c.start({"updated_utc":CUTOFF,"signals":[]},self.manifest,self.passing,now=self.now,development_sources=self.sources)
 
     def test_fresh_entry_then_settlement_no_backfill_or_mutation(self):
         state=self.account();old=copy.deepcopy(state)
@@ -91,3 +92,36 @@ class ChallengerTests(unittest.TestCase):
         state["accounts"]["challenger"]["equity_usd"]=9700
         c.risk_check(state,self.now)
         self.assertEqual(state["retired_reason"],"challenger_realized_drawdown_limit")
+
+    def test_challenger_refuses_missing_or_legacy_development_proof(self):
+        with self.assertRaisesRegex(ValueError,"explicit independently pinned"):
+            c.start(self.research,self.manifest,self.passing,now=self.now)
+        state=self.account()
+        wrong_code=copy.deepcopy(state)
+        wrong_code["validation_proof"]["development_proof"]["code_sha256"]="wrong"
+        c.seal(wrong_code)
+        with self.assertRaisesRegex(ValueError,"lacks passing screen"):
+            c.check(wrong_code)
+        state["validation_proof"].pop("development_proof")
+        c.seal(state)
+        with self.assertRaisesRegex(ValueError,"lacks passing screen"):
+            c.check(state)
+
+    def test_challenger_refuses_resealed_smaller_or_larger_family(self):
+        for delta in (-1,1):
+            m=copy.deepcopy(self.manifest)
+            if delta<0:
+                protected=set(m["finalists"])|{r.get("parent") for r in m["candidates"]}
+                r=next(r for r in m["candidates"] if r["generation"]==3 and r["id"] not in protected)
+                m["candidates"].remove(r)
+            else:
+                parent=next(r for r in m["candidates"] if r["generation"]==1 and
+                            r["policy"]["strategy"]=="confluence_v1")
+                p=e.Policy(**parent["policy"])
+                candidate=e.Policy(p.strategy,p.direction,p.horizon,"volume_ge_1_25")
+                r=copy.deepcopy(parent);r.update(id=candidate.id,policy=e.asdict(candidate),generation=2,parent=parent["id"])
+                m["candidates"].append(r)
+            m["trials"]+=delta
+            m["manifest_sha256"]=e.digest({k:v for k,v in m.items() if k!="manifest_sha256"})
+            with self.subTest(delta=delta),self.assertRaisesRegex(ValueError,"exact independently rebuilt family"):
+                c.start(self.research,m,self.passing,now=self.now,development_sources=self.sources)

@@ -67,6 +67,20 @@ The manifest records all 124 trials; zero finalists. Every trial lacked
 30 observed development days, every liquid trial lacked liquidity coverage.
 There is nothing to forward-validate or deploy on this snapshot.
 
+### Follow-up: independent family integrity
+The original 124-trial replay remains historical evidence and cannot be
+promoted under the amended v5. Two independently pinned, disjoint
+development-only snapshots must reproduce the complete ordered adaptive
+family/finalists; reject both undercounts and overcounts, including resealed
+simple/compound omissions/additions. Every fit metric/reason must match
+the fit reconstruction as well. Report horizon-specific shared-clock
+interval-overlap ESS and classify 168h as weakest; v5 requires at least
+eight effective validation blocks without relaxing the old gates.
+
+Both input source hashes, exact search-code/runtime fingerprint and
+fit/rebuild family hashes (including separate 168h hashes) are pinned.
+A disagreement rejects the entire experiment; neither dataset wins.
+
 ## PR 5 — gated separate paper challenger
 
 No rule passed forward validation. No real challenger account was opened.
@@ -94,7 +108,9 @@ Only after a genuine prospectively frozen finalist has passed:
 
 ```sh
 python -m atlas.learning.challenger start --manifest <frozen-v5.json> \
-  --policy-id <validated-id> --out <new-challenger-checkpoint.json>
+  --policy-id <validated-id> --fit-source FIT.json --fit-sha256 TRUSTED_FIT_SHA \
+  --rebuild-source INDEPENDENT_DEV.json --rebuild-sha256 TRUSTED_REBUILD_SHA \
+  --code-sha256 TRUSTED_CODE_SHA --out <new-challenger-checkpoint.json>
 python -m atlas.learning.challenger advance --checkpoint <prior-checkpoint.json> \
   --out <new-checkpoint.json>
 ```
@@ -103,3 +119,11 @@ No scheduler change or auto-deployment. The account lifecycle tests use
 artificial data including a synthetic passing screen, retirement and
 duplicate/stale snapshot prevention. The actual archive has no finalist,
 so it remains blocked at the initialization gate.
+
+PR 5 amendment: challenger start requires the same explicit pinned
+development sources and recomputes v5 validation; checkpoints lacking
+the new proof or effective-block gate cannot advance. No challenger is
+created by these tests using actual market history.
+
+The challenger requires the trusted rebuild-code pin as well and will
+not advance a checkpoint under a different rebuild implementation/runtime.
