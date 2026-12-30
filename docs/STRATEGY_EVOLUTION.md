@@ -175,12 +175,12 @@ Example (paths and pins are placeholders, not actual market evidence):
 ```sh
 python -m atlas.learning.evolution propose --version atlas-evolution-v5 \
   --fit-source FIT.json --fit-sha256 TRUSTED_FIT_SHA \
-  --rebuild-source INDEPENDENT_DEV.json --rebuild-sha256 TRUSTED_REBUILD_SHA \
+  --rebuild-source INDEPENDENT_DEV.json --rebuild-sha256 TRUSTED_REBUILD_SHA --code-sha256 TRUSTED_CODE_SHA \
   --start START --cutoff CUTOFF --validation-start FORWARD_START --end END \
   --out NEW_MANIFEST.json
 python -m atlas.learning.evolution --state FORWARD.json validate \
   --manifest NEW_MANIFEST.json --fit-source FIT.json --fit-sha256 TRUSTED_FIT_SHA \
-  --rebuild-source INDEPENDENT_DEV.json --rebuild-sha256 TRUSTED_REBUILD_SHA \
+  --rebuild-source INDEPENDENT_DEV.json --rebuild-sha256 TRUSTED_REBUILD_SHA --code-sha256 TRUSTED_CODE_SHA \
   --out NEW_VALIDATION.json
 ```
 
@@ -209,3 +209,18 @@ selected ESS and rejects below the existing minimum of eight. Thus existing
 sample/stress/chronological/coverage thresholds are not relaxed. V1–V4
 retain their original validation logic; v5 has an additional dependence gate.
 Synthetic tests establish behavior; there is no real 168h forward pass.
+
+Both source pins and the rebuild code fingerprint must be supplied from
+a trusted inventory. Obtain the code pin with
+`python -c "from atlas.learning.evolution import rebuild_code_sha256; print(rebuild_code_sha256())"`.
+It hashes the exact evolution, cost-report, adapter and research-storage
+module bytes, strategy/proof version, and Python implementation/version.
+The sealed proof stores the fingerprint, fit/rebuild source hashes, both
+full family hashes, both candidate-evidence hashes, and ordered family
+hashes plus trial counts separately for 1, 4, 24, 72 and 168h. A code
+version mismatch fails closed. The rule on ANY family disagreement is
+REJECT_NO_WINNER_NO_AUTOMATIC_REFIT; no subset, superset, post hoc repair,
+or choosing the more favorable dataset. Research cannot proceed without
+a freshly predeclared, separately pinned valid experiment. In particular
+the 168h family is not exempt, and its matched/selected effective sample
+sizes are reported as the weakest horizon evidence.

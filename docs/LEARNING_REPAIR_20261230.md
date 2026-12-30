@@ -76,3 +76,7 @@ simple/compound omissions/additions. Every fit metric/reason must match
 the fit reconstruction as well. Report horizon-specific shared-clock
 interval-overlap ESS and classify 168h as weakest; v5 requires at least
 eight effective validation blocks without relaxing the old gates.
+
+Both input source hashes, exact search-code/runtime fingerprint and
+fit/rebuild family hashes (including separate 168h hashes) are pinned.
+A disagreement rejects the entire experiment; neither dataset wins.

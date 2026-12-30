@@ -34,7 +34,10 @@ def sources(s):
     for r in rebuild["signals"]:
         r["id"]="independent-"+r["id"]
         r["pair"]="INDEPENDENT-"+r["pair"]
-    return e.DevelopmentSources(fit,rebuild,e.digest(fit),e.digest(rebuild))
+        for mark in r["markouts"].values():
+            mark["gross_return_pct"]*=2
+            mark["net_return_pct"]*=2
+    return e.DevelopmentSources(fit,rebuild,e.digest(fit),e.digest(rebuild),e.rebuild_code_sha256())
 
 def propose(s):
     ds=sources(s)
@@ -154,24 +157,24 @@ class EvolutionV5Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"explicit independently pinned"):
             e.load_frozen(m)
         with self.assertRaisesRegex(ValueError,"pin mismatch"):
-            e.load_frozen(m,development_sources=e.DevelopmentSources(ds.fit,ds.rebuild,"bad",ds.rebuild_sha256))
+            e.load_frozen(m,development_sources=e.DevelopmentSources(ds.fit,ds.rebuild,"bad",ds.rebuild_sha256,ds.code_sha256))
         with self.assertRaisesRegex(ValueError,"distinct source"):
-            e.load_frozen(m,development_sources=e.DevelopmentSources(ds.fit,ds.fit,ds.fit_sha256,ds.fit_sha256))
+            e.load_frozen(m,development_sources=e.DevelopmentSources(ds.fit,ds.fit,ds.fit_sha256,ds.fit_sha256,ds.code_sha256))
         # Changing IDs alone is insufficient to make an independent observation.
         copied=copy.deepcopy(ds.fit)
         for row in copied["signals"]:row["id"]="renamed-"+row["id"]
         with self.assertRaisesRegex(ValueError,"observations overlap"):
-            e.load_frozen(m,development_sources=e.DevelopmentSources(ds.fit,copied,ds.fit_sha256,e.digest(copied)))
+            e.load_frozen(m,development_sources=e.DevelopmentSources(ds.fit,copied,ds.fit_sha256,e.digest(copied),ds.code_sha256))
         # A forward ledger cannot be substituted even with a valid content pin.
         with self.assertRaisesRegex(ValueError,"not frozen before validation|out-of-period"):
-            e.load_frozen(m,development_sources=e.DevelopmentSources(ds.fit,s,ds.fit_sha256,e.digest(s)))
+            e.load_frozen(m,development_sources=e.DevelopmentSources(ds.fit,s,ds.fit_sha256,e.digest(s),ds.code_sha256))
 
     def test_distinct_snapshot_family_mismatch_in_both_directions(self):
         s=data();ds=sources(s);m=propose(s)
         bad=copy.deepcopy(ds.rebuild)
         for row in bad["signals"]:row["markouts"]={}
-        fewer=e.DevelopmentSources(ds.fit,bad,ds.fit_sha256,e.digest(bad))
-        more=e.DevelopmentSources(bad,ds.fit,e.digest(bad),ds.fit_sha256)
+        fewer=e.DevelopmentSources(ds.fit,bad,ds.fit_sha256,e.digest(bad),ds.code_sha256)
+        more=e.DevelopmentSources(bad,ds.fit,e.digest(bad),ds.fit_sha256,ds.code_sha256)
         for variant in (fewer,more):
             with self.assertRaisesRegex(ValueError,"independent development family mismatch"):
                 e.propose(variant.fit,START,CUTOFF,VALIDATION_START,END,
@@ -203,3 +206,43 @@ class EvolutionV5Tests(unittest.TestCase):
         self.assertEqual(m["finalists"],[])
         with self.assertRaisesRegex(ValueError,"explicit independently pinned"):
             e.load_frozen(m)
+
+    def test_code_pins_and_horizon_family_hashes_reproducible(self):
+        s=data();ds=sources(s);m=propose(s);proof=m["development_proof"]
+        self.assertEqual(proof["code_sha256"],e.rebuild_code_sha256())
+        self.assertEqual(proof["code_sha256"],e.digest(proof["code_fingerprint"]))
+        self.assertEqual(proof["fit_family_sha256"],proof["rebuild_family_sha256"])
+        self.assertNotEqual(proof["fit_candidates_sha256"],proof["rebuild_candidates_sha256"])
+        self.assertEqual(set(proof["horizon_families"]),{"1","4","24","72","168"})
+        self.assertEqual(sum(r["trials"] for r in proof["horizon_families"].values()),m["trials"])
+        self.assertEqual(proof["horizon_families"]["168"]["fit_sha256"],proof["horizon_families"]["168"]["rebuild_sha256"])
+        self.assertEqual(proof["mismatch_policy"],"REJECT_NO_WINNER_NO_AUTOMATIC_REFIT")
+        again=propose(s)
+        self.assertEqual(again["development_proof"],proof)
+        wrong=e.DevelopmentSources(ds.fit,ds.rebuild,ds.fit_sha256,ds.rebuild_sha256,"wrong")
+        with self.assertRaisesRegex(ValueError,"code version pin mismatch"):
+            e.load_frozen(m,development_sources=wrong)
+        bad=copy.deepcopy(m);bad["development_proof"]["horizon_families"]["168"]["rebuild_sha256"]="wrong"
+        with self.assertRaisesRegex(ValueError,"exact independently rebuilt family"):
+            e.load_frozen(reseal(bad),development_sources=ds)
+
+    def test_168h_family_disagreement_rejects_both_sources(self):
+        s=data()
+        for row in s["signals"]:
+            for h in ("1","4","24","72"):row["markouts"].pop(h,None)
+        ds=sources(s);m=propose(s)
+        self.assertTrue(m["finalists"])
+        altered=copy.deepcopy(ds.rebuild)
+        for row in altered["signals"]:row["markouts"].pop("168",None)
+        for changed in (e.DevelopmentSources(ds.fit,altered,ds.fit_sha256,e.digest(altered),ds.code_sha256),
+                        e.DevelopmentSources(altered,ds.fit,e.digest(altered),ds.fit_sha256,ds.code_sha256)):
+            with self.assertRaisesRegex(ValueError,"independent development family mismatch"):
+                e.propose(changed.fit,START,CUTOFF,VALIDATION_START,END,version=e.EXTENDED_VERSION,
+                          development_sources=changed)
+        out=e.validate(s,m,development_sources=ds)
+        row=next(r for r in out["results"] if r["policy"]["horizon"]==168)
+        overlap=row["validation"]["overlap_adjusted"]
+        self.assertEqual(overlap["evidence_strength"],"WEAKEST_168H")
+        self.assertAlmostEqual(overlap["matched"]["effective_n"],9.4815214908,places=7)
+        self.assertEqual(overlap["matched"]["completed_markouts"],1024)
+        self.assertEqual(overlap["selected"]["completed_markouts"],512)

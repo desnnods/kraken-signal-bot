@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import math
+import platform
 import statistics
 from collections import defaultdict
 from dataclasses import asdict, dataclass
@@ -279,6 +280,23 @@ def overlap_report(policy, rows):
             "selected": overlap_sample([r for r in rows if policy.accepts(r)])}
 
 
+def rebuild_code_fingerprint():
+    """Pin actual search implementation, feature interpretation and runtime."""
+    atlas = Path(__file__).resolve().parents[1]
+    files = ("learning/evolution.py", "learning/cost_report.py",
+             "learning/adapters.py", "legacy_storage.py")
+    return {"strategy_version": EXTENDED_VERSION,
+            "proof_version": DEVELOPMENT_PROOF_VERSION,
+            "python_implementation": platform.python_implementation(),
+            "python_version": platform.python_version(),
+            "files_sha256": {name: hashlib.sha256((atlas/name).read_bytes()).hexdigest()
+                             for name in files}}
+
+
+def rebuild_code_sha256():
+    return digest(rebuild_code_fingerprint())
+
+
 @dataclass(frozen=True)
 class DevelopmentSources:
     """Two explicitly supplied, independently pinned development-only ledgers.
@@ -292,8 +310,12 @@ class DevelopmentSources:
     rebuild: dict
     fit_sha256: str
     rebuild_sha256: str
+    code_sha256: str
 
     def checked(self, start, cutoff, validation_start):
+        code = rebuild_code_fingerprint()
+        if digest(code) != self.code_sha256:
+            raise ValueError("development rebuild code version pin mismatch")
         def inspect(state, expected):
             if not isinstance(state, dict) or digest(state) != expected:
                 raise ValueError("development source pin mismatch")
@@ -337,6 +359,7 @@ class DevelopmentSources:
             raise ValueError("fit and independent rebuild observations overlap")
         return {"proof_version": DEVELOPMENT_PROOF_VERSION,
                 "fit_sha256": self.fit_sha256, "rebuild_sha256": self.rebuild_sha256,
+                "code_sha256": self.code_sha256, "code_fingerprint": code,
                 "fit_observations": len(fit_ids), "rebuild_observations": len(rebuild_ids)}
 
 
@@ -346,6 +369,14 @@ def _family(manifest):
                            for r in manifest["candidates"]],
             "trials": manifest["trials"], "finalists": manifest["finalists"],
             "status": manifest["status"]}
+
+
+def _horizon_family(manifest, horizon):
+    family = _family(manifest)
+    trials = [r for r in family["candidates"] if r["policy"]["horizon"] == horizon]
+    ids = {r["id"] for r in trials}
+    return {"horizon": horizon, "candidates": trials, "trials": len(trials),
+            "finalists": [i for i in family["finalists"] if i in ids]}
 
 
 def _rebuild_proof(sources, start, cutoff, validation_start, end):
@@ -361,6 +392,14 @@ def _rebuild_proof(sources, start, cutoff, validation_start, end):
     if _family(fit) != _family(rebuilt):
         raise ValueError("independent development family mismatch (missing, extra, changed trial or finalist)")
     proof.update(family_sha256=digest(_family(rebuilt)),
+                 fit_family_sha256=digest(_family(fit)),
+                 rebuild_family_sha256=digest(_family(rebuilt)),
+                 mismatch_policy="REJECT_NO_WINNER_NO_AUTOMATIC_REFIT",
+                 horizon_families={str(h): {
+                     "fit_sha256": digest(_horizon_family(fit,h)),
+                     "rebuild_sha256": digest(_horizon_family(rebuilt,h)),
+                     "trials": _horizon_family(rebuilt,h)["trials"]}
+                     for h in EXTENDED_HORIZONS},
                  fit_candidates_sha256=digest(fit["candidates"]),
                  rebuild_candidates_sha256=digest(rebuilt["candidates"]))
     return fit, proof
@@ -679,14 +718,15 @@ def main(argv=None):
         command.add_argument("--fit-sha256")
         command.add_argument("--rebuild-source")
         command.add_argument("--rebuild-sha256")
+        command.add_argument("--code-sha256")
     args = cli.parse_args(argv)
     sources = None
-    if any((args.fit_source, args.fit_sha256, args.rebuild_source, args.rebuild_sha256)):
-        if not all((args.fit_source, args.fit_sha256, args.rebuild_source, args.rebuild_sha256)):
-            cli.error("both development source paths and independently pinned digests are required")
+    if any((args.fit_source, args.fit_sha256, args.rebuild_source, args.rebuild_sha256, args.code_sha256)):
+        if not all((args.fit_source, args.fit_sha256, args.rebuild_source, args.rebuild_sha256, args.code_sha256)):
+            cli.error("both development source paths, independently pinned digests and code pin are required")
         sources = DevelopmentSources(read_research(Path(args.fit_source)),
                                     read_research(Path(args.rebuild_source)),
-                                    args.fit_sha256, args.rebuild_sha256)
+                                    args.fit_sha256, args.rebuild_sha256, args.code_sha256)
     state = sources.fit if args.command == "propose" and sources else read_research(Path(args.state))
     if args.command == "propose":
         report = propose(state, args.start, args.cutoff, args.validation_start, args.end, version=args.version, development_sources=sources)
