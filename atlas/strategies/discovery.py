@@ -522,7 +522,7 @@ def current_hourly_bars(pair,future):
     return bars
 
 
-def run(*,prefetch_workers=1):
+def run(*,prefetch_workers=1,decision_session=None):
     state = load_state()
     news_snapshot = read_context("market_context.json")
     discovery_snapshot = read_context("market_discovery_state.json")
@@ -627,6 +627,11 @@ def run(*,prefetch_workers=1):
                     # Model errors cannot suppress baseline observations.
                     policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
                     signal["shadow_decision"] = learned_policy.decide(signal, {}, None, time.time())
+                if decision_session is not None:
+                    try:
+                        decision_session.decide(signal,time.time())
+                    except Exception as exc:
+                        decision_session.errors.append(type(exc).__name__)
                 new_signals.append(signal)
             quote, quote_error = None, None
             if pending or new_signals:
@@ -636,6 +641,8 @@ def run(*,prefetch_workers=1):
                     quote_error = f"{candidate.get('altname', pair)} ticker: {type(exc).__name__}: {str(exc)[:120]}"
                     errors.append(quote_error)
             observed_epoch = time.time()
+            if decision_session is not None:
+                decision_session.observe_quote(pair,quote,observed_epoch)
             for old in active:
                 if old.get("entry_price") is None and quote:
                     enter_at_quote(old, quote, observed_epoch)
@@ -655,6 +662,11 @@ def run(*,prefetch_workers=1):
                     except Exception as exc:
                         policy_error = f"{type(exc).__name__}: {str(exc)[:160]}"
                     update_outcome(signal, bars, as_of=observed_epoch)
+                if decision_session is not None:
+                    try:
+                        decision_session.execute(signal,observed_epoch)
+                    except Exception as exc:
+                        decision_session.errors.append(type(exc).__name__)
                 state["signals"].append(signal)
                 state["seen"][sid] = True
                 added += 1
@@ -683,6 +695,12 @@ def run(*,prefetch_workers=1):
         "legacy_completed_count": sum(x.get("execution_model_version") == 1 for x in state["signals"])}
     # Persist observations and queued alerts before contacting Telegram.
     state_bytes = save_state(state)
+    if decision_session is not None:
+        try:
+            decision_session.reconcile(state,time.time())
+        except Exception as exc:
+            decision_session.errors.append(type(exc).__name__)
+        state["diagnostics"]["isolated_decision_errors"] = list(decision_session.errors)
     alert_summary = dispatch_research_alerts(state)
     state["diagnostics"]["telegram_alerts"] = alert_summary
     state["diagnostics"]["history_retention"] = "append_preserving"
