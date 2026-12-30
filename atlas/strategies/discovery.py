@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from atlas.execution import paper as bot
+from atlas import identity
 from atlas.legacy_storage import read_research, write_research
 from atlas.intelligence.candles import candle_board
 from atlas.strategies import confluence as confluence
@@ -297,6 +298,7 @@ def update_outcome(signal, bars, *, as_of=None):
                 net = signed_return(entry, exit_fill, signal["direction"]) - 2 * FEE_PER_SIDE
                 signal["markouts"][str(h)] = {
                     "exit_time": bar["time"] + 3600,
+                    **({"signal_id": identity.verify(signal)} if "identity" in signal else {}),
                     "target_horizon_hours": h,
                     "actual_elapsed_hours": round((bar["time"] + 3600 - entry_time) / 3600, 4),
                     "gross_return_pct": round(gross * 100, 6),
@@ -581,7 +583,7 @@ def run(*,prefetch_workers=1):
                 side = extra["decision"]
                 discoveries.append((confluence.STRATEGY, side,
                                     "closed-candle five-factor threshold crossing"))
-            hits = [(strategy, direction, reason, f"{strategy}:{pair}:{bars[-1]['time']}:{direction}")
+            hits = [(strategy, direction, reason, identity.opportunity_id(strategy,pair,bars[-1]["time"],direction))
                     for strategy, direction, reason in discoveries]
             hits = [hit for hit in hits if hit[3] not in state["seen"]]
             active = active_by_pair.get(pair, [])
@@ -616,6 +618,7 @@ def run(*,prefetch_workers=1):
                         ticker=candidate, ticker_as_of=ticker_as_of)
                 except Exception as exc:
                     signal["learning_context"] = {"capture_error": type(exc).__name__}
+                signal["identity"] = identity.freeze(signal)
                 news_capture_counts[signal["learning_context"].get("news_capture_status", "CAPTURE_ERROR")] += 1
                 try:
                     signal["shadow_decision"] = learned_policy.decide(
