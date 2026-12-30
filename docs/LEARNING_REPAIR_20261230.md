@@ -54,3 +54,29 @@ liquidity, 166 HIGH, 779 MEDIUM, 2,294 LOW and 858 VERY_LOW.
 No valid 168h outcomes. Do not treat unknown liquidity as liquid.
 Gross minus net measures modeled friction, not actual trading costs;
 overlap makes markouts non-independent, not portfolio returns.
+
+## PR 4 — v5 evolution
+
+Historical archive spans December 3–26; v5 uses a 38-day development
+window, 71-day independent validation window and at least 30 observed
+development days. Existing validation thresholds are unchanged. Liquid-only
+means frozen HIGH/MEDIUM ($500k+ USD 24h turnover); require 95% observed
+liquidity in candidate's matched parent, reject unknowns. V5 adds 72h/168h
+and evaluates the full 50 base + 50 liquid-only trials + bounded mutations.
+The manifest records all 124 trials; zero finalists. Every trial lacked
+30 observed development days, every liquid trial lacked liquidity coverage.
+There is nothing to forward-validate or deploy on this snapshot.
+
+### Follow-up: independent family integrity
+The original 124-trial replay remains historical evidence and cannot be
+promoted under the amended v5. Two independently pinned, disjoint
+development-only snapshots must reproduce the complete ordered adaptive
+family/finalists; reject both undercounts and overcounts, including resealed
+simple/compound omissions/additions. Every fit metric/reason must match
+the fit reconstruction as well. Report horizon-specific shared-clock
+interval-overlap ESS and classify 168h as weakest; v5 requires at least
+eight effective validation blocks without relaxing the old gates.
+
+Both input source hashes, exact search-code/runtime fingerprint and
+fit/rebuild family hashes (including separate 168h hashes) are pinned.
+A disagreement rejects the entire experiment; neither dataset wins.
