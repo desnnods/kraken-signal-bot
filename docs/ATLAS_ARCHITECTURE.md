@@ -581,3 +581,19 @@ this candidate into production or assume abstention is a profitable edge.
 The optional estimator is not imported by the normal scanner/learning
 workflow. Future candidate revisions require new untouched chronological
 evidence; do not tune rules against this test period then report it as unseen.
+
+### Experience-driven strategy combinations (December 30)
+
+Evolution v4 adds a bounded third generation of volume-and-directional
+momentum compound hypotheses to the existing shared experiment engine. It
+ranks adequately observed prior single-condition mutations on development data,
+combines them, and requires positive stressed selected returns and improvement
+over both the original strategy/direction and the immediate parent. Forward
+screening must independently pass both matched comparisons; trial multiplicity
+continues to count every generated policy. Legacy v1/v2/v3 sealed manifests
+remain readable with their original strategy universes and screens.
+No production restrictions are introduced. A December 28 pinned snapshot
+replay on December 30 evaluated 54 hypotheses (30 original, 18 single-condition,
+6 compound), with all six compound candidates rejected and one simple
+development finalist. This evidence is archived separately from forward results;
+it does not establish a profitable strategy or a new trade.

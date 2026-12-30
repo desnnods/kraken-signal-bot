@@ -87,7 +87,10 @@ class AuditTests(unittest.TestCase):
         frozen = evo.propose(data,START,CUTOFF,start,start+63*evo.DAY)
         frozen.pop("manifest_sha256")
         frozen["version"] = evo.LEGACY_VERSION
-        frozen["candidates"] = [r for r in frozen["candidates"] if r["policy"]["strategy"] in evo.LEGACY_STRATEGIES]
+        frozen["candidates"] = [r for r in frozen["candidates"] if r["policy"]["strategy"] in evo.LEGACY_STRATEGIES
+                                and r["generation"] != 3]
+        valid_ids = {r["id"] for r in frozen["candidates"]}
+        frozen["finalists"] = [i for i in frozen["finalists"] if i in valid_ids]
         frozen["trials"] = len(frozen["candidates"])
         frozen["manifest_sha256"] = evo.digest(frozen)
         body, policies = evo.load_frozen(frozen)

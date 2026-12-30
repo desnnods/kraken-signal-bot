@@ -18,7 +18,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from atlas.legacy_storage import read_research
 
-VERSION = "atlas-evolution-v3"
+VERSION = "atlas-evolution-v4"
+CONFLUENCE_VERSION = "atlas-evolution-v3"
 PARENT_VERSION = "atlas-evolution-v2"
 LEGACY_VERSION = "atlas-evolution-v1"
 EXECUTION_VERSION = "4"
@@ -36,6 +37,7 @@ MIN_VALIDATION_WEEKS = 8
 MIN_VALIDATION_SIGNALS = 100
 MIN_COVERAGE = 0.95
 MAX_FINALISTS = 6
+COMPOUND_RULES = ("volume_and_directional_4h_positive", "volume_and_directional_4h_not_extended")
 
 def finite(value):
     if isinstance(value, bool):
@@ -81,7 +83,7 @@ class Policy:
         if (self.strategy not in STRATEGIES or self.direction not in DIRECTIONS
                 or self.horizon not in HORIZONS or self.rule not in
                 ("all", "volume_ge_1_25", "directional_4h_positive",
-                 "directional_4h_not_extended")):
+                 "directional_4h_not_extended", *COMPOUND_RULES)):
             raise ValueError("unrecognized policy")
     @property
     def id(self):
@@ -98,6 +100,10 @@ class Policy:
         aligned = row.momentum if row.direction == "LONG" else -row.momentum
         if self.rule == "directional_4h_positive":
             return aligned > 0
+        if self.rule in COMPOUND_RULES:
+            if row.volume is None or row.volume < 1.25:
+                return False
+            return aligned > 0 if self.rule == COMPOUND_RULES[0] else 0 < aligned <= 2
         return 0 < aligned <= 2
 
 @dataclass(frozen=True)
@@ -211,7 +217,7 @@ def source_fresh(state, end):
         raise ValueError("research snapshot predates fixed period end")
 
 def propose(state, start, cutoff, validation_start, end):
-    """Two deterministic generations; consult development rows ONLY."""
+    """Bounded three-generation research; consult development rows ONLY."""
     start, cutoff, validation_start, end = map(midnight, (start, cutoff, validation_start, end))
     if not start < cutoff <= validation_start < end:
         raise ValueError("require development_start < cutoff <= validation_start < validation_end")
@@ -237,9 +243,19 @@ def propose(state, start, cutoff, validation_start, end):
             parent_report, _ = metrics(p, matched)
             if (parent_report["stress_delta_pct"] or 0) <= 0:
                 reasons.append("does not improve unchanged parent")
-        records[p.id] = {"id": p.id, "policy": asdict(p), "generation": generation,
-                         "parent": parent, "development": report, "parent_development": parent_report,
-                         "reasons": reasons}
+        entry = {"id": p.id, "policy": asdict(p), "generation": generation,
+                 "parent": parent, "development": report, "parent_development": parent_report,
+                 "reasons": reasons}
+        if generation == 3:
+            ancestor = Policy(**records[parent]["policy"])
+            immediate_rows = [r for r in data[p.horizon] if ancestor.accepts(r)]
+            immediate, _ = metrics(p, immediate_rows)
+            entry["immediate_parent_development"] = immediate
+            if (immediate["stress_delta_pct"] or 0) <= 0:
+                reasons.append("does not improve immediate parent")
+            if (report["selected_mean_stress_pct"] or 0) <= 0:
+                reasons.append("nonpositive selected stressed return")
+        records[p.id] = entry
     def ranked():
         return sorted((r for r in records.values() if not r["reasons"]),
                       key=lambda r: (-r["development"]["stress_delta_pct"], r["id"]))
@@ -259,6 +275,28 @@ def propose(state, start, cutoff, validation_start, end):
         p = Policy(**parent["policy"])
         for rule in ("volume_ge_1_25", "directional_4h_positive", "directional_4h_not_extended"):
             evaluate(Policy(p.strategy, p.direction, p.horizon, rule), 2, parent["id"])
+    # Combine two previously evaluated simple rules. Even a failed parent
+    # can lead to a hypothesis; do not promote it without matched improvement.
+    mutations = sorted((r for r in records.values() if r["generation"] == 2
+                        and r["development"]["selected_completed"] >= MIN_DEVELOPMENT_SIGNALS
+                        and r["development"]["selected_days"] >= MIN_DEVELOPMENT_DAYS
+                        and min(r["development"]["coverage"], r["development"]["selected_coverage"]) >= MIN_COVERAGE),
+                       key=lambda r: (-r["development"]["stress_delta_pct"], r["id"]))
+    generated = 0
+    for parent in mutations:
+        p = Policy(**parent["policy"])
+        rules = COMPOUND_RULES if p.rule == "volume_ge_1_25" else (
+            (COMPOUND_RULES[0],) if p.rule == "directional_4h_positive" else (COMPOUND_RULES[1],))
+        for rule in rules:
+            candidate = Policy(p.strategy, p.direction, p.horizon, rule)
+            if candidate.id in records:
+                continue
+            evaluate(candidate, 3, parent["id"])
+            generated += 1
+            if generated >= MAX_FINALISTS:
+                break
+        if generated >= MAX_FINALISTS:
+            break
     finalists = [r["id"] for r in ranked()[:MAX_FINALISTS]]
     manifest = {"version": VERSION, "mode": "paper_research_only",
                 "start": start, "cutoff": cutoff, "validation_start": validation_start, "end": end,
@@ -272,7 +310,7 @@ def propose(state, start, cutoff, validation_start, end):
 def load_frozen(manifest):
     body = dict(manifest)
     key = body.pop("manifest_sha256", None)
-    if key != digest(body) or body.get("version") not in (VERSION, PARENT_VERSION, LEGACY_VERSION):
+    if key != digest(body) or body.get("version") not in (VERSION, CONFLUENCE_VERSION, PARENT_VERSION, LEGACY_VERSION):
         raise ValueError("manifest hash or version mismatch")
     if not body["start"] < body["cutoff"] <= body["validation_start"] < body["end"]:
         raise ValueError("invalid manifest period")
@@ -280,9 +318,21 @@ def load_frozen(manifest):
     for record in body["candidates"]:
         p = Policy(**record["policy"])
         if (p.id != record["id"] or p.id in records
-                or (body["version"] != VERSION and p.strategy not in LEGACY_STRATEGIES)):
+                or (body["version"] not in (VERSION, CONFLUENCE_VERSION) and p.strategy not in LEGACY_STRATEGIES)
+                or (body["version"] != VERSION and p.rule in COMPOUND_RULES)):
             raise ValueError("invalid or duplicate policy")
         records[p.id] = p
+    if body["version"] == VERSION:
+        for record in body["candidates"]:
+            p = records[record["id"]]
+            if p.rule not in COMPOUND_RULES:
+                continue
+            parent = records.get(record.get("parent"))
+            expected = {"volume_ge_1_25", "directional_4h_positive" if p.rule == COMPOUND_RULES[0]
+                        else "directional_4h_not_extended"}
+            if (record.get("generation") != 3 or parent is None or parent.rule not in expected
+                    or (parent.strategy, parent.direction, parent.horizon) != (p.strategy,p.direction,p.horizon)):
+                raise ValueError("invalid compound parent")
     if body["trials"] != len(records) or len(set(body["finalists"])) != len(body["finalists"]) or len(body["finalists"]) > MAX_FINALISTS:
         raise ValueError("invalid trial or finalist count")
     return body, [records[key] for key in body["finalists"]]
@@ -329,10 +379,10 @@ def validate(state, manifest):
     """No mutation, no new candidate, no access to development rows."""
     body, policies = load_frozen(manifest)
     source_fresh(state, body["end"])
-    universe = STRATEGIES if body["version"] == VERSION else LEGACY_STRATEGIES
+    universe = STRATEGIES if body["version"] in (VERSION, CONFLUENCE_VERSION) else LEGACY_STRATEGIES
     data = {h: extract(state, h, body["validation_start"], body["end"], strategies=universe) for h in {p.horizon for p in policies}}
     results = [independent_screen(p, data[p.horizon], body["trials"]) for p in policies]
-    if body["version"] in (VERSION, PARENT_VERSION):
+    if body["version"] in (VERSION, CONFLUENCE_VERSION, PARENT_VERSION):
         for p, result in zip(policies, results):
             if p.rule == "all":
                 continue
@@ -342,6 +392,17 @@ def validate(state, manifest):
             result["unchanged_parent_screen"] = parent
             if parent["status"] != "PASSES_RESEARCH_SCREEN":
                 result["reasons"].append("did not pass unchanged-parent screen")
+                result["status"] = "REJECTED_OR_INSUFFICIENT"
+    if body["version"] == VERSION:
+        records = {r["id"]:r for r in body["candidates"]}
+        for p, result in zip(policies, results):
+            if p.rule not in COMPOUND_RULES:
+                continue
+            parent = Policy(**records[records[p.id]["parent"]]["policy"])
+            immediate = independent_screen(p, [r for r in data[p.horizon] if parent.accepts(r)], body["trials"])
+            result["immediate_parent_screen"] = immediate
+            if immediate["status"] != "PASSES_RESEARCH_SCREEN":
+                result["reasons"].append("did not pass immediate-parent screen")
                 result["status"] = "REJECTED_OR_INSUFFICIENT"
     prospective = (utc_time(body["created_utc"]) <= body["validation_start"]
                    and utc_time(body["source_updated_utc"]) <= body["validation_start"])

@@ -52,6 +52,52 @@ class EvolutionTests(unittest.TestCase):
         self.assertTrue(original["finalists"])
         self.assertGreater(original["trials"], len(e.STRATEGIES)*len(e.DIRECTIONS)*len(e.HORIZONS))
 
+    def test_compound_generation_is_bounded_and_audits_immediate_parent(self):
+        manifest = propose(self.data)
+        combos = [r for r in manifest["candidates"] if r["generation"] == 3]
+        self.assertTrue(combos)
+        self.assertLessEqual(len(combos), e.MAX_FINALISTS)
+        index = {r["id"]:r for r in manifest["candidates"]}
+        for row in combos:
+            self.assertIn(row["policy"]["rule"], e.COMPOUND_RULES)
+            self.assertEqual(index[row["parent"]]["generation"], 2)
+            self.assertIn("immediate_parent_development", row)
+        e.load_frozen(manifest)
+        changed = copy.deepcopy(manifest)
+        record=next(r for r in changed["candidates"] if r["generation"]==3)
+        record["parent"] = None
+        changed["manifest_sha256"] = e.digest({k:v for k,v in changed.items() if k!="manifest_sha256"})
+        with self.assertRaisesRegex(ValueError,"compound parent"):
+            e.load_frozen(changed)
+
+    def test_combined_rule_can_find_interaction_and_is_still_screened(self):
+        for row in self.data["signals"]:
+            i = int(row["id"].split("-")[1])
+            row["features"]["relative_volume"] = 1.5 if i % 2 == 0 else .5
+            row["features"]["return_4h_pct"] = 1 if i % 4 in (0,1) else -1
+            net = 4 if row["direction"] == "LONG" and i%4 == 0 else -3
+            for mark in row["markouts"].values():
+                mark["net_return_pct"] = net
+                mark["gross_return_pct"] = net+.2
+        manifest=propose(self.data)
+        combo=[r for r in manifest["candidates"] if r["generation"]==3 and r["id"] in manifest["finalists"]]
+        self.assertTrue(combo)
+        result=e.validate(self.data,manifest)
+        for row in result["results"]:
+            if row["policy"]["rule"] in e.COMPOUND_RULES:
+                self.assertIn("immediate_parent_screen",row)
+                self.assertEqual(row["status"],"REJECTED_OR_INSUFFICIENT") # retrospective timestamp
+
+    def test_previous_v3_manifest_still_accepts_confluence(self):
+        manifest = propose(self.data)
+        manifest["version"] = e.CONFLUENCE_VERSION
+        manifest["candidates"] = [r for r in manifest["candidates"] if r["generation"] != 3]
+        manifest["finalists"] = [r["id"] for r in manifest["candidates"] if r["id"] in manifest["finalists"]]
+        manifest["trials"] = len(manifest["candidates"])
+        manifest["manifest_sha256"] = e.digest({k:v for k,v in manifest.items() if k!="manifest_sha256"})
+        e.load_frozen(manifest)
+        self.assertTrue(any(r["policy"]["strategy"]=="confluence_v1" for r in manifest["candidates"]))
+
     def test_retrospective_manifest_cannot_pass_even_clear_synthetic_edge(self):
         frozen = propose(self.data)
         result = e.validate(self.data, frozen)
