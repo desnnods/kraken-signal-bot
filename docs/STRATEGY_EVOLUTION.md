@@ -124,3 +124,29 @@ matched opportunity benchmark, both in development and frozen forward
 validation. Passing against an unrelated broad benchmark alone is insufficient.
 Version 1 manifests retain their original validation rules rather than being
 silently altered. Results across versions are not directly interchangeable.
+
+### Version 5: extended-horizon, liquidity-only research
+
+Use the canonical module `python -m atlas.learning.evolution propose` with
+`--version atlas-evolution-v5` (CLI default). Python callers and the
+existing specialist experiment pipeline retain v4 behavior unless an
+explicit v5 version is selected. All v1–v4 sealed manifests retain their
+original horizon sets, validation criteria and IDs.
+
+V5 evaluates 1, 4, 24, 72 and 168-hour marks. Each strategy/direction/horizon
+has an unchanged parent and a liquid-only trial (HIGH or MEDIUM, equivalent
+to at least $500k contemporaneous USD quote volume; UNKNOWN never qualifies).
+Require at least 95% observed liquidity coverage in the matched parent for
+the liquid rule, in both development and validation. No current-ticker
+lookup or retrospective feature fill. The entire candidate family, including
+all 50 base and all 50 liquid candidates plus every bounded mutation, is
+sealed and supplied to every independent/parent multiplicity adjustment.
+Existing sample, stress, weekly-block and chronological-block gates remain
+unchanged. V5 additionally requires 30 observed development days.
+
+Use at least 38 calendar development days and 71 calendar validation days;
+the final horizon+2h is purged inside each period. A 168h outcome can
+therefore mature without shortening the earlier 30/63-day research windows.
+The weekly interval remains approximate (overlapping long-horizon marks).
+The 2026-12-30 pinned archive replay evaluated 124 candidates, zero finalists,
+and no passing forward rule. It is not a request to deploy.

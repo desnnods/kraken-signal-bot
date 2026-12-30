@@ -17,13 +17,21 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from atlas.legacy_storage import read_research
+from atlas.learning.cost_report import liquidity_group
 
 VERSION = "atlas-evolution-v4"
+EXTENDED_VERSION = "atlas-evolution-v5"
 CONFLUENCE_VERSION = "atlas-evolution-v3"
 PARENT_VERSION = "atlas-evolution-v2"
 LEGACY_VERSION = "atlas-evolution-v1"
 EXECUTION_VERSION = "4"
-HORIZONS = (1, 4, 24)
+HORIZONS = (1, 4, 24)  # v1-v4 and existing specialist experiments
+EXTENDED_HORIZONS = (*HORIZONS, 72, 168)
+LIQUID_RULE = "liquid_markets_only"
+# Preserve 30/63-day research windows plus >= 7d maturity allowance.
+EXTENDED_DEVELOPMENT_DAYS = 38
+EXTENDED_VALIDATION_DAYS = 71
+MIN_EXTENDED_DEVELOPMENT_OBSERVED_DAYS = 30
 LEGACY_STRATEGIES = ("trend_continuation", "donchian20_breakout",
               "rsi_mean_reversion", "hourly_impulse")
 STRATEGIES = (*LEGACY_STRATEGIES, "confluence_v1")
@@ -81,9 +89,9 @@ class Policy:
     rule: str = "all"
     def __post_init__(self):
         if (self.strategy not in STRATEGIES or self.direction not in DIRECTIONS
-                or self.horizon not in HORIZONS or self.rule not in
+                or self.horizon not in EXTENDED_HORIZONS or self.rule not in
                 ("all", "volume_ge_1_25", "directional_4h_positive",
-                 "directional_4h_not_extended", *COMPOUND_RULES)):
+                 "directional_4h_not_extended", LIQUID_RULE, *COMPOUND_RULES)):
             raise ValueError("unrecognized policy")
     @property
     def id(self):
@@ -93,6 +101,8 @@ class Policy:
             return False
         if self.rule == "all":
             return True
+        if self.rule == LIQUID_RULE:
+            return row.liquidity in ("HIGH", "MEDIUM")
         if self.rule == "volume_ge_1_25":
             return row.volume is not None and row.volume >= 1.25
         if row.momentum is None:
@@ -117,6 +127,7 @@ class Observation:
     momentum: float | None
     net: float | None
     stress: float | None
+    liquidity: str = "UNKNOWN"
 
 def extract(state, horizon, start, end, *, strategies=STRATEGIES):
     """Purge entries whose full completion window crosses the period end.
@@ -124,7 +135,7 @@ def extract(state, horizon, start, end, *, strategies=STRATEGIES):
     Retain missing/late marks as missing, rather than inventing zero returns.
     Duplicate signal IDs or malformed timing fail closed for the whole report.
     """
-    if horizon not in HORIZONS or start >= end:
+    if horizon not in EXTENDED_HORIZONS or start >= end:
         raise ValueError("invalid observation window")
     signals = state.get("signals")
     if not isinstance(signals, list):
@@ -166,9 +177,14 @@ def extract(state, horizon, start, end, *, strategies=STRATEGIES):
                 net = net_value
                 # Additional observed/modelled drag, never credit a negative cost.
                 stress = net - max(0.0, gross - net)
+        try:
+            detected = utc_time(signal.get("detected_utc"))
+        except (ValueError, TypeError, OverflowError):
+            detected = None
+        liquidity = liquidity_group(signal) if detected is not None and detected <= entry else "UNKNOWN"
         rows.append(Observation(key, pair, int(entry // DAY), strategy, direction,
                                 finite(features.get("relative_volume")),
-                                finite(features.get("return_4h_pct")), net, stress))
+                                finite(features.get("return_4h_pct")), net, stress, liquidity))
     return rows
 
 def metrics(policy, rows):
@@ -216,17 +232,31 @@ def source_fresh(state, end):
     if updated < end:
         raise ValueError("research snapshot predates fixed period end")
 
-def propose(state, start, cutoff, validation_start, end):
+def propose(state, start, cutoff, validation_start, end, *, version=VERSION):
     """Bounded three-generation research; consult development rows ONLY."""
     start, cutoff, validation_start, end = map(midnight, (start, cutoff, validation_start, end))
     if not start < cutoff <= validation_start < end:
         raise ValueError("require development_start < cutoff <= validation_start < validation_end")
+    if version not in (VERSION, EXTENDED_VERSION):
+        raise ValueError("unrecognized proposal version")
+    if version == EXTENDED_VERSION:
+        if cutoff-start < EXTENDED_DEVELOPMENT_DAYS*DAY or end-validation_start < EXTENDED_VALIDATION_DAYS*DAY:
+            raise ValueError("v5 requires at least 38 development days and 71 validation days")
+    horizons = EXTENDED_HORIZONS if version == EXTENDED_VERSION else HORIZONS
     source_fresh(state, cutoff)
-    data = {h: extract(state, h, start, cutoff) for h in HORIZONS}
+    data = {h: extract(state, h, start, cutoff) for h in horizons}
     records = {}
     def evaluate(p, generation, parent=None):
         report, _ = metrics(p, data[p.horizon])
         reasons = []
+        if version == EXTENDED_VERSION and report["days"] < MIN_EXTENDED_DEVELOPMENT_OBSERVED_DAYS:
+            reasons.append("insufficient development days for v5 window")
+        if p.rule == LIQUID_RULE:
+            matching = [r for r in data[p.horizon] if (r.strategy,r.direction)==(p.strategy,p.direction)]
+            known = sum(r.liquidity != "UNKNOWN" for r in matching)
+            report["liquidity_observation_coverage"] = known/len(matching) if matching else 0.0
+            if report["liquidity_observation_coverage"] < MIN_COVERAGE:
+                reasons.append("insufficient observed liquidity coverage")
         if report["selected_completed"] < MIN_DEVELOPMENT_SIGNALS or report["selected_days"] < MIN_DEVELOPMENT_DAYS:
             reasons.append("insufficient development observations")
         if min(report["coverage"], report["selected_coverage"]) < MIN_COVERAGE:
@@ -259,15 +289,18 @@ def propose(state, start, cutoff, validation_start, end):
     def ranked():
         return sorted((r for r in records.values() if not r["reasons"]),
                       key=lambda r: (-r["development"]["stress_delta_pct"], r["id"]))
-    for h in HORIZONS:
+    for h in horizons:
         for s in STRATEGIES:
             for d in DIRECTIONS:
-                evaluate(Policy(s, d, h), 1)
+                p = Policy(s, d, h)
+                evaluate(p, 1)
+                if version == EXTENDED_VERSION:
+                    evaluate(Policy(s, d, h, LIQUID_RULE), 2, p.id)
     # Explore mutations of the strongest six adequately observed parent policies,
     # even if they failed the development edge screen, including weaker
     # volume and momentum evidence. Every generated candidate is archived.
     parents = sorted((r for r in records.values()
-                      if r["development"]["selected_completed"] >= MIN_DEVELOPMENT_SIGNALS
+                      if r["generation"] == 1 and r["development"]["selected_completed"] >= MIN_DEVELOPMENT_SIGNALS
                       and r["development"]["selected_days"] >= MIN_DEVELOPMENT_DAYS
                       and min(r["development"]["coverage"], r["development"]["selected_coverage"]) >= MIN_COVERAGE),
                      key=lambda r: (-r["development"]["stress_delta_pct"], r["id"]))
@@ -277,7 +310,7 @@ def propose(state, start, cutoff, validation_start, end):
             evaluate(Policy(p.strategy, p.direction, p.horizon, rule), 2, parent["id"])
     # Combine two previously evaluated simple rules. Even a failed parent
     # can lead to a hypothesis; do not promote it without matched improvement.
-    mutations = sorted((r for r in records.values() if r["generation"] == 2
+    mutations = sorted((r for r in records.values() if r["generation"] == 2 and r["policy"]["rule"] != LIQUID_RULE
                         and r["development"]["selected_completed"] >= MIN_DEVELOPMENT_SIGNALS
                         and r["development"]["selected_days"] >= MIN_DEVELOPMENT_DAYS
                         and min(r["development"]["coverage"], r["development"]["selected_coverage"]) >= MIN_COVERAGE),
@@ -298,7 +331,7 @@ def propose(state, start, cutoff, validation_start, end):
         if generated >= MAX_FINALISTS:
             break
     finalists = [r["id"] for r in ranked()[:MAX_FINALISTS]]
-    manifest = {"version": VERSION, "mode": "paper_research_only",
+    manifest = {"version": version, "mode": "paper_research_only",
                 "start": start, "cutoff": cutoff, "validation_start": validation_start, "end": end,
                 "created_utc": datetime.now(timezone.utc).isoformat(),
                 "source_updated_utc": state.get("updated_utc"),
@@ -310,7 +343,7 @@ def propose(state, start, cutoff, validation_start, end):
 def load_frozen(manifest):
     body = dict(manifest)
     key = body.pop("manifest_sha256", None)
-    if key != digest(body) or body.get("version") not in (VERSION, CONFLUENCE_VERSION, PARENT_VERSION, LEGACY_VERSION):
+    if key != digest(body) or body.get("version") not in (EXTENDED_VERSION, VERSION, CONFLUENCE_VERSION, PARENT_VERSION, LEGACY_VERSION):
         raise ValueError("manifest hash or version mismatch")
     if not body["start"] < body["cutoff"] <= body["validation_start"] < body["end"]:
         raise ValueError("invalid manifest period")
@@ -318,11 +351,12 @@ def load_frozen(manifest):
     for record in body["candidates"]:
         p = Policy(**record["policy"])
         if (p.id != record["id"] or p.id in records
-                or (body["version"] not in (VERSION, CONFLUENCE_VERSION) and p.strategy not in LEGACY_STRATEGIES)
-                or (body["version"] != VERSION and p.rule in COMPOUND_RULES)):
+                or (body["version"] not in (EXTENDED_VERSION, VERSION, CONFLUENCE_VERSION) and p.strategy not in LEGACY_STRATEGIES)
+                or (body["version"] not in (EXTENDED_VERSION, VERSION) and p.rule in COMPOUND_RULES)
+                or (body["version"] != EXTENDED_VERSION and (p.horizon not in HORIZONS or p.rule == LIQUID_RULE))):
             raise ValueError("invalid or duplicate policy")
         records[p.id] = p
-    if body["version"] == VERSION:
+    if body["version"] in (VERSION, EXTENDED_VERSION):
         for record in body["candidates"]:
             p = records[record["id"]]
             if p.rule not in COMPOUND_RULES:
@@ -333,6 +367,21 @@ def load_frozen(manifest):
             if (record.get("generation") != 3 or parent is None or parent.rule not in expected
                     or (parent.strategy, parent.direction, parent.horizon) != (p.strategy,p.direction,p.horizon)):
                 raise ValueError("invalid compound parent")
+    if body["version"] == EXTENDED_VERSION:
+        if (body["cutoff"]-body["start"] < EXTENDED_DEVELOPMENT_DAYS*DAY
+                or body["end"]-body["validation_start"] < EXTENDED_VALIDATION_DAYS*DAY):
+            raise ValueError("invalid v5 window")
+        by_id = {r["id"]:r for r in body["candidates"]}
+        for h in EXTENDED_HORIZONS:
+            for strategy in STRATEGIES:
+                for direction in DIRECTIONS:
+                    parent = Policy(strategy,direction,h)
+                    child = Policy(strategy,direction,h,LIQUID_RULE)
+                    if (parent.id not in records or child.id not in records
+                            or by_id[parent.id]["generation"] != 1
+                            or by_id[child.id]["generation"] != 2
+                            or by_id[child.id]["parent"] != parent.id):
+                        raise ValueError("missing v5 base or liquid trial")
     if body["trials"] != len(records) or len(set(body["finalists"])) != len(body["finalists"]) or len(body["finalists"]) > MAX_FINALISTS:
         raise ValueError("invalid trial or finalist count")
     return body, [records[key] for key in body["finalists"]]
@@ -340,6 +389,12 @@ def load_frozen(manifest):
 def independent_screen(policy, rows, trial_count):
     report, series = metrics(policy, rows)
     reasons = []
+    if getattr(policy, "rule", None) == LIQUID_RULE:
+        matching = [r for r in rows if (r.strategy,r.direction)==(policy.strategy,policy.direction)]
+        known = sum(r.liquidity != "UNKNOWN" for r in matching)
+        report["liquidity_observation_coverage"] = known/len(matching) if matching else 0.0
+        if report["liquidity_observation_coverage"] < MIN_COVERAGE:
+            reasons.append("insufficient observed liquidity coverage")
     if report["selected_completed"] < MIN_VALIDATION_SIGNALS or report["selected_days"] < MIN_VALIDATION_DAYS:
         reasons.append("insufficient selected validation data")
     if min(report["coverage"], report["selected_coverage"]) < MIN_COVERAGE:
@@ -379,10 +434,10 @@ def validate(state, manifest):
     """No mutation, no new candidate, no access to development rows."""
     body, policies = load_frozen(manifest)
     source_fresh(state, body["end"])
-    universe = STRATEGIES if body["version"] in (VERSION, CONFLUENCE_VERSION) else LEGACY_STRATEGIES
+    universe = STRATEGIES if body["version"] in (EXTENDED_VERSION, VERSION, CONFLUENCE_VERSION) else LEGACY_STRATEGIES
     data = {h: extract(state, h, body["validation_start"], body["end"], strategies=universe) for h in {p.horizon for p in policies}}
     results = [independent_screen(p, data[p.horizon], body["trials"]) for p in policies]
-    if body["version"] in (VERSION, CONFLUENCE_VERSION, PARENT_VERSION):
+    if body["version"] in (EXTENDED_VERSION, VERSION, CONFLUENCE_VERSION, PARENT_VERSION):
         for p, result in zip(policies, results):
             if p.rule == "all":
                 continue
@@ -393,7 +448,7 @@ def validate(state, manifest):
             if parent["status"] != "PASSES_RESEARCH_SCREEN":
                 result["reasons"].append("did not pass unchanged-parent screen")
                 result["status"] = "REJECTED_OR_INSUFFICIENT"
-    if body["version"] == VERSION:
+    if body["version"] in (VERSION, EXTENDED_VERSION):
         records = {r["id"]:r for r in body["candidates"]}
         for p, result in zip(policies, results):
             if p.rule not in COMPOUND_RULES:
@@ -439,13 +494,14 @@ def main(argv=None):
     p.add_argument("--validation-start", required=True)
     p.add_argument("--end", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--version", choices=(VERSION, EXTENDED_VERSION), default=EXTENDED_VERSION)
     v = sub.add_parser("validate")
     v.add_argument("--manifest", required=True)
     v.add_argument("--out", required=True)
     args = cli.parse_args(argv)
     state = read_research(Path(args.state))
     if args.command == "propose":
-        report = propose(state, args.start, args.cutoff, args.validation_start, args.end)
+        report = propose(state, args.start, args.cutoff, args.validation_start, args.end, version=args.version)
     else:
         report = validate(state, json.loads(Path(args.manifest).read_text(encoding="utf-8")))
     write_new(args.out, report)
