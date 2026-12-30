@@ -66,3 +66,40 @@ and evaluates the full 50 base + 50 liquid-only trials + bounded mutations.
 The manifest records all 124 trials; zero finalists. Every trial lacked
 30 observed development days, every liquid trial lacked liquidity coverage.
 There is nothing to forward-validate or deploy on this snapshot.
+
+## PR 5 — gated separate paper challenger
+
+No rule passed forward validation. No real challenger account was opened.
+The new isolated CLI starts only a sealed v5 finalist with no development
+rejection reasons and a recomputed prospective `PASSES_RESEARCH_SCREEN`
+result on a fresh-enough fixed-window source. Historical snapshots cannot
+be replayed as new allocations. The original paper/challenge ledgers are
+read-only and never modified. The benchmark is a separate shadow of the
+unchanged parent strategy/direction from the same prospective signal stream,
+not a replacement for, or statement about, the actual challenge account.
+
+Predeclared research defaults (not live sizing or the existing risk tiers):
+$10,000 virtual equity per shadow, $100 fixed notional per matched signal,
+$1,000 common open-notional cap. Retire on >=3% challenger realized-equity
+drawdown from peak, or >=2 percentage-point cumulative lag versus baseline
+after >=30 baseline settlements. Missing/late due outcomes or unknown
+liquidity for the liquid-only policy also retire fail-closed. Retirement
+blocks new allocations but outstanding observations may settle; missing
+returns remain unresolved. Checkpoints are digest-sealed, exclusive new
+files. A hash is an audit aid, not a signature or evidence of genuine prior
+registration. Modeled markout settlement is not real fills, mark-to-market,
+full portfolio execution, financing or real-order authorization.
+
+Only after a genuine prospectively frozen finalist has passed:
+
+```sh
+python -m atlas.learning.challenger start --manifest <frozen-v5.json> \
+  --policy-id <validated-id> --out <new-challenger-checkpoint.json>
+python -m atlas.learning.challenger advance --checkpoint <prior-checkpoint.json> \
+  --out <new-checkpoint.json>
+```
+
+No scheduler change or auto-deployment. The account lifecycle tests use
+artificial data including a synthetic passing screen, retirement and
+duplicate/stale snapshot prevention. The actual archive has no finalist,
+so it remains blocked at the initialization gate.
