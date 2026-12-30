@@ -1,0 +1,57 @@
+name: A.T.L.A.S. independent paper health check
+on:
+  workflow_dispatch:
+    inputs:
+      expected_slot:
+        description: Expected scan deadline UTC; blank for manual-only mode
+        required: false
+        type: string
+      deliver:
+        description: Send Telegram health notification (otherwise dry-run)
+        required: false
+        type: boolean
+        default: false
+      prior_run_id:
+        description: Previous health run ID for notification deduplication
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source-state
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: inputs.prior_run_id != ''
+        with:
+          name: atlas-paper-health
+          run-id: ${{ inputs.prior_run_id }}
+          github-token: ${{ github.token }}
+          path: previous-health
+      - name: Inspect committed scanner inputs independently
+        env:
+          EXPECTED_SLOT: ${{ inputs.expected_slot }}
+          DELIVER: ${{ inputs.deliver }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          args=(--root source-state --out health.json)
+          if [[ -n "$EXPECTED_SLOT" ]]; then args+=(--expected-slot "$EXPECTED_SLOT"); fi
+          if [[ -f previous-health/health.json ]]; then args+=(--previous previous-health/health.json); fi
+          if [[ "$DELIVER" == true ]]; then args+=(--deliver); fi
+          python -m atlas.health "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-paper-health
+          path: health.json
