@@ -22,3 +22,12 @@ existing specialist pre-quote decision already uses that signal ID; future
 shadow fills and markouts carry it and account-scoped execution IDs.
 The independent cycle checks new identities and immutable prior identities.
 Historical rows remain unchanged; do not infer missing legacy links.
+
+## PR 3 — strategy register
+
+Append-only TESTING -> PAPER -> RETIRED event history. Versions are sealed
+with exact policy definitions; duplicate version labels rejected. Paper
+status requires a registered-before-validation finalist and a freshly
+recomputed genuinely prospective independent passing screen, with existing
+validation criteria untouched. Retirement irreversible for that version.
+Current registry starts empty; no old strategy or history is relabeled.
