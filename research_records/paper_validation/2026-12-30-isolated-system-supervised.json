@@ -1,0 +1,51 @@
+{
+  "mode": "bounded_supervised_public_paper_only",
+  "source_updated_utc": "2026-12-30T10:40:48Z",
+  "news_generated_utc": "2026-12-30T10:40:04.781924+00:00",
+  "news_articles": 31,
+  "news_feed_errors": [
+    "CoinDesk: HTTPError: HTTP Error 429: Too Many Requests",
+    "BLS Macro: HTTPError: HTTP Error 503: Service Unavailable"
+  ],
+  "markets_observed": 5,
+  "markets_limit": 5,
+  "new_signals": 15,
+  "new_signals_with_news": 15,
+  "new_signals_with_liquidity": 15,
+  "new_signals_with_both": 15,
+  "news_capture_statuses": {
+    "OBSERVED_HEALTHY_SUBSET": 15
+  },
+  "liquidity_groups": {
+    "HIGH": 5,
+    "MEDIUM": 2,
+    "LOW": 8
+  },
+  "decisions": {
+    "NO_VALIDATED_PAPER_STRATEGY": 15
+  },
+  "paper_entries": 0,
+  "real_orders": 0,
+  "scan_errors": [],
+  "decision_errors": [],
+  "main_state_modified": false,
+  "database_roundtrip": {
+    "checkpoint_id": "e2d10e0bd34bbc42515fa4826ac7570ed6dc5886d53577b810820f572c4aa0e4",
+    "counts": {
+      "signals": 15,
+      "verified_signals": 15,
+      "decisions": 15,
+      "execution_results": 15,
+      "outcomes": 0,
+      "strategy_versions": 0,
+      "account_events": 0
+    },
+    "byte_identical_files": {
+      "isolated_decision_checkpoint.json": true,
+      "live_research_state.json": true,
+      "market_context.json": true,
+      "supervised_report.json": true
+    },
+    "backup_integrity": "ok"
+  }
+}
