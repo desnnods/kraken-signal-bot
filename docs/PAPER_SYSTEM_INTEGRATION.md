@@ -42,3 +42,14 @@ modeled spread/slippage and fees; missing marks block new allocations.
 Recheck at reservation and execution. Existing paper accounts, risk tiers,
 challenge thresholds and validation gates are not modified. These are
 proposed paper-only defaults, not user-authorized real sizing.
+
+## PR 5 — central isolated paper decision session
+
+Explicit optional session consumes frozen identity, prior specialist
+decision, version register and account-wide risk before the executable
+quote. No approved strategy means a reasoned SKIP; every selected
+reservation rechecks at fill. Track counterfactual timely markouts on
+skipped discoveries separately from account settlements. Existing scanner
+baseline and historical account workflows do not activate the session.
+Session checkpoints support restart and preserve decisions/results.
+No new strategy can become paper-active without recomputed validation.
