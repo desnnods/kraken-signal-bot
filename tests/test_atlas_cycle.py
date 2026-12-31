@@ -149,6 +149,39 @@ class CycleTest(unittest.TestCase):
     def cycle(self,runner=None,slot="fixture-1",parent=None):
         return PaperCycle(self.archive).run(parent or self.seed,slot,stream="fixture-test",
             runner=runner or self.runner,preflight=lambda:public_preflight(self.feed),mode="synthetic-fixture")
+    def test_direct_publish_without_complete_stage_evidence_rejected(self):
+        manifest=self.archive.manifest(self.seed)
+        data={name:self.archive.read(self.seed,name) for name in manifest["included"]}
+        with self.assertRaisesRegex(ValueError,"all validated stages"):
+            self.archive.commit_cycle("fixture-test","bad",self.seed,data,"synthetic-fixture",{})
+        self.assertIsNone(self.archive.cycle_result("fixture-test","bad"))
+        with self.assertRaisesRegex(ValueError,"inventory changed"):
+            self.archive.commit_cycle("fixture-test","bad",self.seed,
+                {k:v for k,v in data.items() if k!="challenge_paper_state.json"},
+                "synthetic-fixture",{})
+        bad=dict(data);bad["research_records/original.json"]=b"{}"
+        with self.assertRaisesRegex(ValueError,"Historical research record modified"):
+            self.archive.commit_cycle("fixture-test","bad",self.seed,bad,"synthetic-fixture",{})
+
+    def test_complete_staged_bytes_required_and_prior_commit_unchanged(self):
+        # Interrupt at the last transaction boundary, after all stages staged.
+        with patch.object(self.archive,"commit_cycle",side_effect=RuntimeError("crash")):
+            with self.assertRaises(RuntimeError):
+                self.cycle()
+        staged=self.archive.staged_progress("fixture-test","fixture-1")
+        self.assertEqual(len(staged["stages"]),len(STAGES))
+        files=self.archive.manifest(staged["snapshot"])["included"]
+        data={name:self.archive.read(staged["snapshot"],name) for name in files}
+        report={"stages":staged["stages"],"code_sha256":staged["code_sha256"]}
+        changed=dict(data);changed["paper_state.json"]+=b" "
+        with self.assertRaisesRegex(ValueError,"identical staged bytes"):
+            self.archive.commit_cycle("fixture-test","fixture-1",self.seed,changed,
+                                      "synthetic-fixture",report)
+        self.assertIsNone(self.archive.cycle_result("fixture-test","fixture-1"))
+        self.assertEqual(self.cycle()["status"],"COMMITTED")
+        self.assertEqual(self.archive.read(self.seed,"paper_state.json"),
+                         (self.source/"paper_state.json").read_bytes())
+
     def test_complete_real_specialist_chain_fixture(self):
         result=self.cycle()
         self.assertEqual(self.calls,list(STAGES))
