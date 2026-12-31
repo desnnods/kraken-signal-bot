@@ -2,6 +2,7 @@
 """Independent, unrestricted Kraken live-signal discovery. Public data only; no orders."""
 from __future__ import annotations
 import json, math, time
+from bisect import bisect_left
 from collections import defaultdict
 from pathlib import Path
 import bot
@@ -149,7 +150,10 @@ def save_state(state):
     return write_research(STATE_PATH, snapshot)
 
 
-def hourly_bars(pair, count=220):
+FEATURE_BARS = 220
+RECOVERY_BARS = 719  # Kraken returns at most 720, including the forming candle.
+
+def hourly_bars(pair, count=RECOVERY_BARS):
     return bot.closed_ohlc(pair, 60, count)
 
 
@@ -240,7 +244,28 @@ def enter_at_quote(signal, quote, observed_epoch=None):
     return True
 
 
-def update_outcome(signal, bars):
+def recovery_diagnostics():
+    return {"recovery_bars": RECOVERY_BARS, "feature_bars": FEATURE_BARS,
+            "comparison": "same_scan_closed_candles_lookback_only_v1",
+            "by_horizon": {str(h): {"full_new": 0, "old_220_eligible": 0,
+                                    "extra_from_lookback": 0, "old_220_different_exit": 0}
+                           for h in HORIZONS}}
+
+
+def count_recovery(counts, h, first_full_hour, target_close, exit_time, legacy_closes):
+    # Counterfactual of the old lookback on the same returned closed candles;
+    # no extra market request, no alternative fills stored in the ledger.
+    row = counts["by_horizon"][str(h)]
+    row["full_new"] += 1
+    i = bisect_left(legacy_closes, max(first_full_hour + 3600, target_close))
+    if i < len(legacy_closes) and legacy_closes[i] <= target_close + MAX_MARKOUT_DELAY_HOURS * 3600:
+        row["old_220_eligible"] += 1
+        row["old_220_different_exit"] += int(legacy_closes[i] != exit_time)
+    else:
+        row["extra_from_lookback"] += 1
+
+
+def update_outcome(signal, bars, *, as_of=None, recovery_counts=None, legacy_closes=()):
     # Exclude the candle already in progress at entry: its high/low may predate
     # the simulated fill. Measure markouts against completed candles after entry.
     if signal.get("entry_price") is None or signal.get("entry_time") is None:
@@ -248,7 +273,8 @@ def update_outcome(signal, bars):
     entry = float(signal["entry_price"])
     entry_time = float(signal["entry_time"])
     first_full_hour = math.ceil(entry_time / 3600.0) * 3600
-    future = [b for b in bars if b["time"] >= first_full_hour]
+    future = [b for b in bars if b["time"] >= first_full_hour
+              and (as_of is None or b["time"] + 3600 <= as_of)]
     future.sort(key=lambda b: b["time"])
     if not future:
         return
@@ -298,6 +324,10 @@ def update_outcome(signal, bars):
                     "mfe_pct": path_extrema[bar["time"]][0] if bar["time"] in path_extrema else None,
                     "mae_pct": path_extrema[bar["time"]][1] if bar["time"] in path_extrema else None,
                 }
+                # Count only newly created marks; never count or replace existing ones.
+                if recovery_counts is not None:
+                    count_recovery(recovery_counts, h, first_full_hour, target_close,
+                                   bar["time"] + 3600, legacy_closes)
     longest_bar = horizon_bars.get(max(HORIZONS))
     measured = [b for b in future if b["time"] <= longest_bar["time"]] if longest_bar else future
     fav, adv = [], []
@@ -494,11 +524,25 @@ def run():
             active_by_pair[signal.get("pair")].append(signal)
 
     observed, added, errors = 0, 0, []
+    recovery_counts = recovery_diagnostics()
     confluence_coverage = {"evaluated": 0, "unavailable": 0, "new_candidates": 0}
     for candidate in universe:
         pair = candidate["pair"]
         try:
             bars = hourly_bars(pair)
+            # #33: only the outcome-recovery window expands. Features and
+            # discoveries continue to use precisely the last 220 closed bars.
+            active = active_by_pair.get(pair, [])
+            as_of = time.time()
+            bars = [b for b in bars if b["time"] + 3600 <= as_of]
+            feature_bars = bars[-FEATURE_BARS:]
+            legacy_closes = sorted(b["time"] + 3600 for b in feature_bars)
+            # Recover already-entered observations even if indicators are unavailable.
+            for old in active:
+                if old.get("entry_price") is not None:
+                    update_outcome(old, bars, as_of=as_of, recovery_counts=recovery_counts,
+                                   legacy_closes=legacy_closes)
+            bars = feature_bars
             if len(bars) < 55:
                 continue
             observed += 1
@@ -527,7 +571,6 @@ def run():
             hits = [(strategy, direction, reason, f"{strategy}:{pair}:{bars[-1]['time']}:{direction}")
                     for strategy, direction, reason in discoveries]
             hits = [hit for hit in hits if hit[3] not in state["seen"]]
-            active = active_by_pair.get(pair, [])
             pending = [old for old in active if old.get("entry_price") is None]
             quote, quote_error = None, None
             if pending or hits:
@@ -541,7 +584,6 @@ def run():
             for old in active:
                 if old.get("entry_price") is None and quote:
                     enter_at_quote(old, quote, observed_epoch)
-                update_outcome(old, bars)
             for strategy, direction, reason, sid in hits:
                 if sid in state["seen"]:
                     continue
@@ -569,7 +611,8 @@ def run():
                     signal["learning_context"] = {"capture_error": type(exc).__name__}
                 if quote:
                     enter_at_quote(signal, quote, observed_epoch)
-                    update_outcome(signal, bars)
+                    update_outcome(signal, bars, as_of=observed_epoch, recovery_counts=recovery_counts,
+                                   legacy_closes=legacy_closes)
                 state["signals"].append(signal)
                 state["seen"][sid] = True
                 added += 1
@@ -589,6 +632,7 @@ def run():
         "pending_pairs_added": pending_pairs_added,
         "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
         "research_alerts_queued": queued_alerts, "confluence_research": confluence_coverage,
+        "markout_recovery": recovery_counts,
         "errors": errors[:20], "error_count": len(errors),
         "execution_model_version": EXECUTION_MODEL_VERSION,
         "awaiting_entry_count": sum(x.get("entry_price") is None for x in state["signals"] if x.get("status") != "COMPLETE"),
