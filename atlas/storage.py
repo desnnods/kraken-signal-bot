@@ -194,10 +194,38 @@ class Archive:
             raise ValueError("Staged checkpoint evidence integrity failure")
         return {"snapshot":row[0],**progress}
 
+    def _checkpoint_records(self, parent, data, mode):
+        """Guard the transaction boundary, not just the caller's scratch directory."""
+        baseline = self.manifest(parent)
+        if baseline.get("missing") or baseline.get("origin") == "staged_paper_checkpoint":
+            raise ValueError("Incomplete checkpoint parent")
+        if baseline.get("cycle_mode") not in (None, mode):
+            raise ValueError("Cross-mode checkpoint is forbidden")
+        chunk_prefix = "live_research_state.json.chunks/"
+        # Chunk layout may change after a lossless rewrite; all previous blobs
+        # stay in the immutable parent snapshot. All other paths must survive.
+        old = {n for n in baseline["included"] if not n.startswith(chunk_prefix)}
+        new = {n for n in data if not n.startswith(chunk_prefix)}
+        if old != new:
+            raise ValueError("Checkpoint file inventory changed")
+        for name, raw in data.items():
+            if name.startswith(chunk_prefix) and not re.fullmatch(
+                    r"live_research_state[.]json[.]chunks/[0-9a-f]{64}[.]gz", name):
+                raise ValueError("Invalid checkpoint chunk path")
+            if name.startswith("research_records/") and raw != self.read(parent, name):
+                raise ValueError("Historical research record modified")
+        return baseline, {name:(hashlib.sha256(raw).hexdigest(),git_blob(raw),raw)
+                          for name,raw in data.items()}
+
     def save_stage(self,stream,slot,parent,data,mode,progress):
         """Persist validated scratch state without advancing the committed stream."""
-        baseline=self.manifest(parent)
-        records={name:(hashlib.sha256(raw).hexdigest(),git_blob(raw),raw) for name,raw in data.items()}
+        from .cycle import STAGES
+        baseline, records = self._checkpoint_records(parent, data, mode)
+        stages = progress.get("stages", [])
+        if (progress.get("parent_snapshot") != parent or progress.get("mode") != mode
+                or not stages or tuple(row.get("stage") for row in stages) != STAGES[:len(stages)]
+                or any(row.get("result", {}).get("coverage_status") != "OBSERVED" for row in stages)):
+            raise ValueError("Invalid or degraded stage evidence")
         manifest={"source_commit":baseline["source_commit"],"origin":"staged_paper_checkpoint",
                   "parent_snapshot":parent,"cycle_mode":mode,"stream":stream,"slot":slot,
                   "progress_sha256":hashlib.sha256(canonical(progress)).hexdigest(),
@@ -234,8 +262,8 @@ class Archive:
     def commit_cycle(self,stream,slot,parent,data,mode,report):
         # Generated checkpoint bytes have Git-compatible blob hashes for integrity;
         # they are NOT a remote Git revision. Preserve parent provenance explicitly.
-        baseline=self.manifest(parent)
-        records={name:(hashlib.sha256(raw).hexdigest(),git_blob(raw),raw) for name,raw in data.items()}
+        from .cycle import STAGES
+        baseline, records = self._checkpoint_records(parent, data, mode)
         manifest={"source_commit":baseline["source_commit"],"origin":"generated_paper_checkpoint",
                   "parent_snapshot":parent,"cycle_mode":mode,"stream":stream,"slot":slot,
                   "expected":{n:v[1] for n,v in records.items()},
@@ -247,10 +275,17 @@ class Archive:
         with self.transaction():
             existing=self.cycle_result(stream,slot)
             if existing:
-                if existing["parent_snapshot"]!=parent:
-                    raise ValueError("Slot already committed using a different parent")
+                if existing != result:
+                    raise ValueError("Slot already committed with different evidence")
                 return existing
             self.assert_cycle_head(stream,parent)
+            staged = self.staged_progress(stream,slot)
+            if (not staged or staged.get("parent_snapshot") != parent or staged.get("mode") != mode
+                    or tuple(x.get("stage") for x in staged["stages"]) != STAGES
+                    or report.get("stages") != staged["stages"]
+                    or report.get("code_sha256") != staged.get("code_sha256")
+                    or self.manifest(staged["snapshot"])["included"] != manifest["included"]):
+                raise ValueError("Commit requires all validated stages and identical staged bytes")
             self.db.execute("INSERT OR IGNORE INTO snapshots VALUES (?,?,?,1)",(sid,baseline["source_commit"],encoded))
             for name,(digest,sha,raw) in records.items():
                 self.db.execute("INSERT OR IGNORE INTO blobs VALUES (?,?,?)",(digest,sha,raw))
