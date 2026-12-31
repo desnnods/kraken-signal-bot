@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9496.542616666211,
     "diagnostics": {
-      "actual_exposure_pct": 4.5602,
+      "actual_exposure_pct": 4.5702,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
-    "equity": 9950.020689057501,
+    "equity": 9951.070949903878,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6807,6 +6807,12 @@
         "equity": 9950.02068906,
         "peak": 10001.23361667,
         "time": 1798736766
+      },
+      {
+        "drawdown_pct": 0.501565,
+        "equity": 9951.0709499,
+        "peak": 10001.23361667,
+        "time": 1798740357
       }
     ],
     "last_signal_day": 1798588800,
@@ -8435,7 +8441,7 @@
         "total_execution_cost": 0.5459617747175309
       }
     ],
-    "equity": 10081.010277821752,
+    "equity": 10079.33267269384,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -14718,6 +14724,12 @@
         "equity": 10081.01027782,
         "peak": 10118.33757653,
         "time": 1798736766
+      },
+      {
+        "drawdown_pct": 0.385487,
+        "equity": 10079.33267269,
+        "peak": 10118.33757653,
+        "time": 1798740357
       }
     ],
     "last_signal": {
@@ -14756,8 +14768,8 @@
         "entry_time": 1798646400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.050817724192973,
-        "last_checked_time": 1798732800,
-        "last_price": 0.07498,
+        "last_checked_time": 1798736400,
+        "last_price": 0.07459,
         "pair": "STRKUSD",
         "qty": 1914.3765424756828,
         "signal_time": 1798642800,
@@ -14773,28 +14785,34 @@
         "entry_time": 1798693200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.115815124801452,
-        "last_checked_time": 1798732800,
-        "last_price": 1008.31,
+        "last_checked_time": 1798736400,
+        "last_price": 1015.75,
         "pair": "XZECZUSD",
         "qty": 0.20468623408783126,
         "signal_time": 1798689600,
         "stop": 987.010404167693,
         "target": 1159.9841905807673
+      },
+      {
+        "altname": "XRPUSD",
+        "direction": "SHORT",
+        "entry": 0.73400933,
+        "entry_execution_cost": 0.29515058168768366,
+        "entry_reference_price": 0.73445,
+        "entry_time": 1798736400,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "initial_stop_risk_usd": 10.081786070796536,
+        "last_checked_time": 1798736399,
+        "last_price": 0.73723,
+        "pair": "XXRPZUSD",
+        "qty": 669.7768890273046,
+        "signal_time": 1798732800,
+        "stop": 0.7490617843858747,
+        "target": 0.6963781940353133
       }
     ],
     "peak": 10118.337576529468,
-    "pending": [
-      {
-        "adx": 25.812046592203124,
-        "altname": "XRPUSD",
-        "direction": "SHORT",
-        "pair": "XXRPZUSD",
-        "signal_close": 0.73384,
-        "signal_time": 1798732800,
-        "stop_distance": 0.015052454385874697,
-        "target_distance": 0.03763113596468674
-      }
-    ],
+    "pending": [],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
@@ -15618,7 +15636,7 @@
           "total_execution_cost": 1.186489319766113
         }
       ],
-      "equity": 10388.488426949267,
+      "equity": 10385.368819930838,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -17413,6 +17431,12 @@
           "equity": 10388.48842695,
           "peak": 10573.32875285,
           "time": 1798736766
+        },
+        {
+          "drawdown_pct": 1.77768,
+          "equity": 10385.36881993,
+          "peak": 10573.32875285,
+          "time": 1798740357
         }
       ],
       "last_signal": {
@@ -17449,8 +17473,8 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 71.4367575670509,
-          "last_checked_time": 1798732800,
-          "last_price": 0.07498,
+          "last_checked_time": 1798736400,
+          "last_price": 0.07459,
           "pair": "STRKUSD",
           "qty": 13606.539956216877,
           "signal_time": 1798642800,
@@ -17466,28 +17490,34 @@
           "entry_time": 1798693200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 47.683886971672905,
-          "last_checked_time": 1798732800,
-          "last_price": 1008.31,
+          "last_checked_time": 1798736400,
+          "last_price": 1015.75,
           "pair": "XZECZUSD",
           "qty": 0.964849113045954,
           "signal_time": 1798689600,
           "stop": 987.010404167693,
           "target": 1159.9841905807673
+        },
+        {
+          "altname": "XRPUSD",
+          "direction": "SHORT",
+          "entry": 0.73400933,
+          "entry_execution_cost": 0.6003602161297212,
+          "entry_reference_price": 0.73445,
+          "entry_time": 1798736400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 20.507170373263047,
+          "last_checked_time": 1798736399,
+          "last_price": 0.73723,
+          "pair": "XXRPZUSD",
+          "qty": 1362.3805027110486,
+          "signal_time": 1798732800,
+          "stop": 0.7490617843858747,
+          "target": 0.6963781940353133
         }
       ],
       "peak": 10573.32875285116,
-      "pending": [
-        {
-          "adx": 25.812046592203124,
-          "altname": "XRPUSD",
-          "direction": "SHORT",
-          "pair": "XXRPZUSD",
-          "signal_close": 0.73384,
-          "signal_time": 1798732800,
-          "stop_distance": 0.015052454385874697,
-          "target_distance": 0.03763113596468674
-        }
-      ],
+      "pending": [],
       "risk_usd": 100,
       "status": "RUNNING"
     },
@@ -18311,7 +18341,7 @@
           "total_execution_cost": 1.186489319766113
         }
       ],
-      "equity": 10281.889162153328,
+      "equity": 10279.566244667203,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -20106,6 +20136,12 @@
           "equity": 10281.88916215,
           "peak": 10397.28075342,
           "time": 1798736766
+        },
+        {
+          "drawdown_pct": 1.132166,
+          "equity": 10279.56624467,
+          "peak": 10397.28075342,
+          "time": 1798740357
         }
       ],
       "last_signal": {
@@ -20142,8 +20178,8 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.00000000000004,
-          "last_checked_time": 1798732800,
-          "last_price": 0.07498,
+          "last_checked_time": 1798736400,
+          "last_price": 0.07459,
           "pair": "STRKUSD",
           "qty": 6666.44056486747,
           "signal_time": 1798642800,
@@ -20159,28 +20195,34 @@
           "entry_time": 1798693200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.000000000000036,
-          "last_checked_time": 1798732800,
-          "last_price": 1008.31,
+          "last_checked_time": 1798736400,
+          "last_price": 1015.75,
           "pair": "XZECZUSD",
           "qty": 0.7081997945484114,
           "signal_time": 1798689600,
           "stop": 987.010404167693,
           "target": 1159.9841905807673
+        },
+        {
+          "altname": "XRPUSD",
+          "direction": "SHORT",
+          "entry": 0.73400933,
+          "entry_execution_cost": 0.6003602161297212,
+          "entry_reference_price": 0.73445,
+          "entry_time": 1798736400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 20.507170373263047,
+          "last_checked_time": 1798736399,
+          "last_price": 0.73723,
+          "pair": "XXRPZUSD",
+          "qty": 1362.3805027110486,
+          "signal_time": 1798732800,
+          "stop": 0.7490617843858747,
+          "target": 0.6963781940353133
         }
       ],
       "peak": 10397.2807534201,
-      "pending": [
-        {
-          "adx": 25.812046592203124,
-          "altname": "XRPUSD",
-          "direction": "SHORT",
-          "pair": "XXRPZUSD",
-          "signal_close": 0.73384,
-          "signal_time": 1798732800,
-          "stop_distance": 0.015052454385874697,
-          "target_distance": 0.03763113596468674
-        }
-      ],
+      "pending": [],
       "risk_usd": 35,
       "status": "RUNNING"
     },
@@ -21004,7 +21046,7 @@
           "total_execution_cost": 1.186489319766113
         }
       ],
-      "equity": 10349.37365474032,
+      "equity": 10347.84548312703,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -22799,6 +22841,12 @@
           "equity": 10349.37365474,
           "peak": 10501.48753975,
           "time": 1798736766
+        },
+        {
+          "drawdown_pct": 1.46305,
+          "equity": 10347.84548313,
+          "peak": 10501.48753975,
+          "time": 1798740357
         }
       ],
       "last_signal": {
@@ -22835,8 +22883,8 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 50.000000000000064,
-          "last_checked_time": 1798732800,
-          "last_price": 0.07498,
+          "last_checked_time": 1798736400,
+          "last_price": 0.07459,
           "pair": "STRKUSD",
           "qty": 9523.486521239243,
           "signal_time": 1798642800,
@@ -22852,32 +22900,38 @@
           "entry_time": 1798693200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 47.683886971672905,
-          "last_checked_time": 1798732800,
-          "last_price": 1008.31,
+          "last_checked_time": 1798736400,
+          "last_price": 1015.75,
           "pair": "XZECZUSD",
           "qty": 0.964849113045954,
           "signal_time": 1798689600,
           "stop": 987.010404167693,
           "target": 1159.9841905807673
+        },
+        {
+          "altname": "XRPUSD",
+          "direction": "SHORT",
+          "entry": 0.73400933,
+          "entry_execution_cost": 0.6003602161297212,
+          "entry_reference_price": 0.73445,
+          "entry_time": 1798736400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "initial_stop_risk_usd": 20.507170373263047,
+          "last_checked_time": 1798736399,
+          "last_price": 0.73723,
+          "pair": "XXRPZUSD",
+          "qty": 1362.3805027110486,
+          "signal_time": 1798732800,
+          "stop": 0.7490617843858747,
+          "target": 0.6963781940353133
         }
       ],
       "peak": 10501.48753974682,
-      "pending": [
-        {
-          "adx": 25.812046592203124,
-          "altname": "XRPUSD",
-          "direction": "SHORT",
-          "pair": "XXRPZUSD",
-          "signal_close": 0.73384,
-          "signal_time": 1798732800,
-          "stop_distance": 0.015052454385874697,
-          "target_distance": 0.03763113596468674
-        }
-      ],
+      "pending": [],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-31T17:06:06Z",
+  "updated_utc": "2026-12-31T18:05:57Z",
   "version": 1
 }
