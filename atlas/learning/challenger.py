@@ -29,6 +29,13 @@ def source_time(research, now):
         raise ValueError("missing or future research timestamp")
     return t
 
+class ReviewRequired(ValueError):
+    """A forward pass is not an account admission for the weakest horizon."""
+    def __init__(self, report):
+        super().__init__("168h forward screen passed; review required before paper admission")
+        self.report = report
+
+
 def start(research, manifest, policy_id, *, now=None, development_sources=None):
     """Do not trust a precomputed report; recompute the independent screen."""
     now=time.time() if now is None else now
@@ -46,6 +53,17 @@ def start(research, manifest, policy_id, *, now=None, development_sources=None):
     if (not result["prospective_manifest_timestamp"] or screen is None
             or screen["status"]!="PASSES_RESEARCH_SCREEN" or screen["reasons"]):
         raise ValueError("forward validation did not pass")
+    if candidate.horizon == 168:
+        # Keep the actual screen result visible, but do not instantiate either
+        # virtual account. Apply to every 168h pass, not just the first.
+        overlap = screen["validation"]["overlap_adjusted"]
+        raise ReviewRequired({"version": VERSION, "mode": "paper_research_only",
+            "status": "REVIEW_REQUIRED_168H", "policy": evo.asdict(candidate),
+            "manifest_sha256": manifest["manifest_sha256"],
+            "flagged_epoch": now, "source_epoch": as_of,
+            "reason": "168h overlapping outcomes are the weakest evidence; manual review required",
+            "overlap_adjusted": deepcopy(overlap),
+            "validation_proof": result})
     initial=LIMITS["starting_equity_usd"]
     return seal({"version":VERSION,"mode":"isolated_paper_shadow_only",
         "manifest_sha256":manifest["manifest_sha256"],"policy":evo.asdict(candidate),
@@ -199,8 +217,14 @@ def main(argv=None):
         development_sources=evo.DevelopmentSources(
             read_research(Path(args.fit_source)),read_research(Path(args.rebuild_source)),
             args.fit_sha256,args.rebuild_sha256,args.code_sha256)
-        state=start(research,json.loads(Path(args.manifest).read_text()),args.policy_id,
-                    development_sources=development_sources)
+        try:
+            state=start(research,json.loads(Path(args.manifest).read_text()),args.policy_id,
+                        development_sources=development_sources)
+        except ReviewRequired as exc:
+            # Write an exclusive review artifact, not a challenger account.
+            evo.write_new(args.out,exc.report)
+            print(exc.report["status"],args.out)
+            return 2
     else:
         state=advance(json.loads(Path(args.checkpoint).read_text()),research)
     # Exclusive new checkpoint; never write a user/account ledger in place.
@@ -208,4 +232,4 @@ def main(argv=None):
     print(state["status"],args.out)
 
 if __name__=="__main__":
-    main()
+    raise SystemExit(main())

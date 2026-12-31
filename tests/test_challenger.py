@@ -1,6 +1,7 @@
 """Gated challenger tests use artificial ledger only, not a real promotion."""
 import copy
 import unittest
+from unittest.mock import patch
 from atlas.learning import challenger as c
 from atlas.learning import evolution as e
 from tests.test_evolution_v5 import data, sources, START, CUTOFF, VALIDATION_START, END
@@ -30,6 +31,40 @@ class ChallengerTests(unittest.TestCase):
                 "features":{"relative_volume":2,"return_4h_pct":1},
                 "learning_context":{"version":1,"market_ticker":{"as_of_epoch":entry-2,"liquidity":"HIGH"}},
                 "markouts":{}}
+
+    def test_168h_forward_pass_requires_review_without_account(self):
+        # Exercise the admission boundary with a synthetic passing screen.
+        # The real validator and independent family gate have their own tests.
+        p=e.Policy("trend_continuation","LONG",168)
+        body={"version":e.EXTENDED_VERSION,"end":self.now-1,
+              "candidates":[{"id":p.id,"reasons":[]}]}
+        overlap={"matched":{"effective_n":9.2},"selected":{"effective_n":8.8},
+                 "effective_weekly_blocks":8.8}
+        result={"prospective_manifest_timestamp":True,
+                "results":[{"id":p.id,"status":"PASSES_RESEARCH_SCREEN",
+                            "reasons":[],"validation":{"overlap_adjusted":overlap}}]}
+        with patch.object(e,"load_frozen",return_value=(body,[p])), \
+                patch.object(e,"validate",return_value=result) as validated:
+            with self.assertRaises(c.ReviewRequired) as raised:
+                c.start(self.research,self.manifest,p.id,now=self.now,development_sources=self.sources)
+        validated.assert_called_once_with(self.research,self.manifest,development_sources=self.sources)
+        report=raised.exception.report
+        self.assertEqual(report["status"],"REVIEW_REQUIRED_168H")
+        self.assertEqual(report["overlap_adjusted"],overlap)
+        self.assertNotIn("accounts",report)
+        self.assertNotIn("open",report)
+        self.assertEqual(report["policy"]["horizon"],168)
+
+    def test_168h_rejected_screen_is_not_reported_as_pass(self):
+        p=e.Policy("trend_continuation","LONG",168)
+        body={"version":e.EXTENDED_VERSION,"end":self.now-1,
+              "candidates":[{"id":p.id,"reasons":[]}]}
+        result={"prospective_manifest_timestamp":True,"results":[{"id":p.id,
+                "status":"REJECTED_OR_INSUFFICIENT","reasons":["weak overlap"]}]}
+        with patch.object(e,"load_frozen",return_value=(body,[p])), patch.object(e,"validate",return_value=result):
+            with self.assertRaisesRegex(ValueError,"forward validation did not pass") as raised:
+                c.start(self.research,self.manifest,p.id,now=self.now,development_sources=self.sources)
+        self.assertNotIsInstance(raised.exception,c.ReviewRequired)
 
     def test_only_real_recomputed_forward_pass_can_start(self):
         state=self.account()
