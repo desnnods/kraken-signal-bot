@@ -458,6 +458,19 @@ def daily_btc_regime(close, ema50, ema200, *, mode="OR"):
         close > ema200 and ema50 > ema200)
 
 
+DAILY_RS_REGIMES = ("OR", "AND", "btc_risk_scaled", "independent_strength")
+
+
+def research_regime_scale(mode, btc_bull, breadth):
+    if mode == "btc_risk_scaled":
+        return 1.0 if btc_bull else 0.5
+    if mode == "independent_strength":
+        return 1.0 if breadth >= 0.50 else 0.75 if breadth >= 0.25 else 0.50
+    if mode in ("OR", "AND"):
+        return 1.0 if btc_bull else 0.0
+    raise ValueError("unrecognized historical regime")
+
+
 def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
                           wf_windows: list[tuple[int, int]], *, btc_regime="OR") -> dict:
     """Backtest the exact live daily relative-strength/Donchian allocation rules.
@@ -466,8 +479,8 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
     open. Exposure is capped at 30%, per-market weight at 10%, and costs apply
     to every rebalance dollar. This intentionally avoids same-close fills.
     """
-    if btc_regime not in ("OR", "AND"):
-        raise ValueError("BTC regime must be OR or AND")
+    if btc_regime not in DAILY_RS_REGIMES:
+        raise ValueError("unrecognized historical BTC regime")
     base_cost = EXECUTION_COST_PER_SIDE
     commission_cases = {}
     daily_by_pair = {
@@ -504,6 +517,10 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
         history = []
         total_cost = turnover = 0.0
         rebalance_orders = 0
+        btc_weak_days = 0
+        breadth_history = []
+        unavailable_open = 0
+        alternative = btc_regime in ("btc_risk_scaled", "independent_strength")
         cost_rate = base_cost + commission_bps/10000.0
         for i in range(200, len(btc_bars)-1):
             signal_bar = btc_bars[i]
@@ -511,28 +528,48 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
             if next_time != signal_bar.time + 86400:
                 continue
             btc_bull = daily_btc_regime(btc_closes[i], btc_ema50[i],
-                                        btc_ema200[i], mode=btc_regime)
+                                        btc_ema200[i], mode="AND" if alternative else btc_regime)
+            btc_weak_days += not btc_bull
             features = []
+            observed = positive = 0
+            btc_momentum = btc_closes[i] / btc_closes[i-30] - 1
             for pair, bars in daily_by_pair.items():
                 j = indices[pair].get(signal_bar.time)
-                if j is None or j+1 >= len(bars) or bars[j+1].time != next_time:
+                if j is None:
                     continue
-                f = daily_rs_features(
-                    bars[:j+1], signal=donchian_series[pair][j]
-                )
-                if (f and f["signal"] > 0 and f["sigma"] > 0
-                        and f["median_volume"] >= 750_000 and btc_bull):
-                    features.append((pair, f, bars[j+1]))
-            features.sort(key=lambda x: (x[1]["momentum"], x[1]["median_volume"]),
-                           reverse=True)
+                aligned_open = j+1 < len(bars) and bars[j+1].time == next_time
+                if not alternative and not aligned_open:
+                    continue  # preserve the frozen OR/AND baseline
+                f = daily_rs_features(bars[:j+1], signal=donchian_series[pair][j])
+                if not f or f["sigma"] <= 0 or f["median_volume"] < 750_000:
+                    continue
+                observed += 1
+                positive += f["signal"] > 0
+                if f["signal"] <= 0:
+                    continue
+                if not alternative and not btc_bull:
+                    continue
+                if alternative and pair == btc_pair:
+                    continue  # explicitly altcoin-only research variants
+                f["relative_strength"] = f["momentum"] - btc_momentum
+                if btc_regime == "independent_strength" and f["relative_strength"] <= 0:
+                    continue
+                features.append((pair, f, bars[j+1] if aligned_open else None))
+            breadth = positive / observed if observed else 0.0
+            breadth_history.append(breadth)
+            # Subtracting the same BTC momentum does not change order; requiring
+            # positive excess strength is what makes this a distinct rule.
+            features.sort(key=lambda x: (x[1]["relative_strength"] if btc_regime == "independent_strength"
+                                         else x[1]["momentum"], x[1]["median_volume"]), reverse=True)
             selected = features[:3]
+            risk_scale = research_regime_scale(btc_regime, btc_bull, breadth)
             weights = {
-                pair: min(0.03/f["sigma"], 0.10)*f["signal"]
+                pair: min(0.03/f["sigma"], 0.10)*f["signal"]*risk_scale
                 for pair, f, _ in selected
             }
             total_weight = sum(weights.values())
-            if total_weight > 0.30:
-                weights = {p: w*0.30/total_weight for p, w in weights.items()}
+            if total_weight > 0.30*risk_scale:
+                weights = {p: w*0.30*risk_scale/total_weight for p, w in weights.items()}
 
             next_bars = {}
             for pair, bars in daily_by_pair.items():
@@ -559,17 +596,21 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
                 old = current_weights.get(pair, 0.0)
                 if wanted <= 0:
                     adjusted[pair] = 0.0
-                elif old <= 0 or abs(wanted-old)/old >= 0.20:
+                elif old <= 0 or abs(wanted-old)/old >= 0.20 or (alternative and old > 0.10*risk_scale):
                     adjusted[pair] = wanted
                 else:
                     adjusted[pair] = old
             weights = adjusted
             total_weight = sum(weights.values())
-            if total_weight > 0.30:
-                weights = {p: w*0.30/total_weight for p, w in weights.items()}
+            cap = 0.30*risk_scale if alternative else 0.30
+            if total_weight > cap:
+                weights = {p: w*cap/total_weight for p, w in weights.items()}
 
             for pair in set(positions) | set(weights):
                 bar = next_bars.get(pair)
+                if alternative and bar is None:
+                    unavailable_open += 1
+                    continue  # never pretend a stale mark was an executable fill
                 price = bar.open if bar is not None else last_prices.get(pair)
                 if not price:
                     continue
@@ -609,15 +650,20 @@ def run_daily_rs_research(loaded: list[tuple[str, list[Candle]]],
             })
         return history, {"total_estimated_cost_usd": round(total_cost, 2),
                          "turnover_usd": round(turnover, 2),
-                         "rebalance_orders": rebalance_orders}
+                         "rebalance_orders": rebalance_orders,
+                         **({"btc_weak_days": btc_weak_days,
+                             "mean_breadth_pct": round(100*statistics.mean(breadth_history), 2) if breadth_history else 0,
+                             "unavailable_open_count": unavailable_open} if alternative else {})}
 
     base_history, base_execution = simulate(0.0)
     if not base_history:
         return {"error": "No aligned daily observations were available."}
     result = {
         "method": "Live daily RS rules; completed daily close signal, next daily open execution"
-                  if btc_regime == "OR" else "Research-only strict AND regime; same next-open and costs",
-        **({"btc_regime": "AND", "research_only": True} if btc_regime == "AND" else {}),
+                  if btc_regime == "OR" else (
+                  "Research-only strict AND regime; same next-open and costs" if btc_regime == "AND"
+                  else "Historical altcoin-only research; signal-close selection, next-open execution, no stale fills"),
+        **({"btc_regime": btc_regime, "research_only": True} if btc_regime != "OR" else {}),
         "markets": sorted(daily_by_pair),
         "base_execution": base_execution,
         "portfolio_all": daily_rs_performance(base_history),
@@ -710,6 +756,15 @@ def main():
     report["strategies"]["daily_relative_strength"] = run_daily_rs_research(loaded, wf_windows)
     report["strategies"]["daily_relative_strength_strict_btc"] = run_daily_rs_research(
         loaded, wf_windows, btc_regime="AND")
+    for mode in ("btc_risk_scaled", "independent_strength"):
+        report["strategies"]["daily_relative_strength_"+mode] = run_daily_rs_research(
+            loaded, wf_windows, btc_regime=mode)
+    # This history is a research comparison of four fixed hypotheses, not a
+    # prospective promotion screen or independent trial-family proof.
+    report["assumptions"]["daily_regime_comparison"] = {
+        "modes": list(DAILY_RS_REGIMES), "fixed_hypotheses": len(DAILY_RS_REGIMES),
+        "research_only": True, "limitation": "Historical results are not forward evidence; "
+        "incomplete next-open data can prevent fills or leave stale marks on existing positions."}
     with (a.out/"trades.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(Trade.__dataclass_fields__.keys()));w.writeheader()
         for t in sorted(flat,key=lambda x:(x.entry_time,x.pair,x.strategy)):w.writerow(asdict(t))
