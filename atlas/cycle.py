@@ -254,7 +254,8 @@ def run_stage(name, feed=None):
         stack.enter_context(patch.object(news,"telegram_notifications_enabled",return_value=False))
         stack.enter_context(patch.object(news,"telegram",return_value=False))
         result={"paper":paper.main,"discovery":discovery.run_discovery,"news":news.main,
-                "independent":lambda:independent.run(prefetch_workers=2 if use_lookahead else 1),"challenge":challenge.run_shadow,
+                "independent":lambda:independent.run(prefetch_workers=2 if use_lookahead else 1,
+                    include_discovery_candidates=True),"challenge":challenge.run_shadow,
                 "coordination":coordination.run,"learning":feedback.run}[name]()
     if name in MARKET_STAGES and not counts["fresh_ohlc"]:
         raise ValueError(f"{name}: no verified fresh closed-candle requests; {failures[:1]}")

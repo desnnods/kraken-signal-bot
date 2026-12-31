@@ -340,9 +340,49 @@ def extend_universe_with_active_pairs(universe, signals):
                 "base": signal.get("base") or "",
                 "pending_research_pair": True,
             })
+            if signal.get("research_universe") == "isolated_discovery_expansion_v1":
+                extras[pair]["shadow_discovery_pair"] = True
     candidates.extend(extras.values())
     return candidates, len(extras)
 
+
+def extend_shadow_discovery(universe, discovery, now):
+    """Research-only fresh closed 15m observations, no stale ticker-as-now."""
+    from atlas.learning.adapters import epoch, number
+    from atlas.intelligence.discovery import STABLECOIN_BASES
+    candidates = list(universe)
+    included = {x.get("pair") for x in candidates if isinstance(x,dict)}
+    if not isinstance(discovery,dict):
+        return candidates, 0
+    scan_at = epoch(discovery.get("last_scan_utc"))
+    markets = discovery.get("markets")
+    if scan_at is None or not 0 <= now-scan_at <= 3600 or not isinstance(markets,dict):
+        return candidates, 0
+    extras = []
+    for pair, history in markets.items():
+        if not isinstance(pair,str) or not pair or pair in included or not isinstance(history,list):
+            continue
+        valid = []
+        for row in history:
+            if not isinstance(row,dict) or row.get("pair") != pair or row.get("is_trade_signal") is not False:
+                continue
+            at,candle=epoch(row.get("observed_at_epoch")),epoch(row.get("candle_time"))
+            volume=number(row.get("quote_volume_24h_usd"))
+            base=row.get("base")
+            if (at is None or candle is None or not candle+900<=at<=scan_at<=now
+                    or now-at>3600 or at-candle>3600 or volume is None or volume<=0
+                    or row.get("liquidity_tier") not in ("HIGH","MEDIUM","LOW","VERY_LOW")
+                    or not isinstance(base,str) or not base or base.upper() in STABLECOIN_BASES):
+                continue
+            valid.append((at,row))
+        if valid:
+            at,row=max(valid,key=lambda x:x[0])
+            extras.append({"pair":pair,"altname":row.get("altname") or pair,"base":row["base"],
+                           "shadow_discovery_pair":True,"discovery_observed_epoch":at})
+    # Deterministic order, keep base and pending pairs unchanged. No new
+    # liquidity minimum, and no alert/challenge eligibility change.
+    candidates.extend(sorted(extras,key=lambda r:r["pair"]))
+    return candidates,len(extras)
 
 
 MAX_ALERTS_PER_RUN = 5
@@ -520,7 +560,7 @@ def current_hourly_bars(pair,future):
     return bars
 
 
-def run(*,prefetch_workers=1):
+def run(*,prefetch_workers=1, include_discovery_candidates=False):
     state = load_state()
     news_snapshot = read_context("market_context.json")
     discovery_snapshot = read_context("market_discovery_state.json")
@@ -533,6 +573,9 @@ def run(*,prefetch_workers=1):
     ticker_as_of = time.time()
     base_universe = bot.get_universe(max_candidates=MAX_MARKETS, min_quote_volume=MIN_QUOTE_VOLUME)
     universe, pending_pairs_added = extend_universe_with_active_pairs(base_universe, state["signals"])
+    discovery_pairs_added = 0
+    if include_discovery_candidates:
+        universe, discovery_pairs_added = extend_shadow_discovery(universe, discovery_snapshot, time.time())
     # Index active observations once rather than searching the entire, growing
     # historical ledger twice for every market.
     active_by_pair = defaultdict(list)
@@ -604,6 +647,9 @@ def run(*,prefetch_workers=1):
                     "execution_model_version": EXECUTION_MODEL_VERSION,
                     "markouts": {}, "mfe_pct": 0.0, "mae_pct": 0.0,
                     "bars_observed": 0, "status": "TRACKING"}
+                if candidate.get("shadow_discovery_pair"):
+                    signal["research_universe"] = "isolated_discovery_expansion_v1"
+                    signal["alert_status"] = "OBSERVATION_ONLY"
                 if strategy == confluence.STRATEGY:
                     signal["features"] = {**f, "confluence_v1": extra}
                     signal["alert_status"] = "OBSERVATION_ONLY"
@@ -613,7 +659,8 @@ def run(*,prefetch_workers=1):
                 try:
                     signal["learning_context"] = capture_context(
                         pair, signal["base"], detected_epoch, news_snapshot, discovery_snapshot,
-                        ticker=candidate, ticker_as_of=ticker_as_of)
+                        ticker=None if candidate.get("shadow_discovery_pair") else candidate,
+                        ticker_as_of=None if candidate.get("shadow_discovery_pair") else ticker_as_of)
                 except Exception as exc:
                     signal["learning_context"] = {"capture_error": type(exc).__name__}
                 news_capture_counts[signal["learning_context"].get("news_capture_status", "CAPTURE_ERROR")] += 1
@@ -669,6 +716,7 @@ def run(*,prefetch_workers=1):
     queued_alerts = prepare_research_alerts(state)
     state["diagnostics"] = {"last_run_utc": now_utc(), "markets_available": len(base_universe), "markets_included": len(universe),
         "pending_pairs_added": pending_pairs_added,
+        **({"shadow_discovery_pairs_added":discovery_pairs_added} if include_discovery_candidates else {}),
         "markets_observed": observed, "new_signals": added, "candle_board_snapshots": len(state["candle_board"]), "signal_counts": counts,
         "research_alerts_queued": queued_alerts, "confluence_research": confluence_coverage,
         "specialist_policy_error": policy_error,

@@ -81,10 +81,8 @@ def strategy_statistics(signals):
         markouts = signal.get("markouts") or {}
         mark = markouts.get("24") if isinstance(markouts, dict) else None
         if isinstance(mark, dict) and mark.get("net_return_pct") is not None:
-            try:
-                value = float(mark["net_return_pct"])
-            except (TypeError, ValueError, OverflowError):
-                value = None
+            from atlas.learning.adapters import number
+            value = number(mark["net_return_pct"])
             if value is not None:
                 row["completed_24h"] += 1
                 row["net_returns_24h"].append(value)
@@ -330,21 +328,20 @@ def coordinate(research, context, feedback=None, discovery=None, challenge=None)
         if not isinstance(account, dict):
             return {"available": False}
         equity = account.get("equity", account.get("balance", account.get("cash")))
-        try:
-            equity = round(float(equity), 2) if equity is not None else None
-        except (TypeError, ValueError, OverflowError):
-            equity = None
+        from atlas.learning.adapters import number
+        equity = number(equity)
+        equity = round(equity, 2) if equity is not None else None
         def safe_count(value):
             return len(value) if isinstance(value, (list, dict, tuple, set)) else 0
         return {
             "available": True,
             "status": account.get("status", "UNKNOWN"),
             "equity_usd": equity,
-            "max_drawdown_pct": account.get("max_drawdown_pct"),
+            "max_drawdown_pct": number(account.get("max_drawdown_pct")),
             "open_positions": safe_count(account.get("open", account.get("positions", {}))),
             "pending_entries": safe_count(account.get("pending", [])),
             "closed_trades": safe_count(account.get("closed", [])),
-            "risk_usd_per_trade": account.get("risk_usd"),
+            "risk_usd_per_trade": number(account.get("risk_usd")),
             "loss_review": challenge_loss_review(account),
         }
     risk_scenarios = challenge.get("momentum_risk_scenarios", {})
