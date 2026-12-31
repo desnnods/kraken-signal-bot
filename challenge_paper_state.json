@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9496.542616666211,
     "diagnostics": {
-      "actual_exposure_pct": 4.6262,
+      "actual_exposure_pct": 4.5602,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
-    "equity": 9956.908453036001,
+    "equity": 9950.020689057501,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6801,6 +6801,12 @@
         "equity": 9956.90845304,
         "peak": 10001.23361667,
         "time": 1798733205
+      },
+      {
+        "drawdown_pct": 0.512066,
+        "equity": 9950.02068906,
+        "peak": 10001.23361667,
+        "time": 1798736766
       }
     ],
     "last_signal_day": 1798588800,
@@ -7165,7 +7171,7 @@
     ]
   },
   "momentum": {
-    "balance": 10094.487341261198,
+    "balance": 10084.131685630193,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -8403,9 +8409,33 @@
         "stop": 897.8554286970668,
         "target": 1033.6422172573327,
         "total_execution_cost": 0.3053110029592987
+      },
+      {
+        "altname": "ETHUSD",
+        "direction": "LONG",
+        "entry": 1635.7508619999999,
+        "entry_execution_cost": 0.27592379551562,
+        "entry_reference_price": 1634.77,
+        "entry_time": 1798678800,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 1598.9382736744558,
+        "exit_execution_cost": 0.2700379792019109,
+        "exit_reason": "STOP",
+        "exit_reference_price": 1599.898212602017,
+        "exit_time": 1798732800,
+        "initial_stop_risk_usd": 10.085617651803556,
+        "last_checked_time": 1798729200,
+        "last_price": 1580.76,
+        "net_pnl": -10.355655631005467,
+        "pair": "XETHZUSD",
+        "qty": 0.2813074576399651,
+        "signal_time": 1798675200,
+        "stop": 1599.898212602017,
+        "target": 1725.382485494957,
+        "total_execution_cost": 0.5459617747175309
       }
     ],
-    "equity": 10085.396859739252,
+    "equity": 10081.010277821752,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -14682,6 +14712,12 @@
         "equity": 10085.39685974,
         "peak": 10118.33757653,
         "time": 1798733205
+      },
+      {
+        "drawdown_pct": 0.368907,
+        "equity": 10081.01027782,
+        "peak": 10118.33757653,
+        "time": 1798736766
       }
     ],
     "last_signal": {
@@ -14706,7 +14742,7 @@
       "XXBTZUSD": 1798441200,
       "XXLMZUSD": 1798408800,
       "XXMRZUSD": 1796389200,
-      "XXRPZUSD": 1798412400,
+      "XXRPZUSD": 1798732800,
       "XZECZUSD": 1798689600
     },
     "max_drawdown_pct": 1.6172747341845162,
@@ -14720,30 +14756,13 @@
         "entry_time": 1798646400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.050817724192973,
-        "last_checked_time": 1798729200,
-        "last_price": 0.07661,
+        "last_checked_time": 1798732800,
+        "last_price": 0.07498,
         "pair": "STRKUSD",
         "qty": 1914.3765424756828,
         "signal_time": 1798642800,
         "stop": 0.06824389193879413,
         "target": 0.08661951515301465
-      },
-      {
-        "altname": "ETHUSD",
-        "direction": "LONG",
-        "entry": 1635.7508619999999,
-        "entry_execution_cost": 0.27592379551562,
-        "entry_reference_price": 1634.77,
-        "entry_time": 1798678800,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 10.085617651803556,
-        "last_checked_time": 1798729200,
-        "last_price": 1601.84,
-        "pair": "XETHZUSD",
-        "qty": 0.2813074576399651,
-        "signal_time": 1798675200,
-        "stop": 1599.898212602017,
-        "target": 1725.382485494957
       },
       {
         "altname": "ZECUSD",
@@ -14754,8 +14773,8 @@
         "entry_time": 1798693200,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.115815124801452,
-        "last_checked_time": 1798729200,
-        "last_price": 1011.84,
+        "last_checked_time": 1798732800,
+        "last_price": 1008.31,
         "pair": "XZECZUSD",
         "qty": 0.20468623408783126,
         "signal_time": 1798689600,
@@ -14764,12 +14783,23 @@
       }
     ],
     "peak": 10118.337576529468,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 25.812046592203124,
+        "altname": "XRPUSD",
+        "direction": "SHORT",
+        "pair": "XXRPZUSD",
+        "signal_close": 0.73384,
+        "signal_time": 1798732800,
+        "stop_distance": 0.015052454385874697,
+        "target_distance": 0.03763113596468674
+      }
+    ],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
     "risk_100": {
-      "balance": 10419.103912359655,
+      "balance": 10396.598903081815,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -15562,9 +15592,33 @@
           "stop": 897.8554286970668,
           "target": 1033.6422172573327,
           "total_execution_cost": 1.2617703981061505
+        },
+        {
+          "altname": "ETHUSD",
+          "direction": "LONG",
+          "entry": 1635.7508619999999,
+          "entry_execution_cost": 0.5996402158704094,
+          "entry_reference_price": 1634.77,
+          "entry_time": 1798678800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 1598.9382736744558,
+          "exit_execution_cost": 0.5868491038957037,
+          "exit_reason": "STOP",
+          "exit_reference_price": 1599.898212602017,
+          "exit_time": 1798732800,
+          "initial_stop_risk_usd": 21.918160173943875,
+          "last_checked_time": 1798729200,
+          "last_price": 1580.76,
+          "net_pnl": -22.505009277839576,
+          "pair": "XETHZUSD",
+          "qty": 0.6113400415863575,
+          "signal_time": 1798675200,
+          "stop": 1599.898212602017,
+          "target": 1725.382485494957,
+          "total_execution_cost": 1.186489319766113
         }
       ],
-      "equity": 10415.244033833656,
+      "equity": 10388.488426949267,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -17353,6 +17407,12 @@
           "equity": 10415.24403383,
           "peak": 10573.32875285,
           "time": 1798733205
+        },
+        {
+          "drawdown_pct": 1.748175,
+          "equity": 10388.48842695,
+          "peak": 10573.32875285,
+          "time": 1798736766
         }
       ],
       "last_signal": {
@@ -17375,7 +17435,7 @@
         "XLTCZUSD": 1798362000,
         "XXBTZUSD": 1798441200,
         "XXLMZUSD": 1798408800,
-        "XXRPZUSD": 1798412400,
+        "XXRPZUSD": 1798732800,
         "XZECZUSD": 1798689600
       },
       "max_drawdown_pct": 4.056904963508566,
@@ -17389,30 +17449,13 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 71.4367575670509,
-          "last_checked_time": 1798729200,
-          "last_price": 0.07661,
+          "last_checked_time": 1798732800,
+          "last_price": 0.07498,
           "pair": "STRKUSD",
           "qty": 13606.539956216877,
           "signal_time": 1798642800,
           "stop": 0.06824389193879413,
           "target": 0.08661951515301465
-        },
-        {
-          "altname": "ETHUSD",
-          "direction": "LONG",
-          "entry": 1635.7508619999999,
-          "entry_execution_cost": 0.5996402158704094,
-          "entry_reference_price": 1634.77,
-          "entry_time": 1798678800,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 21.918160173943875,
-          "last_checked_time": 1798729200,
-          "last_price": 1601.84,
-          "pair": "XETHZUSD",
-          "qty": 0.6113400415863575,
-          "signal_time": 1798675200,
-          "stop": 1599.898212602017,
-          "target": 1725.382485494957
         },
         {
           "altname": "ZECUSD",
@@ -17423,8 +17466,8 @@
           "entry_time": 1798693200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 47.683886971672905,
-          "last_checked_time": 1798729200,
-          "last_price": 1011.84,
+          "last_checked_time": 1798732800,
+          "last_price": 1008.31,
           "pair": "XZECZUSD",
           "qty": 0.964849113045954,
           "signal_time": 1798689600,
@@ -17433,12 +17476,23 @@
         }
       ],
       "peak": 10573.32875285116,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 25.812046592203124,
+          "altname": "XRPUSD",
+          "direction": "SHORT",
+          "pair": "XXRPZUSD",
+          "signal_close": 0.73384,
+          "signal_time": 1798732800,
+          "stop_distance": 0.015052454385874697,
+          "target_distance": 0.03763113596468674
+        }
+      ],
       "risk_usd": 100,
       "status": "RUNNING"
     },
     "risk_35": {
-      "balance": 10315.132298799246,
+      "balance": 10292.627289521406,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -18231,9 +18285,33 @@
           "stop": 897.8554286970668,
           "target": 1033.6422172573327,
           "total_execution_cost": 1.066195905385555
+        },
+        {
+          "altname": "ETHUSD",
+          "direction": "LONG",
+          "entry": 1635.7508619999999,
+          "entry_execution_cost": 0.5996402158704094,
+          "entry_reference_price": 1634.77,
+          "entry_time": 1798678800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 1598.9382736744558,
+          "exit_execution_cost": 0.5868491038957037,
+          "exit_reason": "STOP",
+          "exit_reference_price": 1599.898212602017,
+          "exit_time": 1798732800,
+          "initial_stop_risk_usd": 21.918160173943875,
+          "last_checked_time": 1798729200,
+          "last_price": 1580.76,
+          "net_pnl": -22.505009277839576,
+          "pair": "XETHZUSD",
+          "qty": 0.6113400415863575,
+          "signal_time": 1798675200,
+          "stop": 1599.898212602017,
+          "target": 1725.382485494957,
+          "total_execution_cost": 1.186489319766113
         }
       ],
-      "equity": 10296.43376593598,
+      "equity": 10281.889162153328,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -20022,6 +20100,12 @@
           "equity": 10296.43376594,
           "peak": 10397.28075342,
           "time": 1798733205
+        },
+        {
+          "drawdown_pct": 1.109825,
+          "equity": 10281.88916215,
+          "peak": 10397.28075342,
+          "time": 1798736766
         }
       ],
       "last_signal": {
@@ -20044,7 +20128,7 @@
         "XLTCZUSD": 1798362000,
         "XXBTZUSD": 1798441200,
         "XXLMZUSD": 1798408800,
-        "XXRPZUSD": 1798412400,
+        "XXRPZUSD": 1798732800,
         "XZECZUSD": 1798689600
       },
       "max_drawdown_pct": 3.833782052260306,
@@ -20058,30 +20142,13 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.00000000000004,
-          "last_checked_time": 1798729200,
-          "last_price": 0.07661,
+          "last_checked_time": 1798732800,
+          "last_price": 0.07498,
           "pair": "STRKUSD",
           "qty": 6666.44056486747,
           "signal_time": 1798642800,
           "stop": 0.06824389193879413,
           "target": 0.08661951515301465
-        },
-        {
-          "altname": "ETHUSD",
-          "direction": "LONG",
-          "entry": 1635.7508619999999,
-          "entry_execution_cost": 0.5996402158704094,
-          "entry_reference_price": 1634.77,
-          "entry_time": 1798678800,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 21.918160173943875,
-          "last_checked_time": 1798729200,
-          "last_price": 1601.84,
-          "pair": "XETHZUSD",
-          "qty": 0.6113400415863575,
-          "signal_time": 1798675200,
-          "stop": 1599.898212602017,
-          "target": 1725.382485494957
         },
         {
           "altname": "ZECUSD",
@@ -20092,8 +20159,8 @@
           "entry_time": 1798693200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.000000000000036,
-          "last_checked_time": 1798729200,
-          "last_price": 1011.84,
+          "last_checked_time": 1798732800,
+          "last_price": 1008.31,
           "pair": "XZECZUSD",
           "qty": 0.7081997945484114,
           "signal_time": 1798689600,
@@ -20102,12 +20169,23 @@
         }
       ],
       "peak": 10397.2807534201,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 25.812046592203124,
+          "altname": "XRPUSD",
+          "direction": "SHORT",
+          "pair": "XXRPZUSD",
+          "signal_close": 0.73384,
+          "signal_time": 1798732800,
+          "stop_distance": 0.015052454385874697,
+          "target_distance": 0.03763113596468674
+        }
+      ],
       "risk_usd": 35,
       "status": "RUNNING"
     },
     "risk_50": {
-      "balance": 10385.872583333412,
+      "balance": 10363.367574055572,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -20900,9 +20978,33 @@
           "stop": 897.8554286970668,
           "target": 1033.6422172573327,
           "total_execution_cost": 1.2617703981061505
+        },
+        {
+          "altname": "ETHUSD",
+          "direction": "LONG",
+          "entry": 1635.7508619999999,
+          "entry_execution_cost": 0.5996402158704094,
+          "entry_reference_price": 1634.77,
+          "entry_time": 1798678800,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 1598.9382736744558,
+          "exit_execution_cost": 0.5868491038957037,
+          "exit_reason": "STOP",
+          "exit_reference_price": 1599.898212602017,
+          "exit_time": 1798732800,
+          "initial_stop_risk_usd": 21.918160173943875,
+          "last_checked_time": 1798729200,
+          "last_price": 1580.76,
+          "net_pnl": -22.505009277839576,
+          "pair": "XETHZUSD",
+          "qty": 0.6113400415863575,
+          "signal_time": 1798675200,
+          "stop": 1599.898212602017,
+          "target": 1725.382485494957,
+          "total_execution_cost": 1.186489319766113
         }
       ],
-      "equity": 10369.477877751955,
+      "equity": 10349.37365474032,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -22691,6 +22793,12 @@
           "equity": 10369.47787775,
           "peak": 10501.48753975,
           "time": 1798733205
+        },
+        {
+          "drawdown_pct": 1.448498,
+          "equity": 10349.37365474,
+          "peak": 10501.48753975,
+          "time": 1798736766
         }
       ],
       "last_signal": {
@@ -22713,7 +22821,7 @@
         "XLTCZUSD": 1798362000,
         "XXBTZUSD": 1798441200,
         "XXLMZUSD": 1798408800,
-        "XXRPZUSD": 1798412400,
+        "XXRPZUSD": 1798732800,
         "XZECZUSD": 1798689600
       },
       "max_drawdown_pct": 4.059851492043108,
@@ -22727,30 +22835,13 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 50.000000000000064,
-          "last_checked_time": 1798729200,
-          "last_price": 0.07661,
+          "last_checked_time": 1798732800,
+          "last_price": 0.07498,
           "pair": "STRKUSD",
           "qty": 9523.486521239243,
           "signal_time": 1798642800,
           "stop": 0.06824389193879413,
           "target": 0.08661951515301465
-        },
-        {
-          "altname": "ETHUSD",
-          "direction": "LONG",
-          "entry": 1635.7508619999999,
-          "entry_execution_cost": 0.5996402158704094,
-          "entry_reference_price": 1634.77,
-          "entry_time": 1798678800,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 21.918160173943875,
-          "last_checked_time": 1798729200,
-          "last_price": 1601.84,
-          "pair": "XETHZUSD",
-          "qty": 0.6113400415863575,
-          "signal_time": 1798675200,
-          "stop": 1599.898212602017,
-          "target": 1725.382485494957
         },
         {
           "altname": "ZECUSD",
@@ -22761,8 +22852,8 @@
           "entry_time": 1798693200,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 47.683886971672905,
-          "last_checked_time": 1798729200,
-          "last_price": 1011.84,
+          "last_checked_time": 1798732800,
+          "last_price": 1008.31,
           "pair": "XZECZUSD",
           "qty": 0.964849113045954,
           "signal_time": 1798689600,
@@ -22771,11 +22862,22 @@
         }
       ],
       "peak": 10501.48753974682,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 25.812046592203124,
+          "altname": "XRPUSD",
+          "direction": "SHORT",
+          "pair": "XXRPZUSD",
+          "signal_close": 0.73384,
+          "signal_time": 1798732800,
+          "stop_distance": 0.015052454385874697,
+          "target_distance": 0.03763113596468674
+        }
+      ],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2026-12-31T16:06:45Z",
+  "updated_utc": "2026-12-31T17:06:06Z",
   "version": 1
 }
