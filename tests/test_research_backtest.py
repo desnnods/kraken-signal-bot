@@ -162,6 +162,18 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertAlmostEqual(result["max_drawdown_pct"], 0.99, places=2)
         self.assertEqual(result["avg_positions"], 2)
 
+    def test_strict_btc_regime_is_research_only_and_invalid_modes_fail(self):
+        from atlas.strategies.backtest import daily_btc_regime, run_daily_rs_research
+        self.assertTrue(daily_btc_regime(101, 99, 100))
+        self.assertFalse(daily_btc_regime(101, 99, 100, mode="AND"))
+        self.assertTrue(daily_btc_regime(99, 101, 100))
+        self.assertFalse(daily_btc_regime(99, 101, 100, mode="AND"))
+        self.assertTrue(daily_btc_regime(101, 101, 100, mode="AND"))
+        self.assertFalse(daily_btc_regime(99, 99, 100, mode="AND"))
+        self.assertFalse(daily_btc_regime(101, None, 100, mode="AND"))
+        with self.assertRaises(ValueError):
+            run_daily_rs_research([], [], btc_regime="bad")
+
     def test_daily_rs_research_runs_on_completed_bars_and_caps_exposure(self):
         from atlas.strategies.backtest import run_daily_rs_research
         start = 1609459200
@@ -179,6 +191,11 @@ class ResearchBacktestTests(unittest.TestCase):
         self.assertGreater(result["portfolio_all"]["days"], 0)
         self.assertLessEqual(result["portfolio_all"]["avg_exposure_pct"], 30.0)
         self.assertIn("5_bps_per_side", result["commission_sensitivity"])
+        self.assertEqual(result, run_daily_rs_research(loaded, [(start+200*86400, start+220*86400)], btc_regime="OR"))
+        strict = run_daily_rs_research(loaded, [(start+200*86400, start+220*86400)], btc_regime="AND")
+        self.assertTrue(strict["research_only"])
+        self.assertEqual(strict["portfolio_all"], result["portfolio_all"])
+        self.assertEqual(strict["commission_sensitivity"], result["commission_sensitivity"])
 
 
 if __name__ == "__main__":
