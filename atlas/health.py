@@ -25,7 +25,7 @@ def read_inputs(root):
             states[name]=None
     return states
 
-def inspect(states, now, *, expected_slot=None):
+def inspect(states, now, *, expected_slot=None, department_report=None):
     """Expected slot is an explicit scheduled scan deadline; manual pauses aren't misses."""
     issues={}
     def add(source,kind):
@@ -63,10 +63,32 @@ def inspect(states, now, *, expected_slot=None):
         t=epoch((states.get("research") or {}).get("updated_utc"))
         if t is None or t<slot:
             add("research","MISSED_SCAN")
+    # Diagnostic status is separate from production health: a diagnostic
+    # success cannot clear a missed or stale production source.
+    if department_report is not None:
+        report = department_report
+        stamp = epoch(report.get("completed_epoch")) if isinstance(report,dict) else None
+        if (not isinstance(report,dict) or report.get("mode") != "isolated_paper_department_diagnostics"
+                or report.get("source_mode") != "public-shadow" or report.get("can_publish_account_state") is not False
+                or stamp is None or stamp > now):
+            add("diagnostic", "INVALID_INPUT")
+        elif now-stamp > 2*3600:
+            add("diagnostic", "STALE_DATA")
+        else:
+            from atlas.cycle import STAGES
+            departments = report.get("departments")
+            if not isinstance(departments,dict) or set(departments)!=set(STAGES):
+                add("diagnostic","EMPTY_INPUT")
+            else:
+                for stage in STAGES:
+                    row = departments[stage]
+                    status = row.get("status") if isinstance(row,dict) else None
+                    if status != "OBSERVED":
+                        add("diagnostic_"+stage, "DEPENDENCY_BLOCKED" if status=="BLOCKED" else "DEPARTMENT_FAILED")
     return issues
 
-def check(states, now, *, expected_slot=None, previous=None, deliver=None):
-    issues=inspect(states,now,expected_slot=expected_slot)
+def check(states, now, *, expected_slot=None, previous=None, deliver=None, department_report=None):
+    issues=inspect(states,now,expected_slot=expected_slot,department_report=department_report)
     old=(previous or {}).get("notified",{})
     sent={}; events=[]
     # Only a successfully delivered alert can be recovered. Retry unsuccessful alerts.
@@ -97,6 +119,7 @@ def main(argv=None):
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--expected-slot",help="UTC expected scan deadline; omit for manual mode")
     parser.add_argument("--previous",type=Path)
+    parser.add_argument("--department-report",type=Path,help="Optional current isolated diagnostic report")
     parser.add_argument("--out",required=True,type=Path)
     parser.add_argument("--deliver",action="store_true",help="Explicit Telegram delivery opt-in")
     a=parser.parse_args(argv)
@@ -105,7 +128,8 @@ def main(argv=None):
     if prior and (prior.get("version")!=1 or prior.get("mode")!="paper_health_only"):
         raise ValueError("Invalid health checkpoint")
     report=check(read_inputs(a.root),time.time(),expected_slot=a.expected_slot,
-                 previous=prior,deliver=send_telegram if a.deliver else None)
+                 previous=prior,deliver=send_telegram if a.deliver else None,
+                 department_report=json.loads(a.department_report.read_text()) if a.department_report else None)
     with a.out.open("x") as f: json.dump(report,f,indent=2,allow_nan=False)
     print(json.dumps(report,indent=2))
 
