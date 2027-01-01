@@ -2,7 +2,7 @@
   "daily_rs": {
     "cash": 9424.70281157324,
     "diagnostics": {
-      "actual_exposure_pct": 5.3157,
+      "actual_exposure_pct": 5.3587,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
@@ -20,7 +20,7 @@
       "target_exposure_pct": 0.0,
       "universe_markets": 20
     },
-    "equity": 9953.49814335569,
+    "equity": 9958.019047666652,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6909,6 +6909,12 @@
         "equity": 9953.49814336,
         "peak": 10001.23361667,
         "time": 1798797974
+      },
+      {
+        "drawdown_pct": 0.432092,
+        "equity": 9958.01904767,
+        "peak": 10001.23361667,
+        "time": 1798801560
       }
     ],
     "last_signal_day": 1798675200,
@@ -7293,7 +7299,7 @@
     ]
   },
   "momentum": {
-    "balance": 10063.643975633087,
+    "balance": 10053.26116699931,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -8603,9 +8609,33 @@
         "stop": 2.5630166191375916,
         "target": 2.250810322156021,
         "total_execution_cost": 0.3415013391468799
+      },
+      {
+        "altname": "XRPUSD",
+        "direction": "SHORT",
+        "entry": 0.73400933,
+        "entry_execution_cost": 0.29515058168768366,
+        "entry_reference_price": 0.73445,
+        "entry_time": 1798736400,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 0.7495112214565062,
+        "exit_execution_cost": 0.30102256298110946,
+        "exit_reason": "STOP",
+        "exit_reference_price": 0.7490617843858747,
+        "exit_time": 1798797600,
+        "initial_stop_risk_usd": 10.081786070796536,
+        "last_checked_time": 1798794000,
+        "last_price": 0.7504,
+        "net_pnl": -10.382808633777644,
+        "pair": "XXRPZUSD",
+        "qty": 669.7768890273046,
+        "signal_time": 1798732800,
+        "stop": 0.7490617843858747,
+        "target": 0.6963781940353133,
+        "total_execution_cost": 0.5961731446687931
       }
     ],
-    "equity": 10063.47112477235,
+    "equity": 10067.460775504147,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -14990,6 +15020,12 @@
         "equity": 10063.47112477,
         "peak": 10118.33757653,
         "time": 1798797974
+      },
+      {
+        "drawdown_pct": 0.502818,
+        "equity": 10067.4607755,
+        "peak": 10118.33757653,
+        "time": 1798801560
       }
     ],
     "last_signal": {
@@ -15028,30 +15064,13 @@
         "entry_time": 1798646400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.050817724192973,
-        "last_checked_time": 1798794000,
-        "last_price": 0.07817,
+        "last_checked_time": 1798797600,
+        "last_price": 0.08096,
         "pair": "STRKUSD",
         "qty": 1914.3765424756828,
         "signal_time": 1798642800,
         "stop": 0.06824389193879413,
         "target": 0.08661951515301465
-      },
-      {
-        "altname": "XRPUSD",
-        "direction": "SHORT",
-        "entry": 0.73400933,
-        "entry_execution_cost": 0.29515058168768366,
-        "entry_reference_price": 0.73445,
-        "entry_time": 1798736400,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 10.081786070796536,
-        "last_checked_time": 1798794000,
-        "last_price": 0.74705,
-        "pair": "XXRPZUSD",
-        "qty": 669.7768890273046,
-        "signal_time": 1798732800,
-        "stop": 0.7490617843858747,
-        "target": 0.6963781940353133
       }
     ],
     "peak": 10118.337576529468,
@@ -15060,7 +15079,7 @@
   },
   "momentum_risk_scenarios": {
     "risk_100": {
-      "balance": 10311.663593492618,
+      "balance": 10290.544118817132,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -15925,9 +15944,33 @@
           "stop": 2.5630166191375916,
           "target": 2.250810322156021,
           "total_execution_cost": 1.2219952548761124
+        },
+        {
+          "altname": "XRPUSD",
+          "direction": "SHORT",
+          "entry": 0.73400933,
+          "entry_execution_cost": 0.6003602161297212,
+          "entry_reference_price": 0.73445,
+          "entry_time": 1798736400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.7495112214565062,
+          "exit_execution_cost": 0.6123043022239208,
+          "exit_reason": "STOP",
+          "exit_reference_price": 0.7490617843858747,
+          "exit_time": 1798797600,
+          "initial_stop_risk_usd": 20.507170373263047,
+          "last_checked_time": 1798794000,
+          "last_price": 0.7504,
+          "net_pnl": -21.119474675486966,
+          "pair": "XXRPZUSD",
+          "qty": 1362.3805027110486,
+          "signal_time": 1798732800,
+          "stop": 0.7490617843858747,
+          "target": 0.6963781940353133,
+          "total_execution_cost": 1.212664518353642
         }
       ],
-      "equity": 10356.271633570046,
+      "equity": 10391.468642387537,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -17824,6 +17867,12 @@
           "equity": 10356.27163357,
           "peak": 10573.32875285,
           "time": 1798797974
+        },
+        {
+          "drawdown_pct": 1.719989,
+          "equity": 10391.46864239,
+          "peak": 10573.32875285,
+          "time": 1798801560
         }
       ],
       "last_signal": {
@@ -17860,30 +17909,13 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 71.4367575670509,
-          "last_checked_time": 1798794000,
-          "last_price": 0.07817,
+          "last_checked_time": 1798797600,
+          "last_price": 0.08096,
           "pair": "STRKUSD",
           "qty": 13606.539956216877,
           "signal_time": 1798642800,
           "stop": 0.06824389193879413,
           "target": 0.08661951515301465
-        },
-        {
-          "altname": "XRPUSD",
-          "direction": "SHORT",
-          "entry": 0.73400933,
-          "entry_execution_cost": 0.6003602161297212,
-          "entry_reference_price": 0.73445,
-          "entry_time": 1798736400,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 20.507170373263047,
-          "last_checked_time": 1798794000,
-          "last_price": 0.74705,
-          "pair": "XXRPZUSD",
-          "qty": 1362.3805027110486,
-          "signal_time": 1798732800,
-          "stop": 0.7490617843858747,
-          "target": 0.6963781940353133
         }
       ],
       "peak": 10573.32875285116,
@@ -17892,7 +17924,7 @@
       "status": "RUNNING"
     },
     "risk_35": {
-      "balance": 10221.604500578742,
+      "balance": 10200.485025903256,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -18757,9 +18789,33 @@
           "stop": 2.5630166191375916,
           "target": 2.250810322156021,
           "total_execution_cost": 1.1861268497362483
+        },
+        {
+          "altname": "XRPUSD",
+          "direction": "SHORT",
+          "entry": 0.73400933,
+          "entry_execution_cost": 0.6003602161297212,
+          "entry_reference_price": 0.73445,
+          "entry_time": 1798736400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.7495112214565062,
+          "exit_execution_cost": 0.6123043022239208,
+          "exit_reason": "STOP",
+          "exit_reference_price": 0.7490617843858747,
+          "exit_time": 1798797600,
+          "initial_stop_risk_usd": 20.507170373263047,
+          "last_checked_time": 1798794000,
+          "last_price": 0.7504,
+          "net_pnl": -21.119474675486966,
+          "pair": "XXRPZUSD",
+          "qty": 1362.3805027110486,
+          "signal_time": 1798732800,
+          "stop": 0.7490617843858747,
+          "target": 0.6963781940353133,
+          "total_execution_cost": 1.212664518353642
         }
       ],
-      "equity": 10234.08662625083,
+      "equity": 10249.932375492837,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -20656,6 +20712,12 @@
           "equity": 10234.08662625,
           "peak": 10397.28075342,
           "time": 1798797974
+        },
+        {
+          "drawdown_pct": 1.417182,
+          "equity": 10249.93237549,
+          "peak": 10397.28075342,
+          "time": 1798801560
         }
       ],
       "last_signal": {
@@ -20692,30 +20754,13 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.00000000000004,
-          "last_checked_time": 1798794000,
-          "last_price": 0.07817,
+          "last_checked_time": 1798797600,
+          "last_price": 0.08096,
           "pair": "STRKUSD",
           "qty": 6666.44056486747,
           "signal_time": 1798642800,
           "stop": 0.06824389193879413,
           "target": 0.08661951515301465
-        },
-        {
-          "altname": "XRPUSD",
-          "direction": "SHORT",
-          "entry": 0.73400933,
-          "entry_execution_cost": 0.6003602161297212,
-          "entry_reference_price": 0.73445,
-          "entry_time": 1798736400,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 20.507170373263047,
-          "last_checked_time": 1798794000,
-          "last_price": 0.74705,
-          "pair": "XXRPZUSD",
-          "qty": 1362.3805027110486,
-          "signal_time": 1798732800,
-          "stop": 0.7490617843858747,
-          "target": 0.6963781940353133
         }
       ],
       "peak": 10397.2807534201,
@@ -20724,7 +20769,7 @@
       "status": "RUNNING"
     },
     "risk_50": {
-      "balance": 10278.432264466375,
+      "balance": 10257.312789790889,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -21589,9 +21634,33 @@
           "stop": 2.5630166191375916,
           "target": 2.250810322156021,
           "total_execution_cost": 1.2219952548761124
+        },
+        {
+          "altname": "XRPUSD",
+          "direction": "SHORT",
+          "entry": 0.73400933,
+          "entry_execution_cost": 0.6003602161297212,
+          "entry_reference_price": 0.73445,
+          "entry_time": 1798736400,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 0.7495112214565062,
+          "exit_execution_cost": 0.6123043022239208,
+          "exit_reason": "STOP",
+          "exit_reference_price": 0.7490617843858747,
+          "exit_time": 1798797600,
+          "initial_stop_risk_usd": 20.507170373263047,
+          "last_checked_time": 1798794000,
+          "last_price": 0.7504,
+          "net_pnl": -21.119474675486966,
+          "pair": "XXRPZUSD",
+          "qty": 1362.3805027110486,
+          "signal_time": 1798732800,
+          "stop": 0.7490617843858747,
+          "target": 0.6963781940353133,
+          "total_execution_cost": 1.212664518353642
         }
       ],
-      "equity": 10304.139735867795,
+      "equity": 10327.95186063315,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -23488,6 +23557,12 @@
           "equity": 10304.13973587,
           "peak": 10501.48753975,
           "time": 1798797974
+        },
+        {
+          "drawdown_pct": 1.652487,
+          "equity": 10327.95186063,
+          "peak": 10501.48753975,
+          "time": 1798801560
         }
       ],
       "last_signal": {
@@ -23524,30 +23599,13 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 50.000000000000064,
-          "last_checked_time": 1798794000,
-          "last_price": 0.07817,
+          "last_checked_time": 1798797600,
+          "last_price": 0.08096,
           "pair": "STRKUSD",
           "qty": 9523.486521239243,
           "signal_time": 1798642800,
           "stop": 0.06824389193879413,
           "target": 0.08661951515301465
-        },
-        {
-          "altname": "XRPUSD",
-          "direction": "SHORT",
-          "entry": 0.73400933,
-          "entry_execution_cost": 0.6003602161297212,
-          "entry_reference_price": 0.73445,
-          "entry_time": 1798736400,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 20.507170373263047,
-          "last_checked_time": 1798794000,
-          "last_price": 0.74705,
-          "pair": "XXRPZUSD",
-          "qty": 1362.3805027110486,
-          "signal_time": 1798732800,
-          "stop": 0.7490617843858747,
-          "target": 0.6963781940353133
         }
       ],
       "peak": 10501.48753974682,
@@ -23556,6 +23614,6 @@
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2027-01-01T10:06:14Z",
+  "updated_utc": "2027-01-01T11:06:00Z",
   "version": 1
 }
