@@ -2,25 +2,25 @@
   "daily_rs": {
     "cash": 9552.13262939899,
     "diagnostics": {
-      "actual_exposure_pct": 3.7775,
+      "actual_exposure_pct": 3.7252,
       "below_liquidity_floor": 0,
       "blocked_by_btc_regime": 0,
       "btc_bull": false,
       "btc_close": 47321.1,
       "btc_ema200": 67159.10562400227,
       "btc_ema50": 54014.38010026218,
-      "eligible_markets": 12,
+      "eligible_markets": 10,
       "insufficient_history": 0,
       "invalid_volatility": 0,
       "latest_daily_bar_time": 1798761600,
-      "markets_with_daily_data": 21,
-      "no_donchian_trend": 9,
+      "markets_with_daily_data": 20,
+      "no_donchian_trend": 10,
       "selected_markets": 3,
-      "strategy_qualified_markets": 12,
-      "target_exposure_pct": 3.7901,
-      "universe_markets": 21
+      "strategy_qualified_markets": 10,
+      "target_exposure_pct": 0.0,
+      "universe_markets": 20
     },
-    "equity": 9926.905732875028,
+    "equity": 9921.512071366527,
     "equity_history": [
       {
         "drawdown_pct": 0,
@@ -6993,6 +6993,12 @@
         "equity": 9926.90573288,
         "peak": 10001.23361667,
         "time": 1798848374
+      },
+      {
+        "drawdown_pct": 0.797117,
+        "equity": 9921.51207137,
+        "peak": 10001.23361667,
+        "time": 1798851957
       }
     ],
     "last_signal_day": 1798761600,
@@ -7407,7 +7413,7 @@
     ]
   },
   "momentum": {
-    "balance": 10078.033678455891,
+    "balance": 10067.801121895955,
     "closed": [
       {
         "altname": "NIGHTUSD",
@@ -8765,9 +8771,33 @@
         "stop": 49561.44876739204,
         "target": 47129.69648151992,
         "total_execution_cost": 0.8353066889356742
+      },
+      {
+        "altname": "VVVUSD",
+        "direction": "LONG",
+        "entry": 37.1002468,
+        "entry_execution_cost": 0.17626959828372415,
+        "entry_reference_price": 37.078,
+        "entry_time": 1798812000,
+        "execution_cost_model": "spread_plus_slippage_only",
+        "exit": 35.80880663394726,
+        "exit_execution_cost": 0.1703380289241323,
+        "exit_reason": "STOP",
+        "exit_reference_price": 35.83030481683737,
+        "exit_time": 1798848000,
+        "initial_stop_risk_usd": 10.062218531012787,
+        "last_checked_time": 1798844400,
+        "last_price": 35.782,
+        "net_pnl": -10.232556559936919,
+        "pair": "VVVUSD",
+        "qty": 7.9233686770116,
+        "signal_time": 1798808400,
+        "stop": 35.83030481683737,
+        "target": 40.27510175790658,
+        "total_execution_cost": 0.34660762720785643
       }
     ],
-    "equity": 10073.367369131998,
+    "equity": 10072.912628227075,
     "equity_history": [
       {
         "drawdown_pct": 0.00884,
@@ -15236,6 +15266,12 @@
         "equity": 10073.36736913,
         "peak": 10118.33757653,
         "time": 1798848374
+      },
+      {
+        "drawdown_pct": 0.448937,
+        "equity": 10072.91262823,
+        "peak": 10118.33757653,
+        "time": 1798851957
       }
     ],
     "last_signal": {
@@ -15257,7 +15293,7 @@
       "VVVUSD": 1798808400,
       "XETHZUSD": 1798675200,
       "XLTCZUSD": 1798362000,
-      "XXBTZUSD": 1798812000,
+      "XXBTZUSD": 1798848000,
       "XXLMZUSD": 1798408800,
       "XXMRZUSD": 1796389200,
       "XXRPZUSD": 1798732800,
@@ -15274,30 +15310,13 @@
         "entry_time": 1798646400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.050817724192973,
-        "last_checked_time": 1798844400,
-        "last_price": 0.07274,
+        "last_checked_time": 1798848000,
+        "last_price": 0.07173,
         "pair": "STRKUSD",
         "qty": 1914.3765424756828,
         "signal_time": 1798642800,
         "stop": 0.06824389193879413,
         "target": 0.08661951515301465
-      },
-      {
-        "altname": "VVVUSD",
-        "direction": "LONG",
-        "entry": 37.1002468,
-        "entry_execution_cost": 0.17626959828372415,
-        "entry_reference_price": 37.078,
-        "entry_time": 1798812000,
-        "execution_cost_model": "spread_plus_slippage_only",
-        "initial_stop_risk_usd": 10.062218531012787,
-        "last_checked_time": 1798844400,
-        "last_price": 36.331,
-        "pair": "VVVUSD",
-        "qty": 7.9233686770116,
-        "signal_time": 1798808400,
-        "stop": 35.83030481683737,
-        "target": 40.27510175790658
       },
       {
         "altname": "SOLUSD",
@@ -15308,8 +15327,8 @@
         "entry_time": 1798844400,
         "execution_cost_model": "spread_plus_slippage_only",
         "initial_stop_risk_usd": 10.070238809142221,
-        "last_checked_time": 1798844399,
-        "last_price": 58.42,
+        "last_checked_time": 1798848000,
+        "last_price": 57.76,
         "pair": "SOLUSD",
         "qty": 8.241163644655058,
         "signal_time": 1798840800,
@@ -15318,12 +15337,23 @@
       }
     ],
     "peak": 10118.337576529468,
-    "pending": [],
+    "pending": [
+      {
+        "adx": 33.879529361961964,
+        "altname": "XBTUSD",
+        "direction": "SHORT",
+        "pair": "XXBTZUSD",
+        "signal_close": 46772.9,
+        "signal_time": 1798848000,
+        "stop_distance": 961.2793954691933,
+        "target_distance": 2403.1984886729833
+      }
+    ],
     "status": "RUNNING"
   },
   "momentum_risk_scenarios": {
     "risk_100": {
-      "balance": 10325.510454078678,
+      "balance": 10290.70097766159,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -16236,9 +16266,33 @@
           "stop": 49561.44876739204,
           "target": 47129.69648151992,
           "total_execution_cost": 1.179033211175573
+        },
+        {
+          "altname": "VVVUSD",
+          "direction": "LONG",
+          "entry": 37.1002468,
+          "entry_execution_cost": 0.5996402158704182,
+          "entry_reference_price": 37.078,
+          "entry_time": 1798812000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 35.80880663394726,
+          "exit_execution_cost": 0.5794619913446496,
+          "exit_reason": "STOP",
+          "exit_reference_price": 35.83030481683737,
+          "exit_time": 1798848000,
+          "initial_stop_risk_usd": 34.23001442574316,
+          "last_checked_time": 1798844400,
+          "last_price": 35.782,
+          "net_pnl": -34.80947641708781,
+          "pair": "VVVUSD",
+          "qty": 26.953998591729043,
+          "signal_time": 1798808400,
+          "stop": 35.83030481683737,
+          "target": 40.27510175790658,
+          "total_execution_cost": 1.1791022072150676
         }
       ],
-      "equity": 10299.786909165268,
+      "equity": 10283.78951419879,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -18219,6 +18273,12 @@
           "equity": 10299.78690917,
           "peak": 10573.32875285,
           "time": 1798848374
+        },
+        {
+          "drawdown_pct": 2.738392,
+          "equity": 10283.7895142,
+          "peak": 10573.32875285,
+          "time": 1798851957
         }
       ],
       "last_signal": {
@@ -18239,7 +18299,7 @@
         "VVVUSD": 1798808400,
         "XETHZUSD": 1798675200,
         "XLTCZUSD": 1798362000,
-        "XXBTZUSD": 1798812000,
+        "XXBTZUSD": 1798848000,
         "XXLMZUSD": 1798408800,
         "XXRPZUSD": 1798732800,
         "XZECZUSD": 1798689600
@@ -18255,30 +18315,13 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 71.4367575670509,
-          "last_checked_time": 1798844400,
-          "last_price": 0.07274,
+          "last_checked_time": 1798848000,
+          "last_price": 0.07173,
           "pair": "STRKUSD",
           "qty": 13606.539956216877,
           "signal_time": 1798642800,
           "stop": 0.06824389193879413,
           "target": 0.08661951515301465
-        },
-        {
-          "altname": "VVVUSD",
-          "direction": "LONG",
-          "entry": 37.1002468,
-          "entry_execution_cost": 0.5996402158704182,
-          "entry_reference_price": 37.078,
-          "entry_time": 1798812000,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 34.23001442574316,
-          "last_checked_time": 1798844400,
-          "last_price": 36.331,
-          "pair": "VVVUSD",
-          "qty": 26.953998591729043,
-          "signal_time": 1798808400,
-          "stop": 35.83030481683737,
-          "target": 40.27510175790658
         },
         {
           "altname": "SOLUSD",
@@ -18289,8 +18332,8 @@
           "entry_time": 1798844400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 20.769108290817833,
-          "last_checked_time": 1798844399,
-          "last_price": 58.42,
+          "last_checked_time": 1798848000,
+          "last_price": 57.76,
           "pair": "SOLUSD",
           "qty": 16.99677866852607,
           "signal_time": 1798840800,
@@ -18299,12 +18342,23 @@
         }
       ],
       "peak": 10573.32875285116,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 33.879529361961964,
+          "altname": "XBTUSD",
+          "direction": "SHORT",
+          "pair": "XXBTZUSD",
+          "signal_close": 46772.9,
+          "signal_time": 1798848000,
+          "stop_distance": 961.2793954691933,
+          "target_distance": 2403.1984886729833
+        }
+      ],
       "risk_usd": 100,
       "status": "RUNNING"
     },
     "risk_35": {
-      "balance": 10235.451361164802,
+      "balance": 10200.641884747714,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -19217,9 +19271,33 @@
           "stop": 49561.44876739204,
           "target": 47129.69648151992,
           "total_execution_cost": 1.179033211175573
+        },
+        {
+          "altname": "VVVUSD",
+          "direction": "LONG",
+          "entry": 37.1002468,
+          "entry_execution_cost": 0.5996402158704182,
+          "entry_reference_price": 37.078,
+          "entry_time": 1798812000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 35.80880663394726,
+          "exit_execution_cost": 0.5794619913446496,
+          "exit_reason": "STOP",
+          "exit_reference_price": 35.83030481683737,
+          "exit_time": 1798848000,
+          "initial_stop_risk_usd": 34.23001442574316,
+          "last_checked_time": 1798844400,
+          "last_price": 35.782,
+          "net_pnl": -34.80947641708781,
+          "pair": "VVVUSD",
+          "qty": 26.953998591729043,
+          "signal_time": 1798808400,
+          "stop": 35.83030481683737,
+          "target": 40.27510175790658,
+          "total_execution_cost": 1.1791022072150676
         }
       ],
-      "equity": 10215.264030697263,
+      "equity": 10206.271930415816,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -21200,6 +21278,12 @@
           "equity": 10215.2640307,
           "peak": 10397.28075342,
           "time": 1798848374
+        },
+        {
+          "drawdown_pct": 1.837104,
+          "equity": 10206.27193042,
+          "peak": 10397.28075342,
+          "time": 1798851957
         }
       ],
       "last_signal": {
@@ -21220,7 +21304,7 @@
         "VVVUSD": 1798808400,
         "XETHZUSD": 1798675200,
         "XLTCZUSD": 1798362000,
-        "XXBTZUSD": 1798812000,
+        "XXBTZUSD": 1798848000,
         "XXLMZUSD": 1798408800,
         "XXRPZUSD": 1798732800,
         "XZECZUSD": 1798689600
@@ -21236,30 +21320,13 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 35.00000000000004,
-          "last_checked_time": 1798844400,
-          "last_price": 0.07274,
+          "last_checked_time": 1798848000,
+          "last_price": 0.07173,
           "pair": "STRKUSD",
           "qty": 6666.44056486747,
           "signal_time": 1798642800,
           "stop": 0.06824389193879413,
           "target": 0.08661951515301465
-        },
-        {
-          "altname": "VVVUSD",
-          "direction": "LONG",
-          "entry": 37.1002468,
-          "entry_execution_cost": 0.5996402158704182,
-          "entry_reference_price": 37.078,
-          "entry_time": 1798812000,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 34.23001442574316,
-          "last_checked_time": 1798844400,
-          "last_price": 36.331,
-          "pair": "VVVUSD",
-          "qty": 26.953998591729043,
-          "signal_time": 1798808400,
-          "stop": 35.83030481683737,
-          "target": 40.27510175790658
         },
         {
           "altname": "SOLUSD",
@@ -21270,8 +21337,8 @@
           "entry_time": 1798844400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 20.769108290817833,
-          "last_checked_time": 1798844399,
-          "last_price": 58.42,
+          "last_checked_time": 1798848000,
+          "last_price": 57.76,
           "pair": "SOLUSD",
           "qty": 16.99677866852607,
           "signal_time": 1798840800,
@@ -21280,12 +21347,23 @@
         }
       ],
       "peak": 10397.2807534201,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 33.879529361961964,
+          "altname": "XBTUSD",
+          "direction": "SHORT",
+          "pair": "XXBTZUSD",
+          "signal_close": 46772.9,
+          "signal_time": 1798848000,
+          "stop_distance": 961.2793954691933,
+          "target_distance": 2403.1984886729833
+        }
+      ],
       "risk_usd": 35,
       "status": "RUNNING"
     },
     "risk_50": {
-      "balance": 10292.279125052435,
+      "balance": 10257.469648635348,
       "closed": [
         {
           "altname": "PAXGUSD",
@@ -22198,9 +22276,33 @@
           "stop": 49561.44876739204,
           "target": 47129.69648151992,
           "total_execution_cost": 1.179033211175573
+        },
+        {
+          "altname": "VVVUSD",
+          "direction": "LONG",
+          "entry": 37.1002468,
+          "entry_execution_cost": 0.5996402158704182,
+          "entry_reference_price": 37.078,
+          "entry_time": 1798812000,
+          "execution_cost_model": "spread_plus_slippage_only",
+          "exit": 35.80880663394726,
+          "exit_execution_cost": 0.5794619913446496,
+          "exit_reason": "STOP",
+          "exit_reference_price": 35.83030481683737,
+          "exit_time": 1798848000,
+          "initial_stop_risk_usd": 34.23001442574316,
+          "last_checked_time": 1798844400,
+          "last_price": 35.782,
+          "net_pnl": -34.80947641708781,
+          "pair": "VVVUSD",
+          "qty": 26.953998591729043,
+          "signal_time": 1798808400,
+          "stop": 35.83030481683737,
+          "target": 40.27510175790658,
+          "total_execution_cost": 1.1791022072150676
         }
       ],
-      "equity": 10269.812689026856,
+      "equity": 10257.936703699323,
       "equity_history": [
         {
           "drawdown_pct": 0.0,
@@ -24181,6 +24283,12 @@
           "equity": 10269.81268903,
           "peak": 10501.48753975,
           "time": 1798848374
+        },
+        {
+          "drawdown_pct": 2.319203,
+          "equity": 10257.9367037,
+          "peak": 10501.48753975,
+          "time": 1798851957
         }
       ],
       "last_signal": {
@@ -24201,7 +24309,7 @@
         "VVVUSD": 1798808400,
         "XETHZUSD": 1798675200,
         "XLTCZUSD": 1798362000,
-        "XXBTZUSD": 1798812000,
+        "XXBTZUSD": 1798848000,
         "XXLMZUSD": 1798408800,
         "XXRPZUSD": 1798732800,
         "XZECZUSD": 1798689600
@@ -24217,30 +24325,13 @@
           "entry_time": 1798646400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 50.000000000000064,
-          "last_checked_time": 1798844400,
-          "last_price": 0.07274,
+          "last_checked_time": 1798848000,
+          "last_price": 0.07173,
           "pair": "STRKUSD",
           "qty": 9523.486521239243,
           "signal_time": 1798642800,
           "stop": 0.06824389193879413,
           "target": 0.08661951515301465
-        },
-        {
-          "altname": "VVVUSD",
-          "direction": "LONG",
-          "entry": 37.1002468,
-          "entry_execution_cost": 0.5996402158704182,
-          "entry_reference_price": 37.078,
-          "entry_time": 1798812000,
-          "execution_cost_model": "spread_plus_slippage_only",
-          "initial_stop_risk_usd": 34.23001442574316,
-          "last_checked_time": 1798844400,
-          "last_price": 36.331,
-          "pair": "VVVUSD",
-          "qty": 26.953998591729043,
-          "signal_time": 1798808400,
-          "stop": 35.83030481683737,
-          "target": 40.27510175790658
         },
         {
           "altname": "SOLUSD",
@@ -24251,8 +24342,8 @@
           "entry_time": 1798844400,
           "execution_cost_model": "spread_plus_slippage_only",
           "initial_stop_risk_usd": 20.769108290817833,
-          "last_checked_time": 1798844399,
-          "last_price": 58.42,
+          "last_checked_time": 1798848000,
+          "last_price": 57.76,
           "pair": "SOLUSD",
           "qty": 16.99677866852607,
           "signal_time": 1798840800,
@@ -24261,11 +24352,22 @@
         }
       ],
       "peak": 10501.48753974682,
-      "pending": [],
+      "pending": [
+        {
+          "adx": 33.879529361961964,
+          "altname": "XBTUSD",
+          "direction": "SHORT",
+          "pair": "XXBTZUSD",
+          "signal_close": 46772.9,
+          "signal_time": 1798848000,
+          "stop_distance": 961.2793954691933,
+          "target_distance": 2403.1984886729833
+        }
+      ],
       "risk_usd": 50,
       "status": "RUNNING"
     }
   },
-  "updated_utc": "2027-01-02T00:06:14Z",
+  "updated_utc": "2027-01-02T01:05:57Z",
   "version": 1
 }
